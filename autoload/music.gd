@@ -1,7 +1,8 @@
 extends Node
 ## Background music. Plays the tracks in res://audio/music by time of day:
 ## files named day_* from 06:00 to 18:00, night_* in the evening and on the
-## title screen, festival_* on festival days; any other file can play at any time. Drop licensed recordings
+## title screen, festival_* on festival days, rain_* while a shower falls; any other
+## file can play at any time. Drop licensed recordings
 ## (.ogg/.wav/.mp3) in that folder with the same prefixes and they join the playlist.
 
 const DIR := "res://audio/music"
@@ -9,7 +10,7 @@ const FADE := 2.5
 const GAP_MIN := 6.0      # quiet seconds between songs, like a cozy farm game
 const GAP_MAX := 16.0
 
-var _tracks := {&"day": [], &"night": [], &"festival": [], &"any": []}
+var _tracks := {&"day": [], &"night": [], &"festival": [], &"rain": [], &"any": []}
 var _players: Array[AudioStreamPlayer] = []
 var _active := 0
 var _mood := &""
@@ -49,7 +50,7 @@ func _ready() -> void:
 		if not (file.ends_with(".wav") or file.ends_with(".ogg") or file.ends_with(".mp3")):
 			continue
 		var kind := &"any"
-		for k in [&"day", &"night", &"festival"]:
+		for k in [&"day", &"night", &"festival", &"rain"]:
 			if file.begins_with(String(k) + "_"):
 				kind = k
 		_tracks[kind].append(DIR.path_join(file))
@@ -60,7 +61,9 @@ func _ready() -> void:
 	_check_mood.call_deferred()
 	GameClock.day_started.connect(func(_d: int) -> void: refresh())
 	Weather.changed.connect(refresh)
-	Weather.rain_changed.connect(update_ambience)
+	Weather.rain_changed.connect(func() -> void:
+		update_ambience()
+		_check_mood())
 
 
 func apply_volume() -> void:
@@ -111,6 +114,8 @@ func mood() -> StringName:
 	var h := GameClock.hour()
 	if playing_game and Village.festival() != &"" and h >= 7 and h < 22 and not _tracks[&"festival"].is_empty():
 		return &"festival"
+	if playing_game and Weather.raining() and not _tracks[&"rain"].is_empty():
+		return &"rain"
 	return &"day" if playing_game and h >= 6 and h < 18 else &"night"
 
 
