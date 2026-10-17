@@ -503,6 +503,23 @@ func _run() -> void:
 	Village.from_save(JSON.parse_string(village_save))
 	check(JSON.stringify(Village.to_save()) == village_save, "friendships and requests survive saving")
 
+	print("== Palm sugar")
+	var palm := _find_prop(&"sugar_palm")
+	check(palm != null and not Story.is_child(), "the family's sugar palms stand round the paddy")
+	Inventory.add(&"bamboo")
+	game.use_prop(palm)
+	check(palm.sap_day() == GameClock.day and not palm.sap_ready(), "bamboo tubes hung under the crown")
+	var sap_day_was := GameClock.day
+	GameClock.day += 1
+	check(palm.sap_ready(), "next morning the tubes are full of sap")
+	var sap_before := Inventory.count(&"palm_sap")
+	game.use_prop(palm)
+	check(Inventory.count(&"palm_sap") > sap_before and not palm.sap_ready(), "climbed up and emptied the tubes")
+	Inventory.add(&"palm_sap", 3)
+	var sugar_before := Inventory.count(&"palm_sugar")
+	game.use_prop(_find_prop(&"sugar_stove"))
+	check(Inventory.count(&"palm_sugar") > sugar_before and Inventory.count(&"palm_sap") < 3, "the sap boiled down into palm sugar")
+	GameClock.day = sap_day_was
 	print("== Showers")
 	var shower_day := -1
 	for d in range(GameClock.day + 1, GameClock.day + 400):

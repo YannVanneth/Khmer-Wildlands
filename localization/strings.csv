@@ -103,6 +103,10 @@ PROMPT_TALK,Talk to %s,និយាយជាមួយ %s
 PROMPT_CHOP,Chop (%s),កាប់ (%s)
 PROMPT_GATHER,Gather %s,ប្រមូល %s
 PROMPT_HONEY,Smoke out the bees for %s (1 fibre),ប្រើផ្សែងបណ្ដេញឃ្មុំ ដើម្បីយក%s (សរសៃ ១)
+PROMPT_TAP_PALM,Hang bamboo tubes for the sap (1 bamboo),ព្យួរបំពង់ឫស្សីដើម្បីយកទឹកត្នោត (ឫស្សី ១)
+PROMPT_SAP_READY,Climb up for the palm sap,ឡើងយកទឹកត្នោត
+PROMPT_SAP_WAIT,The sap is dripping into the tubes,ទឹកត្នោតកំពុងស្រក់ចូលបំពង់
+PROMPT_BOIL_SAP,Boil palm sap into sugar (3 sap = 1 sugar),រំងាស់ទឹកត្នោតធ្វើស្ករ (ទឹកត្នោត ៣ = ស្ករ ១)
 PROMPT_BUILD,Build: %s,សង់៖ %s
 PROMPT_HOUSE,House: sleep / repair,ផ្ទះ៖ គេង / ជួសជុល
 PROMPT_GRANARY,Open the granary,បើកជង្រុក
@@ -145,6 +149,12 @@ MSG_SNAKE,A snake bit you! Medicinal herbs help.,ពស់ចឹកអ្នក!
 MSG_RAIN_STARTS,The rain comes down.,ភ្លៀងចាប់ផ្ដើមធ្លាក់។
 MSG_STORM_STARTS,"Thunder, and the storm breaks!",ផ្គររន្ទះ ហើយព្យុះមកដល់ហើយ!
 MSG_HONEY_STUNG,Ouch! The bees sting. Bring fibre to make a smoky torch first.,អូយ! ឃ្មុំទិច។ យកសរសៃមកធ្វើចន្លុះផ្សែងសិន។
+MSG_TOO_YOUNG_CLIMB,Too high for a child! Wait until you are older.,ខ្ពស់ពេកសម្រាប់ក្មេង! ចាំធំសិនទៅ។
+MSG_TAP_NEEDS_BAMBOO,You need bamboo to make the sap tubes.,ត្រូវការឫស្សីដើម្បីធ្វើបំពង់ទឹកត្នោត។
+MSG_TUBES_HUNG,Tubes hung. The sap drips into them overnight.,បានព្យួរបំពង់ហើយ។ ទឹកត្នោតនឹងស្រក់ចូលពេញមួយយប់។
+MSG_SAP_TOMORROW,Come back tomorrow: the sap drips overnight.,ត្រឡប់មកវិញថ្ងៃស្អែក៖ ទឹកត្នោតស្រក់ពេញមួយយប់។
+MSG_SAP_TIP,Boil palm sap at the sugar stove (or over the fire) to make palm sugar. It runs best in the dry season.,រំងាស់ទឹកត្នោតនៅចង្ក្រានស្ករ (ឬលើភ្លើង) ដើម្បីធ្វើស្ករត្នោត។ រដូវប្រាំងបានទឹកច្រើនជាង។
+MSG_STOVE_NEEDS_SAP,It takes 3 palm sap to boil down one cake of sugar.,ត្រូវការទឹកត្នោត ៣ ដើម្បីរំងាស់បានស្ករមួយដុំ។
 MSG_TOO_YOUNG_AXE,Dara is too young for the axe.,ដារ៉ានៅក្មេងពេក មិនទាន់កាន់ពូថៅបានទេ។
 MSG_NEEDS_TOOL,You need: %s,អ្នកត្រូវការ៖ %s
 MSG_BUCKET_FILLED,Bucket filled.,ដងទឹកពេញធុងហើយ។
@@ -623,6 +633,9 @@ ITEM_SANKYA_LAPOV,Pumpkin custard,សង់ខ្យាល្ពៅ
 ITEM_WILD_HONEY,Wild honey,ទឹកឃ្មុំព្រៃ
 ITEM_MUSHROOM,Wild mushrooms,ផ្សិតព្រៃ
 ITEM_SAMLOR_PHSIT,Mushroom soup,សម្លផ្សិត
+ITEM_PALM_SAP,Palm sap,ទឹកត្នោត
+ITEM_PALM_SUGAR,Palm sugar,ស្ករត្នោត
+ITEM_NUM_PLAE_AI,Num plae ai,នំផ្លែអាយ
 ITEM_CARRYING_POLE,Carrying pole,ដងរែក
 MSG_STORM_BRANCHES,Last night's storm brought branches down all over the village.,ព្យុះកាលពីយប់មិញបានធ្វើឱ្យមែកឈើធ្លាក់ពេញភូមិ។
 MSG_CARRYING_POLE,With the carrying pole Dara carries two buckets: %d waterings.,ដោយមានដងរែក ដារ៉ាអាចរែកធុងពីរ៖ ស្រោចបាន %d ដង។
@@ -650,6 +663,7 @@ NPC_HENG,"Uncle Heng, the peddler",ពូហេង អ្នកលក់ដូ�
 DLG_HENG_HELLO,"Iron from Phnom Penh, silk from Takeo, lamp oil from the city! Have a look — I'm only here until the afternoon.",ដែកពីភ្នំពេញ សូត្រពីតាកែវ ប្រេងចង្កៀងពីទីក្រុង! មកមើលសិន — ខ្ញុំនៅទីនេះត្រឹមតែពេលរសៀលទេ។
 UI_PEDDLER,Uncle Heng's baskets,កញ្ជើរបស់ពូហេង
 MORNING_PEDDLER,"Uncle Heng the peddler is at the market today, until the afternoon.",ថ្ងៃនេះពូហេងអ្នកលក់ដូរមកផ្សារ រហូតដល់ពេលរសៀល។
+MORNING_SAP,Palm sap is waiting in the tubes.,ទឹកត្នោតកំពុងរង់ចាំក្នុងបំពង់។
 MORNING_SEL,"A holy day (thngai sel): neighbours take food to the pagoda, and alms bring more merit today.",ថ្ងៃនេះជាថ្ងៃសីល៖ អ្នកភូមិយកម្ហូបទៅវត្ត ហើយការដាក់បាត្រថ្ងៃនេះបានបុណ្យច្រើនជាងធម្មតា។
 MORNING_MUSHROOMS,"After the rain, wild mushrooms have come up in the jungle.",ក្រោយភ្លៀង ផ្សិតព្រៃដុះឡើងក្នុងព្រៃ។
 ITEM_IRON_HOE,Iron hoe,ចបដែក

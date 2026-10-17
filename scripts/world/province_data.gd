@@ -66,9 +66,8 @@ const NODES := [
 
 const DECOR := [
 	# the farm: palms on the dikes, banana plants, jars
-	["palm", 3, 25], ["palm", 3, 31], ["palm", 34, 25], ["palm", 34, 35], ["palm", 19, 41], ["palm", 34, 48],
+	["palm", 3, 25], ["palm", 19, 41], ["palm", 34, 48],
 	["banana", 7, 9], ["banana", 21, 9], ["flowers", 16, 9], ["clay_jars", 20, 13], ["haystack", 38, 26],
-	["palm_ladder", 2, 16],
 	# west-bank neighbours
 	["house_tiled", 30, 17], ["house_gable", 38, 17], ["house_hipped", 46, 17], ["buffalo_tied", 46, 12],
 	["house_keung", 44, 30], ["granary_small", 48, 33], ["spirit_house", 25, 19], ["laundry", 41, 13],
@@ -166,7 +165,8 @@ const SPOTS := [
 	[&"fence_4", [&"fence"], 26, 37, Vector2(46, 12), Vector2.ZERO],
 	[&"fence_5", [&"fence"], 30, 37, Vector2(46, 12), Vector2.ZERO],
 ]
-const PROPS := [["coop", 8, 17], ["water_jar", 8.5, 13], ["stele_ekphnom", 97.5, 48], ["notice_board", 83.5, 24], ["family_buffalo", 2.5, 24]]
+const PROPS := [["coop", 8, 17], ["water_jar", 8.5, 13], ["stele_ekphnom", 97.5, 48], ["notice_board", 83.5, 24], ["family_buffalo", 2.5, 24],
+	["sugar_palm", 3, 31], ["sugar_palm", 34, 25], ["sugar_palm", 34, 35], ["sugar_palm", 2, 16], ["sugar_stove", 39, 23.5]]
 const NPC_SPOTS := {
 	&"grandma": Vector2(9, 14), &"mother": Vector2(19, 15), &"father": Vector2(13, 15),
 	&"heng": Vector2(75, 25.5),

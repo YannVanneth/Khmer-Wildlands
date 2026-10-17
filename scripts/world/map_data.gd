@@ -108,9 +108,9 @@ const NODES := [
 
 ## Decorations: [kind, tile x, tile y]
 const DECOR := [
-	# sugar palms: along the paddy dikes (the classic Cambodian skyline) and the roads
-	["palm", 3, 22], ["palm", 3, 26], ["palm", 17, 22], ["palm", 17, 28], ["palm", 7, 30], ["palm", 15, 30],
-	["palm", 21, 3], ["palm", 34, 20], ["palm", 30, 33], ["palm", 39, 29], ["palm_ladder", 1, 12],
+	# sugar palms: along the paddy dikes (the classic Cambodian skyline; the family taps
+	# those, see PROPS) and the roads
+	["palm", 21, 3], ["palm", 34, 20], ["palm", 30, 33], ["palm", 39, 29],
 	["palm", 24, 19], ["palm", 6, 19], ["palm", 38, 4],
 	# Dara's yard: banana plants, flowers, jars
 	["banana", 3, 8], ["banana", 18, 9], ["banana", 3, 15], ["flowers", 6, 12], ["flowers", 15, 10],
@@ -135,7 +135,6 @@ const DECOR := [
 	["house_gable", 25, 29],
 	# village life of the 1920s
 	["spirit_house", 23, 12],      # neak ta shrine near the big tree
-	["sugar_stove", 16, 31],       # boiling palm sap under the sugar palms
 	["net_rack", 39, 21],          # fishing nets drying by the river
 	# the temple ruin across the river (fictional, inspired by Angkor Wat)
 	["temple", 54.5, 11], ["naga_head", 53, 16], ["naga_head", 56, 16],
@@ -284,7 +283,10 @@ const SPOTS := [
 ]
 ## Story props: [kind, tile x, tile y]
 const PROPS := [["coop", 4, 13], ["water_jar", 6.5, 10], ["tax_table", 24, 15], ["stele", 53, 13],
-	["province_sign", 108, 55], ["notice_board", 32, 16], ["family_buffalo", 14.6, 20.6]]
+	["province_sign", 108, 55], ["notice_board", 32, 16], ["family_buffalo", 14.6, 20.6],
+	# the family's sugar palms round the paddy, and the stove where the sap is boiled down
+	["sugar_palm", 3, 22], ["sugar_palm", 3, 26], ["sugar_palm", 17, 22], ["sugar_palm", 17, 28],
+	["sugar_palm", 7, 30], ["sugar_palm", 15, 30], ["sugar_palm", 1, 12], ["sugar_stove", 16, 31]]
 ## Where the family and story NPCs stand: id -> tile (x, y) of their feet.
 const NPC_SPOTS := {
 	&"grandma": Vector2(7, 11), &"mother": Vector2(17, 10), &"father": Vector2(9, 11),

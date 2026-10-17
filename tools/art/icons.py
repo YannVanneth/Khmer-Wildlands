@@ -438,6 +438,30 @@ def phsit():
     return c
 
 
+def palm_sap():
+    c = _c()   # fresh sap in a bamboo tube, frothing at the top
+    c.rect(5, 3, 6, 11, P["bamboo"]); c.rect(5, 3, 1, 11, P["bamboo_lt"]); c.rect(10, 3, 1, 11, P["bamboo_dk"])
+    c.rect(5, 8, 6, 1, P["bamboo_dk"])
+    c.ellipse(8, 3, 3, 1.2, P["cream"]); c.px(7, 2, P["white"])
+    return done(c)
+
+
+def palm_sugar():
+    c = _c()   # round cakes of palm sugar on a palm leaf
+    c.ellipse(8, 11, 7, 2.5, P["palmleaf"]); c.line(2, 11, 14, 11, P["palmleaf_dk"])
+    for x, y in ((5, 8), (10, 8), (8, 5)):
+        c.ellipse(x, y, 3, 2.2, P["litter"]); c.ellipse(x - 0.5, y - 0.5, 1.6, 1, P["thatch"])
+    return done(c)
+
+
+def plae_ai():
+    c = _c()   # num plae ai: sticky-rice balls hiding melted palm sugar, with grated coconut
+    c.ellipse(8, 11, 7, 2.5, P["leaf"]); c.line(2, 11, 14, 11, P["leaf_dk"])
+    for x, y in ((5, 8), (10, 8), (8, 5)):
+        c.ellipse(x, y, 2.6, 2.3, P["cream"]); c.px(x - 1, y - 1, P["white"]); c.px(x + 1, y, P["sand_dk"])
+    return done(c)
+
+
 def from_object(build):
     """A yard decoration's icon: its world sprite fitted into 16x16."""
     def make():
@@ -490,6 +514,7 @@ ICONS = {
     "cucumber_seed": lambda: seed_bag("leaf"), "chili_seed": lambda: seed_bag("red"),
     "pumpkin_seed": lambda: seed_bag("orange"),
     "wild_honey": honey, "mushroom": mushroom, "samlor_phsit": phsit,
+    "palm_sap": palm_sap, "palm_sugar": palm_sugar, "num_plae_ai": plae_ai,
     **FISH,
 }
 

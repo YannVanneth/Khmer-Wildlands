@@ -57,6 +57,14 @@ func setup(k: StringName, at: Vector2) -> void:
 			add_hitbox(Vector2(30, 20))
 			add_solid(Vector2(24, 6))
 			animated = true
+		&"sugar_palm":
+			add_hitbox(Vector2(16, 20))
+			add_solid(Vector2(5, 4))
+			material = Atmosphere.sway_material()
+		&"sugar_stove":
+			add_hitbox(Vector2(30, 18))
+			add_solid(Vector2(24, 6))
+			animated = true   # the sap bubbles, steam rises
 		&"cart_stop":
 			add_hitbox(Vector2(56, 24), Vector2(6, 0))
 			add_solid(Vector2(60, 6), Vector2(6, 0))
@@ -98,6 +106,12 @@ func prompt() -> String:
 			return tr("PROMPT_TRAP_READY") if trap_ready() else tr("PROMPT_TRAP_SET")
 		&"lost_page":
 			return tr("PROMPT_PAGE")
+		&"sugar_palm":
+			if sap_day() == 0:
+				return tr("PROMPT_TAP_PALM")
+			return tr("PROMPT_SAP_READY") if sap_ready() else tr("PROMPT_SAP_WAIT")
+		&"sugar_stove":
+			return tr("PROMPT_BOIL_SAP")
 		&"yard_spot":
 			if decoration() != &"":
 				return Db.item_name(decoration())
@@ -143,6 +157,20 @@ func trap() -> Dictionary:
 func trap_ready() -> bool:
 	var t := trap()
 	return not t.is_empty() and t.day < GameClock.day
+
+
+## Sugar palms: the day the tubes were last hung or emptied (0 = no tubes on this palm).
+func sap_key() -> StringName:
+	return StringName("sap_%d_%d" % [roundi(position.x), roundi(position.y)])
+
+
+func sap_day() -> int:
+	return Progress.count(sap_key())
+
+
+## The sap has dripped into the tubes overnight.
+func sap_ready() -> bool:
+	return sap_day() > 0 and sap_day() < GameClock.day
 
 
 ## The family buffalo is at home from Chapter 2 on, unless the mekhum holds it for a debt.
@@ -218,6 +246,22 @@ func _draw() -> void:
 			draw_line(Vector2(-18, -2), Vector2(-24, -1), Color("5f3d2b"), 1.0)
 			draw_rect(Rect2(-20, -2, 3, 2), Color("928c84"))
 			Px.sprite(self, "objects/buffalo", int(_time / 1.6) % 2, 2)
+		&"sugar_palm":   # the climber's ladder; bamboo tubes hang under the crown once tapped
+			Px.shadow(self, 12, 4.0, 2)
+			Px.sprite(self, "objects/palm_ladder")
+			if sap_day() > 0:
+				for t in [Vector2(-4, -33), Vector2(3, -32)]:
+					draw_rect(Rect2(t, Vector2(2, 5)), Color("a9c55e"))
+					draw_rect(Rect2(t + Vector2(1, 0), Vector2(1, 5)), Color("82a046"))
+					if sap_ready():   # full: frothing at the top
+						draw_rect(Rect2(t + Vector2(0, -1), Vector2(2, 1)), Color("f4e8cc"))
+		&"sugar_stove":   # a wok of sap over a clay stove
+			Px.sprite(self, "objects/sugar_stove")
+			if Progress.count(&"sugar_boiled_day") == GameClock.day:
+				for k in 3:   # steam
+					var q := fmod(_time * 0.5 + k * 0.33, 1.0)
+					draw_rect(Rect2(Vector2(-4 + k * 4 + sin(_time + k) * 2.0, -12 - q * 14.0).round(), Vector2(2, 2)),
+						Color(1, 1, 1, 0.45 * (1.0 - q)))
 		&"cart_stop":   # an ox cart waiting for travellers, the ox yoked in front
 			Px.shadow(self, 40)
 			Px.sprite(self, "objects/ox_cart")

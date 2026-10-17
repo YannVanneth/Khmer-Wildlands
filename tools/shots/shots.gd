@@ -59,6 +59,7 @@ const SHOTS := {
 	"sel_morning": [false, 21, 8, 7 * 60 + 30, 1.5, false, false],
 	"rainbow": [false, 10, 21, 15 * 60, 1.0, false, false],
 	"touch": [false, 26, 20, 12 * 60, 1.5, false, true],
+	"sugar": [false, 13.5, 29.6, 7 * 60 + 30, 1.5, false, true],
 }
 
 var out_dir := ""
@@ -165,6 +166,14 @@ func _stage(name: String, s: Array) -> void:
 	game.hud.visible = s[6]
 	game.world.refresh_cast()
 	game.touch.visible = name == "touch"   # the phone controls, for checking their layout
+	if name == "sugar":   # palms tapped, sap waiting, the stove steaming
+		GameClock.day = 16
+		for n in game.world.entities.get_children():
+			if n is Prop and n.kind == &"sugar_palm":
+				Progress.counters[n.sap_key()] = GameClock.day - 1
+				n.queue_redraw()
+		Progress.counters[&"sugar_boiled_day"] = GameClock.day
+		game.world.player.facing = Vector2.RIGHT
 	if name == "rainbow":   # just after an afternoon shower
 		for d in range(2, 400):
 			var win := Weather.window(d)

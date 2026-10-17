@@ -416,6 +416,58 @@ func _set_trap(cell: Vector2i) -> void:
 	toast(tr("MSG_TRAP_IN_WATER") % [Progress.traps.size(), MAX_TRAPS])
 
 
+## Palm-sugar tapping: bamboo tubes hung under a sugar palm's crown fill with sap overnight;
+## climb up the ladder in the morning to empty them. The sap runs best in the dry season.
+const SAP_DRY := 3
+const SAP_WET := 1
+
+
+func _tap_palm(prop: Prop) -> void:
+	if Story.is_child():
+		toast(tr("MSG_TOO_YOUNG_CLIMB"))
+		return
+	if prop.sap_day() == 0:
+		if not Inventory.remove(&"bamboo"):
+			toast(tr("MSG_TAP_NEEDS_BAMBOO"))
+			return
+		Progress.counters[prop.sap_key()] = GameClock.day
+		world.player.act(&"pick")
+		sfx(&"build", -8.0)
+		toast(tr("MSG_TUBES_HUNG"))
+		prop.queue_redraw()
+		return
+	if not prop.sap_ready():
+		toast(tr("MSG_SAP_TOMORROW"))
+		return
+	var n := SAP_WET if Weather.is_wet() else SAP_DRY
+	Survival.spend_energy(2.0)
+	Progress.counters[prop.sap_key()] = GameClock.day
+	Inventory.add(&"palm_sap", n)
+	Progress.add_count(&"gathered_palm_sap", n)
+	gained(&"palm_sap", n)
+	world.player.act(&"pick")
+	sfx(&"water", -8.0)
+	prop.queue_redraw()
+	if not Progress.has_flag(&"tip_palm_sugar"):
+		Progress.set_flag(&"tip_palm_sugar")
+		toast(tr("MSG_SAP_TIP"))
+
+
+## Boiling all the palm sap Dara carries down into palm sugar at the sugar stove.
+func _boil_sap() -> void:
+	var n := Inventory.count(&"palm_sap") / 3
+	if n == 0:
+		toast(tr("MSG_STOVE_NEEDS_SAP"))
+		return
+	Inventory.remove(&"palm_sap", n * 3)
+	Inventory.add(&"palm_sugar", n)
+	Progress.add_count(&"made_palm_sugar", n)
+	Progress.counters[&"sugar_boiled_day"] = GameClock.day
+	Survival.spend_energy(1.0)
+	sfx(&"build", -10.0)
+	gained(&"palm_sugar", n)
+
+
 ## Emptying a fish trap left overnight; an empty one can be taken back up.
 func _use_trap(prop: Prop) -> void:
 	var t := prop.trap()
@@ -621,6 +673,10 @@ func _house_menu(spot: BuildSpot) -> void:
 
 func use_prop(prop: Prop) -> void:
 	match prop.kind:
+		&"sugar_palm":
+			_tap_palm(prop)
+		&"sugar_stove":
+			_boil_sap()
 		&"coop":
 			var eggs := Progress.count(&"coop_eggs")
 			if eggs > 0:
@@ -1052,6 +1108,8 @@ func _show_morning(overnight: PackedStringArray) -> void:
 		today.append(tr("MORNING_REQUESTS") % Village.requests.size())
 	if Village.peddler_day():
 		today.append(tr("MORNING_PEDDLER"))
+	if world.entities.get_children().any(func(n: Node) -> bool: return n is Prop and n.kind == &"sugar_palm" and n.sap_ready()):
+		today.append(tr("MORNING_SAP"))
 	if ResourceNode.mushrooms_up() and Progress.has_flag(&"entered_jungle"):
 		today.append(tr("MORNING_MUSHROOMS"))
 	var tomorrow := Weather.roll(GameClock.day + 1)   # Grandmother reads the sky

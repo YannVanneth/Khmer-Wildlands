@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://scripts/types/item_data.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+id = &"num_plae_ai"
+name_key = "ITEM_NUM_PLAE_AI"
+kind = 1
+color = Color(0.96, 0.94, 0.88, 1)
+buy_price = 0
+sell_price = 22
+food_hunger = 30.0
+food_energy = 20.0
+food_health = 5.0
+plants_crop = &""
+buff = &"swift"
+buff_minutes = 120
