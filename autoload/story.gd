@@ -16,6 +16,7 @@ const MOVE_REPUTATION := 10
 const MOVE_COST := 300           # hiring the ox carts and a deposit on the new land
 const NEW_LIFE_SAVINGS := 1000
 const LIFE_REQUESTS := 20   # requests helped with, one of the life goals after the epilogue
+const LIFE_SUGAR := 20      # palm sugar made, another
 const ProvinceData := preload("res://scripts/world/province_data.gd")
 const CORVEE_FEE := 40          # buys out 5 corvée days
 const CORVEE_DAYS := 5
@@ -151,6 +152,16 @@ func life_goals() -> Array[Dictionary]:
 	o.append(_obj("LIFE_STUPAS", Progress.has_flag(&"stupas_done")))
 	o.append({"id": "LIFE_HOME", "text": tr("LIFE_HOME") % [Progress.yard.size(), ProvinceData.YARD.size()],
 		"done": Progress.yard.size() >= ProvinceData.YARD.size()})
+	var stories := 0
+	var all_stories := 0
+	for id: StringName in Village.HEART_EVENTS:
+		for e: Array in Village.HEART_EVENTS[id]:
+			all_stories += 1
+			if Progress.has_flag(StringName("heart_%s_%d" % [id, e[0]])):
+				stories += 1
+	o.append({"id": "LIFE_STORIES", "text": tr("LIFE_STORIES") % [stories, all_stories], "done": stories >= all_stories})
+	var sugar := Progress.count(&"made_palm_sugar")
+	o.append({"id": "LIFE_SUGAR", "text": tr("LIFE_SUGAR") % [mini(sugar, LIFE_SUGAR), LIFE_SUGAR], "done": sugar >= LIFE_SUGAR})
 	return o
 
 

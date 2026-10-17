@@ -793,6 +793,8 @@ CHOICE_KEEP_IT,Leave it,ទុកវាចុះ
 CHOICE_TAKE_IN,Take it in,យកវាចូលវិញ
 MSG_YARD_DONE,The yard looks cosy now. Neighbours stop to admire it.,ទីធ្លាមើលទៅកក់ក្ដៅណាស់។ អ្នកជិតខាងឈប់មើលសរសើរ។
 LIFE_HOME,Make the yard of the new home cosy (%d/%d),តុបតែងទីធ្លាផ្ទះថ្មីឱ្យកក់ក្ដៅ (%d/%d)
+LIFE_STORIES,Hear your neighbours' stories (%d/%d),ស្ដាប់រឿងរ៉ាវរបស់អ្នកជិតខាង (%d/%d)
+LIFE_SUGAR,Boil down palm sugar (%d/%d),រំងាស់ស្ករត្នោត (%d/%d)
 PROMPT_PAGE,Pick up the palm-leaf pages,រើសស្លឹករឹត
 DLG_PAGE_FOUND,"Palm-leaf pages, tied with red thread! Someone wrote down a village tale: ""%s"". It is in your notes now.",ស្លឹករឹតចងដោយអំបោះក្រហម! មាននរណាម្នាក់សរសេររឿងភូមិមួយ៖ «%s»។ វានៅក្នុងកំណត់ត្រារបស់អ្នកហើយ។
 MSG_PAGES,Lost pages found: %d/%d,ស្លឹករឹតដែលរកឃើញ៖ %d/%d
