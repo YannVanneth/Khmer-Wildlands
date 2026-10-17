@@ -23,6 +23,7 @@ var kind: StringName
 var cfg: Dictionary
 var hits_left := 1
 var _solid: StaticBody2D
+var _fade := 0.0   # trees turn see-through while Dara is behind them
 
 
 func setup(k: StringName, cell: Vector2i) -> void:
@@ -46,6 +47,17 @@ func setup(k: StringName, cell: Vector2i) -> void:
 func _ready() -> void:
 	GameClock.day_started.connect(func(_d: int) -> void: refresh())
 	refresh()
+
+
+func _process(delta: float) -> void:
+	super(delta)
+	if kind in [&"tree", &"bamboo"] and visible and Game.current and Game.current.world and Game.current.world.player:
+		var p := Game.current.world.player.global_position - global_position
+		var behind := absf(p.x) < 13.0 and p.y < -3.0 and p.y > -34.0
+		var to := 1.0 if behind else 0.0
+		if to != _fade:
+			_fade = move_toward(_fade, to, delta * 4.0)
+			queue_redraw()
 
 
 func is_depleted() -> bool:
@@ -138,6 +150,6 @@ func _draw() -> void:
 		&"fibre": Px.sprite(self, "objects/fibre")
 		&"fruit": Px.sprite(self, "objects/bush_fruit")
 		&"herb": Px.sprite(self, "objects/bush_herb")
-		&"tree": Px.sprite(self, "objects/tree")
-		&"bamboo": Px.sprite(self, "objects/bamboo")
+		&"tree": Px.sprite(self, "objects/tree", 0, 1, false, Vector2.ZERO, 1.0, Color(1, 1, 1, 1.0 - 0.55 * _fade))
+		&"bamboo": Px.sprite(self, "objects/bamboo", 0, 1, false, Vector2.ZERO, 1.0, Color(1, 1, 1, 1.0 - 0.55 * _fade))
 		&"mushroom": Px.sprite(self, "objects/mushrooms")
