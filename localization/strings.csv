@@ -632,7 +632,6 @@ DLG_EPILOGUE_2,We came with nothing but an ox cart and our hands. The land was k
 DLG_EPILOGUE_3,"Whatever the years bring, we have each other — and neighbours who know our name.",ទោះឆ្នាំខាងមុខយ៉ាងណា យើងនៅមានគ្នា — និងអ្នកជិតខាងដែលស្គាល់ឈ្មោះយើង។
 CARD_EPILOGUE_TITLE,A Better Life,ជីវិតដែលប្រសើរជាងមុន
 CARD_EPILOGUE_TEXT,"The family has made a new home in Battambang. Dara's story ends here, but the rains will come again, the rice will ripen and boats will race at the Water Festival. Stay as long as you like.",គ្រួសារបានកសាងផ្ទះថ្មីនៅបាត់ដំបង។ រឿងរបស់ដារ៉ាបញ្ចប់ត្រឹមនេះ ប៉ុន្តែភ្លៀងនឹងធ្លាក់ម្ដងទៀត ស្រូវនឹងទុំ ហើយទូកនឹងប្រណាំងនៅបុណ្យអុំទូក។ ស្នាក់នៅយូរប៉ុណ្ណាក៏បាន។
-MSG_TIP_FISHING,"Face open water and use the rod (E, Space or the hand button) to cast.","បែរមុខទៅរកទឹក ហើយប្រើដងសន្ទូច (E, Space ឬប៊ូតុងដៃ) ដើម្បីបោះ។"
 MSG_BUFF_STRONG,Well fed: work tires you less for %d hours.,ឆ្អែតល្អ៖ ការងារមិនសូវហត់ក្នុងរយៈពេល %d ម៉ោង។
 MSG_BUFF_SWIFT,Light on your feet: you walk faster for %d hours.,ជើងស្រាល៖ អ្នកដើរលឿនជាងមុនក្នុងរយៈពេល %d ម៉ោង។
 UI_BUFF_STRONG,Well fed,ឆ្អែតល្អ
@@ -688,3 +687,4 @@ DLG_TRAP_SET,The trap sits quietly in the water. Fish swim in overnight.,លប�
 CHOICE_LEAVE_TRAP,Leave it,ទុកវាចុះ
 CHOICE_TAKE_TRAP,Take it up,លើកវាមកវិញ
 MORNING_TRAPS,Your fish traps have been in the water all night.,លបរបស់អ្នកនៅក្នុងទឹកពេញមួយយប់ហើយ។
+MSG_TIP_FISHING,"Face open water and use the rod (E, Space or the hand button) to cast. Cast where bubbles rise — fish are feeding there.","បែរមុខទៅរកទឹក ហើយប្រើដងសន្ទូច (E, Space ឬប៊ូតុងដៃ) ដើម្បីបោះ។ បោះត្រង់កន្លែងដែលមានពពុះ — ត្រីកំពុងស៊ីចំណីនៅទីនោះ។"

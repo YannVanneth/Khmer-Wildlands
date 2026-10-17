@@ -42,20 +42,25 @@ func zone_half() -> float:
 
 
 ## What bites in `water_kind` right now, picked by weight (null if nothing does).
-static func pick(water_kind: StringName) -> FishData:
+## At a feeding spot the bigger, harder fish come more often.
+static func pick(water_kind: StringName, feeding := false) -> FishData:
 	var h := fmod(GameClock.minutes / 60.0, 24.0)
 	var options: Array[FishData] = []
 	var total := 0.0
 	for f: FishData in Db.fish.values():
 		if f.bites_in(water_kind, Weather.season()) and f.bites_at(h):
 			options.append(f)
-			total += f.weight
+			total += _weight(f, feeding)
 	var r := randf() * total
 	for f in options:
-		r -= f.weight
+		r -= _weight(f, feeding)
 		if r <= 0.0:
 			return f
 	return options[-1] if not options.is_empty() else null
+
+
+static func _weight(f: FishData, feeding: bool) -> float:
+	return f.weight * (2.5 if feeding and f.difficulty >= 0.4 else 1.0)
 
 
 ## Casts towards the water in front of Dara. Returns false if there is none in reach.
@@ -71,9 +76,13 @@ func start() -> bool:
 	if best.x < 0:
 		return false
 	water = world.water_kind(best)
-	fish = pick(water)
-	_float = MapData.cell_center(best) + Vector2(randf_range(-3, 3), randf_range(-2, 2)).round()
+	var spot := world.wildlife.bubble_near(MapData.cell_center(best), 18.0)   # cast onto the bubbles
+	_float = (spot.pos if not spot.is_empty() else MapData.cell_center(best)) + Vector2(randf_range(-3, 3), randf_range(-2, 2)).round()
+	fish = pick(water, not spot.is_empty())
 	var pace := 0.7 if GameClock.hour() in [5, 6, 17, 18] else 1.0   # fish feed at dawn and dusk
+	if not spot.is_empty():
+		pace *= 0.5
+		world.wildlife.bubbles.erase(spot)   # the shoal moves on after this cast
 	if Weather.raining():
 		pace *= 0.8
 	_wait = randf_range(2.5, 7.5) * pace

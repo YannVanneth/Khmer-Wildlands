@@ -26,6 +26,8 @@ var _leaves: Array[Dictionary] = []
 var _egret_t := 0.0
 var _boats: Array[Dictionary] = []   # fishermen paddling across the lake
 var _boat_t := 4.0
+var bubbles: Array[Dictionary] = []  # where fish are feeding: casting there brings a quicker, bigger bite
+var _bubble_t := 2.0
 var _filled := false   # the first fill may place things inside the view
 var _t := 0.0
 
@@ -51,6 +53,7 @@ func _process(delta: float) -> void:
 	_update_leaves(delta, view, rich and Weather.wind() >= 0.8)
 	_update_egrets(delta, view, h >= 6.0 and h < 17.5 and not Weather.stormy())
 	_update_boats(delta, view, h >= 5.5 and h < 18.5 and not Weather.stormy())
+	_update_bubbles(delta, view)
 	_filled = true
 	queue_redraw()
 	air.queue_redraw()
@@ -215,6 +218,34 @@ func _update_egrets(delta: float, view: Rect2, active: bool) -> void:
 			near += 1
 
 
+# --- feeding fish ---------------------------------------------------------------------
+
+## Bubbles rising where fish are feeding, here and there on the water near Dara.
+func _update_bubbles(delta: float, view: Rect2) -> void:
+	for i in range(bubbles.size() - 1, -1, -1):
+		bubbles[i].life -= delta
+		if bubbles[i].life <= 0.0:
+			bubbles.remove_at(i)
+	_bubble_t -= delta
+	if _bubble_t > 0.0 or bubbles.size() >= 2:
+		return
+	_bubble_t = randf_range(6.0, 16.0)
+	for tries in 12:
+		var p := Vector2(randf_range(view.position.x, view.end.x), randf_range(view.position.y, view.end.y)).floor()
+		var c := Vector2i((p / MapData.TILE).floor())
+		if world.water_kind(c) in [&"pond", &"river", &"lake"] and world.water_kind(c + Vector2i.UP) != &"":
+			bubbles.append({"pos": MapData.cell_center(c), "life": randf_range(30.0, 60.0), "phase": randf() * TAU})
+			return
+
+
+## A feeding spot near `at` (world position), or an empty Dictionary.
+func bubble_near(at: Vector2, radius := 14.0) -> Dictionary:
+	for b in bubbles:
+		if b.pos.distance_to(at) <= radius:
+			return b
+	return {}
+
+
 # --- kites ---------------------------------------------------------------------------
 
 ## Khleng ek: on dry-season afternoons the children fly kites over the village, a bow on
@@ -298,6 +329,13 @@ func _draw() -> void:
 	for l in _leaves:
 		if l.pos.y >= l.ground:
 			draw_rect(Rect2(l.pos.round(), Vector2(2, 1)), Color(l.color, clampf(2.0 - (l.t - l.land), 0.0, 1.0)))
+	for b in bubbles:   # little bubbles popping up where fish feed
+		for k in 3:
+			var cycle := fmod(_t * 0.9 + b.phase + k * 0.33, 1.0)
+			var p: Vector2 = b.pos + Vector2((k - 1) * 3.0 + sin(b.phase + k) * 1.5, 2.0 - cycle * 3.0)
+			draw_rect(Rect2(p.round(), Vector2.ONE), Color(0.92, 0.98, 1.0, 0.8 * (1.0 - cycle)))
+		var r := 2.0 + fmod(_t * 1.5 + b.phase, 1.0) * 4.0
+		draw_arc(b.pos + Vector2(0, 2), r, 0.0, TAU, 10, Color(0.9, 0.97, 1.0, 0.25), 1.0)
 
 
 ## In the air: butterflies, dragonflies, the flock, jumping fish, falling leaves; kites.
