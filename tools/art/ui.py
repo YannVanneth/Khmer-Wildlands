@@ -202,6 +202,22 @@ def ic_moon():
     c.outline(P["ink"]); return c
 
 
+def moon_phase(k):
+    """The moon in 8 phases (0 new, 4 full); waxing lit on the right, waning on the left."""
+    c = _i()
+    lit_frac = (1 - __import__("math").cos(__import__("math").tau * k / 8)) / 2
+    for y in range(12):
+        for x in range(12):
+            dx, dy = (x + 0.5 - 6) / 4.6, (y + 0.5 - 6) / 4.6
+            if dx * dx + dy * dy > 1:
+                continue
+            half = (1 - dy * dy) ** 0.5            # the disc's half-width on this row
+            edge = half * (1 - 2 * lit_frac)          # the terminator
+            lit = dx > edge if k <= 4 else -dx > edge
+            c.px(x, y, P["cream"] if lit else P["lacquer_lt"])
+    c.outline(P["ink"]); return c
+
+
 def ic_rain():
     c = _i()
     c.ellipse(6, 4, 4.5, 2.5, P["stone_lt"]); c.ellipse(4, 4, 2.5, 2.5, P["stone_lt"])
@@ -412,5 +428,7 @@ def build_all(save, out):
                      ("craft", ic_craft), ("menu", ic_menu), ("scroll", ic_scroll), ("heart", ic_heart),
                      ("heart_empty", lambda: ic_heart(False)), ("gift", ic_gift), ("board", ic_board)]:
         save(f"{out}/icon_{name}.png", fn())
+    for k in range(8):
+        save(f"{out}/moon_{k}.png", moon_phase(k))
     for who in PORTRAIT:
         save(f"{out}/portrait_{who}.png", portrait(who))

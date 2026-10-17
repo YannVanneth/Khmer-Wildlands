@@ -139,6 +139,8 @@ const FESTIVAL := {
 	"float_spot": Vector2(59.5, 49.5),
 	"stupas": [Vector2(61, 4), Vector2(62.5, 6.5), Vector2(72.5, 4), Vector2(71.5, 6.5), Vector2(61.5, 8.5)],
 	"gather": Vector2(68, 11),
+	"sel": Vector2(64.5, 8.6),   # where neighbours bring offerings on the holy days,
+	"sel_dir": Vector2.UP,   #   facing the pagoda
 }   # the farm pond, Ek Phnom's moat
 const CART_STOPS := [[&"farm", 8, 23], [&"town", 103, 25]]
 const PAGES := [[7, 102, 51], [8, 63, 46]]

@@ -142,6 +142,7 @@ func _arrive() -> void:
 	wanders = roam != 0.0
 	match activity:
 		&"pray", &"study": facing = Vector2.UP
+		&"offer": facing = Game.current.world.L.FESTIVAL.get("sel_dir", Vector2.UP)   # towards the pagoda
 		&"fish": facing = Vector2.RIGHT
 		&"sell", &"eat", &"weave", &"mend", &"rest": facing = Vector2.DOWN
 
@@ -295,6 +296,10 @@ func _draw_work() -> void:
 			Px.item_icon(self, &"bucket", hand + Vector2(0, 3), 0.55)
 		&"eat":
 			Px.item_icon(self, &"bowl_of_rice", Vector2(0, -height * 0.4), 0.55)
+		&"offer":   # rice and flowers for the monks, and an incense stick
+			Px.item_icon(self, &"bowl_of_rice", hand + Vector2(0, 2), 0.5)
+			draw_line(hand + Vector2(-2 * side, -1), hand + Vector2(-2 * side, -7), Color("c9a25b"), 1.0)
+			draw_rect(Rect2(hand + Vector2(-2 * side - 0.5, -8), Vector2(1, 1)), Color("f7a943"))
 		&"weave":
 			Px.item_icon(self, &"krama", Vector2(0, -4), 0.7)
 		&"mend":

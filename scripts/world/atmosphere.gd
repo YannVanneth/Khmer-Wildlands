@@ -216,7 +216,7 @@ func update_now() -> void:
 	var wind := Weather.wind()
 	sway_material().set_shader_parameter("strength", wind * 0.9 if rich else 0.0)
 	sway_material().set_shader_parameter("speed", 1.1 + wind * 0.6)
-	water_material().set_shader_parameter("glint", (1.0 - dark) * (0.3 if Weather.raining() else 1.0))
+	water_material().set_shader_parameter("glint", maxf((1.0 - dark) * (0.3 if Weather.raining() else 1.0), Moon.shine() * 0.6))
 	season_material().set_shader_parameter("dry", Weather.dryness())
 	season_material().set_shader_parameter("wet", 1.0 if Weather.raining() else 0.0)
 	var day := 1.0 - dark

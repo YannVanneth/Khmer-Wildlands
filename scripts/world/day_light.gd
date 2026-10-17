@@ -31,6 +31,10 @@ static func tint(h := -1.0) -> Color:
 			break
 	if Weather.raining():
 		c *= Color(0.72, 0.76, 0.88) if Weather.stormy() else Color(0.8, 0.84, 0.93)
+	else:   # moonlight silvers the night; with no moon it is darker
+		var dark := darkness(h)
+		c = c.lerp(Moon.MOONLIT, Moon.light() * dark * 0.55)
+		c *= lerpf(1.0, 0.84, (1.0 - Moon.light()) * dark)
 	return c
 
 
@@ -55,4 +59,4 @@ static func lamps(h := -1.0) -> float:
 
 ## Fireflies dance on dry, dark evenings.
 static func fireflies() -> float:
-	return 0.0 if Weather.raining() else smoothstep(0.45, 0.85, darkness())
+	return 0.0 if Weather.raining() else smoothstep(0.45, 0.85, darkness()) * (1.15 - 0.35 * Moon.light())

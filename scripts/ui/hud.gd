@@ -280,7 +280,8 @@ func _process(_delta: float) -> void:
 		_buff.tooltip_text = tr("UI_BUFF_%s" % String(b).to_upper()) + UI.num(" (%d:%02d)" % [Survival.buff_minutes_left() / 60, Survival.buff_minutes_left() % 60])
 		_buff.modulate.a = 0.6 + 0.4 * absf(sin(Time.get_ticks_msec() / 400.0)) if Survival.buff_minutes_left() < 20 else 1.0
 	_clock.text = UI.num(tr("UI_DAY_TIME") % [GameClock.day, GameClock.time_text()])
-	_clock_icon.texture = Px.tex("ui/icon_moon" if GameClock.is_night() else ("ui/icon_rain" if Weather.raining() else "ui/icon_energy"))
+	_clock_icon.texture = Px.tex(("ui/moon_%d" % Moon.phase()) if GameClock.is_night() and not Weather.raining() \
+		else ("ui/icon_rain" if Weather.raining() else "ui/icon_energy"))
 	_season_icon.texture = Px.tex("ui/icon_wet" if Weather.is_wet() else "ui/icon_dry")
 	_money.text = UI.num(str(Inventory.money) + ("  (-%d)" % Inventory.debt if Inventory.debt > 0 else ""))
 	var p: String = Game.current.current_prompt()

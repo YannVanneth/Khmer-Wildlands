@@ -1020,6 +1020,8 @@ func _show_morning(overnight: PackedStringArray) -> void:
 	lines.append_array(overnight)
 	var today: PackedStringArray = [tr("MORNING_SEASON") % [Weather.season_name(), Weather.days_left_in_season()]]
 	today.append(tr("MORNING_ALMS"))
+	if Moon.is_sel():
+		today.append(tr("MORNING_SEL"))
 	if Weather.raining():
 		today.append(tr("MORNING_RAIN"))
 	var ripe := 0

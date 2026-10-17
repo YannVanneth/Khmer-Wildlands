@@ -140,6 +140,10 @@ Once a PNG is hand-drawn, stop regenerating that file: remove its line from `bui
   monks, sand mounds heaped into stupas in the pagoda grounds, scented water poured over elders'
   hands (and Buddha statues) for blessings, games such as chol chhoung and teanh prot. In the game
   it is held on one day. The flags strung on festival days are the Buddhist flag colours.
+- **The moon and holy days:** the game's lunar month is 28 days so the Water Festival is always at
+  the full moon. *Thngai sel* (Buddhist holy days, uposatha) fall on the 8th and 15th of the waxing
+  and waning moon; lay people take food to the pagoda and keep the precepts. In the game neighbours
+  bring offerings in the morning and alms bring more merit that day.
 - The festival notes (`NOTE_WATER_FESTIVAL`, `NOTE_NEW_YEAR`) are in `Story.NOTE_FACTS` and must be
   checked against reliable sources, like the other history notes.
 
@@ -155,4 +159,5 @@ Sources: [Bon Om Touk](https://en.wikipedia.org/wiki/Bon_Om_Touk) ·
 [Great egret](https://en.wikipedia.org/wiki/Great_egret) ·
 [Dipterocarpus alatus](https://en.wikipedia.org/wiki/Dipterocarpus_alatus) ·
 [Great hornbill](https://en.wikipedia.org/wiki/Great_hornbill) ·
-[Pileated gibbon](https://en.wikipedia.org/wiki/Pileated_gibbon)
+[Pileated gibbon](https://en.wikipedia.org/wiki/Pileated_gibbon) ·
+[Uposatha](https://en.wikipedia.org/wiki/Uposatha)

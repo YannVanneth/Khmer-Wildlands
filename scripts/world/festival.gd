@@ -72,8 +72,10 @@ func _add_prop(kind: StringName, at: Vector2) -> Prop:
 ## The routine a villager follows on a festival day (or [] on ordinary days): out to
 ## watch the race and stay for the lanterns, or to the pagoda grounds for the New Year.
 func routine_for(index: int, normal: Array) -> Array:
-	if today == &"" or normal.is_empty():
+	if normal.is_empty():
 		return []
+	if today == &"":
+		return _sel_routine(index, normal) if Moon.is_sel() else []
 	var home: Array = normal[-1]
 	var spot: Vector2 = (F().crowd if today == &"water_festival" else F().gather) \
 		+ Vector2((index % 4) * 1.5 - 2.0, (index / 4) * 1.5)
@@ -82,6 +84,21 @@ func routine_for(index: int, normal: Array) -> Array:
 			[21.5, home[1], home[2], "home"]]
 	return [[7.0, spot.x, spot.y, "pray"], [10.0, spot.x, spot.y, "play"], [11.5, spot.x, spot.y, "eat"],
 		[13.0, spot.x, spot.y, "play"], [18.0, home[1], home[2], "home"]]
+
+
+## A holy day: first to the pagoda with food for the monks, then on with the day.
+func _sel_routine(index: int, normal: Array) -> Array:
+	var dir: Vector2 = F().sel_dir
+	var spot: Vector2 = F().sel + Vector2(-dir.y, dir.x).abs() * (index % 3) * 0.9 - dir * (index / 3) * 1.3
+	var later: Array = normal[0]
+	for e: Array in normal:
+		if float(e[0]) <= 9.0:
+			later = e
+	var out: Array = [[6.5, spot.x, spot.y, "offer"], [9.0, later[1], later[2], later[3]]]
+	for e: Array in normal:
+		if float(e[0]) > 9.0:
+			out.append(e)
+	return out
 
 
 ## Whether the lanterns are out on the water (Water Festival night).

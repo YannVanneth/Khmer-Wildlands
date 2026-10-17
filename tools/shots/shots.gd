@@ -53,8 +53,10 @@ const SHOTS := {
 	"lake_boats": [false, 96, 20, 9 * 60, 1.5, false, false],
 	"mill": [true, 93, 23, 10 * 60, 1.5, false, false],
 	"lanterns": [false, 88, 15, 20 * 60 + 30, 1.0, false, false],
-	"new_year": [false, 24, 6, 10 * 60, 1.0, false, false],
+	"new_year": [false, 20.5, 8, 10 * 60, 1.0, false, false],
 	"forage": [false, 60, 22, 9 * 60, 2.0, true, true],
+	"full_moon": [false, 28, 16, 21 * 60 + 30, 1.0, false, false],
+	"sel_morning": [false, 21, 8, 7 * 60 + 30, 1.5, false, false],
 }
 
 var out_dir := ""
@@ -149,7 +151,7 @@ func _shot(name: String, s: Array) -> void:
 ## Sets the scene for shot `name`: place, time, weather, and any special set-up.
 func _stage(name: String, s: Array) -> void:
 	UI.clear(game.hud._toasts)
-	GameClock.day = {"dry_season": 20, "peddler": 7, "kites": 20}.get(name, 2)
+	GameClock.day = {"dry_season": 20, "peddler": 7, "kites": 20, "full_moon": 13, "sel_morning": 35}.get(name, 2)
 	Weather.changed.emit()
 	Weather.rain_today = s[5]
 	Weather.storm_today = name == "storm"
@@ -160,6 +162,15 @@ func _stage(name: String, s: Array) -> void:
 	game.world.player.camera.reset_smoothing()
 	game.hud.visible = s[6]
 	game.world.refresh_cast()
+	if name == "sel_morning":   # a holy day: neighbours praying by the pagoda
+		game.world.festival.setup()
+		for i in 3:
+			await get_tree().process_frame
+		for v in game.world.villagers:
+			if not v.routine.is_empty() and v.routine[0][3] == "offer":
+				v.position = game.world.spot_for(v.routine[0][1], v.routine[0][2])
+				v._path.clear()
+				v._arrive()
 	if name == "forage":   # by a forest giant with a bees' comb, mushrooms up after the rain
 		for n in game.world.entities.get_children():
 			if n is ResourceNode and n.kind == &"honey":

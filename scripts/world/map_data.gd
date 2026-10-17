@@ -251,6 +251,8 @@ const FESTIVAL := {
 	"float_spot": Vector2(90.5, 14.6),
 	"stupas": [Vector2(23, 2), Vector2(25, 1.5), Vector2(27, 2), Vector2(24, 3.3), Vector2(26, 3.3)],
 	"gather": Vector2(24, 11),
+	"sel": Vector2(22.0, 1.6),   # where neighbours bring offerings on the holy days,
+	"sel_dir": Vector2.LEFT,   #   facing the pagoda
 }
 ## Lost palm-leaf pages hidden around the district, each with a village tale: [number, x, y].
 const PAGES := [[1, 58, 4], [2, 57.5, 46], [3, 63, 31], [4, 23, 69], [5, 107, 30], [6, 64, 58]]

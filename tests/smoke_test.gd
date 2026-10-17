@@ -503,6 +503,24 @@ func _run() -> void:
 	Village.from_save(JSON.parse_string(village_save))
 	check(JSON.stringify(Village.to_save()) == village_save, "friendships and requests survive saving")
 
+	print("== The moon and the holy days")
+	check(Moon.lunar_day(14) == 15 and Moon.light(14) > 0.99 and Moon.light(28) < 0.01, "the Water Festival falls on the full moon")
+	check(Moon.is_sel(7) and Moon.is_sel(14) and Moon.is_sel(21) and Moon.is_sel(27) and not Moon.is_sel(10), "holy days on the 8th and 15th of the moon")
+	var moon_day := GameClock.day
+	var moon_rain := Weather.rain_today
+	Weather.rain_today = false
+	GameClock.day = 14
+	var full := DayLight.tint(22.0)
+	GameClock.day = 28
+	var new_moon := DayLight.tint(22.0)
+	check(full.get_luminance() > new_moon.get_luminance() + 0.05, "a full-moon night is brighter than a night with no moon")
+	GameClock.day = 7 + 28 * (moon_day / 28 + 1)
+	game.world.festival.setup()
+	check(game.world.villagers.any(func(v: Npc) -> bool: return not v.routine.is_empty() and v.routine[0][3] == "offer"),
+		"on a holy day neighbours go to the pagoda first")
+	GameClock.day = moon_day
+	Weather.rain_today = moon_rain
+	game.world.festival.setup()
 	print("== Festivals")
 	check(Village.festival(14) == &"water_festival" and Village.festival(28) == &"new_year" and Village.festival(20) == &"",
 		"the Water Festival ends the wet season, New Year the dry season")

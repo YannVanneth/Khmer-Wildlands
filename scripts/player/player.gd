@@ -191,6 +191,9 @@ func _footstep() -> void:
 	game.sfx(&"step", -16.0 if t in [MapData.T.GRASS, MapData.T.JUNGLE, MapData.T.TALL_GRASS] else -10.0)
 	if t in [MapData.T.PATH, MapData.T.SAND, MapData.T.GARDEN]:
 		Fx.dust(get_parent(), global_position)
+	elif t == MapData.T.TALL_GRASS:   # pushing through: blades flick up round his legs
+		Fx.burst(get_parent(), global_position + Vector2(0, -3), [Color("74a855"), Color("a9d47a"), Color("5e8f49")], 4, 22.0, 14.0, 0.35)
+		game.sfx(&"pick", -24.0)
 
 
 ## The closest interactable object in front of Dara, or null.

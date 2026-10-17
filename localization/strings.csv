@@ -645,6 +645,7 @@ NPC_HENG,"Uncle Heng, the peddler",ពូហេង អ្នកលក់ដូ�
 DLG_HENG_HELLO,"Iron from Phnom Penh, silk from Takeo, lamp oil from the city! Have a look — I'm only here until the afternoon.",ដែកពីភ្នំពេញ សូត្រពីតាកែវ ប្រេងចង្កៀងពីទីក្រុង! មកមើលសិន — ខ្ញុំនៅទីនេះត្រឹមតែពេលរសៀលទេ។
 UI_PEDDLER,Uncle Heng's baskets,កញ្ជើរបស់ពូហេង
 MORNING_PEDDLER,"Uncle Heng the peddler is at the market today, until the afternoon.",ថ្ងៃនេះពូហេងអ្នកលក់ដូរមកផ្សារ រហូតដល់ពេលរសៀល។
+MORNING_SEL,"A holy day (thngai sel): neighbours take food to the pagoda, and alms bring more merit today.",ថ្ងៃនេះជាថ្ងៃសីល៖ អ្នកភូមិយកម្ហូបទៅវត្ត ហើយការដាក់បាត្រថ្ងៃនេះបានបុណ្យច្រើនជាងធម្មតា។
 MORNING_MUSHROOMS,"After the rain, wild mushrooms have come up in the jungle.",ក្រោយភ្លៀង ផ្សិតព្រៃដុះឡើងក្នុងព្រៃ។
 ITEM_IRON_HOE,Iron hoe,ចបដែក
 ITEM_FINE_ROD,Rattan rod,ដងសន្ទូចផ្ដៅ
@@ -656,6 +657,7 @@ MSG_BOUGHT_KEROSENE_LANTERN,The kerosene lantern lights a wider circle at night.
 UI_CALENDAR,Calendar,ប្រតិទិន
 UI_CAL_PEDDLER,Peddler,អ្នកលក់ដូរ
 UI_CAL_TAX,Tax day,ថ្ងៃបង់ពន្ធ
+UI_CAL_SEL,Holy day (thngai sel),ថ្ងៃសីល
 UI_CAL_SEASONS,Blue: the wet season · brown: the dry season,ពណ៌ខៀវ៖ រដូវវស្សា · ពណ៌ត្នោត៖ រដូវប្រាំង
 MORNING_RAIN_TOMORROW,Grandmother looks at the sky: rain tomorrow.,យាយមើលមេឃ៖ ថ្ងៃស្អែកភ្លៀង។
 MORNING_STORM_TOMORROW,Grandmother looks at the sky: a storm is coming tomorrow.,យាយមើលមេឃ៖ ថ្ងៃស្អែកនឹងមានព្យុះ។

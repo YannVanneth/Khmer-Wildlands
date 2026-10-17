@@ -177,10 +177,12 @@ func _build_calendar() -> void:
 			icon = "ui/icon_coin"
 		if icon != "":
 			row.add_child(UI.picture(icon, Vector2(12, 12)))
+		if Moon.is_sel(d):   # a holy day: the moon's phase
+			row.add_child(UI.picture("ui/moon_%d" % Moon.phase(d), Vector2(9, 9)))
 		g.add_child(cell)
 	var legend := UI.hbox(UI.GAP)
 	for e in [["icons/pratip", "FESTIVAL_WATER_FESTIVAL"], ["icons/num_ansom", "FESTIVAL_NEW_YEAR"],
-			["icons/silk_krama", "UI_CAL_PEDDLER"], ["ui/icon_coin", "UI_CAL_TAX"]]:
+			["icons/silk_krama", "UI_CAL_PEDDLER"], ["ui/icon_coin", "UI_CAL_TAX"], ["ui/moon_4", "UI_CAL_SEL"]]:
 		legend.add_child(UI.picture(e[0], Vector2(9, 9)))
 		legend.add_child(UI.label(tr(e[1]), UI.MUTED, 7))
 	body.add_child(legend)

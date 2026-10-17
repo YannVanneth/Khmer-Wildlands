@@ -125,8 +125,13 @@ func setup(k: StringName, at: Vector2) -> void:
 var _t := 0.0
 
 
+## Plants Dara can walk through: they rustle and shed a leaf or two as he pushes past.
+const RUSTLE: Array[StringName] = [&"fern", &"flowers", &"lotus"]
+var _brushed := false
+
+
 func _ready() -> void:
-	set_process(kind == &"buffalo_tied" or _behind.size != Vector2.ZERO)   # most scenery just stands there
+	set_process(kind == &"buffalo_tied" or _behind.size != Vector2.ZERO or kind in RUSTLE)   # most scenery just stands there
 
 
 func _process(delta: float) -> void:
@@ -135,6 +140,26 @@ func _process(delta: float) -> void:
 		queue_redraw()
 	if _behind.size != Vector2.ZERO:
 		_see_through(delta)
+	if kind in RUSTLE:
+		_rustle()
+
+
+func _rustle() -> void:
+	var w: World = Game.current.world if Game.current else null
+	if w == null or w.player == null:
+		return
+	var p := w.player.global_position - global_position
+	var inside := absf(p.x) < 9.0 and p.y > -7.0 and p.y < 5.0
+	if inside and not _brushed and w.player.velocity.length() > 1.0:
+		var t := create_tween()
+		var dir := signf(w.player.velocity.x) if absf(w.player.velocity.x) > 1.0 else 1.0
+		t.tween_property(self, "rotation", 0.14 * dir, 0.07)
+		t.tween_property(self, "rotation", -0.08 * dir, 0.12)
+		t.tween_property(self, "rotation", 0.0, 0.18)
+		var leaf := [Color("ee9ab0"), Color("f7f1e3")] if kind == &"flowers" else [Color("8dc06a"), Color("5f9a4e")]
+		Fx.burst(get_parent(), global_position + Vector2(0, -6), leaf, 3, 18.0, 16.0, 0.45)
+		Game.current.sfx(&"pick", -22.0)
+	_brushed = inside
 
 
 ## Fades the picture while Dara is behind it, so he is never lost from sight.
