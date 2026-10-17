@@ -49,6 +49,15 @@ func _ready() -> void:
 	sv.render_target_update_mode = SubViewport.UPDATE_ALWAYS
 	sv.canvas_item_default_texture_filter = Viewport.DEFAULT_CANVAS_ITEM_TEXTURE_FILTER_NEAREST
 	add_child(sv)
+	if only.is_empty() or "title" in only:   # the title screen, as the game opens
+		var t: Control = load("res://scenes/title.tscn").instantiate()
+		sv.add_child(t)
+		for i in 90:
+			await get_tree().process_frame
+		await RenderingServer.frame_post_draw
+		sv.get_texture().get_image().save_png(out_dir.path_join("title.png"))
+		t.queue_free()
+		await get_tree().process_frame
 	var province := -1
 	for name: String in SHOTS:
 		if not only.is_empty() and not name in only:
