@@ -418,7 +418,7 @@ func _set_trap(cell: Vector2i) -> void:
 
 ## Palm-sugar tapping: bamboo tubes hung under a sugar palm's crown fill with sap overnight;
 ## climb up the ladder in the morning to empty them. The sap runs best in the dry season.
-const SAP_DRY := 3
+const SAP_DRY := 2
 const SAP_WET := 1
 
 
