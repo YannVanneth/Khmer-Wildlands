@@ -290,6 +290,14 @@ def machu():
     return c
 
 
+def sickle():
+    c = _c()   # the rice sickle: a curved iron blade on a short wooden handle
+    c.line(3, 14, 6, 10, P["wood"]); c.line(4, 14, 7, 10, P["wood_dk"])
+    for i, (x, y) in enumerate(((7, 9), (8, 7), (9, 5), (10, 4), (12, 3), (13, 4), (14, 6))):
+        c.px(x, y, P["stone_lt"] if i < 4 else P["stone"]); c.px(x, y + 1, P["stone_dk"])
+    return done(c)
+
+
 def iron_hoe():
     c = _c()
     c.line(3, 14, 11, 4, P["wood"]); c.line(4, 14, 12, 4, P["wood_dk"])
@@ -430,7 +438,7 @@ ICONS = {
     "rat_trap": rat_trap, "clapper": clapper,
     "fishing_rod": rod, "fish_amok": amok, "samlor_machu": machu,
     "ambok": ambok, "num_ansom": ansom, "pratip": pratip,
-    "carrying_pole": carrying_pole, "iron_hoe": iron_hoe, "fine_rod": fine_rod,
+    "carrying_pole": carrying_pole, "sickle": sickle, "iron_hoe": iron_hoe, "fine_rod": fine_rod,
     "kerosene_lantern": kerosene_lantern, "silk_krama": silk_krama, "cucumber": cucumber, "chili": chili, "pumpkin": pumpkin, "sankya_lapov": sankya,
     "cucumber_seed": lambda: seed_bag("leaf"), "chili_seed": lambda: seed_bag("red"),
     "pumpkin_seed": lambda: seed_bag("orange"),

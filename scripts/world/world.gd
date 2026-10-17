@@ -211,6 +211,8 @@ func _place_objects() -> void:
 		entities.add_child(peddler_goods)
 	for p in L.PROPS:
 		_add_prop(StringName(p[0]), MapData.cell_bottom(p[1], p[2]))
+	for t in Progress.traps:
+		add_trap(Vector2i(t.x, t.y))
 	for c in L.CART_STOPS:
 		var cart := Prop.new()
 		cart.field = [c[0]]
@@ -309,6 +311,15 @@ func find_path(from: Vector2, to: Vector2) -> PackedVector2Array:
 func spot_for(x: float, y: float) -> Vector2:
 	var c := free_cell(Vector2i(floori(x), floori(y)))
 	return MapData.cell_center(c) + Vector2(0, 4)
+
+
+## A fish trap (lop) in the water at `cell` (its entry lives in Progress.traps).
+func add_trap(cell: Vector2i) -> Prop:
+	var p := Prop.new()
+	p.index = cell.x + cell.y * 1000
+	p.setup(&"fish_trap", MapData.cell_bottom(cell.x, cell.y))
+	entities.add_child(p)
+	return p
 
 
 func _add_decor(kind: StringName, at: Vector2) -> void:

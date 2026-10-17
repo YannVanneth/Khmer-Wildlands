@@ -8,6 +8,7 @@ var counters: Dictionary[StringName, int] = {}
 var built: Dictionary[StringName, Dictionary] = {}   # spot id -> {"level": int, "durability": int}
 var depleted: Dictionary[StringName, int] = {}       # node id -> day it grows back
 var notes: Array[StringName] = []                    # unlocked history notes
+var traps: Array[Dictionary] = []                    # fish traps set in the water: {x, y, day set}
 var reputation := 0
 var player_pos := Vector2.ZERO
 
@@ -18,6 +19,7 @@ func reset() -> void:
 	built.clear()
 	depleted.clear()
 	notes.clear()
+	traps.clear()
 	reputation = 0
 	player_pos = Vector2.ZERO
 
@@ -71,7 +73,7 @@ func unlock_note(id: StringName) -> bool:
 
 func to_save() -> Dictionary:
 	return {"flags": flags, "counters": counters, "built": built, "depleted": depleted,
-		"notes": notes, "reputation": reputation, "player": [player_pos.x, player_pos.y]}
+		"notes": notes, "reputation": reputation, "player": [player_pos.x, player_pos.y], "traps": traps}
 
 
 func from_save(d: Dictionary) -> void:
@@ -87,6 +89,8 @@ func from_save(d: Dictionary) -> void:
 		depleted[StringName(k)] = int(d["depleted"][k])
 	for n in d.get("notes", []):
 		notes.append(StringName(n))
+	for t in d.get("traps", []):
+		traps.append({"x": int(t.x), "y": int(t.y), "day": int(t.day)})
 	reputation = int(d.get("reputation", 0))
 	var p: Array = d.get("player", [0, 0])
 	player_pos = Vector2(float(p[0]), float(p[1]))

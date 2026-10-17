@@ -676,3 +676,15 @@ DLG_BUFFALO_TIRED,The buffalo has worked enough today. Let her graze.,ក្រ�
 DLG_BUFFALO_NOTHING,Every bed in the paddy is already turned.,រងស្រែទាំងអស់ភ្ជួររួចហើយ។
 MSG_PLOUGHED,Ploughed %d beds with the buffalo.,បានភ្ជួរ %d រងជាមួយក្របី។
 MSG_TOO_TIRED,Dara is too tired to work the plough.,ដារ៉ាហត់ពេក មិនអាចភ្ជួរបានទេ។
+ITEM_SICKLE,Sickle,កណ្ដៀវ
+ITEM_FISH_TRAP,Fish trap (lop),លប
+PROMPT_SET_TRAP,Set the fish trap in the water,ដាក់លបក្នុងទឹក
+PROMPT_TRAP_READY,Empty the fish trap,លើកលប
+PROMPT_TRAP_SET,The fish trap,លប
+MSG_TRAP_IN_WATER,The trap is set. Come back tomorrow morning. (%d/%d traps),ដាក់លបហើយ។ ត្រឡប់មកវិញព្រឹកស្អែក។ (លប %d/%d)
+MSG_TRAP_CATCH,The trap held: %s,ក្នុងលបមាន៖ %s
+MSG_TRAP_EMPTY,The trap is empty today.,ថ្ងៃនេះលបទទេ។
+DLG_TRAP_SET,The trap sits quietly in the water. Fish swim in overnight.,លបនៅស្ងៀមក្នុងទឹក។ ត្រីហែលចូលពេលយប់។
+CHOICE_LEAVE_TRAP,Leave it,ទុកវាចុះ
+CHOICE_TAKE_TRAP,Take it up,លើកវាមកវិញ
+MORNING_TRAPS,Your fish traps have been in the water all night.,លបរបស់អ្នកនៅក្នុងទឹកពេញមួយយប់ហើយ។

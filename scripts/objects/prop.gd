@@ -41,6 +41,8 @@ func setup(k: StringName, at: Vector2) -> void:
 		&"sand_stupa":
 			add_hitbox(Vector2(18, 18))
 			add_solid(Vector2(12, 4))
+		&"fish_trap":
+			add_hitbox(Vector2(16, 14))
 		&"family_buffalo":
 			add_hitbox(Vector2(30, 20))
 			add_solid(Vector2(24, 6))
@@ -82,7 +84,23 @@ func prompt() -> String:
 			return tr("PROMPT_CART")
 		&"family_buffalo":
 			return tr("PROMPT_BUFFALO")
+		&"fish_trap":
+			return tr("PROMPT_TRAP_READY") if trap_ready() else tr("PROMPT_TRAP_SET")
 	return ""
+
+
+## The Progress.traps entry for this fish trap.
+func trap() -> Dictionary:
+	for t in Progress.traps:
+		if t.x == index % 1000 and t.y == index / 1000:
+			return t
+	return {}
+
+
+## A trap left overnight has fish in it.
+func trap_ready() -> bool:
+	var t := trap()
+	return not t.is_empty() and t.day < GameClock.day
 
 
 ## The family buffalo is at home from Chapter 2 on, unless the mekhum holds it for a debt.
@@ -135,6 +153,8 @@ func _draw() -> void:
 			draw_colored_polygon(PackedVector2Array([Vector2(10, -26), Vector2(18, -23 + wave), Vector2(10, -20)]), Color("d0584f"))
 		&"sand_stupa":
 			Px.sprite(self, "objects/sand_stupa", 1 if stupa_built() else 0, 2)
+		&"fish_trap":
+			Px.sprite(self, "objects/fish_trap", 1 if trap_ready() else 0, 2, false, Vector2(0, 4))
 		&"family_buffalo":   # the family's buffalo, tied by the paddy with the wooden plough beside it
 			Px.shadow(self, 26)
 			draw_line(Vector2(-18, -2), Vector2(-9, -9), Color("845537"), 1.0)

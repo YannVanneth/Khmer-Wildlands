@@ -612,6 +612,31 @@ func _run() -> void:
 			still += 1
 	check(untilled > 0 and still == 0, "the buffalo ploughed all %d untilled paddy beds" % untilled)
 
+	print("== Rows and traps")
+	var row := [Vector2i(9, 26), Vector2i(10, 26), Vector2i(11, 26)]
+	for c in row:
+		FarmState.force_plant(c, &"rice", Db.crop(&"rice").growth_days)
+	Inventory.add(&"sickle")
+	Inventory.equip(&"sickle")
+	game.world.player.facing = Vector2.UP
+	game._do_tile_action(&"harvest", row[1])
+	check(not FarmState.is_ripe(row[0]) and not FarmState.is_ripe(row[2]), "the sickle cuts a row of three")
+	Inventory.add(&"fish_trap")
+	Inventory.equip(&"fish_trap")
+	var trap_cell := Vector2i(24, 6)
+	check(game.tile_action(trap_cell) == &"set_trap", "a fish trap can go in the pond")
+	game._do_tile_action(&"set_trap", trap_cell)
+	var trap_prop: Prop = null
+	for n in game.world.entities.get_children():
+		if n is Prop and n.kind == &"fish_trap":
+			trap_prop = n
+	check(trap_prop != null and Progress.traps.size() == 1 and not trap_prop.trap_ready(), "the trap is set")
+	Progress.traps[0].day -= 1   # a night passes
+	game.use_prop(trap_prop)
+	await _settle()
+	check(not trap_prop.trap_ready() and Progress.traps[0].day == GameClock.day, "emptied the trap in the morning")
+	Inventory.equip(&"")
+
 	print("== Ox cart rides")
 	var cart: Prop = null
 	for n in game.world.entities.get_children():

@@ -246,6 +246,8 @@ func tile_action(cell: Vector2i) -> StringName:
 		return &"till"
 	elif eq in Fishing.RODS and world.water_kind(cell) != &"":
 		return &"fish"
+	elif eq == &"fish_trap" and world.water_kind(cell) in [&"pond", &"river", &"lake"] and _can_set_trap(cell):
+		return &"set_trap"
 	elif item and item.kind == ItemData.Kind.SEED and FarmState.plant_error(cell, eq) == "":
 		return &"plant"
 	return &""
@@ -259,6 +261,7 @@ func tile_action_key(cell: Vector2i) -> String:
 		&"till": return tr("PROMPT_TILL")
 		&"plant": return tr("PROMPT_PLANT") % Db.item_name(Inventory.equipped)
 		&"fish": return tr("PROMPT_FISH")
+		&"set_trap": return tr("PROMPT_SET_TRAP")
 	return ""
 
 
@@ -281,9 +284,16 @@ func _do_tile_action(act: StringName, cell: Vector2i) -> void:
 	if act == &"fish":
 		world.fishing.start()
 		return
+	if act == &"set_trap":
+		_set_trap(cell)
+		return
 	world.player.act({&"till": &"swing", &"water": &"pour", &"refill": &"pour"}.get(act, &"pick"))
 	match act:
 		&"harvest":
+			if Inventory.equipped == &"sickle":   # the sickle cuts the plants on either side too
+				for side in _row_sides(cell):
+					if FarmState.is_ripe(side):
+						_harvest_one(side)
 			var c := FarmState.harvest(cell)
 			Survival.spend_energy(1.0)
 			Progress.add_count(StringName("harvested_" + String(c.id)))
@@ -319,10 +329,83 @@ func _do_tile_action(act: StringName, cell: Vector2i) -> void:
 		&"plant":
 			var crop := Db.item(Inventory.equipped).plants_crop
 			FarmState.plant(cell, Inventory.equipped)
+			if Db.crop(crop).needs_paddy:   # rice seedlings go in a row, as they are transplanted
+				for side in _row_sides(cell):
+					if FarmState.plant_error(side, Inventory.equipped) == "":
+						FarmState.plant(side, Inventory.equipped)
+						Progress.add_count(StringName("planted_" + String(crop)))
 			Survival.spend_energy(0.5)
 			Progress.add_count(StringName("planted_" + String(crop)))
 			sfx(&"pick")
 			Fx.soil(world.entities, _cell_ground(cell))
+
+
+## The cells left and right of `cell` across Dara's facing (a row worked in one go).
+func _row_sides(cell: Vector2i) -> Array[Vector2i]:
+	var f := world.player.facing
+	var side := Vector2i(1, 0) if absf(f.y) >= absf(f.x) else Vector2i(0, 1)
+	return [cell - side, cell + side]
+
+
+func _harvest_one(cell: Vector2i) -> void:
+	var c := FarmState.harvest(cell)
+	if c:
+		Progress.add_count(StringName("harvested_" + String(c.id)))
+		Progress.add_count(&"harvested_total")
+		Inventory.changed.emit()
+		Fx.harvest(world.entities, _cell_ground(cell), c.ripe_color)
+
+
+# --- fish traps ---------------------------------------------------------------------
+
+const MAX_TRAPS := 3
+
+
+func _can_set_trap(cell: Vector2i) -> bool:
+	if Progress.traps.size() >= MAX_TRAPS:
+		return false
+	return not Progress.traps.any(func(t: Dictionary) -> bool: return t.x == cell.x and t.y == cell.y)
+
+
+func _set_trap(cell: Vector2i) -> void:
+	if not Inventory.remove(&"fish_trap"):
+		return
+	Progress.traps.append({"x": cell.x, "y": cell.y, "day": GameClock.day})
+	world.add_trap(cell)
+	world.player.act(&"pick")
+	sfx(&"water", -6.0)
+	Fx.splash(world.entities, _cell_ground(cell))
+	toast(tr("MSG_TRAP_IN_WATER") % [Progress.traps.size(), MAX_TRAPS])
+
+
+## Emptying a fish trap left overnight; an empty one can be taken back up.
+func _use_trap(prop: Prop) -> void:
+	var t := prop.trap()
+	if t.is_empty():
+		return
+	if prop.trap_ready():
+		var water := world.water_kind(Vector2i(t.x, t.y))
+		var caught: Dictionary = {}
+		for i in randi_range(1, 3):
+			var f := Fishing.pick(water)
+			if f and not f.legendary:
+				caught[f.id] = caught.get(f.id, 0) + 1
+		var parts: PackedStringArray = []
+		for id in caught:
+			Inventory.add(id, caught[id])
+			Progress.add_count(StringName("fish_" + String(id)), caught[id])
+			parts.append("%d %s" % [caught[id], Db.item_name(id)])
+		t.day = GameClock.day
+		prop.queue_redraw()
+		sfx(&"water", -4.0)
+		Fx.splash(world.entities, prop.global_position)
+		toast(tr("MSG_TRAP_CATCH") % ", ".join(parts) if not parts.is_empty() else tr("MSG_TRAP_EMPTY"))
+		return
+	var pick := await ask("", tr("DLG_TRAP_SET"), [tr("CHOICE_LEAVE_TRAP"), tr("CHOICE_TAKE_TRAP")])
+	if pick == 1:
+		Progress.traps.erase(t)
+		Inventory.add(&"fish_trap")
+		prop.queue_free()
 
 
 ## The bamboo clapper: a loud clack that scares every bird and boar nearby.
@@ -552,6 +635,8 @@ func use_prop(prop: Prop) -> void:
 			await _cart_ride(prop)
 		&"family_buffalo":
 			await _plough()
+		&"fish_trap":
+			await _use_trap(prop)
 		&"float_spot":
 			await _float_lantern()
 		&"sand_stupa":
@@ -601,6 +686,7 @@ func apply_move() -> void:
 	Progress.counters[&"hens_loose"] = 0
 	Progress.depleted.clear()
 	Village.requests.clear()           # the old neighbours' requests stay behind
+	Progress.traps.clear()             # so do the fish traps in the old ponds
 	Progress.player_pos = Vector2.ZERO
 	Progress.set_flag(&"moved_province")
 	Progress.set_flag(&"arrive_pending")
@@ -896,6 +982,8 @@ func _show_morning(overnight: PackedStringArray) -> void:
 		today.append(tr("MORNING_RIPE") % ripe)
 	if Progress.count(&"coop_eggs") > 0:
 		today.append(tr("MORNING_EGGS"))
+	if Progress.traps.any(func(t: Dictionary) -> bool: return t.day < GameClock.day):
+		today.append(tr("MORNING_TRAPS"))
 	if Story.chapter == Story.Chapter.BUFFALO_NIGHT and not Progress.has_flag(&"tax_resolved"):
 		var left := Story.tax_day - GameClock.day
 		today.append(tr("MORNING_TAX_TODAY") if left == 0 else tr("MORNING_TAX") % [left, Story.tax_total()])
