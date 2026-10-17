@@ -15,6 +15,7 @@ var music_volume := 0.8
 var sfx_volume := 1.0
 var hints := true        # guiding arrow towards the next chore
 var effects := true      # rich effects (lights, clouds, mist, swaying plants); off for older phones
+var effects_chosen := false   # the player picked it; otherwise a slow phone may switch to simple
 
 
 func _ready() -> void:
@@ -28,6 +29,7 @@ func _ready() -> void:
 		sfx_volume = cfg.get_value("general", "sfx_volume", sfx_volume)
 		hints = cfg.get_value("general", "hints", hints)
 		effects = cfg.get_value("general", "effects", effects)
+		effects_chosen = cfg.get_value("general", "effects_chosen", effects_chosen)
 	TranslationServer.set_locale(locale)
 
 
@@ -99,6 +101,16 @@ func toggle_hints() -> void:
 
 func toggle_effects() -> void:
 	effects = not effects
+	effects_chosen = true
+	save()
+	changed.emit()
+
+
+## A phone that struggles with the rich effects switches to simple ones (once, and only if
+## the player hasn't chosen themselves).
+func fall_back_to_simple() -> void:
+	effects = false
+	effects_chosen = true
 	save()
 	changed.emit()
 
@@ -112,4 +124,5 @@ func save() -> void:
 	cfg.set_value("general", "sfx_volume", sfx_volume)
 	cfg.set_value("general", "hints", hints)
 	cfg.set_value("general", "effects", effects)
+	cfg.set_value("general", "effects_chosen", effects_chosen)
 	cfg.save(PATH)

@@ -24,6 +24,12 @@ var _flash: ColorRect
 var _vignette: TextureRect
 var _bolt_t := 5.0
 var _t := 0.0
+var _fps_sum := 0.0      # the first seconds of play on a phone: is it keeping up?
+var _fps_n := 0
+
+const FPS_CHECK_FROM := 5.0
+const FPS_CHECK_TO := 13.0
+const FPS_MIN := 40.0
 
 
 ## The material every swaying plant shares; its strength follows the wind.
@@ -175,6 +181,7 @@ static func _vignette_texture() -> GradientTexture2D:
 func _process(delta: float) -> void:
 	_t += delta
 	update_now()
+	_check_speed()
 	if Weather.stormy():
 		_bolt_t -= delta
 		if _bolt_t <= 0.0:
@@ -222,6 +229,22 @@ func update_now() -> void:
 		var e: float = l.get_meta(&"base", 0.8) * dark * (0.86 + 0.14 * sin(_t * 13.0 + l.position.x)) if rich else 0.0
 		l.enabled = e > 0.01 and l.is_visible_in_tree()
 		l.energy = e
+
+
+## On phones only: if the rich effects keep the frame rate under FPS_MIN, use simple ones.
+func _check_speed() -> void:
+	if not OS.has_feature("mobile") or Settings.effects_chosen or not Settings.effects or _t > FPS_CHECK_TO + 1.0:
+		return
+	if _t >= FPS_CHECK_FROM and _t < FPS_CHECK_TO:
+		_fps_sum += Engine.get_frames_per_second()
+		_fps_n += 1
+	elif _t >= FPS_CHECK_TO and _fps_n > 0:
+		var avg := _fps_sum / _fps_n
+		_fps_n = 0
+		if avg < FPS_MIN:
+			Settings.fall_back_to_simple()
+			if Game.current:
+				Game.current.toast(tr("MSG_EFFECTS_SIMPLE"))
 
 
 ## A lightning flash (soft, so it is never harsh on the eyes) and thunder a moment later.
