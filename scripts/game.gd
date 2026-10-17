@@ -150,6 +150,31 @@ func _unhandled_input(event: InputEvent) -> void:
 
 # --- feedback -------------------------------------------------------------------
 
+## Photo mode: hides the interface for a moment and saves the view as a picture (in the
+## Pictures folder when the system has one, otherwise in the game's own folder).
+func take_photo() -> void:
+	var ui: Array[CanvasItem] = [hud, touch]
+	var shown: Array[bool] = []
+	for c in ui:
+		shown.append(c.visible)
+		c.visible = false
+	await get_tree().process_frame
+	await RenderingServer.frame_post_draw
+	var img := get_viewport().get_texture().get_image()
+	for i in ui.size():
+		ui[i].visible = shown[i]
+	if img == null or img.is_empty():
+		return
+	var dir := OS.get_system_dir(OS.SYSTEM_DIR_PICTURES)
+	dir = dir.path_join("Khmer Wildlands") if dir != "" else OS.get_user_data_dir().path_join("photos")
+	var path := dir.path_join("photo_%s.png" % Time.get_datetime_string_from_system().replace(":", "-"))
+	if DirAccess.make_dir_recursive_absolute(dir) != OK or img.save_png(path) != OK:
+		path = OS.get_user_data_dir().path_join("photo_%d.png" % Time.get_unix_time_from_system())
+		img.save_png(path)
+	sfx(&"ui")
+	toast(tr("MSG_PHOTO") % path.get_base_dir())
+
+
 ## A shower begins (rain that falls all day needs no news).
 func _on_rain_changed() -> void:
 	if Weather.raining() and Weather.rain_kind() != "all" and not GameClock.in_transition:

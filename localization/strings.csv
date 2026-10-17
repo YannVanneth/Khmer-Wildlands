@@ -173,6 +173,7 @@ MSG_NOTE_UNLOCKED,New history note (Menu → History notes),កំណត់ត�
 MSG_TALK_TO_MOTHER,Talk to Mother about today's chores.,និយាយជាមួយម្ដាយអំពីការងារថ្ងៃនេះ។
 MSG_VANNAK_LEFT,Vannak has left for the rubber plantations.,វណ្ណៈបានចាកចេញទៅចម្ការកៅស៊ូហើយ។
 MSG_SAVED,Game saved.,បានរក្សាទុក។
+MSG_PHOTO,Photo saved in %s,បានរក្សាទុករូបថតក្នុង %s
 OBJ_TALK_GRANDMA,Talk to Grandmother,និយាយជាមួយយាយ
 OBJ_FEED_CHICKENS,Feed the chickens,ឲ្យចំណីមាន់
 OBJ_FETCH_WATER,Fill the water jar from the pond,ដងទឹកពីស្រះ ចាក់ពាងឲ្យពេញ
@@ -681,6 +682,7 @@ MSG_BOUGHT_FINE_ROD,The springy rattan rod makes it easier to keep a fish on the
 MSG_BOUGHT_KEROSENE_LANTERN,The kerosene lantern lights a wider circle at night.,ចង្កៀងប្រេងកាតបំភ្លឺបានទូលាយជាងមុននៅពេលយប់។
 UI_CALENDAR,Calendar,ប្រតិទិន
 UI_GUIDE,Field guide,សៀវភៅណែនាំ
+UI_PHOTO,Take a photo,ថតរូប
 GUIDE_RICE,Rice,ស្រូវ
 GUIDE_RICE_DESC,Plant rice in the flooded paddy in the wet season and cut it with the sickle. Rain waters the garden; in the dry season carry water in the bucket.,ដាំស្រូវក្នុងស្រែទឹកលិចនៅរដូវវស្សា ហើយច្រូតដោយកណ្ដៀវ។ ភ្លៀងស្រោចសួនបន្លែឲ្យ ចំណែករដូវប្រាំងត្រូវដងទឹកដោយធុង។
 GUIDE_FISHING,Fishing,ស្ទូចត្រី

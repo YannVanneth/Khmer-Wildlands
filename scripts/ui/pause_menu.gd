@@ -52,6 +52,9 @@ func _build_main() -> void:
 	v.add_child(UI.button(tr("UI_FRIENDS"), _go.bind(Page.FRIENDS)))
 	v.add_child(UI.button(tr("UI_CALENDAR"), _go.bind(Page.CALENDAR)))
 	v.add_child(UI.button(tr("UI_GUIDE"), _go.bind(Page.GUIDE)))
+	v.add_child(UI.button(tr("UI_PHOTO"), func() -> void:
+		close()
+		Game.current.take_photo()))
 	v.add_child(UI.button(tr("UI_SETTINGS"), _go.bind(Page.SETTINGS)))
 	if Game.current.has_method("open_bug_report"):
 		v.add_child(UI.button(tr("UI_REPORT"), func() -> void:
