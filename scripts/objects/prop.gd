@@ -41,6 +41,10 @@ func setup(k: StringName, at: Vector2) -> void:
 		&"sand_stupa":
 			add_hitbox(Vector2(18, 18))
 			add_solid(Vector2(12, 4))
+		&"family_buffalo":
+			add_hitbox(Vector2(30, 20))
+			add_solid(Vector2(24, 6))
+			animated = true
 		&"cart_stop":
 			add_hitbox(Vector2(56, 24), Vector2(6, 0))
 			add_solid(Vector2(60, 6), Vector2(6, 0))
@@ -76,7 +80,14 @@ func prompt() -> String:
 			return "" if stupa_built() else tr("PROMPT_STUPA")
 		&"cart_stop":
 			return tr("PROMPT_CART")
+		&"family_buffalo":
+			return tr("PROMPT_BUFFALO")
 	return ""
+
+
+## The family buffalo is at home from Chapter 2 on, unless the mekhum holds it for a debt.
+func buffalo_home() -> bool:
+	return Story.chapter >= Story.Chapter.BUFFALO_NIGHT and not Progress.has_flag(&"buffalo_held")
 
 
 ## A New Year sand mound already shaped into a stupa today.
@@ -124,6 +135,12 @@ func _draw() -> void:
 			draw_colored_polygon(PackedVector2Array([Vector2(10, -26), Vector2(18, -23 + wave), Vector2(10, -20)]), Color("d0584f"))
 		&"sand_stupa":
 			Px.sprite(self, "objects/sand_stupa", 1 if stupa_built() else 0, 2)
+		&"family_buffalo":   # the family's buffalo, tied by the paddy with the wooden plough beside it
+			Px.shadow(self, 26)
+			draw_line(Vector2(-18, -2), Vector2(-9, -9), Color("845537"), 1.0)
+			draw_line(Vector2(-18, -2), Vector2(-24, -1), Color("5f3d2b"), 1.0)
+			draw_rect(Rect2(-20, -2, 3, 2), Color("928c84"))
+			Px.sprite(self, "objects/buffalo", int(_time / 1.6) % 2, 2)
 		&"cart_stop":   # an ox cart waiting for travellers, the ox yoked in front
 			Px.shadow(self, 40)
 			Px.sprite(self, "objects/ox_cart")

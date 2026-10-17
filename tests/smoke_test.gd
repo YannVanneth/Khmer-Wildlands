@@ -592,6 +592,26 @@ func _run() -> void:
 	check(not game.world.npcs[&"heng"].visible, "the peddler has moved on")
 	Inventory.equip(&"")
 
+	print("== The buffalo plough")
+	var buffalo_prop := _find_prop(&"family_buffalo")
+	game.world.refresh_cast()
+	check(buffalo_prop != null and buffalo_prop.visible, "the family buffalo waits by the paddy")
+	var untilled := 0
+	for cell in FarmState.soil:
+		if FarmState.soil[cell] == FarmState.Soil.PADDY and FarmState.can_till(cell):
+			untilled += 1
+	Survival.energy = Survival.max_energy
+	Progress.counters[&"plough_day"] = 0
+	choice = 0
+	game.use_prop(buffalo_prop)
+	await _settle()
+	await get_tree().create_timer(1.5).timeout
+	var still := 0
+	for cell in FarmState.soil:
+		if FarmState.soil[cell] == FarmState.Soil.PADDY and FarmState.can_till(cell):
+			still += 1
+	check(untilled > 0 and still == 0, "the buffalo ploughed all %d untilled paddy beds" % untilled)
+
 	print("== Ox cart rides")
 	var cart: Prop = null
 	for n in game.world.entities.get_children():

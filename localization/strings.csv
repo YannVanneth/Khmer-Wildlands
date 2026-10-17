@@ -669,3 +669,10 @@ DLG_V_KOSAL_FRIEND,The Sangker floods every year and leaves the fields rich. Tha
 DLG_V_SOPHEA_FRIEND,My stall has been here since my mother's time. Every coin I earn goes to my son's schooling.,តូបខ្ញុំនៅទីនេះតាំងពីជំនាន់ម្ដាយខ្ញុំ។ កាក់ដែលខ្ញុំរកបាន ខ្ញុំទុកឱ្យកូនប្រុសរៀនសូត្រ។
 DLG_V_LIM_FRIEND,"My father came from far away with nothing but a sack of rice. Work hard and honestly, and the rice will grow for you too.",ឪពុកខ្ញុំមកពីឆ្ងាយដោយគ្មានអ្វីក្រៅពីស្រូវមួយបាវ។ ខំធ្វើការដោយស្មោះត្រង់ ស្រូវនឹងដុះសម្រាប់ក្មួយដែរ។
 MSG_EFFECTS_SIMPLE,Simple effects are on to keep the game smooth (Menu → Settings).,បានប្ដូរទៅបែបផែនសាមញ្ញ ដើម្បីឱ្យហ្គេមដើររលូន (ម៉ឺនុយ → ការកំណត់)។
+PROMPT_BUFFALO,Plough with the buffalo,ភ្ជួរស្រែជាមួយក្របី
+DLG_BUFFALO_ASK,The buffalo is rested. Plough the paddies? %d beds to turn — about an hour of work.,ក្របីសម្រាកល្អហើយ។ ភ្ជួរស្រែទេ? មានរង %d ត្រូវភ្ជួរ — ប្រហែលមួយម៉ោង។
+CHOICE_PLOUGH,Plough,ភ្ជួរ
+DLG_BUFFALO_TIRED,The buffalo has worked enough today. Let her graze.,ក្របីធ្វើការគ្រប់គ្រាន់ហើយថ្ងៃនេះ។ ទុកឱ្យវាស៊ីស្មៅចុះ។
+DLG_BUFFALO_NOTHING,Every bed in the paddy is already turned.,រងស្រែទាំងអស់ភ្ជួររួចហើយ។
+MSG_PLOUGHED,Ploughed %d beds with the buffalo.,បានភ្ជួរ %d រងជាមួយក្របី។
+MSG_TOO_TIRED,Dara is too tired to work the plough.,ដារ៉ាហត់ពេក មិនអាចភ្ជួរបានទេ។

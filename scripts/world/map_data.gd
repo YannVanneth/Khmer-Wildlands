@@ -277,7 +277,7 @@ const SPOTS := [
 ]
 ## Story props: [kind, tile x, tile y]
 const PROPS := [["coop", 4, 13], ["water_jar", 6.5, 10], ["tax_table", 24, 15], ["stele", 53, 13],
-	["province_sign", 108, 55], ["notice_board", 32, 16]]
+	["province_sign", 108, 55], ["notice_board", 32, 16], ["family_buffalo", 14.6, 20.6]]
 ## Where the family and story NPCs stand: id -> tile (x, y) of their feet.
 const NPC_SPOTS := {
 	&"grandma": Vector2(7, 11), &"mother": Vector2(17, 10), &"father": Vector2(9, 11),

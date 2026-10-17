@@ -550,6 +550,8 @@ func use_prop(prop: Prop) -> void:
 			await _race_drum()
 		&"cart_stop":
 			await _cart_ride(prop)
+		&"family_buffalo":
+			await _plough()
 		&"float_spot":
 			await _float_lantern()
 		&"sand_stupa":
@@ -606,6 +608,48 @@ func apply_move() -> void:
 	GameClock.day += 3                 # three days on the road
 	GameClock.minutes = 8 * 60
 	Weather.refresh_today()
+
+
+# --- the buffalo plough ---------------------------------------------------------------
+
+const PLOUGH_ENERGY := 10.0
+const PLOUGH_MINUTES := 60
+
+
+## The buffalo pulls the plough through every bed of the family's paddies that isn't tilled.
+func _plough() -> void:
+	var beds: Array[Vector2i] = []
+	for cell in FarmState.soil:
+		if FarmState.soil[cell] == FarmState.Soil.PADDY and FarmState.can_till(cell):
+			beds.append(cell)
+	if Progress.count(&"plough_day") == GameClock.day:
+		await say("", "DLG_BUFFALO_TIRED")
+		return
+	if beds.is_empty():
+		await say("", "DLG_BUFFALO_NOTHING")
+		return
+	var pick := await ask("", tr("DLG_BUFFALO_ASK") % beds.size(), [tr("CHOICE_PLOUGH"), tr("CHOICE_NOT_NOW")])
+	if pick != 0:
+		return
+	if Survival.energy < PLOUGH_ENERGY:
+		toast(tr("MSG_TOO_TIRED"))
+		return
+	push_modal()
+	var t := _fade.create_tween()
+	t.tween_property(_fade, "color:a", 1.0, 0.4)
+	await t.finished
+	sfx(&"chop", -6.0)
+	for cell in beds:
+		FarmState.till(cell)
+	Progress.counters[&"plough_day"] = GameClock.day
+	Progress.add_count(&"ploughed", beds.size())
+	Survival.spend_energy(PLOUGH_ENERGY)
+	GameClock.minutes = mini(GameClock.minutes + PLOUGH_MINUTES, GameClock.MIDNIGHT - 1)
+	await get_tree().create_timer(0.4, true).timeout
+	t = _fade.create_tween()
+	t.tween_property(_fade, "color:a", 0.0, 0.4)
+	pop_modal()
+	toast(tr("MSG_PLOUGHED") % beds.size())
 
 
 # --- travel --------------------------------------------------------------------------

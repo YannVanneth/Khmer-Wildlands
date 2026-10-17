@@ -347,6 +347,10 @@ func refresh_cast() -> void:
 	_set_present(&"mekhum", Story.is_tax_day() or Progress.has_flag(&"mekhum_here"))
 	_set_present(&"vannak", c >= Story.Chapter.LONG_ROAD and not Progress.has_flag(&"vannak_left"))
 	_set_present(&"heng", Village.peddler_here())
+	for n in entities.get_children():
+		if n is Prop and n.kind == &"family_buffalo":
+			n.visible = n.buffalo_home()
+			n.set_deferred("monitorable", n.visible)
 	if peddler_goods:
 		peddler_goods.visible = Village.peddler_here()
 	if c == Story.Chapter.PROLOGUE and not MapData.in_province():
