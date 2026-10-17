@@ -117,7 +117,9 @@ Once a PNG is hand-drawn, stop regenerating that file: remove its line from `bui
 - **Wildlife:** great egrets wading in rice fields; dragonflies and butterflies; fish jumping.
 - **The lake's flood pulse:** like the Tonle Sap, the lake swells over its banks in the wet season
   and draws back in the dry season. Fishing villages build houses on tall stilts on the flood plain:
-  in the water in the wet season, on the sand flats in the dry season.
+  in the water in the wet season, on the sand flats in the dry season. In the wet season the Tonle
+  Sap river reverses and flows up into the lake; in the dry season it drains back to the Mekong and
+  the fish go with it (Aunt Mealea's heart story: "the lake breathing in").
 - **Palm sugar:** sugar palms (*thnot*, Borassus flabellifer) are tapped by climbing a bamboo
   pole-ladder tied to the trunk; the sap drips overnight into bamboo tubes hung under the crown and
   is boiled down in a wok over a clay stove into palm sugar (*skor thnot*). The main tapping season

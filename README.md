@@ -114,7 +114,7 @@ ox-cart rides, new music and an epilogue. Details below.
   after, and a rainbow when the sun comes out; neighbours run home to shelter from thunderstorms.
   The lake has a natural shore and a **flood pulse**: it swells round the stilt houses in the wet
   season and draws back to sand flats in the dry. Fishing boats go out at night with lanterns.
-- **Heart events:** at two and four hearts, Sok, Phalla, Sreymom, Ta Mao, Rith and Pich share a
+- **Heart events:** at two and four hearts, fifteen neighbours (the stall-keepers too) share a
   story of their lives and a keepsake (a little heart over their head means one is waiting). Pet
   the family dog; village ducks forage in the paddy and scatter if Dara runs at them.
 - The pause menu's **Field guide** explains what there is to do through the year.

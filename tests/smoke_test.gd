@@ -384,13 +384,20 @@ func _run() -> void:
 		if v.npc_id == &"sok":
 			sok = v
 	var day_now2 := GameClock.minutes
-	GameClock.minutes = 8 * 60
+	GameClock.minutes = 7 * 60
 	sok._last_min = -1
 	sok._slot = -2
 	for i in 3:
 		await get_tree().process_frame
 	check(sok.visible and sok.activity == &"farm", "Sok heads out to farm in the morning")
 	check(not sok._path.is_empty(), "he walks there along the roads")
+	GameClock.minutes = 10 * 60
+	sok._last_min = -1
+	sok._slot = -2
+	for i in 3:
+		await get_tree().process_frame
+	check(sok.visible and sok._path.is_empty() and sok.position.distance_to(game.world.spot_for(21, 25)) < 24.0,
+		"a game loaded later in the morning finds him already at work")
 	GameClock.minutes = 20 * 60
 	for i in 3:
 		await get_tree().process_frame
@@ -510,6 +517,16 @@ func _run() -> void:
 	await _settle()
 	check(Progress.has_flag(&"heart_rith_2") and Inventory.count(&"fish_trap") == traps_before + 1 \
 		and Village.heart_event(&"rith").is_empty(), "Rith shares his fishing secret and a trap")
+	Village.friendship[&"mealea"] = Village.HEART * 2
+	var prahok_before := Inventory.count(&"prahok")
+	game._talked_today.erase(&"mealea")
+	game.talk(&"mealea")
+	await _settle()
+	check(Progress.has_flag(&"heart_mealea_2") and Inventory.count(&"prahok") == prahok_before + 2,
+		"stall-keepers have stories too: Aunt Mealea's prahok, before her stall opens")
+	for id: StringName in Village.HEART_EVENTS:
+		for e: Array in Village.HEART_EVENTS[id]:
+			check(e[1] == &"reputation" or Db.item(e[1]) != null, "%s's keepsake %s exists" % [id, e[1]])
 	print("== Palm sugar")
 	var palm := _find_prop(&"sugar_palm")
 	check(palm != null and not Story.is_child(), "the family's sugar palms stand round the paddy")

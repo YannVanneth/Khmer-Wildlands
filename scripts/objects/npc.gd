@@ -9,6 +9,7 @@ extends Interactable
 
 const SPEED := 12.0
 const WALK_SPEED := 20.0      # on the way somewhere
+const SET_OFF := 90   # minutes after the day's first routine slot starts that a villager is still on the way
 ## Activities that move about a little while working, and how far.
 const ROAM := {&"farm": 10.0, &"play": -1.0, &"herd": 14.0, &"water": 4.0}
 ## Activities with a greeting of their own (BUBBLE_WORK_<ACT>).
@@ -121,7 +122,8 @@ func _update_routine() -> void:
 	if _storm and s >= 0 and activity != &"home":   # everyone hurries home to shelter under the house
 		goal = world.spot_for(home_e[1], home_e[2]) + Vector2(0, 6)
 		activity = &"shelter"
-	if jumped and (s <= 0 or activity == &"home"):
+	var set_off := s == 0 and m - roundi(float(e[0]) * 60.0) < SET_OFF   # (later on, already at work)
+	if jumped and (s < 0 or set_off or activity == &"home"):
 		# a new morning: start from the doorstep and walk out to work
 		position = world.spot_for(home_e[1], home_e[2])
 		_set_out(s >= 0 and activity != &"home")

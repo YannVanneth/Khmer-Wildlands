@@ -19,6 +19,15 @@ const HEART_EVENTS := {
 	&"ta_mao": [[2, &"herb", 3], [4, &"palm_sugar", 2]],
 	&"rith": [[2, &"fish_trap", 1], [4, &"prahok", 1]],
 	&"pich": [[2, &"flower_pots", 1], [4, &"sankya_lapov", 1]],
+	&"bora": [[2, &"wild_fruit", 4], [4, &"roasted_corn", 3]],
+	&"chea": [[2, &"pumpkin_seed", 3], [4, &"rice_seed", 6]],
+	&"nary": [[2, &"egg", 3], [4, &"fish_amok", 2]],
+	&"mealea": [[2, &"prahok", 2], [4, &"trey_ros", 2]],
+	&"samnang": [[2, &"grilled_fish", 2], [4, &"fish_trap", 1]],
+	&"kosal": [[2, &"chili_seed", 4], [4, &"num_banh_chok", 2]],
+	&"sophea": [[2, &"cucumber_seed", 4], [4, &"samlor_machu", 1]],
+	&"lim": [[2, &"bowl_of_rice", 2], [4, &"reputation", 1]],
+	&"chanthy": [[2, &"bougainvillea", 1], [4, &"silk_krama", 1]],
 }
 const HEART_LINES := 3
 const TALK_POINTS := 8

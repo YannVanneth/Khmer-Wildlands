@@ -71,17 +71,21 @@ const SHOTS := {
 	"lake_night": [false, 92, 15.2, 20 * 60 + 30, 1.0, false, false],
 	"bats": [true, 74, 28, 18 * 60 + 5, 0.75, false, false],
 	"frogs": [false, 9, 21.4, 21 * 60, 2.0, false, true],
+	"story": [false, 80, 18.6, 9 * 60, 2.0, false, true],
+	"story_km": [false, 80, 18.6, 9 * 60, 2.0, false, true],
 }
 
 var out_dir := ""
 var sv: SubViewport
 var game: Game
+var _locale := ""
 
 
 func _ready() -> void:
 	var args := OS.get_cmdline_user_args()
 	out_dir = args[0] if args.size() > 0 else OS.get_user_data_dir().path_join("shots")
 	var only := args.slice(1)
+	_locale = TranslationServer.get_locale()
 	DirAccess.make_dir_recursive_absolute(out_dir)
 	sv = SubViewport.new()
 	sv.size = SIZE
@@ -200,6 +204,20 @@ func _stage(name: String, s: Array) -> void:
 		w._boat_t = 999.0
 	if name == "heart":   # Rith on the pier has a story for Dara
 		Village.friendship[&"rith"] = Village.HEART * 2 + 10
+	if name.begins_with("story"):   # Aunt Mealea at the lake market has a story for Dara
+		TranslationServer.set_locale("km" if name.ends_with("_km") else "en")
+		Progress.flags.erase(&"heart_mealea_2")
+		Village.friendship[&"mealea"] = Village.HEART * 2 + 10
+		game._talked_today.erase(&"mealea")
+		for i in 5:
+			await get_tree().process_frame
+		game.talk(&"mealea")
+		for i in 20:
+			await get_tree().process_frame
+		if game.dialogue._typing and game.dialogue._typing.is_running():
+			game.dialogue._advance()   # (the whole first line)
+		for i in 5:
+			await get_tree().process_frame
 	if name == "dialogue":   # chatting with Grandmother in the yard
 		game.world.player.facing = Vector2.LEFT
 		for i in 5:   # let the morning light settle before the talk pauses the world
@@ -340,6 +358,7 @@ func _stage(name: String, s: Array) -> void:
 
 ## Closes whatever the shot opened, and stops any game it started.
 func _unstage() -> void:
+	TranslationServer.set_locale(_locale)
 	game.world.fishing.cancel()
 	game.world.festival.race.abort()
 	game.world.chol_chhoung.abort()
@@ -361,6 +380,8 @@ func _unstage() -> void:
 			game.card._done.emit()
 		elif game.morning_panel.visible:
 			game.morning_panel.close()
+		elif game.shop_panel.visible:   # (a stall opens after its keeper's greeting)
+			game.shop_panel.close()
 		elif not game.is_busy():
 			break
 		await get_tree().process_frame

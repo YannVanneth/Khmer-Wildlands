@@ -1226,21 +1226,15 @@ func talk(id: StringName) -> void:
 				Trading.market = &"village"
 				shop_panel.open()
 		&"mealea":
-			if _talked_today.get(id, -1) != GameClock.day:
-				_talked_today[id] = GameClock.day
-				await say(sp, _friend_line(id, "DLG_MEALEA_HELLO"))
+			await _trader_hello(id, sp, "DLG_MEALEA_HELLO")
 			Trading.market = &"lake"
 			shop_panel.open()
 		&"sophea":
-			if _talked_today.get(id, -1) != GameClock.day:
-				_talked_today[id] = GameClock.day
-				await say(sp, _friend_line(id, "DLG_SOPHEA_HELLO"))
+			await _trader_hello(id, sp, "DLG_SOPHEA_HELLO")
 			Trading.market = &"village"
 			shop_panel.open()
 		&"lim":
-			if _talked_today.get(id, -1) != GameClock.day:
-				_talked_today[id] = GameClock.day
-				await say(sp, _friend_line(id, "DLG_LIM_HELLO"))
+			await _trader_hello(id, sp, "DLG_LIM_HELLO")
 			Trading.market = &"mill"
 			shop_panel.open()
 		&"heng":
@@ -1258,6 +1252,14 @@ func talk(id: StringName) -> void:
 			await _talk_vannak(sp)
 		_:
 			await _talk_villager(id, sp)
+
+
+## A stall-keeper's greeting, once a day (or a friend's story instead, see _heart_event).
+func _trader_hello(id: StringName, sp: String, hello: String) -> void:
+	if _talked_today.get(id, -1) == GameClock.day or await _heart_event(id, sp):
+		return
+	_talked_today[id] = GameClock.day
+	await say(sp, _friend_line(id, hello))
 
 
 ## Villagers: their own line once a day (different for little Dara and for the

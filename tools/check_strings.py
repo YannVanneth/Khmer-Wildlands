@@ -16,6 +16,9 @@ ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)),
 VILLAGERS = ("PHALLA", "SOK", "TA_MAO", "SREYMOM", "PICH", "BORA", "CHEA", "NARY", "RITH", "SAMNANG", "KOSAL",
              "CHANTHY", "KID_BOY", "KID_GIRL")
 TRADERS = ("MEALEA", "SOPHEA", "LIM")   # villagers who run a stall (no small talk)
+# Village.HEART_EVENTS: (villager, its list of [hearts, item, amount]); lines HEART_<ID>_<HEARTS>_1..3
+HEART_EVENTS = re.findall(r'^\t&"(\w+)": (\[\[.*\]\]),$',
+                          open(os.path.join(ROOT, "autoload", "village.gd"), encoding="utf-8").read(), re.M)
 DYNAMIC = (
     [f"DLG_{n}_C{i}" for n in ("GRANDMA", "MOTHER", "FATHER") for i in range(4)]
     + [f"DLG_MOTHER_C1_{i}" for i in range(1, 5)] + [f"DLG_FATHER_HINT_{i}" for i in range(1, 4)]
@@ -38,7 +41,7 @@ DYNAMIC = (
     + [f"TALE_{i}_{s}" for i in range(1, 9) for s in ("TITLE", "BODY")]
     + [f"{k}_{f}{s}" for f in ("WATER_FESTIVAL", "NEW_YEAR") for k, s in (("CARD", "_TITLE"), ("CARD", "_TEXT"),
        ("NOTE", "_TITLE"), ("NOTE", "_BODY"), ("FESTIVAL", ""))]
-    + [f"HEART_{n}_{h}_{i}" for n in ("SOK", "PHALLA", "SREYMOM", "TA_MAO", "RITH", "PICH") for h in (2, 4) for i in (1, 2, 3)]
+    + [f"HEART_{n.upper()}_{h}_{i}" for n, hs in HEART_EVENTS for h in re.findall(r"\[(\d+), &", hs) for i in (1, 2, 3)]
     + [f"GUIDE_{g}{s}" for g in ("RICE", "FISHING", "TRAPS", "SUGAR", "HONEY", "MUSHROOMS", "FRIENDS", "REQUESTS",
        "SEL", "FESTIVALS", "PEDDLER", "CARTS", "FROGS") for s in ("", "_DESC")]
 )
