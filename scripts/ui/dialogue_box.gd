@@ -60,6 +60,9 @@ func _init() -> void:
 	v.add_child(_hint)
 
 
+var happy := false   # the next line is said with a smile (a loved gift, a friend's story)
+
+
 func say(speaker: String, text: String, choices: PackedStringArray = PackedStringArray()) -> int:
 	visible = true
 	Game.current.push_modal()
@@ -68,7 +71,9 @@ func say(speaker: String, text: String, choices: PackedStringArray = PackedStrin
 	var portrait := "ui/portrait_" + speaker.trim_prefix("NPC_").to_lower() if speaker.begins_with("NPC_") else ""
 	_portrait_frame.visible = portrait != "" and ResourceLoader.exists("res://art/" + portrait + ".png")
 	if _portrait_frame.visible:
-		_portrait.texture = Px.tex(portrait)
+		var smile := portrait + "_happy"
+		_portrait.texture = Px.tex(smile if happy and Px.has(smile) else portrait)
+	happy = false
 	_text.text = UI.num(text)
 	_text.visible_ratio = 0.0
 	_last_chars = 0

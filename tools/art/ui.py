@@ -291,7 +291,8 @@ KRAMA_NECK = {"dara": "krama_blue", "father": "krama_brown", "ta_mao": "krama_bl
               "samnang": "krama_blue"}
 
 
-def portrait(who):
+def portrait(who, happy=False):
+    """A villager's head and shoulders for the dialogue box; `happy`: smiling eyes and a grin."""
     c = Canvas(40, 40)
     cl = CLOTHES["dara" if who == "dara_child" else who]
     shirt, shirt_sh = hexc(cl[0]), hexc(cl[1])
@@ -324,11 +325,19 @@ def portrait(who):
     # eyes, brows, nose, mouth, blush
     ey = hy + 1
     for ex in (hx - 4, hx + 3):
-        c.rect(ex, ey, 2, 2, P["eye"]); c.px(ex, ey, P["white"])
-        c.rect(ex - 1, ey - 2, 3, 1, hair if who not in GREY else P["grey_hl"])
+        if happy:   # eyes creased shut in a smile
+            c.px(ex - 1, ey + 1, P["eye"]); c.px(ex, ey, P["eye"]); c.px(ex + 1, ey, P["eye"]); c.px(ex + 2, ey + 1, P["eye"])
+        else:
+            c.rect(ex, ey, 2, 2, P["eye"]); c.px(ex, ey, P["white"])
+        c.rect(ex - 1, ey - 2 - (1 if happy else 0), 3, 1, hair if who not in GREY else P["grey_hl"])
     c.px(hx, ey + 3, P["skin_sh"])
-    c.rect(hx - 1, ey + 5, 3, 1, darker(P["blush"], 0.2))
-    c.rect(hx - 7, ey + 3, 2, 1, P["blush"]); c.rect(hx + 5, ey + 3, 2, 1, P["blush"])
+    if happy:   # a wide grin, rosier cheeks
+        c.rect(hx - 2, ey + 5, 5, 1, darker(P["blush"], 0.35)); c.px(hx - 3, ey + 4, darker(P["blush"], 0.35))
+        c.px(hx + 3, ey + 4, darker(P["blush"], 0.35)); c.rect(hx - 1, ey + 6, 3, 1, P["blush"])
+        c.rect(hx - 7, ey + 3, 3, 1, P["blush"]); c.rect(hx + 5, ey + 3, 3, 1, P["blush"])
+    else:
+        c.rect(hx - 1, ey + 5, 3, 1, darker(P["blush"], 0.2))
+        c.rect(hx - 7, ey + 3, 2, 1, P["blush"]); c.rect(hx + 5, ey + 3, 2, 1, P["blush"])
     # hair on top (a monk's head is shaved: just a faint shadow)
     top = hy - ry
     if style == "shaved":
@@ -432,3 +441,4 @@ def build_all(save, out):
         save(f"{out}/moon_{k}.png", moon_phase(k))
     for who in PORTRAIT:
         save(f"{out}/portrait_{who}.png", portrait(who))
+        save(f"{out}/portrait_{who}_happy.png", portrait(who, happy=True))
