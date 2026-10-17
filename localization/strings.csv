@@ -720,3 +720,15 @@ TALE_7_TITLE,The Lotus Lantern,ប្រទីបផ្កាឈូក
 TALE_7_BODY,"A girl lost in the dark found her way home by following a lotus that glowed on the pond. When she reached her door it closed its petals and was gone. Her family floated a lantern on the water to thank it, and every year since, families do the same.",ក្មេងស្រីម្នាក់វង្វេងផ្លូវក្នុងទីងងឹត ហើយរកផ្លូវទៅផ្ទះវិញបាន ដោយដើរតាមផ្កាឈូកមួយដែលភ្លឺលើត្រពាំង។ ពេលនាងទៅដល់មាត់ទ្វារ ផ្កាឈូកនោះបិទត្របក ហើយបាត់ទៅ។ គ្រួសារនាងបណ្ដែតប្រទីបលើទឹក ដើម្បីអរគុណវា ហើយរៀងរាល់ឆ្នាំមក គ្រួសារនានាក៏ធ្វើដូច្នោះដែរ។
 TALE_8_TITLE,The Buffalo Who Counted Stars,ក្របីដែលរាប់ផ្កាយ
 TALE_8_BODY,"A young buffalo tried to count the stars, to know how many nights were left until the rains. He counted until morning and fell asleep in the paddy. The farmer laughed and let him sleep — for a buffalo who dreams of rain works hardest when it comes.",ក្របីក្មេងមួយក្បាលព្យាយាមរាប់ផ្កាយ ដើម្បីដឹងថាប៉ុន្មានយប់ទៀតភ្លៀងនឹងមក។ វារាប់រហូតដល់ព្រឹក ហើយដេកលង់លក់ក្នុងស្រែ។ ម្ចាស់ស្រែសើច ហើយទុកឱ្យវាដេក — ព្រោះក្របីដែលសុបិនឃើញភ្លៀង ធ្វើការខ្លាំងជាងគេពេលភ្លៀងមកដល់។
+NPC_CHANTHY,Sister Chanthy,បងស្រីចន្ធី
+NPC_KID_BOY,Little Vibol,អាវិបុល
+NPC_KID_GIRL,Little Sreyleak,នាងស្រីលក្ខណ៍
+DLG_V_CHANTHY_CHILD,"Careful by the street, little one — the ox carts don't stop for anyone!",ប្រយ័ត្នផ្លូវណា ក្មួយ — រទេះគោមិនឈប់ឱ្យនរណាទេ!
+DLG_V_CHANTHY_YOUTH,New in town? I sew shirts and sampots for half of Battambang. Come back when you need something fine.,ទើបមកដល់ទីក្រុងឬ? ខ្ញុំដេរអាវ និងសំពត់ឱ្យអ្នកបាត់ដំបងពាក់កណ្ដាលទីក្រុង។ ត្រឡប់មកវិញពេលត្រូវការអ្វីស្អាតៗ។
+DLG_V_CHANTHY_FRIEND,My grandmother taught me to weave on a loom under the house. In town I sew on a machine from France — but I still dream in silk.,យាយខ្ញុំបង្រៀនខ្ញុំត្បាញនៅលើកីក្រោមផ្ទះ។ នៅទីក្រុង ខ្ញុំដេរនឹងម៉ាស៊ីនពីបារាំង — ប៉ុន្តែខ្ញុំនៅតែសុបិនឃើញសូត្រ។
+DLG_V_KID_BOY_CHILD,Want to play? We're racing to the pagoda!,ចង់លេងទេ? យើងប្រណាំងរត់ទៅវត្ត!
+DLG_V_KID_BOY_YOUTH,Are you from the countryside? Is it true your buffalo is as big as a house?,បងមកពីជនបទឬ? ពិតទេដែលថាក្របីបងធំស្មើផ្ទះ?
+DLG_V_KID_BOY_FRIEND,The monks say if I learn my letters I can read the stone at Ek Phnom one day. I already know ten!,ព្រះសង្ឃថា បើខ្ញុំរៀនអក្សរចេះ ថ្ងៃណាមួយខ្ញុំអាចអានសិលាចារឹកនៅឯកភ្នំបាន។ ខ្ញុំចេះដប់តួហើយ!
+DLG_V_KID_GIRL_CHILD,Do you like my flower? I picked it by the river!,ចូលចិត្តផ្កាខ្ញុំទេ? ខ្ញុំបេះវានៅមាត់ទន្លេ!
+DLG_V_KID_GIRL_YOUTH,Mama says the new family has a dog that follows them everywhere. Can I pat it?,ម៉ាក់ថា គ្រួសារថ្មីមានឆ្កែមួយដើរតាមគ្រប់ទីកន្លែង។ ខ្ញុំអង្អែលវាបានទេ?
+DLG_V_KID_GIRL_FRIEND,When I grow up I'll sell the best fruit in the whole market. You'll be my first customer!,ពេលខ្ញុំធំឡើង ខ្ញុំនឹងលក់ផ្លែឈើល្អបំផុតក្នុងផ្សារទាំងមូល។ បងនឹងក្លាយជាអតិថិជនដំបូងរបស់ខ្ញុំ!

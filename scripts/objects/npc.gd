@@ -17,7 +17,7 @@ const NOTICE := 34.0          # turns to look at Dara
 const GREET_RADIUS := 56.0    # notices him and calls out a greeting
 const GREET_EVERY := 180      # game minutes between greetings from the same person
 
-const CHILDREN: Array[StringName] = [&"pich", &"bora", &"samnang"]
+const CHILDREN: Array[StringName] = [&"pich", &"bora", &"samnang", &"kid_boy", &"kid_girl"]
 
 var npc_id: StringName
 var ambient := false          # a villager going about the day (not part of the story)

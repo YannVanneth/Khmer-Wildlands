@@ -13,7 +13,8 @@ import re
 import sys
 
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
-VILLAGERS = ("PHALLA", "SOK", "TA_MAO", "SREYMOM", "PICH", "BORA", "CHEA", "NARY", "RITH", "SAMNANG", "KOSAL")
+VILLAGERS = ("PHALLA", "SOK", "TA_MAO", "SREYMOM", "PICH", "BORA", "CHEA", "NARY", "RITH", "SAMNANG", "KOSAL",
+             "CHANTHY", "KID_BOY", "KID_GIRL")
 TRADERS = ("MEALEA", "SOPHEA", "LIM")   # villagers who run a stall (no small talk)
 DYNAMIC = (
     [f"DLG_{n}_C{i}" for n in ("GRANDMA", "MOTHER", "FATHER") for i in range(4)]

@@ -90,6 +90,9 @@ const VILLAGERS := [
 	["kosal", 34, 21, 18.0],    # the neighbour on the west-bank road
 	["sophea", 77, 25, 6.0],    # market woman in town
 	["lim", 92, 24, 5.0],       # the rice merchant at the mill
+	["chanthy", 73.5, 22, 6.0], # the seamstress at her shophouse
+	["kid_boy", 63, 12, 26.0],  # town children, at the pagoda school and at play
+	["kid_girl", 72, 12, 26.0],
 ]
 
 ## Daily routines (see MapData.ROUTINES).
@@ -98,6 +101,10 @@ const ROUTINES := {
 		[17.0, 46, 13, "herd"], [18.0, 38, 18, "home"]],
 	&"sophea": [[6.0, 77, 25, "sell"], [11.0, 77, 25, "eat"], [12.0, 77, 25, "sell"], [17.5, 61, 27, "home"]],
 	&"lim": [[6.5, 92, 24, "sell"], [11.0, 92, 24, "eat"], [12.0, 92, 24, "sell"], [17.0, 95, 20, "home"]],
+	&"chanthy": [[6.5, 73.5, 22, "weave"], [11.0, 73.5, 22, "eat"], [12.0, 73.5, 22, "weave"], [18.0, 70.5, 27, "home"]],
+	&"kid_boy": [[7.0, 66, 10, "study"], [10.0, 63, 12, "play"], [11.5, 61, 27, "eat"], [13.0, 63, 12, "play"],
+		[17.5, 61, 27, "home"]],
+	&"kid_girl": [[7.0, 72, 12, "play"], [11.5, 70.5, 27, "eat"], [13.0, 72, 12, "play"], [17.5, 70.5, 27, "home"]],
 }
 
 const DOGS := [["black", 30, 18], ["tan", 71, 28]]
