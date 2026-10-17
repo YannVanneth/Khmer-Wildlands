@@ -1,8 +1,12 @@
-# Builds Khmer Wildlands for Android and iOS and publishes a GitHub Release.
+# Builds Khmer Wildlands for Android and iOS and publishes it on GitHub Releases.
 #
-# Start a release either way:
-#   - push a tag:      git tag v0.2.0 && git push origin v0.2.0
-#   - or run it by hand: Actions → Release → Run workflow (enter the version)
+# Branch flow (see README "Branches"):
+#   dev     → daily work; only tests run (ci.yml), nothing is built.
+#   test    → every push builds a TEST BUILD: the pre-release "test-build" is replaced with the
+#             newest APK/IPA (version "<config/version>-test.<run>").
+#   release → every push publishes release v<config/version> from project.godot. If that
+#             version was already released, nothing is built: bump config/version first.
+# A tag push (v1.2.3) or Actions → Build & Release → Run workflow also publishes a release.
 #
 # Signing (optional — add these in Settings → Secrets and variables → Actions):
 #   Android: ANDROID_KEYSTORE_BASE64 (base64 of your release .jks/.keystore),
@@ -15,17 +19,21 @@
 #            Without them the job makes an UNSIGNED .ipa (for sideloading tools that
 #            re-sign, e.g. AltStore/Sideloadly) and the Xcode project as a zip.
 
-name: Release
+name: Build & Release
 
 on:
   push:
+    branches: [test, release]
     tags: ["v*"]
   workflow_dispatch:
     inputs:
       version:
-        description: "Version number, e.g. 0.2.0 (the tag v<version> is created)"
+        description: "Version number, e.g. 0.3.0 (the tag v<version> is created)"
         required: true
-        default: "0.2.0"
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
 
 permissions:
   contents: write
@@ -38,14 +46,37 @@ jobs:
   version:
     runs-on: ubuntu-latest
     outputs:
-      version: ${{ steps.v.outputs.version }}
+      version: ${{ steps.v.outputs.version }}   # file names and Android version name
+      base: ${{ steps.v.outputs.base }}         # plain x.y.z (iOS needs digits only)
+      mode: ${{ steps.v.outputs.mode }}         # test | release
+      skip: ${{ steps.v.outputs.skip }}
     steps:
+      - uses: actions/checkout@v4
       - id: v
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then v="${{ inputs.version }}"; else v="${GITHUB_REF_NAME#v}"; fi
-          echo "version=$v" >> "$GITHUB_OUTPUT"
+          base=$(sed -n 's/^config\/version="\(.*\)"/\1/p' project.godot)
+          skip=false
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            mode=release; base="${{ inputs.version }}"; v="$base"
+          elif [ "$GITHUB_REF_TYPE" = "tag" ]; then
+            mode=release; base="${GITHUB_REF_NAME#v}"; v="$base"
+          elif [ "$GITHUB_REF_NAME" = "test" ]; then
+            mode=test; v="$base-test.${{ github.run_number }}"
+          else
+            mode=release; v="$base"
+            if gh release view "v$v" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+              echo "::notice::v$v is already released. Bump config/version in project.godot to publish a new release."
+              skip=true
+            fi
+          fi
+          echo "mode=$mode version=$v base=$base skip=$skip"
+          { echo "mode=$mode"; echo "version=$v"; echo "base=$base"; echo "skip=$skip"; } >> "$GITHUB_OUTPUT"
 
   test:
+    needs: version
+    if: needs.version.outputs.skip != 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -132,6 +163,7 @@ jobs:
     runs-on: macos-26
     env:
       VERSION: ${{ needs.version.outputs.version }}
+      BASE_VERSION: ${{ needs.version.outputs.base }}
     steps:
       - uses: actions/checkout@v4
       - name: Select the newest Xcode
@@ -155,7 +187,7 @@ jobs:
         env:
           TEAM_ID: ${{ secrets.IOS_TEAM_ID }}
         run: |
-          sed -i '' "s/^application\/short_version=.*/application\/short_version=\"$VERSION\"/; s/^application\/version=.*/application\/version=\"${{ github.run_number }}\"/" export_presets.cfg
+          sed -i '' "s/^application\/short_version=.*/application\/short_version=\"$BASE_VERSION\"/; s/^application\/version=.*/application\/version=\"${{ github.run_number }}\"/" export_presets.cfg
           sed -i '' "s/^config\/version=.*/config\/version=\"$VERSION\"/" project.godot
           if [ -n "$TEAM_ID" ]; then sed -i '' "s/^application\/app_store_team_id=.*/application\/app_store_team_id=\"$TEAM_ID\"/" export_presets.cfg; fi
       - name: Import project
@@ -235,23 +267,35 @@ jobs:
           name: ios
           path: build/out/*
 
-  release:
+  publish:
     needs: [version, android, ios]
     runs-on: ubuntu-latest
     env:
       VERSION: ${{ needs.version.outputs.version }}
+      MODE: ${{ needs.version.outputs.mode }}
       GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/download-artifact@v4
         with:
           path: dist
           merge-multiple: true
-      - name: Publish the release
+      - name: Publish
         run: |
           ls -la dist
-          gh release create "v$VERSION" dist/* --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
-            --title "Khmer Wildlands $VERSION" --prerelease --generate-notes \
-            --notes "Test build of Khmer Wildlands $VERSION by Hexanine Team. This is a testing version and may have bugs.
+          how="- Android: install the .apk (allow installs from unknown sources).
+          - iOS: the -unsigned.ipa must be re-signed with a sideloading tool (e.g. AltStore or Sideloadly); a signed .ipa appears once the signing secrets are set."
+          if [ "$MODE" = "test" ]; then
+            # one rolling pre-release that always holds the newest test build
+            gh release delete test-build --repo "$GITHUB_REPOSITORY" --yes --cleanup-tag 2>/dev/null || true
+            gh release create test-build dist/* --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+              --title "Test build $VERSION" --prerelease --latest=false \
+              --notes "Newest build from the \`test\` branch (commit ${GITHUB_SHA::7}) by Hexanine Team. For testers only: it may have bugs.
 
-          - Android: install the .apk (allow installs from unknown sources).
-          - iOS: the -unsigned.ipa must be re-signed with a sideloading tool (e.g. AltStore or Sideloadly); a signed .ipa appears here once the signing secrets are set."
+          $how"
+          else
+            gh release create "v$VERSION" dist/* --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+              --title "Khmer Wildlands $VERSION" --latest --generate-notes \
+              --notes "Khmer Wildlands $VERSION by Hexanine Team.
+
+          $how"
+          fi

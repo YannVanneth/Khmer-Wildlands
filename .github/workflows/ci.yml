@@ -1,0 +1,35 @@
+# Runs the game's tests on every push to dev and on every pull request.
+# (Pushes to test and release run the same tests inside build-release.yml before building.)
+name: Tests
+
+on:
+  push:
+    branches: [dev]
+  pull_request:
+    branches: [dev, test, release]
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  GODOT_VERSION: "4.7.2"
+  GODOT_URL: https://github.com/godotengine/godot/releases/download/4.7.2-stable
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Godot
+        run: |
+          curl -sSL -o godot.zip "$GODOT_URL/Godot_v${GODOT_VERSION}-stable_linux.x86_64.zip"
+          unzip -q godot.zip && mv "Godot_v${GODOT_VERSION}-stable_linux.x86_64" /usr/local/bin/godot
+      - name: Import project
+        run: godot --headless --import || true
+      - name: Parse check
+        run: godot --headless res://tests/parse_all.tscn
+      - name: Smoke test
+        run: timeout 300 godot --headless res://tests/smoke_test.tscn
+      - name: Strings check
+        run: python3 tools/check_strings.py

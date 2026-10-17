@@ -1,5 +1,9 @@
 # Khmer Wildlands — notes for AI coding assistants
 
+- **Branches:** work on `dev` (or `feature/*` → PR into `dev`). `test` = play-test builds, `release` =
+  public releases (version from `config/version` in `project.godot`). Never commit straight to `test`
+  or `release`; merge `dev → test → release`. See README "Branches and releases".
+
 - **Godot 4.7, GDScript only, typed.** Never use Godot 3 APIs (KinematicBody2D, yield, TileMap, `export var`).
 - Design sources: `docs/Khmer-Wildlands-GDD.md`, `docs/Khmer-Wildlands-Dev-Guide.pdf` (story, numbers, architecture).
 - **State lives in autoloads** (`autoload/`). Scenes only display and interact with that state.

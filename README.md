@@ -86,13 +86,37 @@ Touch controls switch on automatically on touch screens. You can toggle them in 
 - **History notes:** Grandmother tells a story each evening, which unlocks a page that
   separates documented history from the game's fiction.
 
-## Releases (GitHub Actions)
+## Branches and releases
 
-`.github/workflows/release.yml` tests the game, builds the Android APK and the iOS app, and
-publishes a GitHub Release. Push a tag (`git tag v0.2.0 && git push origin v0.2.0`) or run
-**Actions → Release → Run workflow**. Without signing secrets you get a debug-signed APK and
-an unsigned iOS `.ipa` (re-sign it with AltStore/Sideloadly) plus the Xcode project; the
-secrets to add for real signing are listed at the top of the workflow file.
+```
+feature/*  ──PR──▶  dev  ──merge──▶  test  ──merge──▶  release
+                    │                │                 │
+                 tests only     test build (APK/IPA)   public release v<version>
+```
+
+| Branch | Use it for | What GitHub Actions does |
+|---|---|---|
+| `dev` | Daily work. Small changes can go straight in; bigger ones on a `feature/<name>` branch with a pull request into `dev`. | Runs the tests (`ci.yml`). |
+| `test` | A version you want people to play-test. Merge `dev` into it. | Tests, then builds Android + iOS and replaces the **"test-build"** pre-release with the new files (`build-release.yml`). |
+| `release` | What players get. Merge `test` into it once testers are happy. | Tests, builds, and publishes **v&lt;version&gt;** from `config/version` in `project.godot`. If that version already exists nothing is built, so bump the version first. |
+| `master` | The old default branch; kept in step with `release`. | — |
+
+A release, step by step:
+
+```sh
+git switch dev      && git pull                     # work, commit, push
+git switch test     && git merge dev && git push    # → test build for testers
+# testers OK? bump config/version in project.godot (e.g. 0.3.0) on dev, merge dev → test again, then:
+git switch release  && git merge test && git push   # → release v0.3.0
+git switch master   && git merge release && git push
+```
+
+Hotfix: branch `hotfix/<name>` from `release`, merge it into `release` (with a version bump) and back into `dev`.
+
+Without signing secrets you get a debug-signed APK and an unsigned iOS `.ipa` (re-sign it with
+AltStore/Sideloadly) plus the Xcode project; the secrets for real signing are listed at the top of
+`.github/workflows/build-release.yml`. A tag push (`v1.2.3`) or **Actions → Build & Release → Run workflow**
+also publishes a release.
 
 ## Tests
 
