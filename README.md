@@ -99,6 +99,25 @@ ox-cart rides, new music and an epilogue. Details below.
 - More life: children fly kites (khleng ek) on dry-season afternoons, fishermen paddle across the
   lake, the rice mill's chimney smokes all day. At three hearts, neighbours share something
   personal — Rith and Samnang know where the giants of the lake bite.
+- **The deep jungle:** forest giants on buttress roots hung with lianas, ferns, wild ginger and
+  taro, mossy logs; dappled shade with flecks of sun, slanting sun shafts, big jungle butterflies,
+  great hornbills whooshing over, cicadas and the calls of gibbons. **Wild honey** hangs in bees'
+  combs in some giants (bring fibre for a smoky torch, or get stung), and **mushrooms** come up on
+  the jungle floor on rainy days (mushroom soup). Tall scenery fades when Dara walks behind it.
+- **Palm sugar:** hang bamboo tubes on the family's sugar palms round the paddy, climb up each
+  morning for the sap and boil it at the sugar stove (best in the dry season); make num plae ai.
+- **The moon and holy days:** a 28-day moon (the Water Festival is always at the full moon);
+  moonlit nights are brighter and silvery. On *thngai sel* neighbours take offerings to the pagoda
+  and alms bring more merit.
+- **Showers and the lake:** rain falls in a window — a wet morning, the monsoon's afternoon
+  downpour, a storm after midday — with clouds gathering before it, puddles and muddy footprints
+  after, and a rainbow when the sun comes out; neighbours run home to shelter from thunderstorms.
+  The lake has a natural shore and a **flood pulse**: it swells round the stilt houses in the wet
+  season and draws back to sand flats in the dry. Fishing boats go out at night with lanterns.
+- **Heart events:** at two and four hearts, Sok, Phalla, Sreymom, Ta Mao, Rith and Pich share a
+  story of their lives and a keepsake (a little heart over their head means one is waiting). Pet
+  the family dog; village ducks forage in the paddy and scatter if Dara runs at them.
+- The pause menu's **Field guide** explains what there is to do through the year.
 - **An epilogue** when the family's new life in Battambang is complete, then life goals: every
   fish, a best friend, the boat race, twenty requests and the New Year stupas.
 

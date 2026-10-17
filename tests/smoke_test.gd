@@ -563,6 +563,15 @@ func _run() -> void:
 	GameClock.day = day_was
 	GameClock.minutes = min_was
 	Weather.refresh_today()
+	print("== The family dog")
+	var dog_pat := game.world.dog
+	Survival.energy = Survival.max_energy - 20.0
+	var e_before := Survival.energy
+	dog_pat.petted()
+	check(Survival.energy > e_before and Progress.count(&"dog_pet_day") == GameClock.day, "petting the dog cheers Dara up")
+	var e_after := Survival.energy
+	dog_pat.petted()
+	check(Survival.energy == e_after, "once a day")
 	print("== Storm shelter")
 	var storm_min := GameClock.minutes
 	GameClock.minutes = 10 * 60

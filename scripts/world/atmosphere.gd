@@ -267,8 +267,8 @@ func update_now() -> void:
 func _draw_rainbow() -> void:
 	var a := Weather.rainbow() * (1.0 - DayLight.darkness())
 	var size := _rainbow.size
-	var c := Vector2(size.x * 0.62, size.y * 1.9)
-	var r := size.y * 1.62
+	var r := size.x * 0.9   # (from the width, so it arcs the same on a wide or a tall screen)
+	var c := Vector2(size.x * 0.62, size.y * 0.16 + r)
 	var bands := [Color("d0584f"), Color("ee9a52"), Color("f4d265"), Color("8dc06a"), Color("6cb2d4"), Color("8a7ad1")]
 	for i in bands.size():
 		_rainbow.draw_arc(c, r - i * 2.0, PI * 1.05, PI * 1.95, 96, Color(bands[i], 0.15 * a), 2.0)

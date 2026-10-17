@@ -247,6 +247,10 @@ func _build_friends() -> void:
 		if not Village.can_gift(id) and Db.villagers.has(id):
 			hearts.add_child(UI.picture("ui/icon_gift", Vector2(8, 8)))
 		v.add_child(hearts)
+		var stories: Array = Village.HEART_EVENTS.get(id, [])
+		if not stories.is_empty():   # how many of their stories Dara has heard
+			var heard := stories.filter(func(e: Array) -> bool: return Progress.has_flag(StringName("heart_%s_%d" % [id, e[0]]))).size()
+			v.add_child(UI.label(UI.num(tr("UI_FRIENDS_STORIES") % [heard, stories.size()]), UI.MUTED, 7))
 		var loves: Array = Village.known.get(id, [])
 		if not loves.is_empty():
 			var l := UI.hbox(1)

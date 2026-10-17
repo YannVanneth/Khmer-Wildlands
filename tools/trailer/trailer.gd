@@ -208,7 +208,7 @@ func _play() -> void:
 	await _fade_to(1.0)
 
 	# 3 — fishing at the lotus pond: a snakehead on the line
-	_at(24, 7.4, 16 * 60 + 30, true, 2.3)
+	_at(24, 8.2, 16 * 60 + 30, true, 2.3)
 	game.world.player.facing = Vector2.UP
 	Inventory.equip(&"fishing_rod")
 	await _fade_to(0.0)
@@ -261,8 +261,33 @@ func _play() -> void:
 	await _wait(2.0)
 	_unsay()
 	await _fade_to(1.0)
-	Weather.rain_today = false
 	Weather.storm_today = false
+
+	# 5b — the shower passes: a rainbow over the paddy
+	Weather.rain_from = 12.0
+	Weather.rain_to = 14.5
+	_at(10, 21, 15 * 60 + 5, false, 1.6)
+	await _wait(0.2)
+	await _fade_to(0.0)
+	_say("ហើយឥន្ទធនូក្រោយភ្លៀង", "…and rainbows after the rain")
+	await _walk(&"move_right", 1.4)
+	await _wait(0.6)
+	_unsay()
+	await _fade_to(1.0)
+	Weather.rain_today = false
+
+	# 5c — the jungle: forest giants, ferns, a hornbill whooshing over
+	_at(49, 24.4, 10 * 60, false, 2.0)
+	await _wait(0.2)
+	var jungle := game.world.jungle
+	jungle.hornbill = {"pos": game.world.player.global_position + Vector2(-150, -70), "vel": Vector2(48, 6), "t": 0.0, "heard": true}
+	await _fade_to(0.0)
+	_say("ស្វែងរកអាហារក្នុងព្រៃដ៏រស់រវើក", "Forage in a living jungle")
+	_cue("wings", 1.2)
+	await _walk(&"move_right", 2.2)
+	await _wait(0.4)
+	_unsay()
+	await _fade_to(1.0)
 
 	# 6 — night falls: lamplight in the windows, fireflies
 	_at(28, 17, 20 * 60 + 40, false, 2.0)

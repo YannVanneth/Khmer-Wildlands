@@ -418,6 +418,8 @@ def main():
     write("ambience_jungle", loop_bed(30.0, jungle_ambience), 0.35)
     write("wings", wingbeats(), 0.45)
     write("quack", quack(), 0.4)
+    write("step_wood", thunk(240, 0.09, 0.4), 0.3)                       # hollow planks of a pier or bridge
+    write("step_sand", [Filter(2400).lp(noise()) * math.exp(-i / 260) for i in range(int(0.07 * RATE))], 0.22)
 
 
 if __name__ == "__main__":

@@ -10,6 +10,8 @@ extends Node2D
 
 const T := MapData.T
 const BUTTERFLY_COLORS := [Color("f7f1e3"), Color("f4d265"), Color("ee9a52"), Color("b08ad1")]
+## In the jungle: bigger ones — a deep blue, a dark swallowtail, a golden birdwing.
+const JUNGLE_BUTTERFLIES := [Color("4f6fa0"), Color("3d2b2e"), Color("e3b04b")]
 const DRAGONFLY_COLORS := [Color("4f6fa0"), Color("d0584f"), Color("5f9a6a")]
 const LEAF_COLORS := [Color("8dc06a"), Color("5f9a4e"), Color("e6bd6a")]
 const MAX_EGRETS := 4
@@ -95,10 +97,11 @@ func _update_butterflies(delta: float, view: Rect2, active: bool, want: int) -> 
 	for k in (want if not _filled else 1):
 		if not active or _butterflies.size() >= want:
 			break
-		var p := _spot(view, [T.GARDEN, T.GRASS, T.TALL_GRASS])
+		var p := _spot(view, [T.GARDEN, T.GRASS, T.TALL_GRASS, T.JUNGLE])
 		if p != Vector2.INF:
-			_butterflies.append({"home": p, "pos": p, "alt": 7.0, "phase": randf() * TAU,
-				"color": BUTTERFLY_COLORS.pick_random()})
+			var big := world.tile_at(Vector2i((p / MapData.TILE).floor())) == T.JUNGLE
+			_butterflies.append({"home": p, "pos": p, "alt": 7.0, "phase": randf() * TAU, "big": big,
+				"color": JUNGLE_BUTTERFLIES.pick_random() if big else BUTTERFLY_COLORS.pick_random()})
 
 
 # --- dragonflies ---------------------------------------------------------------------
@@ -456,8 +459,21 @@ func _draw_air() -> void:
 	_draw_kites()
 	for b in _butterflies:
 		var p: Vector2 = b.pos.round()
-		var open := sin(_t * 16.0 + b.phase) > 0.0
+		var open := sin(_t * (11.0 if b.big else 16.0) + b.phase) > 0.0
 		var c: Color = b.color
+		if b.big:   # a big jungle butterfly: broad wings with a pale spot, slower beats
+			if open:
+				air.draw_rect(Rect2(p + Vector2(-4, -2), Vector2(3, 3)), c)
+				air.draw_rect(Rect2(p + Vector2(2, -2), Vector2(3, 3)), c)
+				air.draw_rect(Rect2(p + Vector2(-3, 1), Vector2(2, 2)), c.darkened(0.2))
+				air.draw_rect(Rect2(p + Vector2(2, 1), Vector2(2, 2)), c.darkened(0.2))
+				air.draw_rect(Rect2(p + Vector2(-3, -1), Vector2(1, 1)), Color("f7f1e3"))
+				air.draw_rect(Rect2(p + Vector2(3, -1), Vector2(1, 1)), Color("f7f1e3"))
+			else:
+				air.draw_rect(Rect2(p + Vector2(-1, -3), Vector2(1, 3)), c)
+				air.draw_rect(Rect2(p + Vector2(1, -3), Vector2(1, 3)), c)
+			air.draw_rect(Rect2(p + Vector2(0, -2), Vector2(1, 4)), Color("3d2b2e"))
+			continue
 		if open:
 			air.draw_rect(Rect2(p + Vector2(-2, -1), Vector2(2, 2)), c)
 			air.draw_rect(Rect2(p + Vector2(1, -1), Vector2(2, 2)), c)

@@ -7,6 +7,7 @@ extends Node2D
 const NEAR := 20.0       # close enough: sit down
 const SPEED := 62.0      # a little slower than Dara, so it trails behind
 const LOST := 260.0      # further than this: it finds its own way and turns up behind him
+const PET_ENERGY := 5.0  # the first pat of the day
 
 var world: World
 var chasing := false     # off after a boar (see World.dog_chase)
@@ -16,9 +17,47 @@ var _still := 0.0
 var _anim := 0.0
 var _flip := false
 var _moving := false
+var _wag := 0.0   # just petted: wagging and bouncing
+var _pet: Interactable
+
+
+## Something to reach out to: "Pet the dog".
+class Pet extends Interactable:
+	var dog: Node2D
+
+	func prompt() -> String:
+		return tr("PROMPT_PET_DOG") if dog.visible and not dog.chasing else ""
+
+	func interact(_player: Node) -> void:
+		dog.petted()
+
+
+func _ready() -> void:
+	_pet = Pet.new()
+	_pet.dog = self
+	_pet.add_hitbox(Vector2(16, 12))
+	add_child(_pet)
+
+
+## Dara gives the dog a scratch behind the ears: it wags, and the first pat of the day
+## cheers him up a little.
+func petted() -> void:
+	_wag = 1.2
+	_still = 0.0
+	Fx.hearts(get_parent(), global_position + Vector2(0, -12), 2)
+	Game.current.sfx(&"bark", -10.0)
+	if Progress.count(&"dog_pet_day") != GameClock.day:
+		Progress.counters[&"dog_pet_day"] = GameClock.day
+		Survival.energy = minf(Survival.energy + PET_ENERGY, Survival.max_energy)
+		Game.current.toast(tr("MSG_PET_DOG"))
+	queue_redraw()
 
 
 func _process(delta: float) -> void:
+	if _wag > 0.0:
+		_wag = maxf(_wag - delta, 0.0)
+		queue_redraw()
+		return   # stays put while it is being petted
 	if not visible or chasing or world == null or world.player == null:
 		return
 	var player := world.player
@@ -61,6 +100,10 @@ func _process(delta: float) -> void:
 func _draw() -> void:
 	Px.shadow(self, 12)
 	var frame := int(_anim * 7.0) % 2 if _moving else (2 if _still > 0.8 else 0)
+	if _wag > 0.0:   # happy: tail going (the walk frames' tail), a little bounce
+		frame = int(_wag * 12.0) % 2
+		draw_set_transform(Vector2(0, -absf(sin(_wag * 9.0)) * 1.5))
 	Px.sprite(self, "objects/dog_tan", frame, 4, _flip)
 	var cx := -3.0 if _flip else 3.0   # a red cord collar: the family's dog
 	draw_rect(Rect2(cx - 1.0, -7.0, 2.0, 1.0), Color("d0584f"))
+	draw_set_transform(Vector2.ZERO)

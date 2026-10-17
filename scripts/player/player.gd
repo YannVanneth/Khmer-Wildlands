@@ -191,7 +191,10 @@ func _footstep() -> void:
 		game.sfx(&"water", -22.0)
 		Fx.ripple(get_parent(), global_position)
 		return
-	game.sfx(&"step", -16.0 if t in [MapData.T.GRASS, MapData.T.JUNGLE, MapData.T.TALL_GRASS] else -10.0)
+	match t:
+		MapData.T.BRIDGE: game.sfx(&"step_wood", -8.0)
+		MapData.T.SAND: game.sfx(&"step_sand", -10.0)
+		_: game.sfx(&"step", -16.0 if t in [MapData.T.GRASS, MapData.T.JUNGLE, MapData.T.TALL_GRASS] else -10.0)
 	if t in [MapData.T.PATH, MapData.T.SAND, MapData.T.GARDEN]:
 		_left_foot = not _left_foot
 		if Weather.wetness() > 0.25:   # muddy prints instead of dust

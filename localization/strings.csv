@@ -100,6 +100,7 @@ BUILD_FENCE_DESC,Slows boars coming from the forest. Wears out after a few raids
 BUILD_SCARECROW,Scarecrow,តុក្កតាបំភ័យសត្វស្លាប
 BUILD_SCARECROW_DESC,Fewer birds land on the crops.,សត្វស្លាបចុះមកលើដំណាំតិចជាងមុន។
 PROMPT_TALK,Talk to %s,និយាយជាមួយ %s
+PROMPT_PET_DOG,Pet the dog,អង្អែលឆ្កែ
 PROMPT_CHOP,Chop (%s),កាប់ (%s)
 PROMPT_GATHER,Gather %s,ប្រមូល %s
 PROMPT_HONEY,Smoke out the bees for %s (1 fibre),ប្រើផ្សែងបណ្ដេញឃ្មុំ ដើម្បីយក%s (សរសៃ ១)
@@ -350,6 +351,7 @@ NPC_PICH,Pich,ពេជ្រ
 NPC_BORA,Bora,បូរ៉ា
 PROMPT_PAT_DOG,Pat the dog,អង្អែលឆ្កែ
 MSG_DOG_WAGS,The dog wags its tail. It knows you now.,ឆ្កែគ្រវីកន្ទុយ។ វាស្គាល់អ្នកហើយ។
+MSG_PET_DOG,The dog leans into your hand. You feel a little brighter.,ឆ្កែផ្អៀងចូលដៃអ្នក។ អ្នករីករាយឡើងបន្តិច។
 MSG_DOG_BARKS,A neighbour's dog barks at you — it doesn't know you yet. Little ones shouldn't wander far alone!,ឆ្កែអ្នកជិតខាងព្រុសដាក់អ្នក — វាមិនទាន់ស្គាល់អ្នកទេ។ ក្មេងតូចមិនគួរដើរឆ្ងាយតែម្នាក់ឯងទេ!
 DLG_V_PHALLA_CHILD,"Dara! Does your mother know you are out here? Come, watch the shuttle fly — this krama is for my daughter's wedding.",ដារ៉ា! ម្ដាយឯងដឹងទេថាឯងមកដល់ទីនេះ? មកមើលត្របាញ់ — ក្រមានេះសម្រាប់ពិធីការកូនស្រីមីង។
 DLG_V_PHALLA_YOUTH,You've grown into a fine young man. Bring me some fibre one day and I'll weave you a new krama.,ឯងធំធាត់ជាយុវជនល្អហើយ។ ថ្ងៃណាយកសរសៃមកឲ្យមីង មីងនឹងត្បាញក្រមាថ្មីឲ្យ។
@@ -574,6 +576,7 @@ PROMPT_BOARD,Read the sala board,អានក្ដារសាលា
 UI_FRIENDS,Neighbours,អ្នកជិតខាង
 UI_FRIENDS_HINT,"Chat every day and bring gifts. To give one, talk to a neighbour, or open your bag next to them.",និយាយលេងរាល់ថ្ងៃ ហើយយកអំណោយទៅជូន។ ដើម្បីជូនអំណោយ ចូរនិយាយជាមួយអ្នកជិតខាង ឬបើកកាបូបពេលនៅក្បែរគេ។
 UI_FRIENDS_LOVES,Loves:,ចូលចិត្ត៖
+UI_FRIENDS_STORIES,Stories heard: %d/%d,រឿងដែលបានស្ដាប់៖ %d/%d
 UI_FRIENDS_NONE,You haven't talked with anyone yet.,អ្នកមិនទាន់បាននិយាយជាមួយនរណាម្នាក់នៅឡើយទេ។
 FESTIVAL_WATER_FESTIVAL,the Water Festival,បុណ្យអុំទូក
 FESTIVAL_NEW_YEAR,Khmer New Year,បុណ្យចូលឆ្នាំខ្មែរ
