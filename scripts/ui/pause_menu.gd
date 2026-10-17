@@ -121,11 +121,17 @@ func _build_map() -> void:
 			lbl.add_theme_constant_override("outline_size", 3)
 			lbl.position = Vector2(a[1] + 1, a[2] + 1) * MAP_SCALE
 			map.add_child(lbl)
-	var you := ColorRect.new()   # Dara
-	you.color = Color("d0584f")
-	you.size = Vector2(4, 4)
-	var p: Vector2 = Game.current.world.player.global_position / MapData.TILE
-	you.position = p * MAP_SCALE - Vector2(2, 2)
+	for o in Story.objectives():   # the next goal, where the guiding arrow points
+		if not o.done:
+			var at: Vector2 = Game.current._objective_target(o.get("id", ""))
+			if at != Vector2.INF:
+				var goal := MapMarker.new()
+				goal.gold = true
+				goal.position = at / MapData.TILE * MAP_SCALE
+				map.add_child(goal)
+				break
+	var you := MapMarker.new()   # Dara
+	you.position = Game.current.world.player.global_position / MapData.TILE * MAP_SCALE
 	map.add_child(you)
 	var goals := UI.vbox(UI.GAP_S)
 	goals.custom_minimum_size = Vector2(120, 0)
@@ -137,6 +143,30 @@ func _build_map() -> void:
 		goals.add_child(l)
 	goals.add_child(UI.button(tr("UI_BACK"), _go.bind(Page.MAIN)))
 	row.add_child(goals)
+
+
+## A pulsing marker on the map: Dara (red) or the next goal (a gold diamond).
+class MapMarker extends Control:
+	var gold := false
+	var _t := 0.0
+
+	func _init() -> void:
+		mouse_filter = Control.MOUSE_FILTER_IGNORE
+		process_mode = Node.PROCESS_MODE_ALWAYS
+
+	func _process(delta: float) -> void:
+		_t += delta
+		queue_redraw()
+
+	func _draw() -> void:
+		var k := fmod(_t * 0.8, 1.0)
+		var c := Color("e3b04b") if gold else Color("d0584f")
+		draw_arc(Vector2.ZERO, 2.0 + k * 6.0, 0.0, TAU, 16, Color(c, 1.0 - k), 1.0)
+		if gold:
+			draw_colored_polygon(PackedVector2Array([Vector2(0, -3), Vector2(3, 0), Vector2(0, 3), Vector2(-3, 0)]), c)
+		else:
+			draw_rect(Rect2(-2, -2, 4, 4), Color("3b2420"))
+			draw_rect(Rect2(-1.5, -1.5, 3, 3), c)
 
 
 ## Buttons laid out two per row (equal widths) so the menu fits a landscape phone.
