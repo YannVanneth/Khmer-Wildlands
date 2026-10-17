@@ -60,6 +60,7 @@ func _ready() -> void:
 	_check_mood.call_deferred()
 	GameClock.day_started.connect(func(_d: int) -> void: refresh())
 	Weather.changed.connect(refresh)
+	Weather.rain_changed.connect(update_ambience)
 
 
 func apply_volume() -> void:

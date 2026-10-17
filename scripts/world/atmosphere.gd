@@ -22,6 +22,7 @@ var _clouds: Node2D
 var _mist: Node2D
 var _flash: ColorRect
 var _vignette: TextureRect
+var _rainbow: Control
 var _bolt_t := 5.0
 var _t := 0.0
 var _fps_sum := 0.0      # the first seconds of play on a phone: is it keeping up?
@@ -109,6 +110,14 @@ func _ready() -> void:
 	var over := CanvasLayer.new()   # screen-space: vignette and lightning, under the rain
 	over.layer = 4
 	add_child(over)
+	_rainbow = Control.new()   # after a daytime shower, while the sun comes out
+	_rainbow.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_rainbow.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var add := CanvasItemMaterial.new()
+	add.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
+	_rainbow.material = add
+	_rainbow.draw.connect(_draw_rainbow)
+	over.add_child(_rainbow)
 	_vignette = TextureRect.new()
 	_vignette.texture = _vignette_texture()
 	_vignette.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
@@ -218,7 +227,7 @@ func update_now() -> void:
 	sway_material().set_shader_parameter("speed", 1.1 + wind * 0.6)
 	water_material().set_shader_parameter("glint", maxf((1.0 - dark) * (0.3 if Weather.raining() else 1.0), Moon.shine() * 0.6))
 	season_material().set_shader_parameter("dry", Weather.dryness())
-	season_material().set_shader_parameter("wet", 1.0 if Weather.raining() else 0.0)
+	season_material().set_shader_parameter("wet", Weather.wetness())
 	var day := 1.0 - dark
 	_clouds.visible = rich and day > 0.05
 	if _clouds.visible:
@@ -235,6 +244,9 @@ func update_now() -> void:
 		_mist.material.set_shader_parameter("amount", mist)
 		_mist.queue_redraw()
 	_vignette.modulate.a = 0.7 + 0.3 * dark
+	_rainbow.visible = rich and Weather.rainbow() * day > 0.01
+	if _rainbow.visible:
+		_rainbow.queue_redraw()
 	var lamps := DayLight.lamps() if rich else 0.0
 	for l: PointLight2D in get_tree().get_nodes_in_group(&"lamp_lights"):
 		var e: float = l.get_meta(&"base", 0.6) * lamps
@@ -244,6 +256,17 @@ func update_now() -> void:
 		var e: float = l.get_meta(&"base", 0.8) * dark * (0.86 + 0.14 * sin(_t * 13.0 + l.position.x)) if rich else 0.0
 		l.enabled = e > 0.01 and l.is_visible_in_tree()
 		l.energy = e
+
+
+## A faint rainbow arching across the sky after the rain.
+func _draw_rainbow() -> void:
+	var a := Weather.rainbow() * (1.0 - DayLight.darkness())
+	var size := _rainbow.size
+	var c := Vector2(size.x * 0.62, size.y * 1.9)
+	var r := size.y * 1.62
+	var bands := [Color("d0584f"), Color("ee9a52"), Color("f4d265"), Color("8dc06a"), Color("6cb2d4"), Color("8a7ad1")]
+	for i in bands.size():
+		_rainbow.draw_arc(c, r - i * 2.0, PI * 1.05, PI * 1.95, 96, Color(bands[i], 0.15 * a), 2.0)
 
 
 ## On phones only: if the rich effects keep the frame rate under FPS_MIN, use simple ones.

@@ -54,7 +54,7 @@ func is_depleted() -> bool:
 
 ## Mushrooms are up today: it rains today or rained yesterday.
 static func mushrooms_up() -> bool:
-	return Weather.raining() or Weather.roll(GameClock.day - 1)[0]
+	return Weather.rain_today or Weather.roll(GameClock.day - 1)[0]
 
 
 ## Not there to gather right now (taken, or mushrooms out of season).

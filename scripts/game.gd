@@ -108,6 +108,7 @@ func _ready() -> void:
 	_yesterday = _day_counters()
 	Survival.fainted.connect(_on_fainted)
 	GameClock.day_started.connect(_on_day_started)
+	Weather.rain_changed.connect(_on_rain_changed)
 	SaveManager.in_game = true
 	Music.refresh()
 	get_tree().paused = false
@@ -148,6 +149,12 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 # --- feedback -------------------------------------------------------------------
+
+## A shower begins (rain that falls all day needs no news).
+func _on_rain_changed() -> void:
+	if Weather.raining() and Weather.rain_kind() != "all" and not GameClock.in_transition:
+		toast(tr("MSG_STORM_STARTS") if Weather.stormy() else tr("MSG_RAIN_STARTS"))
+
 
 ## One-time tips the first time Dara holds something new.
 func _tips() -> void:
@@ -1022,8 +1029,10 @@ func _show_morning(overnight: PackedStringArray) -> void:
 	today.append(tr("MORNING_ALMS"))
 	if Moon.is_sel():
 		today.append(tr("MORNING_SEL"))
-	if Weather.raining():
-		today.append(tr("MORNING_RAIN"))
+	match Weather.rain_kind():
+		"all": today.append(tr("MORNING_RAIN"))
+		"morning": today.append(tr("MORNING_RAIN_MORNING") % ("%02d:00" % int(Weather.rain_to)))
+		"later": today.append(tr("MORNING_STORM_LATER" if Weather.storm_today else "MORNING_RAIN_LATER") % ("%02d:00" % int(Weather.rain_from)))
 	var ripe := 0
 	for cell in FarmState.plots:
 		if FarmState.is_ripe(cell):

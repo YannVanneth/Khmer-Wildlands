@@ -57,6 +57,7 @@ const SHOTS := {
 	"forage": [false, 60, 22, 9 * 60, 2.0, true, true],
 	"full_moon": [false, 28, 16, 21 * 60 + 30, 1.0, false, false],
 	"sel_morning": [false, 21, 8, 7 * 60 + 30, 1.5, false, false],
+	"rainbow": [false, 10, 21, 15 * 60, 1.0, false, false],
 }
 
 var out_dir := ""
@@ -162,6 +163,14 @@ func _stage(name: String, s: Array) -> void:
 	game.world.player.camera.reset_smoothing()
 	game.hud.visible = s[6]
 	game.world.refresh_cast()
+	if name == "rainbow":   # just after an afternoon shower
+		for d in range(2, 400):
+			var win := Weather.window(d)
+			if win.x >= 12.0 and win.y <= 15.0 and Weather.is_wet(d):
+				GameClock.day = d
+				Weather.refresh_today()
+				GameClock.minutes = int(win.y * 60.0) + 40
+				break
 	if name == "sel_morning":   # a holy day: neighbours praying by the pagoda
 		game.world.festival.setup()
 		for i in 3:

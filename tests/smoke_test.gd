@@ -503,6 +503,28 @@ func _run() -> void:
 	Village.from_save(JSON.parse_string(village_save))
 	check(JSON.stringify(Village.to_save()) == village_save, "friendships and requests survive saving")
 
+	print("== Showers")
+	var shower_day := -1
+	for d in range(GameClock.day + 1, GameClock.day + 400):
+		var win := Weather.window(d)
+		if win.x >= 12.0 and win.y <= 16.0 and not Weather.roll(d)[1]:
+			shower_day = d
+			break
+	var day_was := GameClock.day
+	var min_was := GameClock.minutes
+	GameClock.day = shower_day
+	Weather.refresh_today()
+	var win := Weather.window(shower_day)
+	GameClock.minutes = int(win.x - 1.0) * 60
+	var before := Weather.cloud_cover()
+	check(Weather.rain_today and not Weather.raining() and before > 0.5, "an afternoon shower: clouds gather in the morning, still dry")
+	GameClock.minutes = int(win.x) * 60 + 30
+	check(Weather.raining() and Weather.wetness() == 1.0, "then the rain comes down")
+	GameClock.minutes = int(win.y) * 60 + 30
+	check(not Weather.raining() and Weather.wetness() > 0.0 and Weather.rainbow() > 0.0, "after the shower: wet ground and a rainbow")
+	GameClock.day = day_was
+	GameClock.minutes = min_was
+	Weather.refresh_today()
 	print("== The moon and the holy days")
 	check(Moon.lunar_day(14) == 15 and Moon.light(14) > 0.99 and Moon.light(28) < 0.01, "the Water Festival falls on the full moon")
 	check(Moon.is_sel(7) and Moon.is_sel(14) and Moon.is_sel(21) and Moon.is_sel(27) and not Moon.is_sel(10), "holy days on the 8th and 15th of the moon")

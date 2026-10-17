@@ -142,6 +142,8 @@ MSG_FENCE_BROKEN,A fence has broken. Rebuild it with bamboo.,របងមួយ�
 MSG_ENTERED_JUNGLE,The jungle. Watch out for snakes in the tall grass.,ព្រៃ។ ប្រយ័ត្នពស់ក្នុងស្មៅខ្ពស់។
 MSG_JUNGLE_TOO_YOUNG,Mother said the jungle is no place for a child.,ម្ដាយថា ព្រៃមិនមែនជាកន្លែងសម្រាប់ក្មេងទេ។
 MSG_SNAKE,A snake bit you! Medicinal herbs help.,ពស់ចឹកអ្នក! ឱសថព្រៃអាចជួយបាន។
+MSG_RAIN_STARTS,The rain comes down.,ភ្លៀងចាប់ផ្ដើមធ្លាក់។
+MSG_STORM_STARTS,"Thunder, and the storm breaks!",ផ្គររន្ទះ ហើយព្យុះមកដល់ហើយ!
 MSG_HONEY_STUNG,Ouch! The bees sting. Bring fibre to make a smoky torch first.,អូយ! ឃ្មុំទិច។ យកសរសៃមកធ្វើចន្លុះផ្សែងសិន។
 MSG_TOO_YOUNG_AXE,Dara is too young for the axe.,ដារ៉ានៅក្មេងពេក មិនទាន់កាន់ពូថៅបានទេ។
 MSG_NEEDS_TOOL,You need: %s,អ្នកត្រូវការ៖ %s
@@ -291,6 +293,9 @@ MORNING_HARVESTS,Harvested %d times.,បានច្រូតកាត់ %d ដ
 MORNING_SCARED,Scared away %d pests.,បានបណ្ដេញសត្វចង្រៃ %d។
 MORNING_SEASON,%s season — %d days left.,រដូវ%s — នៅសល់ %d ថ្ងៃ។
 MORNING_RAIN,Rain today: the garden waters itself.,ថ្ងៃនេះភ្លៀង៖ សួនបន្លែមិនបាច់ស្រោចទឹកទេ។
+MORNING_RAIN_MORNING,A wet morning: rain until about %s.,ព្រឹកនេះភ្លៀង៖ ភ្លៀងរហូតដល់ប្រហែលម៉ោង %s។
+MORNING_RAIN_LATER,"Rain this afternoon, from about %s: the garden will be watered.",រសៀលនេះនឹងភ្លៀងចាប់ពីប្រហែលម៉ោង %s៖ សួនបន្លែនឹងបានទឹក។
+MORNING_STORM_LATER,"A storm will come this afternoon, from about %s. Get the work done early!",ព្យុះនឹងមកនៅរសៀលនេះ ចាប់ពីប្រហែលម៉ោង %s។ ធ្វើការឲ្យរួចមុនផង!
 MORNING_RIPE,%d crops are ready to harvest.,មានដំណាំ %d ទុំល្មមច្រូត។
 MORNING_EGGS,Eggs are waiting in the coop.,មានពងមាន់រង់ចាំនៅក្នុងទ្រុង។
 MORNING_TAX,Tax in %d days: %d coins.,នៅ %d ថ្ងៃទៀតបង់ពន្ធ៖ %d កាក់។
