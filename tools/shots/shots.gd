@@ -34,6 +34,7 @@ const SHOTS := {
 	"calendar": [false, 26, 17, 9 * 60, 1.5, false, true],
 	"guide": [false, 26, 17, 9 * 60, 1.5, false, true],
 	"map": [false, 26, 17, 9 * 60, 1.5, false, true],
+	"pause": [false, 26, 17, 9 * 60, 1.5, false, true],
 	"town_board": [true, 83.5, 26, 11 * 60, 1.0, false, true],
 	"race": [false, 96, 14, 15 * 60, 1.0, false, true],
 	"dry_season": [false, 14, 22, 10 * 60, 1.0, false, false],
@@ -304,6 +305,8 @@ func _stage(name: String, s: Array) -> void:
 			game.pause_menu.open()
 			game.pause_menu._go({"friends": game.pause_menu.Page.FRIENDS, "calendar": game.pause_menu.Page.CALENDAR,
 				"guide": game.pause_menu.Page.GUIDE, "map": game.pause_menu.Page.MAP}.get(name, game.pause_menu.Page.FISH))
+	if name == "pause":
+		game.pause_menu.open()
 	if name in ["bag_full", "shop_full"]:   # a bag full of everything the game has
 		for id in Db.items:
 			Inventory.add(id, randi_range(1, 9))

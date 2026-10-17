@@ -218,6 +218,53 @@ def moon_phase(k):
     c.outline(P["ink"]); return c
 
 
+def ic_map():
+    c = _i()   # a folded paper map with a red mark
+    c.poly([(1, 2), (4, 1), (8, 2), (11, 1), (11, 10), (8, 11), (4, 10), (1, 11)], P["cream"])
+    c.line(4, 1, 4, 10, P["sand_dk"]); c.line(8, 2, 8, 11, P["sand_dk"])
+    c.line(2, 7, 6, 5, P["w2"]); c.px(9, 5, P["red"]); c.px(10, 5, P["red"]); c.px(9, 6, P["red"])
+    c.outline(P["ink"]); return c
+
+
+def ic_calendar():
+    c = _i()   # a page with rings and a marked day
+    c.rect(1, 2, 10, 9, P["cream"]); c.rect(1, 2, 10, 3, P["red"])
+    c.px(3, 1, P["ink"]); c.px(8, 1, P["ink"])
+    for y in (6, 8):
+        for x in (3, 5, 7, 9):
+            c.px(x, y, P["sand_dk"])
+    c.px(7, 8, P["red"])
+    c.outline(P["ink"]); return c
+
+
+def ic_book():
+    c = _i()   # a palm-leaf guide book, bound with cord
+    c.rect(1, 3, 10, 7, P["palmleaf"]); c.rect(1, 3, 10, 1, P["palmleaf_dk"]); c.rect(1, 9, 10, 1, P["palmleaf_dk"])
+    for y in (5, 7):
+        c.line(3, y, 9, y, P["wood_dk"])
+    c.px(6, 2, P["red"]); c.px(6, 10, P["red"])
+    c.outline(P["ink"]); return c
+
+
+def ic_camera():
+    c = _i()   # a box camera
+    c.rect(1, 3, 10, 7, P["lacquer_lt"]); c.rect(2, 2, 3, 1, P["lacquer_lt"])
+    c.ellipse(6, 6.5, 2.6, 2.6, P["stone_dk"]); c.ellipse(6, 6.5, 1.4, 1.4, P["w4"]); c.px(5, 6, P["white"])
+    c.px(9, 4, P["gold"])
+    c.outline(P["ink"]); return c
+
+
+def ic_gear():
+    c = _i()   # a cog wheel
+    import math as _m
+    for k in range(8):
+        a = _m.tau * k / 8
+        c.rect(int(round(6 + _m.cos(a) * 4.5)) - 1, int(round(6 + _m.sin(a) * 4.5)) - 1, 2, 2, P["stone"])
+    c.ellipse(6, 6, 3.6, 3.6, P["stone"]); c.ellipse(6, 6, 1.4, 1.4, P["lacquer"])
+    c.px(4, 4, P["stone_lt"])
+    c.outline(P["ink"]); return c
+
+
 def ic_rain():
     c = _i()
     c.ellipse(6, 4, 4.5, 2.5, P["stone_lt"]); c.ellipse(4, 4, 2.5, 2.5, P["stone_lt"])
@@ -435,7 +482,9 @@ def build_all(save, out):
     for name, fn in [("hunger", ic_hunger), ("energy", ic_energy), ("health", ic_health), ("coin", ic_coin),
                      ("moon", ic_moon), ("rain", ic_rain), ("wet", ic_wet), ("dry", ic_dry), ("bag", ic_bag),
                      ("craft", ic_craft), ("menu", ic_menu), ("scroll", ic_scroll), ("heart", ic_heart),
-                     ("heart_empty", lambda: ic_heart(False)), ("gift", ic_gift), ("board", ic_board)]:
+                     ("heart_empty", lambda: ic_heart(False)), ("gift", ic_gift), ("board", ic_board),
+                     ("map", ic_map), ("calendar", ic_calendar), ("book", ic_book), ("camera", ic_camera),
+                     ("gear", ic_gear)]:
         save(f"{out}/icon_{name}.png", fn())
     for k in range(8):
         save(f"{out}/moon_{k}.png", moon_phase(k))

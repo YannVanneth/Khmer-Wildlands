@@ -46,16 +46,16 @@ func _build_main() -> void:
 	v.add_child(UI.button(tr("UI_SAVE"), func() -> void:
 		if SaveManager.save():
 			Game.current.toast(tr("MSG_SAVED"))))
-	v.add_child(UI.button(tr("UI_MAP"), _go.bind(Page.MAP)))
-	v.add_child(UI.button(tr("UI_NOTES") + " (%d)" % Progress.notes.size(), _go.bind(Page.NOTES)))
-	v.add_child(UI.button(tr("UI_FISH_JOURNAL") + " (%d/%d)" % [_fish_caught(), Db.fish.size()], _go.bind(Page.FISH)))
-	v.add_child(UI.button(tr("UI_FRIENDS"), _go.bind(Page.FRIENDS)))
-	v.add_child(UI.button(tr("UI_CALENDAR"), _go.bind(Page.CALENDAR)))
-	v.add_child(UI.button(tr("UI_GUIDE"), _go.bind(Page.GUIDE)))
-	v.add_child(UI.button(tr("UI_PHOTO"), func() -> void:
+	v.add_child(UI.icon_button("ui/icon_map", tr("UI_MAP"), _go.bind(Page.MAP)))
+	v.add_child(UI.icon_button("ui/icon_scroll", tr("UI_NOTES") + " (%d)" % Progress.notes.size(), _go.bind(Page.NOTES)))
+	v.add_child(UI.icon_button("icons/trey_ros", tr("UI_FISH_JOURNAL") + " (%d/%d)" % [_fish_caught(), Db.fish.size()], _go.bind(Page.FISH)))
+	v.add_child(UI.icon_button("ui/icon_heart", tr("UI_FRIENDS"), _go.bind(Page.FRIENDS)))
+	v.add_child(UI.icon_button("ui/icon_calendar", tr("UI_CALENDAR"), _go.bind(Page.CALENDAR)))
+	v.add_child(UI.icon_button("ui/icon_book", tr("UI_GUIDE"), _go.bind(Page.GUIDE)))
+	v.add_child(UI.icon_button("ui/icon_camera", tr("UI_PHOTO"), func() -> void:
 		close()
 		Game.current.take_photo()))
-	v.add_child(UI.button(tr("UI_SETTINGS"), _go.bind(Page.SETTINGS)))
+	v.add_child(UI.icon_button("ui/icon_gear", tr("UI_SETTINGS"), _go.bind(Page.SETTINGS)))
 	if Game.current.has_method("open_bug_report"):
 		v.add_child(UI.button(tr("UI_REPORT"), func() -> void:
 			close()
