@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://scripts/types/item_data.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+id = &"roasted_corn"
+name_key = "ITEM_ROASTED_CORN"
+kind = 1
+color = Color(0.85, 0.6, 0.2, 1)
+buy_price = 0
+sell_price = 0
+food_hunger = 30.0
+food_energy = 5.0
+food_health = 0.0
+plants_crop = &""

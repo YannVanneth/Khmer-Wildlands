@@ -1,0 +1,84 @@
+extends Node
+## Hunger, energy and health. Fainting is never game over: Dara wakes at home.
+
+signal stats_changed
+signal fainted(lost: Dictionary)
+
+const HUNGER_PER_MINUTE := 0.07        # full → empty in about one game day
+const STARVING_HEALTH_PER_MINUTE := 0.15
+const SLEEP_HUNGER_COST := 15.0
+
+var hunger := 100.0
+var energy := 60.0
+var health := 100.0
+var max_energy := 60.0                 # set by Story from Dara's age
+
+
+func _ready() -> void:
+	GameClock.minute_passed.connect(func(_m: int) -> void: _tick())
+
+
+func reset() -> void:
+	hunger = 100.0
+	health = 100.0
+	energy = max_energy
+	stats_changed.emit()
+
+
+func _tick() -> void:
+	hunger = maxf(hunger - HUNGER_PER_MINUTE, 0.0)
+	if hunger <= 0.0 or energy < 0.0:
+		health -= STARVING_HEALTH_PER_MINUTE
+	if health <= 0.0:
+		faint()
+		return
+	stats_changed.emit()
+
+
+func spend_energy(cost: float) -> void:
+	energy = maxf(energy - cost, -20.0)
+	stats_changed.emit()
+
+
+func damage(amount: float) -> void:
+	health -= amount
+	if health <= 0.0:
+		faint()
+	else:
+		stats_changed.emit()
+
+
+func eat(id: StringName) -> bool:
+	var it := Db.item(id)
+	if it == null or not it.is_edible() or not Inventory.remove(id):
+		return false
+	hunger = minf(hunger + it.food_hunger, 100.0)
+	energy = minf(energy + it.food_energy, max_energy)
+	health = minf(health + it.food_health, 100.0)
+	stats_changed.emit()
+	return true
+
+
+func wake(energy_ratio: float) -> void:
+	energy = max_energy * energy_ratio
+	hunger = maxf(hunger - SLEEP_HUNGER_COST, 0.0)
+	stats_changed.emit()
+
+
+func faint() -> void:
+	var lost := Inventory.lose_share(0.25)
+	health = 50.0
+	hunger = maxf(hunger, 30.0)
+	GameClock.sleep(0.8)
+	fainted.emit(lost)
+
+
+func to_save() -> Dictionary:
+	return {"hunger": hunger, "energy": energy, "health": health}
+
+
+func from_save(d: Dictionary) -> void:
+	hunger = float(d.get("hunger", 100.0))
+	energy = float(d.get("energy", max_energy))
+	health = float(d.get("health", 100.0))
+	stats_changed.emit()

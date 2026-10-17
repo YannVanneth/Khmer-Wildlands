@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="BuildingData" format=3]
+
+[ext_resource type="Script" path="res://scripts/types/building_data.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+id = &"granary"
+name_key = "BUILD_GRANARY"
+desc_key = "BUILD_GRANARY_DESC"
+cost = Dictionary[StringName, int]({
+&"wood": 6
+})
+money_cost = 0
+defence = 0
+durability = 0
+unlocked_by_flag = &""

@@ -1,0 +1,245 @@
+"""Sound effects and ambience loops, synthesised from scratch (standard library only):
+
+    python3 tools/audio/build_sfx.py
+
+Writes audio/sfx/*.wav. These are synthesised imitations, not field recordings;
+replace any file with a real recording of the same name (keep it short and quiet).
+"""
+import math
+import os
+import random
+import struct
+import wave
+
+RATE = 22050
+ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
+OUT = os.path.join(ROOT, "audio", "sfx")
+rnd = random.Random(7)
+
+
+def buf(seconds):
+    return [0.0] * int(seconds * RATE)
+
+
+def noise():
+    return rnd.random() * 2 - 1
+
+
+class Filter:
+    """One-pole low-pass; high-pass = input - lowpass."""
+    def __init__(self, cutoff):
+        self.a = math.exp(-math.tau * cutoff / RATE)
+        self.y = 0.0
+
+    def lp(self, x):
+        self.y = (1 - self.a) * x + self.a * self.y
+        return self.y
+
+    def hp(self, x):
+        return x - self.lp(x)
+
+
+def add(b, start, samples, gain=1.0):
+    i0 = int(start * RATE)
+    for i, s in enumerate(samples):
+        if 0 <= i0 + i < len(b):
+            b[i0 + i] += s * gain
+
+
+def thunk(freq=170.0, length=0.16, click=0.5):
+    """Wooden knock: falling low tone + short filtered click."""
+    out, ph, f = [], 0.0, Filter(2500)
+    for i in range(int(length * RATE)):
+        t = i / RATE
+        ph += math.tau * freq * (1 + 0.6 * math.exp(-t * 40)) / RATE
+        out.append(math.sin(ph) * math.exp(-t * 28) + click * f.lp(noise()) * math.exp(-t * 120))
+    return out
+
+
+def rustle(length=0.18, bright=3000, bumps=4):
+    out, f = [], Filter(bright)
+    for i in range(int(length * RATE)):
+        t = i / RATE
+        env = math.sin(math.pi * t / length) * (0.6 + 0.4 * math.sin(math.tau * bumps * t / length) ** 2)
+        out.append(f.hp(noise()) * env * 0.8)
+    return out
+
+
+def ping(freq, length=0.35, partials=((1, 1), (2.76, 0.4), (5.4, 0.2)), decay=9):
+    out = []
+    for i in range(int(length * RATE)):
+        t = i / RATE
+        out.append(sum(a * math.sin(math.tau * freq * p * t) for p, a in partials) * math.exp(-t * decay) / 1.6)
+    return out
+
+
+def sweep(f0, f1, length, wave_="sin", decay=6.0):
+    out, ph = [], 0.0
+    for i in range(int(length * RATE)):
+        t = i / RATE
+        f = f0 + (f1 - f0) * (t / length)
+        ph += math.tau * f / RATE
+        s = math.sin(ph) if wave_ == "sin" else 2 * ((ph / math.tau) % 1.0) - 1
+        out.append(s * math.exp(-t * decay))
+    return out
+
+
+def splash(length=0.45):
+    out, lpf = [], Filter(1800)
+    for i in range(int(length * RATE)):
+        t = i / RATE
+        out.append(lpf.lp(noise()) * math.exp(-t * 9) * 1.6)
+    for k in range(4):   # bubbles
+        add(out, 0.05 + k * 0.07 + rnd.random() * 0.03, sweep(350 + rnd.random() * 250, 900, 0.06, decay=25), 0.35)
+    return out
+
+
+def chirp(base):
+    """A small bird call: 2-4 quick rising/falling whistles."""
+    out = []
+    for k in range(rnd.randint(2, 4)):
+        f0 = base * (1 + rnd.random() * 0.3)
+        seg = sweep(f0, f0 * rnd.choice((1.4, 0.75)), 0.07, decay=14)
+        out += seg + [0.0] * int(0.04 * RATE)
+    return out
+
+
+def rooster():
+    """Cartoon cock-a-doodle-doo: bright buzzy glides through four syllables."""
+    out, ph, f = [], 0.0, Filter(2200)
+    segs = [(520, 600, 0.11), (600, 640, 0.11), (640, 820, 0.16), (820, 520, 0.55)]
+    for f0, f1, d in segs:
+        for i in range(int(d * RATE)):
+            t = i / RATE
+            fr = (f0 + (f1 - f0) * t / d) * (1 + 0.02 * math.sin(math.tau * 30 * t))
+            ph += math.tau * fr / RATE
+            saw = 2 * ((ph / math.tau) % 1.0) - 1
+            env = min(1.0, t / 0.02) * min(1.0, (d - t) / 0.04)
+            out.append(f.lp(saw) * env * 1.4)
+        out += [0.0] * int(0.03 * RATE)
+    return out
+
+
+def cluck():
+    out = []
+    for k in range(3):
+        out += sweep(420, 300, 0.05, "saw", 30) + [0.0] * int(0.08 * RATE)
+    return out
+
+
+def grunt():
+    out, ph, f = [], 0.0, Filter(700)
+    for i in range(int(0.45 * RATE)):
+        t = i / RATE
+        ph += math.tau * (95 - 30 * t) / RATE
+        saw = 2 * ((ph / math.tau) % 1.0) - 1
+        am = 0.5 + 0.5 * math.sin(math.tau * 22 * t)
+        out.append(f.lp(saw * am + 0.3 * noise()) * math.exp(-t * 3) * 2.0)
+    return out
+
+
+def loop_bed(seconds, fill):
+    """Builds a seamless loop: renders extra, then cross-fades the tail into the head."""
+    over = 1.0
+    b = buf(seconds + over)
+    fill(b, seconds + over)
+    n, m = int(seconds * RATE), int(over * RATE)
+    for i in range(m):
+        w = i / m
+        b[i] = b[i] * w + b[n + i] * (1 - w)
+    return b[:n]
+
+
+def wind(b, total, level=0.12):
+    f1, f2 = Filter(400), Filter(400)
+    for i in range(len(b)):
+        t = i / RATE
+        swell = 0.6 + 0.4 * math.sin(math.tau * t / 7.3) * math.sin(math.tau * t / 3.1 + 1)
+        b[i] += f2.lp(f1.lp(noise())) * level * swell * 6
+
+
+def day_ambience(b, total):
+    wind(b, total, 0.08)
+    t = 0.5
+    while t < total - 1:
+        add(b, t, chirp(rnd.choice((2600, 3200, 3800))), 0.18)
+        t += rnd.uniform(1.2, 4.0)
+    for t in (5.0, 19.0):
+        add(b, t, cluck(), 0.12)
+
+
+def night_ambience(b, total):
+    wind(b, total, 0.05)
+    for c in range(4):   # crickets: pulsed high tones in short trains
+        freq = 4200 + c * 230
+        period = 0.55 + c * 0.13
+        t = rnd.random()
+        while t < total - 0.5:
+            for p in range(6):
+                start = t + p * 0.035
+                add(b, start, [math.sin(math.tau * freq * i / RATE) * math.sin(math.pi * i / (0.02 * RATE))
+                               for i in range(int(0.02 * RATE))], 0.035)
+            t += period
+    t = 1.0
+    while t < total - 1:   # frogs
+        for k in range(2):
+            add(b, t + k * 0.12, sweep(260, 180, 0.08, "saw", 20), 0.12)
+        t += rnd.uniform(2.0, 5.0)
+
+
+def rain(b, total):
+    f = Filter(2500)
+    for i in range(len(b)):
+        b[i] += f.lp(noise()) * 0.25
+    for k in range(int(total * 30)):   # drops on leaves
+        add(b, rnd.uniform(0, total), [noise() * math.exp(-j / 40) for j in range(200)], 0.25)
+
+
+def write(name, b, peak=0.7):
+    m = max(1e-6, max(abs(x) for x in b))
+    path = os.path.join(OUT, name + ".wav")
+    with wave.open(path, "wb") as w:
+        w.setnchannels(1)
+        w.setsampwidth(2)
+        w.setframerate(RATE)
+        w.writeframes(b"".join(struct.pack("<h", int(math.tanh(x / m * peak * 1.2) * 30000)) for x in b))
+    print(path)
+
+
+def main():
+    os.makedirs(OUT, exist_ok=True)
+    write("chop", thunk(160, 0.2, 0.9))
+    write("pick", rustle(0.16, 2500, 3), 0.5)
+    write("water", splash())
+    h = rustle(0.2, 2000, 2)
+    add(h, 0.08, ping(1568, 0.4), 0.35)
+    add(h, 0.16, ping(2349, 0.4), 0.3)
+    write("harvest", h, 0.55)
+    c = ping(2400, 0.25, ((1, 1), (2.4, 0.5), (3.9, 0.3)), 14)
+    add(c, 0.09, ping(3000, 0.3, ((1, 1), (2.4, 0.5), (3.9, 0.3)), 12), 0.8)
+    write("coin", c, 0.45)
+    s = [noise() * math.exp(-i / 300) for i in range(int(0.05 * RATE))] + rustle(0.25, 1200, 1)
+    write("scare", s, 0.6)
+    write("boar", grunt(), 0.65)
+    hurt = thunk(110, 0.25, 0.3)
+    add(hurt, 0.05, sweep(420, 220, 0.25, "sin", 6), 0.4)
+    write("hurt", hurt, 0.6)
+    bld = buf(0.75)
+    for k in range(3):
+        add(bld, k * 0.22, thunk(200 + k * 15, 0.18, 1.0))
+    write("build", bld, 0.6)
+    eat = buf(0.4)
+    for k in range(2):
+        add(eat, k * 0.18, [Filter(3000).hp(noise()) * math.exp(-j / 500) for j in range(int(0.1 * RATE))], 0.7)
+    write("eat", eat, 0.5)
+    write("ui", ping(1200, 0.06, ((1, 1),), 60), 0.3)
+    write("step", [Filter(900).lp(noise()) * math.exp(-i / 120) for i in range(int(0.06 * RATE))], 0.25)
+    write("rooster", rooster(), 0.55)
+    write("cluck", cluck(), 0.45)
+    write("ambience_day", loop_bed(24.0, day_ambience), 0.35)
+    write("ambience_night", loop_bed(24.0, night_ambience), 0.35)
+    write("ambience_rain", loop_bed(12.0, rain), 0.4)
+
+
+if __name__ == "__main__":
+    main()

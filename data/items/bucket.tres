@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://scripts/types/item_data.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+id = &"bucket"
+name_key = "ITEM_BUCKET"
+kind = 2
+color = Color(0.4, 0.55, 0.75, 1)
+buy_price = 0
+sell_price = 0
+food_hunger = 0.0
+food_energy = 0.0
+food_health = 0.0
+plants_crop = &""

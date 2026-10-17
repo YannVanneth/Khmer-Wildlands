@@ -1,0 +1,55 @@
+"""Checks localization/strings.csv against the code:
+
+    python3 tools/check_strings.py
+
+- every UPPER_SNAKE key used in .gd/.tres files exists in the CSV
+- English and Khmer have the same %d / %s placeholders
+- no duplicate keys
+Keys built at runtime (e.g. "DLG_MOTHER_C%d") are listed in DYNAMIC below.
+"""
+import csv
+import os
+import re
+import sys
+
+ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+DYNAMIC = (
+    [f"DLG_{n}_C{i}" for n in ("GRANDMA", "MOTHER", "FATHER") for i in range(4)]
+    + [f"DLG_MOTHER_C1_{i}" for i in range(1, 5)] + [f"DLG_FATHER_HINT_{i}" for i in range(1, 4)]
+    + [f"NPC_{n}" for n in ("GRANDMA", "MOTHER", "FATHER", "TRADER", "MEKHUM", "VANNAK")]
+    + [f"{n}_{s}" for n in ("NOTE_VILLAGE", "NOTE_TAX", "NOTE_1916", "NOTE_RICE") for s in ("TITLE", "TELL", "BODY")]
+    + [f"END_{s}" for s in ("COINS", "CORVEE", "BORROW", "CANNOT")]
+)
+IGNORE_PREFIXES = ("NOTE_VILLAGE", "NOTE_TAX", "NOTE_1916", "NOTE_RICE")
+
+
+def main():
+    rows = list(csv.reader(open(os.path.join(ROOT, "localization", "strings.csv"), encoding="utf-8")))[1:]
+    keys = [r[0] for r in rows]
+    problems = []
+    dups = {k for k in keys if keys.count(k) > 1}
+    if dups:
+        problems.append(f"duplicate keys: {sorted(dups)}")
+    for k, en, km in rows:
+        if re.findall(r"%[ds%]", en) != re.findall(r"%[ds%]", km):
+            problems.append(f"placeholder mismatch in {k}")
+        if not km.strip():
+            problems.append(f"missing Khmer text for {k}")
+    used = set()
+    for base, _, files in os.walk(ROOT):
+        if "/." in base or "/tools" in base:
+            continue
+        for f in files:
+            if f.endswith((".gd", ".tres")):
+                used |= set(re.findall(r'"([A-Z][A-Z0-9]*_[A-Z0-9_]+)"', open(os.path.join(base, f), encoding="utf-8").read()))
+    missing = sorted(k for k in (used | set(DYNAMIC)) - set(keys) if k not in IGNORE_PREFIXES)
+    if missing:
+        problems.append(f"keys used in code but missing from the CSV: {missing}")
+    print(f"{len(rows)} strings checked")
+    for p in problems:
+        print("PROBLEM:", p)
+    sys.exit(1 if problems else 0)
+
+
+if __name__ == "__main__":
+    main()

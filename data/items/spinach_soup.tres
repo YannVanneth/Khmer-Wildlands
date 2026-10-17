@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://scripts/types/item_data.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+id = &"spinach_soup"
+name_key = "ITEM_SPINACH_SOUP"
+kind = 1
+color = Color(0.45, 0.65, 0.35, 1)
+buy_price = 0
+sell_price = 0
+food_hunger = 25.0
+food_energy = 20.0
+food_health = 0.0
+plants_crop = &""

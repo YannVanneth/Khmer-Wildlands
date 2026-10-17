@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="CropData" format=3]
+
+[ext_resource type="Script" path="res://scripts/types/crop_data.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+id = &"rice"
+name_key = "ITEM_RICE"
+seed_item = &"rice_seed"
+harvest_item = &"rice"
+harvest_amount = 3
+seed_return = 1
+growth_days = 8
+needs_paddy = true
+leaf_color = Color(0.4, 0.7, 0.3, 1)
+ripe_color = Color(0.92, 0.8, 0.4, 1)

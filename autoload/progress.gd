@@ -1,0 +1,86 @@
+extends Node
+## Story flags, counters, built structures, depleted resource nodes, history notes.
+
+signal changed
+
+var flags: Dictionary[StringName, bool] = {}
+var counters: Dictionary[StringName, int] = {}
+var built: Dictionary[StringName, Dictionary] = {}   # spot id -> {"level": int, "durability": int}
+var depleted: Dictionary[StringName, int] = {}       # node id -> day it grows back
+var notes: Array[StringName] = []                    # unlocked history notes
+var reputation := 0
+var player_pos := Vector2.ZERO
+
+
+func reset() -> void:
+	flags.clear()
+	counters.clear()
+	built.clear()
+	depleted.clear()
+	notes.clear()
+	reputation = 0
+	player_pos = Vector2.ZERO
+
+
+func has_flag(f: StringName) -> bool:
+	return flags.get(f, false)
+
+
+func set_flag(f: StringName, on := true) -> void:
+	if has_flag(f) == on:
+		return
+	flags[f] = on
+	changed.emit()
+
+
+func count(c: StringName) -> int:
+	return counters.get(c, 0)
+
+
+func add_count(c: StringName, n := 1) -> void:
+	counters[c] = count(c) + n
+	changed.emit()
+
+
+func level(spot: StringName) -> int:
+	return built.get(spot, {}).get("level", 0)
+
+
+func set_level(spot: StringName, lvl: int, durability := 0) -> void:
+	built[spot] = {"level": lvl, "durability": durability}
+	changed.emit()
+
+
+func durability(spot: StringName) -> int:
+	return built.get(spot, {}).get("durability", 0)
+
+
+func unlock_note(id: StringName) -> bool:
+	if id in notes:
+		return false
+	notes.append(id)
+	changed.emit()
+	return true
+
+
+func to_save() -> Dictionary:
+	return {"flags": flags, "counters": counters, "built": built, "depleted": depleted,
+		"notes": notes, "reputation": reputation, "player": [player_pos.x, player_pos.y]}
+
+
+func from_save(d: Dictionary) -> void:
+	reset()
+	for k in d.get("flags", {}):
+		flags[StringName(k)] = bool(d["flags"][k])
+	for k in d.get("counters", {}):
+		counters[StringName(k)] = int(d["counters"][k])
+	for k in d.get("built", {}):
+		var b: Dictionary = d["built"][k]
+		built[StringName(k)] = {"level": int(b.get("level", 0)), "durability": int(b.get("durability", 0))}
+	for k in d.get("depleted", {}):
+		depleted[StringName(k)] = int(d["depleted"][k])
+	for n in d.get("notes", []):
+		notes.append(StringName(n))
+	reputation = int(d.get("reputation", 0))
+	var p: Array = d.get("player", [0, 0])
+	player_pos = Vector2(float(p[0]), float(p[1]))

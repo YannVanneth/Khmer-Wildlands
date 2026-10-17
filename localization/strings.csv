@@ -1,0 +1,320 @@
+keys,en,km
+UI_GAME_TITLE,Khmer Wildlands,ព្រៃខ្មែរ
+UI_GAME_SUBTITLE,Under the Protectorate,ក្រោមរបបអាណាព្យាបាល
+UI_FICTION_NOTE,Trapeang Chhuk and its people are fictional. History notes in the game separate fact from fiction.,ភូមិត្រពាំងឈូក និងអ្នកភូមិ ជារឿងប្រឌិត។ កំណត់ត្រាប្រវត្តិសាស្ត្រក្នុងហ្គេម បែងចែកការពិតពីរឿងប្រឌិត។
+UI_CONTINUE,Continue,បន្តលេង
+UI_DEVELOPED_BY,Developed by,អភិវឌ្ឍដោយ
+UI_TEST_TITLE,Test version,កំណែសាកល្បង
+UI_VERSION,Version %s · test build,កំណែ %s · សម្រាប់សាកល្បង
+UI_TEST_TEXT,"This is an early testing version of Khmer Wildlands. Some things may not work yet, and you might find bugs.",នេះជាកំណែសាកល្បងដំបូងនៃហ្គេមព្រៃខ្មែរ។ អ្វីៗខ្លះប្រហែលជាមិនទាន់ដំណើរការល្អ ហើយអ្នកអាចជួបកំហុស (bug) ខ្លះ។
+UI_TEST_THANKS,Thank you for testing! Please tell the Hexanine Team about any problem you find.,អរគុណសម្រាប់ការសាកល្បង! សូមប្រាប់ក្រុម Hexanine ពីបញ្ហាណាមួយដែលអ្នកជួប។
+UI_NEW_GAME,New game,ចាប់ផ្ដើមថ្មី
+UI_LANGUAGE,Language: English,ភាសា៖ ខ្មែរ
+UI_QUIT,Quit,ចាកចេញ
+UI_BAG,Bag,កាបូប
+UI_EMPTY,Empty,ទទេ
+UI_EAT,Eat,ញ៉ាំ
+UI_HOLD,Hold,កាន់
+UI_PUT_AWAY,Put away,ដាក់ចុះ
+UI_HUNGER,Hunger,ឃ្លាន
+UI_ENERGY,Energy,កម្លាំង
+UI_HEALTH,Health,សុខភាព
+UI_CRAFT,Craft,បង្កើត
+UI_COOK,Cook,ចម្អិន
+UI_MAKE,Make,បង្កើត
+UI_NEEDS_FIRE,needs the cooking fire,ត្រូវការចង្ក្រាន
+UI_MARKET,Neang Kim's stall,តូបរបស់នាងគីម
+UI_YOUR_COINS,Your coins: %d,កាក់របស់អ្នក៖ %d
+UI_BUY,Buy,ទិញ
+UI_SELL,Sell,លក់
+UI_ALL,All,ទាំងអស់
+UI_NOTHING_TO_SELL,Nothing to sell.,គ្មានអ្វីលក់ទេ។
+UI_DEBT,Debt: %d,បំណុល៖ %d
+UI_REPAY,Repay,សងបំណុល
+UI_GRANARY,Granary,ជង្រុកស្រូវ
+UI_RATS_WARNING,Rats eat rice here every night. Set a trap!,កណ្ដុរស៊ីស្រូវរៀងរាល់យប់។ ដាក់អន្ទាក់!
+UI_SET_TRAP,Set rat trap,ដាក់អន្ទាក់កណ្ដុរ
+UI_STORE,Store,ទុក
+UI_TAKE,Take,យក
+UI_FULLY_BUILT,Finished. Nothing more to build here.,រួចរាល់ហើយ។ គ្មានអ្វីត្រូវសង់ទៀតទេ។
+UI_DEFENCE,Defence against raids: +%d,ការពារពីការលុកលុយ៖ +%d
+UI_NOT_YET,Dara is too young to build this.,ដារ៉ានៅក្មេងពេក មិនទាន់អាចសង់បានទេ។
+UI_NEEDS,Needs: %s,ត្រូវការ៖ %s
+UI_BUILD,Build,សង់
+UI_PAUSED,Paused,ផ្អាក
+UI_RESUME,Resume,បន្ត
+UI_SAVE,Save game,រក្សាទុក
+UI_NOTES,History notes,កំណត់ត្រាប្រវត្តិសាស្ត្រ
+UI_NOTES_EMPTY,Listen to Grandmother's stories in the evening to unlock history notes.,ស្ដាប់រឿងរបស់យាយនៅពេលល្ងាច ដើម្បីបើកកំណត់ត្រាប្រវត្តិសាស្ត្រ។
+UI_BACK,Back,ត្រឡប់
+UI_TOUCH,Touch controls: %s,ប៊ូតុងប៉ះ៖ %s
+UI_ON,On,បើក
+UI_ZOOM,Camera zoom: %s,ពង្រីកកាមេរ៉ា៖ %s
+UI_MUSIC,Music: %s,តន្ត្រី៖ %s
+UI_OFF,Off,បិទ
+UI_QUIT_TITLE,Save and quit to title,រក្សាទុក ហើយត្រឡប់ទៅទំព័រដើម
+UI_MENU,Menu,ម៉ឺនុយ
+UI_TOOL,Tool,ឧបករណ៍
+UI_ACT,Act,ប្រើ
+UI_DAY_TIME,Day %d  %s,ថ្ងៃទី %d  %s
+UI_COINS,coins,កាក់
+UI_CHORES,Chores,ការងារផ្ទះ
+UI_OBJECTIVES,Objectives,គោលដៅ
+UI_TAP_CONTINUE,Tap to continue,ប៉ះដើម្បីបន្ត
+UI_NOTHING,nothing,គ្មានអ្វីទេ
+NPC_GRANDMA,Grandmother Ny,យាយនី
+NPC_MOTHER,Mother,ម្ដាយ
+NPC_FATHER,Father,ឪពុក
+NPC_TRADER,Neang Kim,នាងគីម
+NPC_MEKHUM,Mekhum Ouk,មេឃុំអ៊ុក
+NPC_VANNAK,Vannak,វណ្ណៈ
+ITEM_WOOD,Wood,អុស
+ITEM_STONE,Stone,ថ្ម
+ITEM_FIBRE,Fibre,សរសៃ
+ITEM_BAMBOO,Bamboo,ឫស្សី
+ITEM_WILD_FRUIT,Wild fruit,ផ្លែឈើព្រៃ
+ITEM_EGG,Egg,ពងមាន់
+ITEM_HERB,Medicinal herb,ឱសថព្រៃ
+ITEM_WATER_SPINACH,Water spinach,ត្រកួន
+ITEM_CORN,Corn,ពោត
+ITEM_RICE,Rice,ស្រូវ
+ITEM_BOWL_OF_RICE,Bowl of rice,បាយមួយចាន
+ITEM_SPINACH_SOUP,Water spinach soup,សម្លត្រកួន
+ITEM_ROASTED_CORN,Roasted corn,ពោតដុត
+ITEM_RICE_SEED,Seed rice,ស្រូវពូជ
+ITEM_SPINACH_SEED,Water spinach seeds,គ្រាប់ពូជត្រកួន
+ITEM_CORN_SEED,Corn seeds,គ្រាប់ពូជពោត
+ITEM_HOE,Hoe,ចបកាប់
+ITEM_AXE,Axe,ពូថៅ
+ITEM_BUCKET,Bucket,ធុងទឹក
+ITEM_RAT_TRAP,Rat trap,អន្ទាក់កណ្ដុរ
+ITEM_CLAPPER,Bamboo clapper,ក្រឡោងឫស្សី
+BUILD_CAMPFIRE,Cooking fire,ចង្ក្រាន
+BUILD_CAMPFIRE_DESC,A fire under the house for cooking rice and soup.,ភ្លើងនៅក្រោមផ្ទះ សម្រាប់ដាំបាយ និងស្ល។
+BUILD_GRANARY,Granary,ជង្រុកស្រូវ
+BUILD_GRANARY_DESC,Stores rice and goods. Things kept here are safe.,ទុកស្រូវ និងរបស់របរ។ របស់ទុកនៅទីនេះមានសុវត្ថិភាព។
+BUILD_HOUSE_1,Repair the roof,ជួសជុលដំបូល
+BUILD_HOUSE_1_DESC,New thatch before the rains. A sound roof means a full night's rest.,ប្រក់ស្លឹកថ្មីមុនរដូវភ្លៀង។ ដំបូលល្អ ធ្វើឲ្យគេងលក់ស្រួលពេញមួយយប់។
+BUILD_HOUSE_2,Mend the walls and stairs,ជួសជុលជញ្ជាំង និងជណ្ដើរ
+BUILD_HOUSE_2_DESC,Close the gaps in the walls and build proper stairs.,បិទចន្លោះជញ្ជាំង ហើយធ្វើជណ្ដើរឲ្យបានល្អ។
+BUILD_HOUSE_3,New palm-leaf walls,ជញ្ជាំងស្លឹកត្នោតថ្មី
+BUILD_HOUSE_3_DESC,Fresh walls and a finished gable: the family home restored.,ជញ្ជាំងថ្មី និងហ្វាងផ្ទះរួចរាល់៖ ផ្ទះគ្រួសារត្រូវបានស្ដារឡើងវិញ។
+BUILD_FIELD_HUT,Field hut,ខ្ទមចាំស្រែ
+BUILD_FIELD_HUT_DESC,A small raised hut by the paddy. Helps keep watch over the crops.,ខ្ទមតូចខ្ពស់ក្បែរស្រែ។ ជួយចាំយាមដំណាំ។
+BUILD_FENCE,Bamboo fence,របងឫស្សី
+BUILD_FENCE_DESC,Slows boars coming from the forest. Wears out after a few raids.,បង្អាក់ជ្រូកព្រៃដែលមកពីព្រៃ។ ពុកផុយក្រោយការលុកលុយពីរបីដង។
+BUILD_SCARECROW,Scarecrow,តុក្កតាបំភ័យសត្វស្លាប
+BUILD_SCARECROW_DESC,Fewer birds land on the crops.,សត្វស្លាបចុះមកលើដំណាំតិចជាងមុន។
+PROMPT_TALK,Talk to %s,និយាយជាមួយ %s
+PROMPT_CHOP,Chop (%s),កាប់ (%s)
+PROMPT_GATHER,Gather %s,ប្រមូល %s
+PROMPT_BUILD,Build: %s,សង់៖ %s
+PROMPT_HOUSE,House: sleep / repair,ផ្ទះ៖ គេង / ជួសជុល
+PROMPT_GRANARY,Open the granary,បើកជង្រុក
+PROMPT_COOK,Cook,ចម្អិន
+PROMPT_COLLECT_EGGS,Collect eggs,ប្រមូលពងមាន់
+PROMPT_FEED_CHICKENS,Feed the chickens,ឲ្យចំណីមាន់
+PROMPT_WATER_JAR,Water jar,ពាងទឹក
+PROMPT_TAX_TABLE,The village tree,ដើមឈើកណ្ដាលភូមិ
+PROMPT_SCARE,Scare it away!,បណ្ដេញវា!
+PROMPT_HARVEST,Harvest %s,ច្រូត %s
+PROMPT_REFILL,Fill the bucket,ដងទឹកដាក់ធុង
+PROMPT_WATER,Water,ស្រោចទឹក
+PROMPT_TILL,Till the soil,ភ្ជួររាស់ដី
+PROMPT_PLANT,Plant %s,ដាំ %s
+MSG_ALREADY_PLANTED,Something is already growing here.,មានដំណាំដុះនៅទីនេះរួចហើយ។
+MSG_NEEDS_TILLING,Till the soil first.,ត្រូវភ្ជួររាស់ដីជាមុនសិន។
+MSG_RICE_NEEDS_PADDY,Rice only grows in the flooded paddy.,ស្រូវដុះតែនៅក្នុងស្រែមានទឹកប៉ុណ្ណោះ។
+MSG_PADDY_ONLY_RICE,Only rice grows in the paddy.,ស្រែសម្រាប់ដាំតែស្រូវប៉ុណ្ណោះ។
+MSG_NO_SEEDS,No seeds left.,អស់គ្រាប់ពូជហើយ។
+MSG_ATE,Ate %s,បានញ៉ាំ %s
+MSG_NO_FOOD,Nothing to eat! Cook rice at the fire or gather fruit.,គ្មានអ្វីញ៉ាំទេ! ដាំបាយនៅចង្ក្រាន ឬបេះផ្លែឈើ។
+MSG_MADE,Made: %s,បានធ្វើ៖ %s
+MSG_BUILT,Built: %s,បានសង់៖ %s
+MSG_REPAID,Repaid %d coins,បានសង %d កាក់
+MSG_DEBT_GREW,Your debt grew to %d coins.,បំណុលរបស់អ្នកកើនដល់ %d កាក់។
+MSG_RATS_ATE,Rats ate %d rice from the granary!,កណ្ដុរស៊ីស្រូវ %d ក្នុងជង្រុក!
+MSG_TRAP_SET,The rat trap is set.,បានដាក់អន្ទាក់កណ្ដុររួចហើយ។
+MSG_BIRD_ATE,A bird pecked at the %s.,សត្វស្លាបចឹក %s។
+MSG_BOAR_ATE,A boar trampled the crops!,ជ្រូកព្រៃជាន់ដំណាំ!
+MSG_BOAR_TRACKS,Fresh boar tracks near the paddy. A raid is likely tonight.,ស្នាមជើងជ្រូកព្រៃថ្មីៗក្បែរស្រែ។ យប់នេះប្រហែលជាមានការលុកលុយ។
+MSG_WATCH_STARTED,Keep watch until the threats are gone. Run at boars to scare them.,ចាំយាមរហូតដល់គ្រោះថ្នាក់អស់។ រត់ទៅបណ្ដេញជ្រូកព្រៃ។
+MSG_WATCH_CLEAR,The fields are quiet. You can sleep now.,វាលស្រែស្ងប់ហើយ។ អាចទៅគេងបានហើយ។
+MSG_DOG_CHASED,The dog chases a boar away!,ឆ្កែដេញជ្រូកព្រៃចេញ!
+MSG_RAID_DAMAGE,Boars raided the fields in the night: %d crops damaged.,ជ្រូកព្រៃលុកលុយស្រែកាលពីយប់មិញ៖ ដំណាំខូច %d។
+MSG_RAID_HELD,"Boars came in the night, but your defences held.",ជ្រូកព្រៃមកកាលពីយប់មិញ ប៉ុន្តែការការពាររបស់អ្នករឹងមាំ។
+MSG_FENCE_BROKEN,A fence has broken. Rebuild it with bamboo.,របងមួយបាក់ហើយ។ សង់ឡើងវិញដោយឫស្សី។
+MSG_ENTERED_JUNGLE,The jungle. Watch out for snakes in the tall grass.,ព្រៃ។ ប្រយ័ត្នពស់ក្នុងស្មៅខ្ពស់។
+MSG_JUNGLE_TOO_YOUNG,Mother said the jungle is no place for a child.,ម្ដាយថា ព្រៃមិនមែនជាកន្លែងសម្រាប់ក្មេងទេ។
+MSG_SNAKE,A snake bit you! Medicinal herbs help.,ពស់ចឹកអ្នក! ឱសថព្រៃអាចជួយបាន។
+MSG_TOO_YOUNG_AXE,Dara is too young for the axe.,ដារ៉ានៅក្មេងពេក មិនទាន់កាន់ពូថៅបានទេ។
+MSG_NEEDS_TOOL,You need: %s,អ្នកត្រូវការ៖ %s
+MSG_BUCKET_FILLED,Bucket filled.,ដងទឹកពេញធុងហើយ។
+MSG_BUCKET_FULL,The bucket is already full.,ធុងទឹកពេញហើយ។
+MSG_BUCKET_EMPTY,The bucket is empty. Fill it at the pond or river.,ធុងទឹកទទេ។ ទៅដងទឹកនៅស្រះ ឬទន្លេ។
+MSG_HOLD_BUCKET,Hold the bucket to fetch water (Tool button).,កាន់ធុងទឹក ដើម្បីដងទឹក (ប៊ូតុងឧបករណ៍)។
+MSG_HOLD_TOOL,Hold a tool or seeds first (Tool button).,កាន់ឧបករណ៍ ឬគ្រាប់ពូជជាមុនសិន (ប៊ូតុងឧបករណ៍)។
+MSG_FED_CHICKENS,The chickens are fed. Eggs tomorrow morning.,បានឲ្យចំណីមាន់ហើយ។ ព្រឹកស្អែកនឹងមានពង។
+MSG_CHICKENS_FULL,The chickens have eaten today.,មាន់បានស៊ីចំណីហើយថ្ងៃនេះ។
+MSG_JAR_FILLED,The water jar is full. Mother will be pleased.,ពាងទឹកពេញហើយ។ ម្ដាយនឹងសប្បាយចិត្ត។
+MSG_JAR_FULL,The jar is full.,ពាងពេញហើយ។
+MSG_JAR_NEEDS_WATER,Fill the bucket at the pond first.,ទៅដងទឹកនៅស្រះជាមុនសិន។
+MSG_NOTE_UNLOCKED,New history note (Menu → History notes),កំណត់ត្រាប្រវត្តិសាស្ត្រថ្មី (ម៉ឺនុយ → កំណត់ត្រា)
+MSG_TALK_TO_MOTHER,Talk to Mother about today's chores.,និយាយជាមួយម្ដាយអំពីការងារថ្ងៃនេះ។
+MSG_TAX_DAY,Tax day! Mekhum Ouk is waiting under the big tree.,ថ្ងៃបង់ពន្ធ! មេឃុំអ៊ុកកំពុងរង់ចាំនៅក្រោមដើមឈើធំ។
+MSG_VANNAK_LEFT,Vannak has left for the rubber plantations.,វណ្ណៈបានចាកចេញទៅចម្ការកៅស៊ូហើយ។
+MSG_SAVED,Game saved.,បានរក្សាទុក។
+OBJ_TALK_GRANDMA,Talk to Grandmother,និយាយជាមួយយាយ
+OBJ_FEED_CHICKENS,Feed the chickens,ឲ្យចំណីមាន់
+OBJ_FETCH_WATER,Fill the water jar from the pond,ដងទឹកពីស្រះ ចាក់ពាងឲ្យពេញ
+OBJ_BUILD_FIRE,"Build the cooking fire (wood, stones)",ធ្វើចង្ក្រាន (អុស ថ្ម)
+OBJ_PLANT_SPINACH,Plant water spinach in the garden,ដាំត្រកួនក្នុងសួន
+OBJ_WATER_GARDEN,Water the garden beds,ស្រោចទឹករងសួន
+OBJ_SCARE_BIRDS,Scare birds off the crops,បណ្ដេញសត្វស្លាបពីដំណាំ
+OBJ_RAT_TRAP,Make a rat trap and set it in the granary,ធ្វើអន្ទាក់កណ្ដុរ ដាក់ក្នុងជង្រុក
+OBJ_HARVEST_SPINACH,Harvest water spinach,ច្រូតត្រកួន
+OBJ_SELL_MARKET,Sell eggs or vegetables to Neang Kim,លក់ពងមាន់ ឬបន្លែឲ្យនាងគីម
+OBJ_REPAIR_HOUSE,Repair the family house,ជួសជុលផ្ទះគ្រួសារ
+OBJ_CRAFT_AXE,Make an axe,ធ្វើពូថៅ
+OBJ_EXPLORE_JUNGLE,Cross the river into the jungle,ឆ្លងទន្លេចូលព្រៃ
+OBJ_GROW_RICE,Plant and harvest rice,ដាំ និងច្រូតស្រូវ
+OBJ_PROTECT_CROPS,Build a field hut or fence against boars,សង់ខ្ទមចាំស្រែ ឬរបង ការពារជ្រូកព្រៃ
+OBJ_HELP_VANNAK,Help Vannak's family (optional),ជួយគ្រួសារវណ្ណៈ (ស្រេចចិត្ត)
+OBJ_PAY_TAX,Pay the tax: %d coins on day %d,បង់ពន្ធ៖ %d កាក់ នៅថ្ងៃទី %d
+OBJ_FREE_PLAY,The demo is complete. Keep farming as long as you like!,ការសាកល្បងបានបញ្ចប់។ បន្តធ្វើស្រែតាមចិត្ត!
+CHOICE_SLEEP_HOUSE,Sleep until morning,គេងដល់ព្រឹក
+CHOICE_IMPROVE,Improve the house: %s,កែលម្អផ្ទះ៖ %s
+CHOICE_CANCEL,Cancel,បោះបង់
+CHOICE_KEEP_WATCH,Keep watch (protect the fields yourself),ចាំយាម (ការពារស្រែដោយខ្លួនឯង)
+CHOICE_SLEEP,Go to sleep (trust your defences),ទៅគេង (ទុកចិត្តលើការការពារ)
+CHOICE_LATER,Not now,មិនទាន់ទេ
+CHOICE_NOT_NOW,Not now,មិនទាន់ទេ
+CHOICE_GIVE_SPINACH,Give 3 water spinach,ឲ្យត្រកួន ៣
+CHOICE_TAX_COINS,Pay %d coins,បង់ %d កាក់
+CHOICE_TAX_CORVEE,Pay %d coins and work %d days on the road,បង់ %d កាក់ ហើយធ្វើការលើផ្លូវ %d ថ្ងៃ
+CHOICE_TAX_BORROW,Borrow %d coins from Neang Kim (+10%% interest),ខ្ចី %d កាក់ពីនាងគីម (ការប្រាក់ +10%%)
+CHOICE_TAX_CANNOT,I cannot pay,ខ្ញុំមិនអាចបង់បានទេ
+DLG_INTRO_1,"Dara! The roosters have been crowing since before dawn. Up you get, little one.",ដារ៉ា! មាន់រងាវតាំងពីមុនភ្លឺ។ ក្រោកឡើង កូនតូច។
+DLG_INTRO_2,Come and talk to me by the house. Use the Act button when you are close to someone.,មកនិយាយជាមួយយាយក្បែរផ្ទះ។ ចុចប៊ូតុង «ប្រើ» ពេលនៅជិតនរណាម្នាក់។
+DLG_GRANDMA_P1,"Your father is in the paddy since sunrise, and your mother has a list of chores for you.",ឪពុកឯងនៅស្រែតាំងពីថ្ងៃរះ ហើយម្ដាយឯងមានការងារឲ្យឯងធ្វើ។
+DLG_GRANDMA_P2,"Feed the chickens by the coop. Then take the bucket, fill it at the lotus pond, and pour it into the water jar.",ឲ្យចំណីមាន់នៅទ្រុង។ បន្ទាប់មកយកធុង ទៅដងទឹកនៅស្រះឈូក ហើយចាក់ចូលពាង។
+DLG_GRANDMA_P3,And we need a cooking fire under the house: gather fallen branches and a few stones. Press Tool to choose what you hold.,ហើយយើងត្រូវការចង្ក្រាននៅក្រោមផ្ទះ៖ រើសមែកឈើ និងថ្មពីរបីដុំ។ ចុច «ឧបករណ៍» ដើម្បីជ្រើសរបស់ដែលកាន់។
+DLG_GRANDMA_C0,"Good boy. When the chores are done, come and sit with me.",កូនល្អ។ ធ្វើការងាររួច មកអង្គុយជាមួយយាយ។
+DLG_GRANDMA_C1,"Your father will come back, Dara. Until then, you are the man of small things here.",ឪពុកឯងនឹងត្រឡប់មកវិញ ដារ៉ា។ រហូតដល់ពេលនោះ ឯងជាអ្នកមើលការងារតូចៗនៅទីនេះ។
+DLG_GRANDMA_C2,You have grown so tall. Your grandfather would be proud of you.,ឯងធំខ្ពស់ណាស់ហើយ។ តាឯងនឹងមានមោទនភាពចំពោះឯង។
+DLG_GRANDMA_C3,"Whatever happens with the tax, we are still a family. That is what matters.",ទោះបីរឿងពន្ធយ៉ាងណាក៏ដោយ យើងនៅតែជាគ្រួសារ។ នោះហើយជាអ្វីដែលសំខាន់។
+DLG_GRANDMA_EVENING,"Come back in the evening, after five. I will tell you a story.",មកវិញនៅពេលល្ងាច ក្រោយម៉ោងប្រាំ។ យាយនឹងនិទានរឿងមួយឲ្យស្ដាប់។
+DLG_STORY_INTRO,"Sit down, sit down. Let me tell you something from the old days…",អង្គុយចុះ អង្គុយចុះ។ ឲ្យយាយនិទានរឿងពីសម័យមុន…
+DLG_MOTHER_C0,"Good morning, little one. Did Grandmother tell you the chores? The bucket is in your bag.",អរុណសួស្ដី កូន។ យាយប្រាប់ការងារហើយឬនៅ? ធុងទឹកនៅក្នុងកាបូបឯង។
+DLG_FATHER_C0,"Morning, son. The rice is young yet. When you are older, I will teach you to plough with the buffalo.",អរុណសួស្ដី កូន។ ស្រូវនៅខ្ចីនៅឡើយ។ ពេលឯងធំ ឪពុកនឹងបង្រៀនឯងភ្ជួរស្រែជាមួយក្របី។
+DLG_MEKHUM_VISIT_1,"Pou Chhun, forgive me for coming so early. The list from the provincial office has arrived.",ពូឈុន សុំទោសដែលមកពីព្រលឹម។ បញ្ជីពីការិយាល័យខេត្តបានមកដល់ហើយ។
+DLG_MEKHUM_VISIT_2,"Your name is on it. You must report for road work tomorrow. Thirty days. It is not my choice, believe me.",ឈ្មោះអ្នកនៅក្នុងនោះ។ ស្អែកអ្នកត្រូវទៅធ្វើការងារកេណ្ឌលើផ្លូវ។ សាមសិបថ្ងៃ។ ជឿខ្ញុំចុះ នេះមិនមែនជាជម្រើសរបស់ខ្ញុំទេ។
+DLG_GRANDMA_VISIT,Thirty days… and the rice still in the field.,សាមសិបថ្ងៃ… ហើយស្រូវនៅក្នុងស្រែនៅឡើយ។
+DLG_FATHER_VISIT,"Dara. While I am gone, help your mother. Watch the rice for me.",ដារ៉ា។ ពេលឪពុកអត់នៅ ជួយម្ដាយផង។ មើលស្រូវឲ្យឪពុកផង។
+DLG_MOTHER_C1_1,"Your father left before dawn. We must keep the farm alive together, you and I.",ឪពុកឯងចេញទៅតាំងពីមុនភ្លឺ។ យើងត្រូវរួមគ្នាថែរក្សាស្រែចម្ការ ម្ដាយនិងកូន។
+DLG_MOTHER_C1_2,"Here are water spinach seeds. Hold them with the Tool button and plant them in the garden beds, then water them every day.",នេះគ្រាប់ពូជត្រកួន។ កាន់វាដោយប៊ូតុង «ឧបករណ៍» ហើយដាំក្នុងរងសួន រួចស្រោចទឹករាល់ថ្ងៃ។
+DLG_MOTHER_C1_3,Birds are after your father's rice — run at them and wave your arms! And the rats are in the granary again: make a trap from wood and fibre.,សត្វស្លាបចង់ស៊ីស្រូវឪពុកឯង — រត់ទៅបណ្ដេញវា! ហើយកណ្ដុរចូលជង្រុកទៀតហើយ៖ ធ្វើអន្ទាក់ពីឈើ និងសរសៃ។
+DLG_MOTHER_C1_4,Feed the chickens each day for eggs. Sell eggs and vegetables to Neang Kim at the market — every coin helps.,ឲ្យចំណីមាន់រាល់ថ្ងៃ ដើម្បីបានពង។ លក់ពងមាន់ និងបន្លែឲ្យនាងគីមនៅផ្សារ — កាក់មួយៗសុទ្ធតែជួយបាន។
+DLG_MOTHER_C1,"Water the garden every morning, and keep the birds off the rice.",ស្រោចទឹកសួនរៀងរាល់ព្រឹក ហើយបណ្ដេញសត្វស្លាបពីស្រូវ។
+DLG_MOTHER_MORE_SEEDS,You used all the seeds? Here are a few more. Plant them in the garden beds.,ឯងប្រើគ្រាប់ពូជអស់ហើយ? នេះខ្លះទៀត។ ដាំវាក្នុងរងសួន។
+DLG_VANNAK_C1,Dara! Did you see the motor car on the new road? My uncle says there is paid work on the rubber plantations in the east.,ដារ៉ា! ឃើញឡានលើផ្លូវថ្មីទេ? ពូខ្ញុំថា មានការងារមានប្រាក់ខែនៅចម្ការកៅស៊ូខាងកើត។
+DLG_FATHER_CH2_1,"Take the buffalo's rope, son. Now the field is yours to care for.",យកខ្សែក្របីទៅ កូន។ ពេលនេះស្រែជារបស់ឯងត្រូវថែរក្សា។
+DLG_FATHER_CH2_2,"Here is my hoe, and the seed rice we saved. Till the paddy and plant it. My back cannot do it any more.",នេះចបរបស់ឪពុក និងស្រូវពូជដែលយើងទុក។ ភ្ជួររាស់ស្រែ ហើយដាំវា។ ខ្នងឪពុកធ្វើលែងកើតហើយ។
+DLG_MEKHUM_CH2,"The tax list has come. Head tax: %d coins, and %d days of road work — or %d coins instead. I will collect on day %d, under the big tree.",បញ្ជីពន្ធបានមកដល់ហើយ។ ពន្ធក្បាល៖ %d កាក់ និងការងារកេណ្ឌលើផ្លូវ %d ថ្ងៃ — ឬបង់ %d កាក់ជំនួស។ ខ្ញុំនឹងប្រមូលនៅថ្ងៃទី %d នៅក្រោមដើមឈើធំ។
+DLG_FATHER_CH2_3,"Dara will earn it. I cannot go back to the road. Grow rice, sell what we can spare, and keep the boars out of the field.",ដារ៉ានឹងរកវាបាន។ ឪពុកមិនអាចត្រឡប់ទៅផ្លូវវិញបានទេ។ ដាំស្រូវ លក់អ្វីដែលអាចលក់បាន ហើយការពារជ្រូកព្រៃកុំឲ្យចូលស្រែ។
+DLG_MOTHER_C2,"The roof leaks and the tax is coming. We must save every coin, Dara.",ដំបូលលេចទឹក ហើយពន្ធជិតមកដល់។ យើងត្រូវសន្សំគ្រប់កាក់ ដារ៉ា។
+DLG_FATHER_C2,My back is not what it was. The field is yours now.,ខ្នងឪពុកមិនដូចមុនទេ។ ស្រែជារបស់ឯងហើយ។
+DLG_FATHER_HINT_1,An axe needs wood and stone. With it you can cut trees and bamboo.,ពូថៅត្រូវការឈើ និងថ្ម។ មានវា ឯងអាចកាប់ដើមឈើ និងឫស្សីបាន។
+DLG_FATHER_HINT_2,Bamboo grows in the jungle across the river. Fences of bamboo slow the boars.,ឫស្សីដុះនៅព្រៃត្រើយម្ខាងទន្លេ។ របងឫស្សីបង្អាក់ជ្រូកព្រៃ។
+DLG_FATHER_HINT_3,"Rice sells best, but it takes eight days. Water spinach is quick. Do not sell the seed rice!",ស្រូវលក់បានថ្លៃជាងគេ ប៉ុន្តែត្រូវការប្រាំបីថ្ងៃ។ ត្រកួនលូតលាស់លឿន។ កុំលក់ស្រូវពូជ!
+DLG_VANNAK_ASK,I leave for the plantations soon. My mother will have little to eat while I am gone… Could you bring her 3 water spinach?,ខ្ញុំនឹងទៅចម្ការកៅស៊ូឆាប់ៗនេះ។ ម្ដាយខ្ញុំនឹងមានអាហារតិចពេលខ្ញុំអត់នៅ… អាចយកត្រកួន ៣ ឲ្យគាត់បានទេ?
+DLG_VANNAK_ASK_LATER,Water spinach grows fast in the garden. Bring 3 when you can.,ត្រកួនដុះលឿនក្នុងសួន។ យកមក ៣ ពេលអាចធ្វើបាន។
+DLG_VANNAK_THANKS,"Thank you, Dara. I won't forget it. I will write to you from the plantation.",អរគុណ ដារ៉ា។ ខ្ញុំនឹងមិនភ្លេចទេ។ ខ្ញុំនឹងសរសេរសំបុត្រមកឯងពីចម្ការ។
+DLG_VANNAK_BYE,"Look after my mother for me, friend.",ជួយមើលម្ដាយខ្ញុំផង មិត្ត។
+DLG_TRADER_HELLO,Fresh eggs? Good rice? Neang Kim pays a fair price — in a good year.,ពងមាន់ស្រស់? ស្រូវល្អ? នាងគីមឲ្យថ្លៃសមរម្យ — នៅឆ្នាំល្អ។
+DLG_TRADER_CLOSED,The market is closed for today. Come back in the morning.,ផ្សារបិទហើយថ្ងៃនេះ។ មកវិញនៅពេលព្រឹក។
+DLG_TRADER_LEND,I will lend it. Pay me back after the next harvest — the debt grows a little each season.,ខ្ញុំឲ្យខ្ចី។ សងខ្ញុំវិញក្រោយការច្រូតលើកក្រោយ — បំណុលកើនបន្តិចរៀងរាល់រដូវ។
+DLG_MEKHUM_IDLE,"Good day, Dara. Work hard; tax day comes for everyone.",សួស្ដី ដារ៉ា។ ខិតខំធ្វើការ ថ្ងៃបង់ពន្ធមកដល់គ្រប់គ្នា។
+DLG_MEKHUM_REMIND,"Remember: on day %d I sit under the big tree to collect. %d coins in all, or the head tax and days on the road.",កុំភ្លេច៖ នៅថ្ងៃទី %d ខ្ញុំអង្គុយក្រោមដើមឈើធំដើម្បីប្រមូលពន្ធ។ សរុប %d កាក់ ឬពន្ធក្បាល និងធ្វើការលើផ្លូវ។
+DLG_MEKHUM_TAXDAY,"Dara. This year the head tax is %d coins, and %d days of road work — or %d coins instead.",ដារ៉ា។ ឆ្នាំនេះពន្ធក្បាល %d កាក់ និងការងារកេណ្ឌលើផ្លូវ %d ថ្ងៃ — ឬបង់ %d កាក់ជំនួស។
+DLG_MEKHUM_TAX_ASK,You have %d coins. How will you pay?,អ្នកមាន %d កាក់។ តើអ្នកនឹងបង់ដោយរបៀបណា?
+DLG_MEKHUM_PAID,Paid in full. I will write your father's name in the ledger. He raised a good farmer.,បង់គ្រប់ចំនួនហើយ។ ខ្ញុំនឹងកត់ឈ្មោះឪពុកអ្នកក្នុងបញ្ជី។ គាត់ចិញ្ចឹមកូនជាកសិករល្អម្នាក់។
+DLG_MEKHUM_CORVEE,The head tax is paid. Report to the road works at dawn — five days.,ពន្ធក្បាលបានបង់ហើយ។ ទៅការដ្ឋានផ្លូវនៅព្រលឹម — ប្រាំថ្ងៃ។
+DLG_MEKHUM_CANNOT,"I am sorry, Dara. I must take what is owed in goods, with a fine. The province does not wait.",សុំទោស ដារ៉ា។ ខ្ញុំត្រូវយករបស់ជំនួសចំនួនដែលជំពាក់ ព្រមទាំងប្រាក់ពិន័យ។ ខេត្តមិនរង់ចាំទេ។
+DLG_MEKHUM_MISSED,"You did not come on tax day, Dara. I must take what is owed, with a fine.",ដារ៉ា អ្នកមិនបានមកនៅថ្ងៃបង់ពន្ធទេ។ ខ្ញុំត្រូវយកចំនួនដែលជំពាក់ ព្រមទាំងប្រាក់ពិន័យ។
+DLG_TAX_TABLE,"The big village tree. On tax day, the mekhum sits here with his ledger.",ដើមឈើធំកណ្ដាលភូមិ។ នៅថ្ងៃបង់ពន្ធ មេឃុំអង្គុយនៅទីនេះជាមួយសៀវភៅបញ្ជី។
+DLG_MOTHER_C3,We got through this year. Next year we will plan better.,យើងឆ្លងផុតឆ្នាំនេះហើយ។ ឆ្នាំក្រោយយើងនឹងរៀបចំឲ្យបានល្អជាងនេះ។
+DLG_FATHER_C3,"You did well, son. Better than I could have.",កូនធ្វើបានល្អ។ ល្អជាងឪពុកអាចធ្វើទៅទៀត។
+DLG_FATHER_C1,…,…
+DLG_HOUSE,The family house.,ផ្ទះគ្រួសារ។
+DLG_NIGHT_CHOICE,"Dusk. Something is rustling at the forest edge, near the paddy…",ព្រលប់។ មានអ្វីម្យ៉ាងរសាត់ៗនៅមាត់ព្រៃ ក្បែរស្រែ…
+CARD_PROLOGUE_TITLE,Prologue — Small Hands,បុព្វកថា — ដៃតូចៗ
+CARD_PROLOGUE_TEXT,"Trapeang Chhuk, a rice village on the river. Dara is eight years old.",ភូមិត្រពាំងឈូក ជាភូមិធ្វើស្រែមួយនៅមាត់ទន្លេ។ ដារ៉ាមានអាយុប្រាំបីឆ្នាំ។
+CARD_CH1_TITLE,Chapter 1 — The Long Road,ជំពូកទី ១ — ផ្លូវដ៏វែង
+CARD_CH1_TEXT,"At dawn, Father walks away to the road works. Dara must help Mother keep the farm alive.",នៅព្រលឹម ឪពុកដើរចេញទៅការដ្ឋានផ្លូវ។ ដារ៉ាត្រូវជួយម្ដាយថែរក្សាស្រែចម្ការ។
+CARD_CH2_TITLE,Chapter 2 — The Buffalo and the Night,ជំពូកទី ២ — ក្របី និងរាត្រី
+CARD_CH2_TEXT,"Years pass. Father came home from the road works weak and coughing. Dara is thirteen now, strong enough for the axe and the hoe — and the boars come at night.",ឆ្នាំកន្លងផុតទៅ។ ឪពុកត្រឡប់ពីការដ្ឋានផ្លូវមកវិញ ខ្សោយ និងក្អក។ ឥឡូវដារ៉ាអាយុដប់បីឆ្នាំ មានកម្លាំងកាន់ពូថៅ និងចប — ហើយជ្រូកព្រៃមកនៅពេលយប់។
+CARD_CORVEE_TITLE,Five days on the road,ប្រាំថ្ងៃលើផ្លូវ
+CARD_CORVEE_TEXT,"Dara carries stone on the new road under a French overseer. At home, no one waters the garden.",ដារ៉ាលីថ្មលើផ្លូវថ្មី ក្រោមការត្រួតពិនិត្យរបស់អ្នកត្រួតការបារាំង។ នៅផ្ទះ គ្មាននរណាស្រោចទឹកសួនទេ។
+CARD_FAINT_TITLE,Dara collapsed,ដារ៉ាដួលសន្លប់
+CARD_FAINT_TEXT,A neighbour found him and carried him home. Lost on the way: %s.,អ្នកជិតខាងរកឃើញគាត់ ហើយសែងមកផ្ទះ។ បាត់តាមផ្លូវ៖ %s។
+CARD_END_TITLE,End of the demo,បញ្ចប់ការសាកល្បង
+END_COINS,Dara paid the tax in full. Next year he will carry his own tax card.,ដារ៉ាបានបង់ពន្ធគ្រប់ចំនួន។ ឆ្នាំក្រោយ គាត់នឹងកាន់ប័ណ្ណពន្ធផ្ទាល់ខ្លួន។
+END_CORVEE,"Dara worked five days on the road. The family kept its coins, but the garden suffered.",ដារ៉ាធ្វើការលើផ្លូវប្រាំថ្ងៃ។ គ្រួសាររក្សាកាក់បាន ប៉ុន្តែសួនបន្លែរងការខូចខាត។
+END_BORROW,Neang Kim lent the money. The debt will grow each season until it is paid.,នាងគីមបានឲ្យខ្ចីប្រាក់។ បំណុលនឹងកើនរៀងរាល់រដូវ រហូតដល់សងរួច។
+END_CANNOT,"The mekhum took rice and goods from the granary. What is still owed stays as debt, and the buffalo is held until it is paid.",មេឃុំបានយកស្រូវ និងរបស់របរពីជង្រុក។ ចំនួនដែលនៅជំពាក់ក្លាយជាបំណុល ហើយក្របីត្រូវគេឃុំទុករហូតដល់សងរួច។
+END_COMMON,This is the end of the Khmer Wildlands demo. You can keep farming. Thank you for playing!,នេះជាការបញ្ចប់នៃការសាកល្បងហ្គេមព្រៃខ្មែរ។ អ្នកអាចបន្តធ្វើស្រែបាន។ អរគុណសម្រាប់ការលេង!
+NOTE_KIND_FACT,History (to be verified with sources before release),ប្រវត្តិសាស្ត្រ (ត្រូវផ្ទៀងផ្ទាត់ជាមួយប្រភពមុនចេញផ្សាយ)
+NOTE_KIND_FICTION,Story and daily life (fiction),រឿង និងជីវភាពប្រចាំថ្ងៃ (ប្រឌិត)
+NOTE_VILLAGE_TITLE,The Lotus Pond,ស្រះឈូក
+NOTE_VILLAGE_TELL,"When I was a girl, this pond was so full of lotus you could not see the water. That is why our village is called Trapeang Chhuk — the Lotus Pond.",កាលយាយនៅក្មេង ស្រះនេះពេញដោយផ្កាឈូករហូតមើលមិនឃើញទឹក។ ហេតុនេះហើយភូមិយើងហៅថា ត្រពាំងឈូក។
+NOTE_VILLAGE_BODY,"Trapeang Chhuk is a fictional village made for this game. Its people and events are invented, inspired by rice-farming villages of 1920s Cambodia.",ភូមិត្រពាំងឈូក ជាភូមិប្រឌិតសម្រាប់ហ្គេមនេះ។ អ្នកភូមិ និងព្រឹត្តិការណ៍ សុទ្ធតែប្រឌិត ដោយទទួលការបំផុសពីភូមិធ្វើស្រែនៅកម្ពុជាទសវត្សរ៍ ១៩២០។
+NOTE_TAX_TITLE,Head tax and corvée,ពន្ធក្បាល និងការងារកេណ្ឌ
+NOTE_TAX_TELL,"Every grown man pays the head tax, and owes days of work on the roads. If you have coins, you can pay instead of working. Most families do not have the coins.",បុរសពេញវ័យគ្រប់រូបត្រូវបង់ពន្ធក្បាល ហើយត្រូវធ្វើការលើផ្លូវប៉ុន្មានថ្ងៃ។ បើមានកាក់ អាចបង់ជំនួសការងារបាន។ គ្រួសារភាគច្រើនគ្មានកាក់ទេ។
+NOTE_TAX_BODY,"Under the French Protectorate, adult men paid a yearly personal (head) tax and owed days of unpaid corvée labour, often on road building. The labour could be bought out with cash. Amounts in this game are invented.",ក្រោមរបបអាណាព្យាបាលបារាំង បុរសពេញវ័យត្រូវបង់ពន្ធក្បាលប្រចាំឆ្នាំ និងធ្វើការងារកេណ្ឌដោយគ្មានប្រាក់ឈ្នួល ជាញឹកញាប់លើការសាងសង់ផ្លូវ។ ការងារនេះអាចប្ដូរជាការបង់ប្រាក់បាន។ ចំនួនទឹកប្រាក់ក្នុងហ្គេមជាការប្រឌិត។
+NOTE_1916_TITLE,The march of 1916,ការដើរទៅភ្នំពេញឆ្នាំ ១៩១៦
+NOTE_1916_TELL,"Before you were born, men from village after village walked all the way to Phnom Penh to ask the King to ease the taxes and the road work. Your grandfather went with them.",មុនឯងកើត បុរសពីភូមិនានាបានដើរទៅដល់ភ្នំពេញ ដើម្បីសុំព្រះមហាក្សត្របន្ធូរបន្ថយពន្ធ និងការងារលើផ្លូវ។ តាឯងក៏បានទៅជាមួយដែរ។
+NOTE_1916_BODY,"In early 1916, many thousands of Cambodian farmers travelled to Phnom Penh to petition King Sisowath about heavy taxes and corvée. Historians call this the '1916 Affair'. Grandfather's part in it is fiction.",នៅដើមឆ្នាំ ១៩១៦ កសិករកម្ពុជារាប់ពាន់នាក់បានធ្វើដំណើរទៅភ្នំពេញ ដើម្បីដាក់ញត្តិទៅព្រះបាទស៊ីសុវត្ថិ អំពីពន្ធធ្ងន់ និងការងារកេណ្ឌ។ អ្នកប្រវត្តិសាស្ត្រហៅព្រឹត្តិការណ៍នេះថា «ករណីឆ្នាំ ១៩១៦»។ ការចូលរួមរបស់តា ជារឿងប្រឌិត។
+NOTE_RICE_TITLE,Seed rice,ស្រូវពូជ
+NOTE_RICE_TELL,"Always keep the best rice for seed, Dara. A family that eats its seed rice will have no harvest next year.",ត្រូវទុកស្រូវល្អបំផុតសម្រាប់ធ្វើពូជជានិច្ច ដារ៉ា។ គ្រួសារណាដែលស៊ីស្រូវពូជ នឹងគ្មានអ្វីច្រូតនៅឆ្នាំក្រោយ។
+NOTE_RICE_BODY,"Farm families set aside part of each harvest as seed for the next planting. In the game, harvesting rice returns some seed rice.",គ្រួសារកសិករទុកផលច្រូតមួយចំណែកធ្វើជាពូជសម្រាប់ដាំលើកក្រោយ។ ក្នុងហ្គេម ការច្រូតស្រូវផ្ដល់ស្រូវពូជមកវិញខ្លះ។
+UI_SETTINGS,Settings,ការកំណត់
+UI_REPORT,Report a problem,រាយការណ៍បញ្ហា
+UI_SOUNDS,Sounds: %s,សំឡេង៖ %s
+UI_HINTS,Guide arrow: %s,ព្រួញណែនាំ៖ %s
+PROMPT_CROP_INFO,%s · day %d/%d,%s · ថ្ងៃទី %d/%d
+PROMPT_NEEDS_WATER,needs water,ត្រូវការទឹក
+MSG_RICE_WET_SEASON,"Rice can only be planted in the wet season, when the paddy is flooded.",ស្រូវអាចដាំបានតែក្នុងរដូវវស្សា ពេលស្រែមានទឹក។
+SEASON_WET,Wet,វស្សា
+SEASON_DRY,Dry,ប្រាំង
+MORNING_TITLE,Good morning — day %d,អរុណសួស្ដី — ថ្ងៃទី %d
+MORNING_YESTERDAY,Yesterday and last night,ម្សិលមិញ និងយប់មិញ
+MORNING_TODAY,Today,ថ្ងៃនេះ
+MORNING_OK,Let's go!,តោះចេញដំណើរ!
+MORNING_COINS,Earned %d coins at the market.,រកបាន %d កាក់នៅផ្សារ។
+MORNING_HARVESTS,Harvested %d times.,បានច្រូតកាត់ %d ដង។
+MORNING_SCARED,Scared away %d pests.,បានបណ្ដេញសត្វចង្រៃ %d។
+MORNING_SEASON,%s season — %d days left.,រដូវ%s — នៅសល់ %d ថ្ងៃ។
+MORNING_RAIN,Rain today: the garden waters itself.,ថ្ងៃនេះភ្លៀង៖ សួនបន្លែមិនបាច់ស្រោចទឹកទេ។
+MORNING_RIPE,%d crops are ready to harvest.,មានដំណាំ %d ទុំល្មមច្រូត។
+MORNING_EGGS,Eggs are waiting in the coop.,មានពងមាន់រង់ចាំនៅក្នុងទ្រុង។
+MORNING_TAX,Tax in %d days: %d coins.,នៅ %d ថ្ងៃទៀតបង់ពន្ធ៖ %d កាក់។
+MORNING_TAX_TODAY,Today is tax day! The mekhum waits under the big tree.,ថ្ងៃនេះជាថ្ងៃបង់ពន្ធ! មេឃុំរង់ចាំនៅក្រោមដើមឈើធំ។
+UI_PLAY_SLOTS,Save slots,កន្លែងរក្សាទុក
+UI_SLOTS_TITLE,Choose a save slot,ជ្រើសរើសកន្លែងរក្សាទុក
+UI_SLOT_EMPTY,Slot %d — empty,កន្លែងទី %d — ទទេ
+UI_SLOT_DAMAGED,Slot %d — damaged save,កន្លែងទី %d — ឯកសារខូច
+UI_SLOT_INFO,"Slot %d — day %d, %d (saved %s)","កន្លែងទី %d — ថ្ងៃទី %d, ឆ្នាំ %d (រក្សាទុក %s)"
+UI_PLAY,Play,លេង
+UI_DELETE,Delete,លុប
+UI_DELETE_SURE,Sure?,ប្រាកដទេ?
+REPORT_HINT,"Tell us what went wrong and what you were doing. Then copy the report and send it to the Hexanine Team (Telegram, email), or save it as a file.","ប្រាប់យើងពីអ្វីដែលខុស និងអ្វីដែលអ្នកកំពុងធ្វើ។ បន្ទាប់មកចម្លងរបាយការណ៍ ហើយផ្ញើទៅក្រុម Hexanine (Telegram, អ៊ីមែល) ឬរក្សាទុកជាឯកសារ។"
+REPORT_PLACEHOLDER,Example: I gave Vannak spinach but the task did not finish…,ឧទាហរណ៍៖ ខ្ញុំឲ្យត្រកួនដល់វណ្ណៈ ប៉ុន្តែកិច្ចការមិនបញ្ចប់…
+REPORT_COPY,Copy report,ចម្លងរបាយការណ៍
+REPORT_SAVE,Save as file,រក្សាទុកជាឯកសារ
+REPORT_COPIED,Copied! Paste it into a message to the Hexanine Team.,បានចម្លង! បិទភ្ជាប់ក្នុងសារផ្ញើទៅក្រុម Hexanine។
+REPORT_SAVED,Saved to: %s,បានរក្សាទុកនៅ៖ %s
+REPORT_FAILED,Could not save the report.,មិនអាចរក្សាទុករបាយការណ៍បានទេ។
+UI_SEASON_LINE,%s season · %d · age %d,រដូវ%s · %d · អាយុ %d
+UI_REPUTATION,Reputation: %d,កិត្តិយស៖ %d
+UI_SELLS_FOR,Sells for %d today,ថ្ងៃនេះលក់បាន %d

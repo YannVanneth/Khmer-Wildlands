@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="CropData" format=3]
+
+[ext_resource type="Script" path="res://scripts/types/crop_data.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+id = &"corn"
+name_key = "ITEM_CORN"
+seed_item = &"corn_seed"
+harvest_item = &"corn"
+harvest_amount = 3
+seed_return = 0
+growth_days = 6
+needs_paddy = false
+leaf_color = Color(0.35, 0.6, 0.25, 1)
+ripe_color = Color(0.95, 0.82, 0.3, 1)

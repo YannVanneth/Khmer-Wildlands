@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="BuildingData" format=3]
+
+[ext_resource type="Script" path="res://scripts/types/building_data.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+id = &"fence"
+name_key = "BUILD_FENCE"
+desc_key = "BUILD_FENCE_DESC"
+cost = Dictionary[StringName, int]({
+&"bamboo": 3,
+&"fibre": 1
+})
+money_cost = 0
+defence = 1
+durability = 3
+unlocked_by_flag = &"youth"
