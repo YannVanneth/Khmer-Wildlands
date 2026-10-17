@@ -140,6 +140,14 @@ func _new_game(province: bool) -> void:
 
 
 func _shot(name: String, s: Array) -> void:
+	await _stage(name, s)
+	sv.get_texture().get_image().save_png(out_dir.path_join(name + ".png"))
+	await _unstage()
+
+
+## Sets the scene for shot `name`: place, time, weather, and any special set-up.
+func _stage(name: String, s: Array) -> void:
+	UI.clear(game.hud._toasts)
 	GameClock.day = {"dry_season": 20, "peddler": 7, "kites": 20}.get(name, 2)
 	Weather.changed.emit()
 	Weather.rain_today = s[5]
@@ -176,8 +184,9 @@ func _shot(name: String, s: Array) -> void:
 			r.b = r._lanes[2].lerp(r._lanes[3], 0.4)
 			r.power = 0.8
 			r.beat_t = 6.1
+			r._judged = roundi(r.beat_t / BoatRace.BEAT)   # that beat was hit on time
 			r.judgement = &"perfect"
-			r.judge_t = 0.5
+			r.judge_t = 3.0
 		if name == "new_year":
 			for i in 3:
 				Progress.counters[StringName("stupa_%d" % i)] = GameClock.day
@@ -227,7 +236,17 @@ func _shot(name: String, s: Array) -> void:
 	for i in 45:
 		await get_tree().process_frame
 	await RenderingServer.frame_post_draw
-	sv.get_texture().get_image().save_png(out_dir.path_join(name + ".png"))
+
+
+## Closes whatever the shot opened, and stops any game it started.
+func _unstage() -> void:
+	game.world.fishing.cancel()
+	game.world.festival.race.abort()
+	game.world.chol_chhoung.abort()
+	game.world.player.visible = true
+	game.world.player.locked = false
+	Inventory.equip(&"")
+	UI.clear(game.hud._toasts)
 	for m in [game.requests_panel, game.pause_menu, game.inventory_panel, game.shop_panel]:
 		if m.visible:
 			m.close()

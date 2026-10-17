@@ -58,7 +58,7 @@ func start() -> void:
 	state = State.COUNTDOWN
 	world.player.locked = true
 	world.player.visible = false
-	world.player.position = (a + b) / 2.0 + Vector2(0, 24)
+	world.player.position = (a + b) / 2.0 + Vector2(0, -8)
 	Game.current.sfx(&"drum")
 
 
@@ -109,7 +109,7 @@ func _process(delta: float) -> void:
 			power = maxf(power - delta * 0.05, 0.0)
 			a = a.move_toward(_lanes[1], (BASE_SPEED + RHYTHM_SPEED * power) * delta)
 			b = b.move_toward(_lanes[3], (RIVAL_SPEED + sin(_t * 0.8) * 2.5) * delta)
-			world.player.position = (a + b) / 2.0 + Vector2(0, 24)   # the camera keeps both boats in view
+			world.player.position = (a + b) / 2.0 + Vector2(0, -8)   # the camera keeps both boats in view
 			if a.distance_to(_lanes[1]) < 0.5 or b.distance_to(_lanes[3]) < 0.5:
 				won = a.distance_to(_lanes[1]) < 0.5 and progress(b, 1) < 1.0
 				state = State.DONE

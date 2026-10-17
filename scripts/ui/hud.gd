@@ -286,6 +286,8 @@ func _process(_delta: float) -> void:
 	var p: String = Game.current.current_prompt()
 	_prompt.text = UI.num(p)
 	_prompt_chip.visible = p != ""
+	var w: World = Game.current.world
+	_hotbar.visible = not (w and w.festival and w.festival.race and w.festival.race.active())   # oars, not tools: keeps the boats in view
 
 
 func _set_bar(stat: StringName, value: float, max_value: float) -> void:

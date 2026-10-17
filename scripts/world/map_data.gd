@@ -244,7 +244,7 @@ const WATERS := [
 ## Dara sets his own; the New Year sand stupas at the pagoda and where the village gathers.
 const FESTIVAL := {
 	"flags": [[2, 16.5, 39, 16.5], [20.5, 4, 20.5, 16], [27, 21.3, 38, 21.3], [80.5, 4, 80.5, 30]],
-	"race": [Vector2(92, 11), Vector2(108, 11), Vector2(92, 17), Vector2(108, 17)],
+	"race": [Vector2(92, 12), Vector2(108, 12), Vector2(92, 16), Vector2(108, 16)],
 	"race_spot": Vector2(84, 13.5),
 	"crowd": Vector2(82, 12),
 	"lanterns": Rect2(86, 4, 23, 24),
