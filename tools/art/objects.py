@@ -1634,6 +1634,27 @@ def mushrooms():
     return finish(c)
 
 
+def duck(f):
+    """A village duck facing right: 0/1 waddling, 2 swimming (only the body above water),
+    3 flapping off in a fluster."""
+    c = Canvas(12, 10)
+    W, Wd = P["white"], P["grey"]
+    y = 1 if f == 1 else 0
+    if f == 2:
+        c.ellipse(5.5, 7, 4.5, 2, W); c.rect(2, 8, 7, 1, Wd)
+    else:
+        c.ellipse(5.5, 6 - y, 4.5, 2.5, W); c.rect(2, 7 - y, 7, 1, Wd)
+    hy = 3 if f != 2 else 4
+    c.ellipse(9, hy - y, 1.8, 1.8, W)                               # head
+    c.rect(10, hy - y, 2, 1, P["beak"]); c.px(9, hy - 1 - y, P["eye"])
+    c.px(1, 5 - y if f != 2 else 6, W)                               # tail tip
+    if f in (0, 1):   # orange feet stepping
+        c.px(5 - y, 9, P["beak"]); c.px(7 + y, 9, P["beak"])
+    if f == 3:        # wings up
+        c.poly([(4, 5), (7, 5), (6, 1), (3, 2)], W); c.line(4, 2, 6, 2, Wd)
+    return finish(c, ink=True)
+
+
 def hornbill(f):
     """Great hornbill flying right, seen from above: broad black wings with a white bar, a
     white tail with a black band, and the big yellow casque on its bill.
@@ -1771,6 +1792,7 @@ def build_all(save, out):
     save(f"{out}/fallen_log.png", fallen_log())
     save(f"{out}/jungle_floor.png", [jungle_floor(v) for v in range(6)])
     save(f"{out}/hornbill.png", [hornbill(f) for f in range(2)])
+    save(f"{out}/duck.png", [duck(f) for f in range(4)])
     save(f"{out}/ground_detail.png", [ground_detail(v) for v in range(8)])
     save(f"{out}/street_lamp.png", street_lamp())
     save(f"{out}/bee_nest.png", bee_nest())

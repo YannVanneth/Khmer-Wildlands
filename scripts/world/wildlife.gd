@@ -3,8 +3,9 @@ extends Node2D
 ## Life that makes the land feel lived in, kept only around the camera so it costs
 ## little: egrets wading in the paddy, butterflies over gardens and grass, dragonflies
 ## darting over the water, flocks of birds crossing the sky (their shadows glide over
-## the ground), fish jumping in ponds and the lake, and leaves blown off the trees in
-## strong wind. Ground parts (shadows, rings) draw here, under the villagers; flying
+## the ground), fish jumping in ponds and the lake, leaves blown off the trees in
+## strong wind, and a flock of village ducks foraging in the paddy (swimming when it is
+## flooded) that scatters, quacking, if Dara runs at it. Ground parts (shadows, rings) draw here, under the villagers; flying
 ## things draw on the `air` child above everything.
 
 const T := MapData.T
@@ -28,6 +29,10 @@ var _boats: Array[Dictionary] = []   # fishermen paddling across the lake
 var _boat_t := 4.0
 var bubbles: Array[Dictionary] = []  # where fish are feeding: casting there brings a quicker, bigger bite
 var _bubble_t := 2.0
+var ducks: Array[Dictionary] = []    # {pos, vel, phase, flap, brown}
+var _duck_goal := Vector2.ZERO
+var _duck_t := 3.0
+var _quack_t := 0.0
 var _filled := false   # the first fill may place things inside the view
 var _t := 0.0
 
@@ -54,6 +59,7 @@ func _process(delta: float) -> void:
 	_update_egrets(delta, view, h >= 6.0 and h < 17.5 and not Weather.stormy())
 	_update_boats(delta, view, h >= 5.5 and h < 18.5 and not Weather.stormy())
 	_update_bubbles(delta, view)
+	_update_ducks(delta, view, h >= 6.5 and h < 17.5 and not Weather.stormy())
 	_filled = true
 	queue_redraw()
 	air.queue_redraw()
@@ -146,6 +152,71 @@ func _update_flock(delta: float, view: Rect2, active: bool) -> void:
 		_flock[k] += _flock_vel * delta
 	if not view.grow(140).has_point(_flock[0]):
 		_flock.clear()
+
+
+# --- ducks ------------------------------------------------------------------------------
+
+const DUCK_SPEED := 9.0
+const DUCK_FLEE := 46.0
+
+
+func _update_ducks(delta: float, view: Rect2, active: bool) -> void:
+	if ducks.is_empty():
+		_duck_t -= delta
+		if _duck_t > 0.0 or not active:
+			return
+		_duck_t = randf_range(8.0, 20.0)
+		var p := _spot(view, [T.PADDY], 14)
+		if p == Vector2.INF or p.distance_to(world.player.global_position) < 90.0:
+			return
+		_duck_goal = p
+		var brown := randf() < 0.5
+		for k in randi_range(4, 7):
+			ducks.append({"pos": p + Vector2(randf_range(-10, 10), randf_range(-6, 6)), "vel": Vector2.ZERO,
+				"phase": randf() * TAU, "flap": 0.0, "brown": brown and k % 2 == 0})
+		return
+	var center := Vector2.ZERO
+	for d in ducks:
+		center += d.pos
+	center /= ducks.size()
+	if not view.grow(260).has_point(center) or not active:
+		ducks.clear()   # wandered off (or home for the evening)
+		return
+	_duck_t -= delta
+	if _duck_t <= 0.0 or center.distance_to(_duck_goal) < 6.0:   # forage somewhere else nearby
+		_duck_t = randf_range(4.0, 9.0)
+		for i in 6:
+			var g := center + Vector2(randf_range(-48, 48), randf_range(-30, 30))
+			if world.tile_at(Vector2i((g / MapData.TILE).floor())) == T.PADDY:
+				_duck_goal = g
+				break
+	var player := world.player.global_position
+	var running := world.player.velocity.length() > 1.0
+	_quack_t -= delta
+	for d in ducks:
+		var to_goal: Vector2 = (_duck_goal - d.pos).limit_length(1.0)
+		var push := Vector2.ZERO
+		for o in ducks:   # keep a little apart
+			var off: Vector2 = d.pos - o.pos
+			if o != d and off.length() < 6.0:
+				push += off.normalized() * (6.0 - off.length())
+		var want := to_goal * DUCK_SPEED + push * 3.0
+		var away: Vector2 = d.pos - player
+		if away.length() < 26.0 and running:   # startled: off in a flurry
+			want = away.normalized() * DUCK_FLEE
+			d.flap = 0.5
+			if _quack_t <= 0.0 and Game.current:
+				_quack_t = 1.2
+				Game.current.sfx(&"quack", -6.0)
+				_duck_goal = center + away.normalized() * 50.0
+		d.vel = (d.vel as Vector2).lerp(want, clampf(delta * 3.0, 0.0, 1.0))
+		var next: Vector2 = d.pos + d.vel * delta
+		if world.tile_at(Vector2i((next / MapData.TILE).floor())) in [T.PADDY, T.GRASS, T.PATH]:
+			d.pos = next
+		d.flap = maxf(d.flap - delta, 0.0)
+	if _quack_t <= -6.0 and randf() < delta * 0.3 and player.distance_to(center) < 120.0 and Game.current:
+		_quack_t = 0.0   # a contented quack now and then
+		Game.current.sfx(&"quack", -16.0)
 
 
 # --- fish jumping --------------------------------------------------------------------
@@ -329,6 +400,18 @@ func _draw() -> void:
 	for l in _leaves:
 		if l.pos.y >= l.ground:
 			draw_rect(Rect2(l.pos.round(), Vector2(2, 1)), Color(l.color, clampf(2.0 - (l.t - l.land), 0.0, 1.0)))
+	for d in ducks:
+		var p: Vector2 = d.pos.round()
+		var swim := Weather.is_wet() and world.tile_at(Vector2i((p / MapData.TILE).floor())) == T.PADDY
+		var moving: bool = (d.vel as Vector2).length() > 2.0
+		var f := 3 if d.flap > 0.0 else (2 if swim else (int(_t * 5.0 + d.phase) % 2 if moving else 0))
+		var bob := sin(_t * 2.0 + d.phase) * 0.5 if swim else 0.0
+		if not swim:
+			draw_rect(Rect2(p + Vector2(-4, 0), Vector2(8, 1)), Color(0.16, 0.12, 0.2, 0.2))
+		Px.sprite(self, "objects/duck", f, 4, d.vel.x < 0.0, p + Vector2(0, 1 + bob), 1.0,
+			Color("c9a27a") if d.brown else Color.WHITE)
+		if swim and moving:   # a little wake
+			draw_rect(Rect2(p + Vector2(-6.0 * signf(d.vel.x), 1), Vector2(2, 1)), Color(0.9, 0.97, 1.0, 0.5))
 	for b in bubbles:   # little bubbles popping up where fish feed
 		for k in 3:
 			var cycle := fmod(_t * 0.9 + b.phase + k * 0.33, 1.0)

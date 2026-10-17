@@ -339,6 +339,21 @@ def wingbeats(beats=5):
     return b
 
 
+def quack(n=2):
+    """A duck's nasal quacks: a buzzy falling tone through a nasal band."""
+    b = buf(n * 0.22 + 0.1)
+    for k in range(n):
+        out, ph, lp = [], 0.0, Filter(1600)
+        for i in range(int(0.15 * RATE)):
+            t = i / RATE
+            f = 520 - t * 900
+            ph += f / RATE
+            saw = 2 * (ph % 1.0) - 1
+            out.append(lp.lp(saw) * math.sin(math.pi * t / 0.15) * (1 + 0.3 * math.sin(math.tau * 35 * t)))
+        add(b, k * 0.2 + rnd.uniform(0, 0.03), out, 1.0 - k * 0.15)
+    return b
+
+
 def write(name, b, peak=0.7):
     m = max(1e-6, max(abs(x) for x in b))
     path = os.path.join(OUT, name + ".wav")
@@ -402,6 +417,7 @@ def main():
     write("flap", rustle(0.3, 1400, 5), 0.45)
     write("ambience_jungle", loop_bed(30.0, jungle_ambience), 0.35)
     write("wings", wingbeats(), 0.45)
+    write("quack", quack(), 0.4)
 
 
 if __name__ == "__main__":

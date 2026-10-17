@@ -61,6 +61,7 @@ const SHOTS := {
 	"rainbow": [false, 10, 21, 15 * 60, 1.0, false, false],
 	"touch": [false, 26, 20, 12 * 60, 1.5, false, true],
 	"sugar": [false, 13.5, 29.6, 7 * 60 + 30, 1.5, false, true],
+	"ducks": [false, 9, 21, 9 * 60, 2.0, false, false],
 }
 
 var out_dir := ""
@@ -167,6 +168,19 @@ func _stage(name: String, s: Array) -> void:
 	game.hud.visible = s[6]
 	game.world.refresh_cast()
 	game.touch.visible = name == "touch"   # the phone controls, for checking their layout
+	if name == "ducks":   # a flock foraging in the flooded paddy
+		var w := game.world.wildlife
+		w.ducks.clear()
+		w._filled = false
+		w._duck_t = 0.0
+		for i in 3:
+			await get_tree().process_frame
+		w._filled = false
+		if w.ducks.is_empty():
+			w._duck_t = 0.0
+			await get_tree().process_frame
+		for i in 90:
+			await get_tree().process_frame
 	if name == "sugar":   # palms tapped, sap waiting, the stove steaming
 		GameClock.day = 16
 		for n in game.world.entities.get_children():
