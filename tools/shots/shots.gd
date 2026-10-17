@@ -29,6 +29,8 @@ const SHOTS := {
 	"town_board": [true, 83.5, 26, 11 * 60, 1.0, false, true],
 	"race": [false, 96, 14, 15 * 60, 1.0, false, true],
 	"dry_season": [false, 14, 22, 10 * 60, 1.0, false, false],
+	"cart_village": [false, 31, 30, 10 * 60, 1.5, false, false],
+	"cart_lake": [false, 78, 29, 10 * 60, 1.5, false, false],
 	"lanterns": [false, 88, 15, 20 * 60 + 30, 1.0, false, false],
 	"new_year": [false, 24, 6, 10 * 60, 1.0, false, false],
 }

@@ -1,7 +1,7 @@
 extends Node
 ## Background music. Plays the tracks in res://audio/music by time of day:
 ## files named day_* from 06:00 to 18:00, night_* in the evening and on the
-## title screen; any other file can play at any time. Drop licensed recordings
+## title screen, festival_* on festival days; any other file can play at any time. Drop licensed recordings
 ## (.ogg/.wav/.mp3) in that folder with the same prefixes and they join the playlist.
 
 const DIR := "res://audio/music"
@@ -9,7 +9,7 @@ const FADE := 2.5
 const GAP_MIN := 6.0      # quiet seconds between songs, like a cozy farm game
 const GAP_MAX := 16.0
 
-var _tracks := {&"day": [], &"night": [], &"any": []}
+var _tracks := {&"day": [], &"night": [], &"festival": [], &"any": []}
 var _players: Array[AudioStreamPlayer] = []
 var _active := 0
 var _mood := &""
@@ -47,7 +47,10 @@ func _ready() -> void:
 	for file in ResourceLoader.list_directory(DIR):
 		if not (file.ends_with(".wav") or file.ends_with(".ogg") or file.ends_with(".mp3")):
 			continue
-		var kind := &"day" if file.begins_with("day_") else (&"night" if file.begins_with("night_") else &"any")
+		var kind := &"any"
+		for k in [&"day", &"night", &"festival"]:
+			if file.begins_with(String(k) + "_"):
+				kind = k
 		_tracks[kind].append(DIR.path_join(file))
 	apply_volume()
 	GameClock.hour_changed.connect(func(_h: int) -> void:
@@ -91,10 +94,13 @@ func update_ambience() -> void:
 	t.tween_property(_ambience, "volume_db", -6.0, 2.0)
 
 
-## Day music in daylight hours of a running game; calm evening music otherwise.
+## Day music in daylight hours of a running game, festival music on a festival day,
+## calm evening music otherwise.
 func mood() -> StringName:
 	var playing_game := SaveManager.in_game
 	var h := GameClock.hour()
+	if playing_game and Village.festival() != &"" and h >= 7 and h < 22 and not _tracks[&"festival"].is_empty():
+		return &"festival"
 	return &"day" if playing_game and h >= 6 and h < 18 else &"night"
 
 

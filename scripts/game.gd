@@ -523,6 +523,8 @@ func use_prop(prop: Prop) -> void:
 				await say("", "DLG_BOARD_CHILD")
 		&"race_drum":
 			await _race_drum()
+		&"cart_stop":
+			await _cart_ride(prop)
 		&"float_spot":
 			await _float_lantern()
 		&"sand_stupa":
@@ -539,6 +541,7 @@ func use_prop(prop: Prop) -> void:
 						built += 1
 				if built == world.L.FESTIVAL.stupas.size():
 					Progress.reputation += 2
+					Progress.set_flag(&"stupas_done")
 					toast(tr("MSG_STUPAS_DONE"))
 				else:
 					toast(tr("MSG_STUPA_BUILT") % [built, world.L.FESTIVAL.stupas.size()])
@@ -577,6 +580,50 @@ func apply_move() -> void:
 	GameClock.day += 3                 # three days on the road
 	GameClock.minutes = 8 * 60
 	Weather.refresh_today()
+
+
+# --- travel --------------------------------------------------------------------------
+
+const CART_FARE := 2
+const CART_MINUTES := 40
+
+
+## An ox cart ride to another stop Dara has already found.
+func _cart_ride(prop: Prop) -> void:
+	if Story.is_child():
+		await say("", "DLG_CART_CHILD")
+		return
+	var stops: Array = []
+	for st in world.L.CART_STOPS:
+		if st[0] != prop.field[0] and Progress.has_flag(StringName("seen_" + String(st[0]))):
+			stops.append(st)
+	if stops.is_empty():
+		await say("", "DLG_CART_NOWHERE")
+		return
+	var labels := []
+	for st in stops:
+		labels.append(tr("AREA_" + String(st[0]).to_upper()))
+	labels.append(tr("CHOICE_NOT_NOW"))
+	var pick := await ask("", tr("DLG_CART_ASK") % CART_FARE, labels)
+	if pick >= stops.size():
+		return
+	if not Inventory.spend(CART_FARE):
+		toast(tr("MSG_CART_NO_MONEY") % CART_FARE)
+		return
+	var to: Array = stops[pick]
+	push_modal()
+	var t := _fade.create_tween()
+	t.tween_property(_fade, "color:a", 1.0, 0.4)
+	await t.finished
+	GameClock.minutes = mini(GameClock.minutes + CART_MINUTES, GameClock.MIDNIGHT - 1)
+	world.player.position = MapData.cell_bottom(to[1] - 1.5, to[2] + 1.2)
+	world.player.reset_physics_interpolation()
+	world.player.camera.reset_smoothing()
+	await get_tree().create_timer(0.3, true).timeout
+	t = _fade.create_tween()
+	t.tween_property(_fade, "color:a", 0.0, 0.4)
+	pop_modal()
+	toast(tr("MSG_CART_ARRIVED") % tr("AREA_" + String(to[0]).to_upper()))
 
 
 # --- festivals ------------------------------------------------------------------------
@@ -1076,6 +1123,14 @@ func _play_event(id: StringName) -> void:
 			await say("NPC_MEKHUM", "DLG_MEKHUM_CH2", [Story.HEAD_TAX, Story.CORVEE_DAYS, Story.CORVEE_FEE, Story.tax_day])
 			await say("NPC_FATHER", "DLG_FATHER_CH2_3")
 			_mekhum_here(false)
+		&"epilogue":
+			await say("NPC_FATHER", "DLG_EPILOGUE_1")
+			await say("NPC_GRANDMA", "DLG_EPILOGUE_2")
+			await say("NPC_MOTHER", "DLG_EPILOGUE_3")
+			await card.show_card(tr("CARD_EPILOGUE_TITLE"), tr("CARD_EPILOGUE_TEXT"), "1930", &"end")
+			Progress.set_flag(&"epilogue_seen")
+			Story.objectives_changed.emit()
+			SaveManager.save()
 		&"arrive_province":
 			await say("NPC_FATHER", "DLG_ARRIVE_1")
 			await say("NPC_MOTHER", "DLG_ARRIVE_2")

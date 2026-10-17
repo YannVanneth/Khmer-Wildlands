@@ -41,6 +41,10 @@ func setup(k: StringName, at: Vector2) -> void:
 		&"sand_stupa":
 			add_hitbox(Vector2(18, 18))
 			add_solid(Vector2(12, 4))
+		&"cart_stop":
+			add_hitbox(Vector2(56, 24), Vector2(6, 0))
+			add_solid(Vector2(60, 6), Vector2(6, 0))
+			animated = true   # the ox chews and flicks its tail
 
 
 func prompt() -> String:
@@ -70,6 +74,8 @@ func prompt() -> String:
 			return tr("PROMPT_FLOAT_LANTERN") if Game.current.world.festival.lantern_night() else ""
 		&"sand_stupa":
 			return "" if stupa_built() else tr("PROMPT_STUPA")
+		&"cart_stop":
+			return tr("PROMPT_CART")
 	return ""
 
 
@@ -118,3 +124,8 @@ func _draw() -> void:
 			draw_colored_polygon(PackedVector2Array([Vector2(10, -26), Vector2(18, -23 + wave), Vector2(10, -20)]), Color("d0584f"))
 		&"sand_stupa":
 			Px.sprite(self, "objects/sand_stupa", 1 if stupa_built() else 0, 2)
+		&"cart_stop":   # an ox cart waiting for travellers, the ox yoked in front
+			Px.shadow(self, 40)
+			Px.sprite(self, "objects/ox_cart")
+			Px.shadow(self, 24, 4.0, 34)
+			Px.sprite(self, "objects/buffalo", int(_time / 1.4) % 2, 2, false, Vector2(34, 0))

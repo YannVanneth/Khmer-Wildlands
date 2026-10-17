@@ -123,7 +123,7 @@ const DECOR := [
 	# paddy edge
 	["haystack", 19, 27], ["haystack", 20, 21], ["haystack", 1, 29],
 	# market
-	["fish_stall", 35, 23], ["pottery_mat", 35, 27], ["well", 28, 27], ["ox_cart", 32, 28],
+	["fish_stall", 35, 23], ["pottery_mat", 35, 27], ["well", 28, 27],
 	["mango_tree", 37, 20], ["flowers", 27, 21],
 	# more village families: each house with its own yard
 	["house_keung", 6, 5], ["laundry", 9, 2],                                    # north of Dara's yard
@@ -144,7 +144,7 @@ const DECOR := [
 	# the rice plain: sugar palms on the dikes, haystacks, a grazing buffalo
 	["palm", 9, 42], ["palm", 9, 47], ["palm", 21, 42], ["palm", 26, 42], ["palm", 38, 41], ["palm", 38, 47],
 	["palm", 2, 60], ["palm", 2, 66], ["palm", 21, 66], ["palm", 15, 58], ["palm", 30, 53], ["palm", 12, 55],
-	["haystack", 8, 49], ["haystack", 26, 49], ["buffalo_tied", 14, 54], ["ox_cart", 36, 55],
+	["haystack", 8, 49], ["haystack", 26, 49], ["buffalo_tied", 14, 54],
 	# Phum Tbong
 	["house_keung", 27.5, 62], ["house_gable", 33, 62], ["house_hut", 37.5, 62],
 	["house_hipped", 29, 69], ["house_hut", 36, 69], ["well", 32.5, 67], ["spirit_house", 26, 60],
@@ -156,7 +156,7 @@ const DECOR := [
 	["lotus", 86, 27], ["lotus", 102, 27], ["lotus", 107, 6], ["clay_jars", 86, 31], ["laundry", 104, 31],
 	["palm", 79, 4], ["palm", 79, 21], ["palm", 108, 33],
 	# along the provincial road
-	["sala", 60, 55], ["signpost", 78, 55], ["ox_cart", 103, 54], ["mango_tree", 48, 55],
+	["sala", 60, 55], ["signpost", 78, 55], ["mango_tree", 48, 55],
 	["palm", 55, 59], ["palm", 66, 55], ["palm", 72, 59], ["palm", 84, 55], ["palm", 92, 59], ["palm", 99, 59],
 	["lotus", 51, 46], ["lotus", 55, 45],
 ]
@@ -252,6 +252,8 @@ const FESTIVAL := {
 	"stupas": [Vector2(23, 2), Vector2(25, 1.5), Vector2(27, 2), Vector2(24, 3.3), Vector2(26, 3.3)],
 	"gather": Vector2(24, 11),
 }
+## Ox carts that take Dara between places he has found, for a small fare: [area, x, y].
+const CART_STOPS := [[&"village", 32, 28], [&"tbong", 36, 55], [&"lake", 78.5, 27], [&"road", 103, 54]]
 const PROVINCE_SIGN := Vector2(108, 55)   # the milestone at the end of the provincial road
 
 # --- anchors every layout defines (see ProvinceData for the other region) ---------------

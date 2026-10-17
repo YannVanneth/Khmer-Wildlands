@@ -554,6 +554,25 @@ func _run() -> void:
 	check(Inventory.bucket_capacity() == Inventory.POLE_CAPACITY, "the carrying pole holds two buckets")
 	Inventory.remove(&"carrying_pole")
 
+	print("== Ox cart rides")
+	var cart: Prop = null
+	for n in game.world.entities.get_children():
+		if n is Prop and n.kind == &"cart_stop" and n.field[0] == &"village":
+			cart = n
+	Progress.set_flag(&"seen_tbong")
+	Progress.set_flag(&"seen_lake", false)
+	Progress.set_flag(&"seen_road", false)
+	var fare_before := Inventory.money
+	choice = 0
+	game.use_prop(cart)
+	await _settle()
+	await get_tree().create_timer(1.3).timeout
+	await _settle()
+	var tbong_stop := MapData.cell_bottom(36, 55)
+	check(game.world.player.global_position.distance_to(tbong_stop) < 48.0 and Inventory.money == fare_before - Game.CART_FARE,
+		"rode the ox cart to Phum Tbong for %d coins" % Game.CART_FARE)
+	game.world.player.position = game.world.home_position()
+
 	print("== Cannot pay path")
 	Inventory.money = 0
 	Inventory.items.clear()
@@ -610,6 +629,16 @@ func _run() -> void:
 	Progress.set_flag(&"moved_province", false)
 	SaveManager.load_game()
 	check(MapData.in_province(), "the province survives save and load")
+	print("== A better life: the epilogue")
+	Progress.counters[&"harvested_rice"] = Progress.count(&"rice_before_move") + 1
+	Progress.set_flag(&"seen_ekphnom")
+	Progress.set_flag(&"pfield_1")
+	Progress.set_flag(&"pfield_2")
+	Inventory.money = Story.NEW_LIFE_SAVINGS
+	Story.check()
+	await _settle()
+	check(Progress.has_flag(&"epilogue_seen"), "all the new-life goals met: the epilogue plays")
+	check(Story.objectives()[0].id == "LIFE_FISH", "life goals follow the epilogue")
 
 
 func _find_prop(kind: StringName) -> Prop:

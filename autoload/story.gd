@@ -15,6 +15,7 @@ const MOVE_SAVINGS := 500
 const MOVE_REPUTATION := 10
 const MOVE_COST := 300           # hiring the ox carts and a deposit on the new land
 const NEW_LIFE_SAVINGS := 1000
+const LIFE_REQUESTS := 20   # requests helped with, one of the life goals after the epilogue
 const ProvinceData := preload("res://scripts/world/province_data.gd")
 const CORVEE_FEE := 40          # buys out 5 corvée days
 const CORVEE_DAYS := 5
@@ -126,7 +127,26 @@ func objectives() -> Array[Dictionary]:
 				o.append(_obj("OBJ_HELP_VANNAK", Progress.has_flag(&"helped_vannak")))
 			o.append({"id": "OBJ_PAY_TAX", "text": tr("OBJ_PAY_TAX") % [tax_total(), tax_day], "done": Progress.has_flag(&"tax_resolved")})
 		Chapter.FREE_PLAY:
-			o.append_array(new_life_goals() if MapData.in_province() else province_goals())
+			if MapData.in_province() and Progress.has_flag(&"epilogue_seen"):
+				o.append_array(life_goals())
+			else:
+				o.append_array(new_life_goals() if MapData.in_province() else province_goals())
+	return o
+
+
+## After the epilogue: the things a good life in the village is made of.
+func life_goals() -> Array[Dictionary]:
+	var o: Array[Dictionary] = []
+	var kinds := 0
+	for id in Db.fish:
+		if Progress.count(StringName("fish_" + String(id))) > 0:
+			kinds += 1
+	o.append({"id": "LIFE_FISH", "text": tr("LIFE_FISH") % [kinds, Db.fish.size()], "done": kinds >= Db.fish.size()})
+	o.append(_obj("LIFE_FRIEND", Village.friendship.values().any(func(p: int) -> bool: return p >= Village.HEART * Village.MAX_HEARTS)))
+	o.append(_obj("LIFE_RACE", Progress.count(&"races_won") > 0))
+	o.append({"id": "LIFE_REQUESTS", "text": tr("LIFE_REQUESTS") % [mini(Village.requests_done, LIFE_REQUESTS), LIFE_REQUESTS],
+		"done": Village.requests_done >= LIFE_REQUESTS})
+	o.append(_obj("LIFE_STUPAS", Progress.has_flag(&"stupas_done")))
 	return o
 
 
@@ -218,6 +238,10 @@ func check() -> void:
 				_request_session(&"ending")   # also replays if the app closed during the ending
 			elif tax_day > 0 and GameClock.day > tax_day:
 				_request_session(&"tax_missed")
+		Chapter.FREE_PLAY:
+			if MapData.in_province() and not Progress.has_flag(&"epilogue_seen") \
+					and new_life_goals().all(func(g: Dictionary) -> bool: return g.done):
+				_request_session(&"epilogue")
 	_checking = false
 
 

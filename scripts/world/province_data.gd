@@ -77,7 +77,7 @@ const DECOR := [
 	["shophouse", 77, 19], ["shophouse", 80.5, 19], ["shophouse", 84, 19],
 	["shophouse", 61, 26], ["shophouse", 70.5, 26], ["shophouse", 89, 30], ["shophouse", 92.5, 30],
 	["stall", 79, 25], ["fish_stall", 83, 29], ["pottery_mat", 76, 29], ["well", 80, 30],
-	["rice_mill", 95, 19], ["ox_cart", 103, 25], ["haystack", 91, 25], ["mango_tree", 86, 24],
+	["rice_mill", 95, 19], ["haystack", 91, 25], ["mango_tree", 86, 24],
 	["palm", 58, 15], ["palm", 99, 15], ["palm", 106, 24],
 	["boat", 55, 8], ["boat", 56, 36], ["net_rack", 59, 32],
 	# Wat Ek Phnom
@@ -126,6 +126,7 @@ const FESTIVAL := {
 	"stupas": [Vector2(61, 4), Vector2(62.5, 6.5), Vector2(72.5, 4), Vector2(71.5, 6.5), Vector2(61.5, 8.5)],
 	"gather": Vector2(68, 11),
 }   # the farm pond, Ek Phnom's moat
+const CART_STOPS := [[&"farm", 8, 23], [&"town", 103, 25]]
 const HOME := Vector2(14, 15)
 const BARRIERS := []
 const POND_MAX_X := 40

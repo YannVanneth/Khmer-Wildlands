@@ -204,6 +204,11 @@ func _place_objects() -> void:
 		entities.add_child(npc)
 	for p in L.PROPS:
 		_add_prop(StringName(p[0]), MapData.cell_bottom(p[1], p[2]))
+	for c in L.CART_STOPS:
+		var cart := Prop.new()
+		cart.field = [c[0]]
+		cart.setup(&"cart_stop", MapData.cell_bottom(c[1], c[2]))
+		entities.add_child(cart)
 	for f in L.FIELDS:
 		var sign := Prop.new()
 		sign.field = f

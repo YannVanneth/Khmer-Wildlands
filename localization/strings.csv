@@ -616,3 +616,19 @@ ITEM_SANKYA_LAPOV,Pumpkin custard,សង់ខ្យាល្ពៅ
 ITEM_CARRYING_POLE,Carrying pole,ដងរែក
 MSG_STORM_BRANCHES,Last night's storm brought branches down all over the village.,ព្យុះកាលពីយប់មិញបានធ្វើឱ្យមែកឈើធ្លាក់ពេញភូមិ។
 MSG_CARRYING_POLE,With the carrying pole Dara carries two buckets: %d waterings.,ដោយមានដងរែក ដារ៉ាអាចរែកធុងពីរ៖ ស្រោចបាន %d ដង។
+PROMPT_CART,Ride the ox cart,ជិះរទេះគោ
+DLG_CART_ASK,"The carter tips his hat. ""Where to? %d coins for the ride.""",អ្នកបររទេះលើកមួក។ «ទៅណា? ជិះម្ដង %d កាក់។»
+DLG_CART_CHILD,"""Too young to travel alone, little one. Come back with your father.""",«ក្មួយនៅតូចពេក មិនអាចធ្វើដំណើរម្នាក់ឯងបានទេ។ មកជាមួយឪពុកក្មួយចុះ។»
+DLG_CART_NOWHERE,"""Where to? I only go to places you know the way to — explore a little first.""",«ទៅណា? ខ្ញុំទៅតែកន្លែងដែលក្មួយធ្លាប់ស្គាល់ — ទៅដើរមើលបន្តិចសិន។»
+MSG_CART_NO_MONEY,The ride costs %d coins.,ការជិះត្រូវចំណាយ %d កាក់។
+MSG_CART_ARRIVED,The cart creaks to a stop: %s.,រទេះឈប់ហើយ៖ %s។
+LIFE_FISH,Catch every kind of fish (%d/%d),ចាប់ត្រីគ្រប់ប្រភេទ (%d/%d)
+LIFE_FRIEND,Become best friends with a neighbour (5 hearts),ក្លាយជាមិត្តជិតស្និទ្ធជាមួយអ្នកជិតខាង (៥ បេះដូង)
+LIFE_RACE,Win the Water Festival boat race,ឈ្នះការប្រណាំងទូកបុណ្យអុំទូក
+LIFE_REQUESTS,Help the neighbours with their requests (%d/%d),ជួយសំណើរបស់អ្នកជិតខាង (%d/%d)
+LIFE_STUPAS,Shape all the New Year sand stupas,ពូនភ្នំខ្សាច់ចូលឆ្នាំឱ្យគ្រប់
+DLG_EPILOGUE_1,"Look at this, Dara. Our own fields, a good house, rice in the granary and coins put by. Your grandfather never dreamed of it.",មើលចុះ ដារ៉ា។ ស្រែរបស់យើងផ្ទាល់ ផ្ទះល្អ ស្រូវពេញជង្រុក និងប្រាក់សន្សំ។ ជីតាកូនមិនដែលស្រមៃដល់ទេ។
+DLG_EPILOGUE_2,We came with nothing but an ox cart and our hands. The land was kind to us because we were kind to it.,យើងមកដល់ដោយគ្មានអ្វីក្រៅពីរទេះគោ និងដៃរបស់យើង។ ដីស្រែល្អចំពោះយើង ព្រោះយើងល្អចំពោះវា។
+DLG_EPILOGUE_3,"Whatever the years bring, we have each other — and neighbours who know our name.",ទោះឆ្នាំខាងមុខយ៉ាងណា យើងនៅមានគ្នា — និងអ្នកជិតខាងដែលស្គាល់ឈ្មោះយើង។
+CARD_EPILOGUE_TITLE,A Better Life,ជីវិតដែលប្រសើរជាងមុន
+CARD_EPILOGUE_TEXT,"The family has made a new home in Battambang. Dara's story ends here, but the rains will come again, the rice will ripen and boats will race at the Water Festival. Stay as long as you like.",គ្រួសារបានកសាងផ្ទះថ្មីនៅបាត់ដំបង។ រឿងរបស់ដារ៉ាបញ្ចប់ត្រឹមនេះ ប៉ុន្តែភ្លៀងនឹងធ្លាក់ម្ដងទៀត ស្រូវនឹងទុំ ហើយទូកនឹងប្រណាំងនៅបុណ្យអុំទូក។ ស្នាក់នៅយូរប៉ុណ្ណាក៏បាន។
