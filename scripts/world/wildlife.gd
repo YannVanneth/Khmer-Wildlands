@@ -38,6 +38,7 @@ var _t := 0.0
 
 
 func _ready() -> void:
+	add_to_group(&"night_lights_any")   # lanterns on the fishing boats after dark
 	air = Node2D.new()
 	air.z_index = 6
 	air.draw.connect(_draw_air)
@@ -57,7 +58,7 @@ func _process(delta: float) -> void:
 	_update_jumps(delta, view, h >= 5.5 and h < 20.5)
 	_update_leaves(delta, view, rich and Weather.wind() >= 0.8)
 	_update_egrets(delta, view, h >= 6.0 and h < 17.5 and not Weather.stormy())
-	_update_boats(delta, view, h >= 5.5 and h < 18.5 and not Weather.stormy())
+	_update_boats(delta, view, h >= 5.5 and h < 22.5 and not Weather.stormy())
 	_update_bubbles(delta, view)
 	_update_ducks(delta, view, h >= 6.5 and h < 17.5 and not Weather.stormy())
 	_filled = true
@@ -349,7 +350,7 @@ func _draw_kites() -> void:
 func _update_boats(delta: float, view: Rect2, active: bool) -> void:
 	for i in range(_boats.size() - 1, -1, -1):
 		var b: Dictionary = _boats[i]
-		b.pos += Vector2(b.dir * 11.0 * delta, 0)
+		b.pos += Vector2(b.dir * (11.0 if DayLight.darkness() < 0.5 else 7.0) * delta, 0)   # slower, fishing, at night
 		if not view.grow(120).has_point(b.pos):
 			_boats.remove_at(i)
 	_boat_t -= delta
@@ -371,6 +372,35 @@ func _update_boats(delta: float, view: Rect2, active: bool) -> void:
 
 
 # --- drawing -------------------------------------------------------------------------
+
+## A boat's lantern at the bow (lit after dark).
+func _lantern(b: Dictionary) -> Vector2:
+	var p: Vector2 = (b.pos + Vector2(0, sin(_t * 1.4 + b.phase))).round()
+	return p + Vector2(13.0 * b.dir, -5)
+
+
+## NightGlow: the lantern flames, above the night tint.
+func draw_windows(ci: CanvasItem, _lamps: float) -> void:
+	var dark := DayLight.darkness()
+	if dark < 0.3:
+		return
+	ci.draw_set_transform(Vector2.ZERO)
+	for b in _boats:
+		var lp := _lantern(b)
+		ci.draw_rect(Rect2(lp + Vector2(-1, -2), Vector2(2, 3)), Color(1.0, 0.82, 0.45, dark))
+		ci.draw_rect(Rect2(lp + Vector2(-1, -3), Vector2(2, 1)), Color(0.35, 0.22, 0.16, dark))
+
+
+## NightGlow: their glow, and its reflection trembling on the water.
+func draw_halos(ci: CanvasItem, _lamps: float, dark: float, halo: Texture2D) -> void:
+	if dark < 0.3:
+		return
+	ci.draw_set_transform(Vector2.ZERO)
+	for b in _boats:
+		var lp := _lantern(b)
+		ci.draw_texture_rect(halo, Rect2(lp - Vector2(13, 12), Vector2(26, 24)), false, Color(1.0, 0.6, 0.3, 0.55 * dark))
+		var wob := sin(_t * 3.0 + b.phase) * 1.5
+		ci.draw_texture_rect(halo, Rect2(lp + Vector2(-4 + wob, 5), Vector2(8, 16)), false, Color(1.0, 0.65, 0.3, 0.3 * dark))
 
 ## On the ground: shadows of things in the air, rings where fish jump, boats on the water.
 func _draw() -> void:
