@@ -24,6 +24,8 @@ var _jumps: Array[Dictionary] = []
 var _jump_t := 2.0
 var _leaves: Array[Dictionary] = []
 var _egret_t := 0.0
+var _boats: Array[Dictionary] = []   # fishermen paddling across the lake
+var _boat_t := 4.0
 var _filled := false   # the first fill may place things inside the view
 var _t := 0.0
 
@@ -48,6 +50,7 @@ func _process(delta: float) -> void:
 	_update_jumps(delta, view, h >= 5.5 and h < 20.5)
 	_update_leaves(delta, view, rich and Weather.wind() >= 0.8)
 	_update_egrets(delta, view, h >= 6.0 and h < 17.5 and not Weather.stormy())
+	_update_boats(delta, view, h >= 5.5 and h < 18.5 and not Weather.stormy())
 	_filled = true
 	queue_redraw()
 	air.queue_redraw()
@@ -212,11 +215,73 @@ func _update_egrets(delta: float, view: Rect2, active: bool) -> void:
 			near += 1
 
 
+# --- kites ---------------------------------------------------------------------------
+
+## Khleng ek: on dry-season afternoons the children fly kites over the village, a bow on
+## each kite humming in the wind. Drawn above the children who are out playing.
+func _draw_kites() -> void:
+	var h := DayLight.hours()
+	if Weather.is_wet() or Weather.raining() or h < 13.0 or h >= 17.75:
+		return
+	var view := Atmosphere.view_rect(self).grow(60)
+	for v in world.villagers:
+		if not (v.is_child and v.visible and v.activity == &"play" and v._path.is_empty() and view.has_point(v.global_position)):
+			continue
+		var k := float(hash(v.npc_id) % 100) / 100.0
+		var hand := v.global_position + Vector2(4, -12)
+		var kite := v.global_position + Vector2(18.0 + k * 20.0 + sin(_t * 0.7 + k * 6.0) * 6.0, -52.0 - k * 16.0 + sin(_t * 1.1 + k) * 4.0)
+		var mid := hand.lerp(kite, 0.5) + Vector2(0, 8)
+		air.draw_polyline(PackedVector2Array([hand, mid, kite]), Color(0.97, 0.95, 0.88, 0.6), 1.0)
+		var body := Color("d0584f") if k < 0.5 else Color("4f6fa0")
+		var kp := kite.round()
+		air.draw_colored_polygon(PackedVector2Array([kp + Vector2(0, -5), kp + Vector2(6, 0), kp + Vector2(0, 4), kp + Vector2(-6, 0)]), body)
+		air.draw_rect(Rect2(kp + Vector2(-7, -4), Vector2(15, 1)), Color("f4e8cc"))   # the bow that hums
+		air.draw_rect(Rect2(kp + Vector2(-1, -5), Vector2(1, 9)), Color("845537"))
+		for i in 4:   # a fluttering tail
+			air.draw_rect(Rect2((kp + Vector2(-2 - i * 3, 5 + i * 3 + sin(_t * 6.0 + i) * 1.5)).round(), Vector2(2, 1)), Color("f4d265"))
+
+
+# --- fishing boats --------------------------------------------------------------------
+
+## Now and then a fisherman paddles across open water (a lake or a wide stretch of river).
+func _update_boats(delta: float, view: Rect2, active: bool) -> void:
+	for i in range(_boats.size() - 1, -1, -1):
+		var b: Dictionary = _boats[i]
+		b.pos += Vector2(b.dir * 11.0 * delta, 0)
+		if not view.grow(120).has_point(b.pos):
+			_boats.remove_at(i)
+	_boat_t -= delta
+	if _boat_t > 0.0 or not active or _boats.size() >= 2:
+		return
+	_boat_t = randf_range(8.0, 20.0)
+	for tries in 10:
+		var c := Vector2i(randi_range(int(view.position.x / MapData.TILE), int(view.end.x / MapData.TILE)),
+			randi_range(int(view.position.y / MapData.TILE), int(view.end.y / MapData.TILE)))
+		var run := 0
+		for dx in range(-6, 7):
+			if world.tile_at(c + Vector2i(dx, 0)) == T.WATER and world.tile_at(c + Vector2i(dx, -1)) == T.WATER:
+				run += 1
+		if run >= 13:   # wide open water both ways
+			var dir := -1.0 if randf() < 0.5 else 1.0
+			var start := Vector2((view.position.x - 40.0) if dir > 0 else (view.end.x + 40.0), MapData.cell_center(c).y + 4.0)
+			_boats.append({"pos": start, "dir": dir, "phase": randf() * TAU})
+			return
+
+
 # --- drawing -------------------------------------------------------------------------
 
-## On the ground: shadows of things in the air, rings where fish jump.
+## On the ground: shadows of things in the air, rings where fish jump, boats on the water.
 func _draw() -> void:
 	var shade := Color(0.16, 0.12, 0.2, 0.22)
+	for b in _boats:   # a little touk with a fisherman paddling at the stern
+		var p: Vector2 = (b.pos + Vector2(0, sin(_t * 1.4 + b.phase))).round()
+		Px.sprite(self, "objects/boat", 0, 1, b.dir < 0.0, p + Vector2(0, 4))
+		var stern := p + Vector2(-14.0 * b.dir, -8)
+		draw_rect(Rect2(stern + Vector2(-1, -4), Vector2(3, 3)), Color("2f2328"))
+		draw_rect(Rect2(stern + Vector2(-3, -6), Vector2(7, 2)), Color("e6bd6a"))   # straw hat
+		draw_rect(Rect2(stern + Vector2(-1, -1), Vector2(3, 3)), Color("5f8f9f"))
+		var stroke := sin(_t * 2.2 + b.phase)
+		draw_line(stern + Vector2(1, 0), stern + Vector2(-6.0 * b.dir + stroke * 3.0, 8), Color("845537"), 1.0)
 	for b in _butterflies:
 		draw_rect(Rect2(b.pos.round() + Vector2(0, b.alt), Vector2(2, 1)), shade)
 	for p in _flock:
@@ -235,8 +300,9 @@ func _draw() -> void:
 			draw_rect(Rect2(l.pos.round(), Vector2(2, 1)), Color(l.color, clampf(2.0 - (l.t - l.land), 0.0, 1.0)))
 
 
-## In the air: butterflies, dragonflies, the flock, jumping fish, falling leaves.
+## In the air: butterflies, dragonflies, the flock, jumping fish, falling leaves; kites.
 func _draw_air() -> void:
+	_draw_kites()
 	for b in _butterflies:
 		var p: Vector2 = b.pos.round()
 		var open := sin(_t * 16.0 + b.phase) > 0.0

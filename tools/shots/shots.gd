@@ -34,6 +34,9 @@ const SHOTS := {
 	"cart_lake": [false, 78, 29, 10 * 60, 1.5, false, false],
 	"peddler": [false, 33, 27.5, 10 * 60, 1.5, false, false],
 	"buffalo": [false, 14, 22, 10 * 60, 2.0, false, false],
+	"kites": [false, 23, 18, 15 * 60, 1.5, false, false],
+	"lake_boats": [false, 96, 20, 9 * 60, 1.5, false, false],
+	"mill": [true, 93, 23, 10 * 60, 1.5, false, false],
 	"lanterns": [false, 88, 15, 20 * 60 + 30, 1.0, false, false],
 	"new_year": [false, 24, 6, 10 * 60, 1.0, false, false],
 }
@@ -122,7 +125,7 @@ func _new_game(province: bool) -> void:
 
 
 func _shot(name: String, s: Array) -> void:
-	GameClock.day = {"dry_season": 20, "peddler": 7}.get(name, 2)
+	GameClock.day = {"dry_season": 20, "peddler": 7, "kites": 20}.get(name, 2)
 	Weather.changed.emit()
 	Weather.rain_today = s[5]
 	Weather.storm_today = name == "storm"
@@ -180,6 +183,15 @@ func _shot(name: String, s: Array) -> void:
 		else:
 			game.pause_menu.open()
 			game.pause_menu._go({"friends": game.pause_menu.Page.FRIENDS, "calendar": game.pause_menu.Page.CALENDAR}.get(name, game.pause_menu.Page.FISH))
+	if name == "lake_boats":   # bring a fisherman's boat into view
+		var w := game.world.wildlife
+		for i in 5:   # let the camera arrive first
+			await get_tree().process_frame
+		w._boat_t = 0.0
+		for i in 3:
+			await get_tree().process_frame
+		if not w._boats.is_empty():
+			w._boats[0].pos = game.world.player.global_position + Vector2(-30, 24)
 	for i in 45:
 		await get_tree().process_frame
 	await RenderingServer.frame_post_draw

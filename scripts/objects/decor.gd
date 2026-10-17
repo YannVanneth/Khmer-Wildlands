@@ -68,6 +68,11 @@ func setup(k: StringName, at: Vector2) -> void:
 		var smoke := Smoke.new()
 		smoke.position = Vector2(-18, -6)
 		add_child(smoke)
+	if k == &"rice_mill":   # the mill's steam engine smokes all day
+		var stack := Smoke.new()
+		stack.chimney = true
+		stack.position = Vector2(23, -54)
+		add_child(stack)
 	if k == &"buffalo_tied":
 		set_process(true)
 	if k in PLANTS:

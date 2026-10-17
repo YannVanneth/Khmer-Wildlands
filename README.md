@@ -84,7 +84,15 @@ ox-cart rides, new music and an epilogue. Details below.
   to land, a kerosene lantern that lights a wider circle at night, a silk krama every neighbour loves.
 - **Good meals** give a buff for a few hours: *well fed* (work tires less) or *light-footed*
   (faster walking). **The family dog** trots after Dara. Villagers wear straw hats in the rain.
-- The pause menu's **Calendar** shows the year: seasons, festivals, the peddler's days and tax day.
+- The pause menu's **Calendar** shows the year: seasons, festivals, the peddler's days and tax day;
+  each morning Grandmother reads the sky for tomorrow's rain or storm.
+- **Working big fields:** from Chapter 2 the family buffalo waits by the paddy and ploughs every
+  untilled paddy bed in one go (once a day); rice seedlings are transplanted three in a row; the
+  **sickle** (market) cuts a row of three ripe plants. **Bamboo fish traps (lop)** set in a pond,
+  the river or the lake hold a few fish each morning (up to three traps).
+- More life: children fly kites (khleng ek) on dry-season afternoons, fishermen paddle across the
+  lake, the rice mill's chimney smokes all day. At three hearts, neighbours share something
+  personal — Rith and Samnang know where the giants of the lake bite.
 - **An epilogue** when the family's new life in Battambang is complete, then life goals: every
   fish, a best friend, the boat race, twenty requests and the New Year stupas.
 
