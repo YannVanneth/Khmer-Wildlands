@@ -24,7 +24,7 @@ const SHOTS := {
 	"temple_night": [false, 55, 18, 21 * 60, 1.0, false, false],
 	"town": [true, 69, 17, 14 * 60, 1.0, false, true],
 	"province_farm": [true, 14, 19, 8 * 60, 1.0, false, false],
-	"ekphnom": [true, 100, 50, 16 * 60, 1.0, false, false],
+	"ekphnom": [true, 100.5, 59.6, 16 * 60, 1.0, false, false],
 	"town_night": [true, 72, 22, 20 * 60, 1.0, false, false],
 	"fishing": [false, 24, 8.2, 16 * 60, 1.5, false, true],
 	"board": [false, 32, 18, 9 * 60, 1.5, false, true],
@@ -52,7 +52,7 @@ const SHOTS := {
 	"page_jungle": [false, 62, 33, 10 * 60, 2.0, false, false],
 	"yard": [false, 9.5, 12, 18 * 60 + 50, 1.4, false, false],
 	"province_yard": [true, 13.5, 13.5, 10 * 60, 1.4, false, false],
-	"lake_boats": [false, 96, 20, 9 * 60, 1.5, false, false],
+	"lake_boats": [false, 88, 15.4, 9 * 60, 1.5, false, false],
 	"mill": [true, 93, 23, 10 * 60, 1.5, false, false],
 	"lanterns": [false, 88, 15, 20 * 60 + 30, 1.0, false, false],
 	"new_year": [false, 20.5, 8, 10 * 60, 1.0, false, false],
@@ -165,6 +165,7 @@ func _stage(name: String, s: Array) -> void:
 	GameClock.day = {"dry_season": 20, "peddler": 7, "kites": 20, "full_moon": 13, "sel_morning": 35,
 		"lake_dry": 20}.get(name, 2)
 	Weather.changed.emit()
+	game.world.festival.setup()   # (no flags left up from a festival shot)
 	Weather.rain_today = s[5]
 	Weather.storm_today = name == "storm"
 	GameClock.minutes = s[3]
@@ -337,3 +338,13 @@ func _unstage() -> void:
 		game.card._done.emit()
 		for i in 3:
 			await get_tree().process_frame
+	for i in 60:   # a conversation or a card still going: see it to the end, so the world runs again
+		if game.dialogue.visible:
+			game.dialogue._finish(0)
+		elif game.card.visible:
+			game.card._done.emit()
+		elif game.morning_panel.visible:
+			game.morning_panel.close()
+		elif not game.is_busy():
+			break
+		await get_tree().process_frame

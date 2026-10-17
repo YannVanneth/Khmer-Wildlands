@@ -66,8 +66,10 @@ func _process(delta: float) -> void:
 	var spot := player.global_position - f * 12.0 + (Vector2(13, 0) if absf(f.y) > 0.5 else Vector2(0, 5))
 	var d := position.distance_to(spot)
 	if d > LOST or not player.visible:
-		if player.visible:   # came running: appear just behind him
+		if player.visible:   # came running: appear just behind him (never in the water)
 			position = world.spot_for(spot.x / MapData.TILE, spot.y / MapData.TILE - 1.0)
+			if world.tile_at(Vector2i((position / MapData.TILE).floor())) in MapData.SOLID:
+				position = world.find_land(position)
 			_path.clear()
 		return
 	_moving = false
