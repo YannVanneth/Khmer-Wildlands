@@ -412,6 +412,32 @@ def pratip():
     return done(c)
 
 
+def honey():
+    c = _c()   # a piece of wild honeycomb on a leaf
+    c.ellipse(8, 12, 6, 2, P["leaf"]); c.line(3, 12, 13, 12, P["leaf_dk"])
+    c.poly([(4, 4), (12, 3), (13, 9), (9, 12), (4, 10)], P["gold"])
+    for y in (5, 7, 9):
+        for x in range(5 + (y // 2) % 2, 12, 2):
+            c.px(x, y, P["gold_dk"])
+    c.px(6, 4, P["gold_lt"]); c.px(10, 12, P["fire"]); c.px(10, 13, P["fire"])
+    return done(c)
+
+
+def mushroom():
+    c = _c()
+    for x, y, w in ((6, 7, 4), (11, 9, 3)):
+        c.rect(x - 1, y, 2, 13 - y, P["cream"])
+        c.ellipse(x - 0.5, y - 0.5, w, 2.2, P["litter"])
+        c.ellipse(x - 1.5, y - 1.5, w * 0.5, 1, P["thatch"])
+    return done(c)
+
+
+def phsit():
+    c = bowl("w3", "litter")   # samlor phsit: a clear soup of wild mushrooms and herbs
+    c.px(6, 6, P["thatch"]); c.px(9, 7, P["litter_dk"]); c.px(10, 6, P["leaf"]); c.px(7, 7, P["leaf_lt"])
+    return c
+
+
 def from_object(build):
     """A yard decoration's icon: its world sprite fitted into 16x16."""
     def make():
@@ -463,6 +489,7 @@ ICONS = {
     "kerosene_lantern": kerosene_lantern, "silk_krama": silk_krama, "cucumber": cucumber, "chili": chili, "pumpkin": pumpkin, "sankya_lapov": sankya,
     "cucumber_seed": lambda: seed_bag("leaf"), "chili_seed": lambda: seed_bag("red"),
     "pumpkin_seed": lambda: seed_bag("orange"),
+    "wild_honey": honey, "mushroom": mushroom, "samlor_phsit": phsit,
     **FISH,
 }
 

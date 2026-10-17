@@ -102,6 +102,7 @@ BUILD_SCARECROW_DESC,Fewer birds land on the crops.,សត្វស្លាប�
 PROMPT_TALK,Talk to %s,និយាយជាមួយ %s
 PROMPT_CHOP,Chop (%s),កាប់ (%s)
 PROMPT_GATHER,Gather %s,ប្រមូល %s
+PROMPT_HONEY,Smoke out the bees for %s (1 fibre),ប្រើផ្សែងបណ្ដេញឃ្មុំ ដើម្បីយក%s (សរសៃ ១)
 PROMPT_BUILD,Build: %s,សង់៖ %s
 PROMPT_HOUSE,House: sleep / repair,ផ្ទះ៖ គេង / ជួសជុល
 PROMPT_GRANARY,Open the granary,បើកជង្រុក
@@ -141,6 +142,7 @@ MSG_FENCE_BROKEN,A fence has broken. Rebuild it with bamboo.,របងមួយ�
 MSG_ENTERED_JUNGLE,The jungle. Watch out for snakes in the tall grass.,ព្រៃ។ ប្រយ័ត្នពស់ក្នុងស្មៅខ្ពស់។
 MSG_JUNGLE_TOO_YOUNG,Mother said the jungle is no place for a child.,ម្ដាយថា ព្រៃមិនមែនជាកន្លែងសម្រាប់ក្មេងទេ។
 MSG_SNAKE,A snake bit you! Medicinal herbs help.,ពស់ចឹកអ្នក! ឱសថព្រៃអាចជួយបាន។
+MSG_HONEY_STUNG,Ouch! The bees sting. Bring fibre to make a smoky torch first.,អូយ! ឃ្មុំទិច។ យកសរសៃមកធ្វើចន្លុះផ្សែងសិន។
 MSG_TOO_YOUNG_AXE,Dara is too young for the axe.,ដារ៉ានៅក្មេងពេក មិនទាន់កាន់ពូថៅបានទេ។
 MSG_NEEDS_TOOL,You need: %s,អ្នកត្រូវការ៖ %s
 MSG_BUCKET_FILLED,Bucket filled.,ដងទឹកពេញធុងហើយ។
@@ -613,6 +615,9 @@ ITEM_CUCUMBER_SEED,Cucumber seeds,គ្រាប់ពូជត្រសក់
 ITEM_CHILI_SEED,Chili seeds,គ្រាប់ពូជម្ទេស
 ITEM_PUMPKIN_SEED,Pumpkin seeds,គ្រាប់ពូជល្ពៅ
 ITEM_SANKYA_LAPOV,Pumpkin custard,សង់ខ្យាល្ពៅ
+ITEM_WILD_HONEY,Wild honey,ទឹកឃ្មុំព្រៃ
+ITEM_MUSHROOM,Wild mushrooms,ផ្សិតព្រៃ
+ITEM_SAMLOR_PHSIT,Mushroom soup,សម្លផ្សិត
 ITEM_CARRYING_POLE,Carrying pole,ដងរែក
 MSG_STORM_BRANCHES,Last night's storm brought branches down all over the village.,ព្យុះកាលពីយប់មិញបានធ្វើឱ្យមែកឈើធ្លាក់ពេញភូមិ។
 MSG_CARRYING_POLE,With the carrying pole Dara carries two buckets: %d waterings.,ដោយមានដងរែក ដារ៉ាអាចរែកធុងពីរ៖ ស្រោចបាន %d ដង។
@@ -640,6 +645,7 @@ NPC_HENG,"Uncle Heng, the peddler",ពូហេង អ្នកលក់ដូ�
 DLG_HENG_HELLO,"Iron from Phnom Penh, silk from Takeo, lamp oil from the city! Have a look — I'm only here until the afternoon.",ដែកពីភ្នំពេញ សូត្រពីតាកែវ ប្រេងចង្កៀងពីទីក្រុង! មកមើលសិន — ខ្ញុំនៅទីនេះត្រឹមតែពេលរសៀលទេ។
 UI_PEDDLER,Uncle Heng's baskets,កញ្ជើរបស់ពូហេង
 MORNING_PEDDLER,"Uncle Heng the peddler is at the market today, until the afternoon.",ថ្ងៃនេះពូហេងអ្នកលក់ដូរមកផ្សារ រហូតដល់ពេលរសៀល។
+MORNING_MUSHROOMS,"After the rain, wild mushrooms have come up in the jungle.",ក្រោយភ្លៀង ផ្សិតព្រៃដុះឡើងក្នុងព្រៃ។
 ITEM_IRON_HOE,Iron hoe,ចបដែក
 ITEM_FINE_ROD,Rattan rod,ដងសន្ទូចផ្ដៅ
 ITEM_KEROSENE_LANTERN,Kerosene lantern,ចង្កៀងប្រេងកាត

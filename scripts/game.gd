@@ -1041,6 +1041,8 @@ func _show_morning(overnight: PackedStringArray) -> void:
 		today.append(tr("MORNING_REQUESTS") % Village.requests.size())
 	if Village.peddler_day():
 		today.append(tr("MORNING_PEDDLER"))
+	if ResourceNode.mushrooms_up() and Progress.has_flag(&"entered_jungle"):
+		today.append(tr("MORNING_MUSHROOMS"))
 	var tomorrow := Weather.roll(GameClock.day + 1)   # Grandmother reads the sky
 	if tomorrow[1]:
 		today.append(tr("MORNING_STORM_TOMORROW"))

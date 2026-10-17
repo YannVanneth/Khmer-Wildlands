@@ -143,6 +143,29 @@ func _run() -> void:
 	for i in 3:
 		await get_tree().process_frame
 	check(Music._amb_kind == (&"rain" if Weather.raining() else &"day"), "village birds back at home")
+	print("== Jungle foraging")
+	var comb := _find_node(&"honey")
+	check(comb != null, "wild bees' combs hang in some forest giants")
+	Inventory.remove(&"fibre", Inventory.count(&"fibre"))
+	var hp := Survival.health
+	comb.interact(game.world.player)
+	check(Survival.health < hp and not comb.is_depleted(), "without smoke the bees sting")
+	Inventory.add(&"fibre")
+	comb.interact(game.world.player)
+	check(Inventory.has(&"wild_honey", 2) and comb.is_depleted() and not Inventory.has(&"fibre"), "a smoky fibre torch: the comb gives wild honey")
+	var shroom: ResourceNode = null
+	for n in game.world.entities.get_children():
+		if n is ResourceNode and n.kind == &"mushroom":
+			shroom = n
+			break
+	var was_raining := Weather.rain_today
+	Weather.rain_today = true
+	shroom.refresh()
+	check(shroom.visible and shroom.prompt() != "", "mushrooms come up in the jungle when it rains")
+	shroom.interact(game.world.player)
+	check(Inventory.has(&"mushroom", 2) and Db.recipes.any(func(r: RecipeData) -> bool: return r.id == &"samlor_phsit"), "picked wild mushrooms, for mushroom soup")
+	Weather.rain_today = was_raining
+	game.world.player.position = game.world.home_position()
 	GameClock.minutes = 9 * 60
 	await _settle()
 	game.talk(&"grandma")

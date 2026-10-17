@@ -48,6 +48,8 @@ func has(id: StringName, n := 1) -> bool:
 
 
 func remove(id: StringName, n := 1) -> bool:
+	if n <= 0:
+		return true
 	if count(id) < n:
 		return false
 	items[id] -= n

@@ -54,6 +54,7 @@ const SHOTS := {
 	"mill": [true, 93, 23, 10 * 60, 1.5, false, false],
 	"lanterns": [false, 88, 15, 20 * 60 + 30, 1.0, false, false],
 	"new_year": [false, 24, 6, 10 * 60, 1.0, false, false],
+	"forage": [false, 60, 22, 9 * 60, 2.0, true, true],
 }
 
 var out_dir := ""
@@ -159,6 +160,17 @@ func _stage(name: String, s: Array) -> void:
 	game.world.player.camera.reset_smoothing()
 	game.hud.visible = s[6]
 	game.world.refresh_cast()
+	if name == "forage":   # by a forest giant with a bees' comb, mushrooms up after the rain
+		for n in game.world.entities.get_children():
+			if n is ResourceNode and n.kind == &"honey":
+				game.world.player.position = n.position + Vector2(4, 22)
+				game.world.player.facing = Vector2.UP
+				game.world.player.reset_physics_interpolation()
+				game.world.player.camera.reset_smoothing()
+				break
+		for n in game.world.entities.get_children():
+			if n is ResourceNode:
+				n.refresh()
 	if name == "fishing":   # a snakehead on the line at the lotus pond
 		Inventory.add(&"fishing_rod")
 		Inventory.equip(&"fishing_rod")

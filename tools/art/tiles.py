@@ -224,6 +224,26 @@ def edge_grass():
     return _rotations(make)
 
 
+def edge_jungle():
+    """Where the jungle floor meets open grass: darker jungle grass reaching out in a ragged,
+    dithered fringe (drawn on the grass tile, towards the jungle)."""
+    def make():
+        r = random.Random(9)
+        c = Canvas(T, T)
+        for x in range(T):
+            d = 2 + (r.random() < 0.6) + (x % 6 == 0) * 2
+            for y in range(d):
+                c.px(x, y, P["j1"] if y < d - 1 else P["j2"])
+            if (x + d) % 2 == 0:
+                c.px(x, d, P["j1"])
+                if x % 3 == 0:
+                    c.px(x, d + 2, P["j2"])
+        for x in (3, 9, 14):
+            c.px(x, 1, P["litter"])
+        return c
+    return _rotations(make)
+
+
 def edge_foam():
     def make():
         c = Canvas(T, T)
@@ -296,6 +316,7 @@ def build_all(save, out):
     save(f"{out}/paddy.png", [paddy(v, f) for f in range(2) for v in range(4)], 4)
     save(f"{out}/paddy_dry.png", [paddy_dry(v) for v in range(4)])
     save(f"{out}/edge_grass.png", edge_grass())
+    save(f"{out}/edge_jungle.png", edge_jungle())
     save(f"{out}/edge_foam.png", edge_foam())
     save(f"{out}/edge_canopy.png", edge_canopy())
     save(f"{out}/edge_bund.png", edge_bund())

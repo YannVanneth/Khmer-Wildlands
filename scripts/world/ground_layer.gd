@@ -91,6 +91,8 @@ func _draw() -> void:
 				_tile("tiles/edge_foam", pos, d, 1)
 			elif t in [T.PATH, T.SAND, T.GARDEN] and n in GRASSY:
 				_tile("tiles/edge_grass", pos, d, 1)
+			elif t == T.GRASS and n == T.JUNGLE:
+				_tile("tiles/edge_jungle", pos, d, 1)
 			if n == T.FOREST and t != T.RUIN:
 				_tile("tiles/edge_canopy", pos, d, 1)
 		if t == T.BRIDGE:   # hand rails along the river side

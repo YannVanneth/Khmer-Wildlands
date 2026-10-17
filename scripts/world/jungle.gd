@@ -94,14 +94,23 @@ func _plant(cells: Array[Vector2i]) -> void:
 			if far:
 				trees.append(c)
 				_add(&"jungle_tree", c, Vector2(0.5, 0.85), _hash(c.x, c.y, 11) % 2)
+				busy[c] = true
+				var front := c + Vector2i(0, 1)   # (reached from the foot of the tree)
+				if _hash(c.x, c.y, 13) < 300 and world.tile_at(front) in [T.JUNGLE, T.TALL_GRASS] and not busy.has(front):
+					_add_node(&"honey", c)   # wild bees have built a comb in this one
+					busy[front] = true
 				continue
 		if h >= 160 and h < 175 and _clear(c, busy, Rect2i(-1, -1, 3, 3)) and _open(c, 1):
 			_add(&"fallen_log", c, Vector2(0.5, 0.8))
+			busy[c] = true
 			continue
 		if h >= 175 and h < 310 and not busy.has(c):
 			var k := _hash(c.x, c.y, 12)   # mostly ferns and taro; the red ginger flowers are rarer
 			var v := 0 if k < 500 else (2 if k < 820 else 1)
 			_add(&"fern", c, Vector2(0.3 + _hash(c.x, c.y, 2) % 40 / 100.0, 0.5 + _hash(c.x, c.y, 3) % 40 / 100.0), v)
+			continue
+		if h >= 620 and h < 665 and not busy.has(c):   # where mushrooms come up after rain
+			_add_node(&"mushroom", c)
 			continue
 		if h >= 310 and h < 620:
 			var off := Vector2(_hash(c.x, c.y, 4) % 12 + 2, _hash(c.x, c.y, 5) % 10 + 4)
@@ -137,6 +146,12 @@ func _add(kind: StringName, c: Vector2i, at: Vector2, variant := -1) -> void:
 	world.entities.add_child(o)
 
 
+func _add_node(kind: StringName, c: Vector2i) -> void:
+	var r := ResourceNode.new()
+	r.setup(kind, c)
+	world.entities.add_child(r)
+
+
 ## One texel per tile: how much the canopy closes over it.
 func _canopy_mask() -> ImageTexture:
 	var img := Image.create(MapData.W, MapData.H, false, Image.FORMAT_L8)
@@ -150,7 +165,18 @@ func _canopy_mask() -> ImageTexture:
 			if not area.grow(1).has_point(Vector2i(x, y)):
 				v = 0.0
 			img.set_pixel(x, y, Color(v, v, v))
-	return ImageTexture.create_from_image(img)
+	var soft := img.duplicate() as Image   # the shade thins out over the open ground around
+	for y in MapData.H:
+		for x in MapData.W:
+			if img.get_pixel(x, y).r > 0.0 or world.tile_at(Vector2i(x, y)) == T.WATER:
+				continue
+			var near := 0.0
+			for d: Vector2i in [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1)]:
+				var q := Vector2i(x, y) + d
+				if q.x >= 0 and q.y >= 0 and q.x < MapData.W and q.y < MapData.H and world.tile_at(q) == T.JUNGLE:
+					near = 0.45
+			soft.set_pixel(x, y, Color(near, near, near))
+	return ImageTexture.create_from_image(soft)
 
 
 func _process(delta: float) -> void:

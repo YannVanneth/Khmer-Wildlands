@@ -1608,6 +1608,32 @@ def street_lamp():
     return finish(c)
 
 
+def bee_nest():
+    """A wild bees' comb hanging under a branch of a forest giant (giant honey bees build
+    single open combs high in the tallest trees)."""
+    c = Canvas(20, 24)
+    c.line(0, 2, 19, 0, P["trunk_dk"]); c.line(0, 3, 19, 1, P["trunk"])          # the branch
+    c.poly([(5, 3), (15, 2), (13, 16), (10, 22), (7, 16)], P["gold_dk"])          # the comb
+    c.poly([(6, 4), (14, 3), (12, 15), (10, 20), (8, 15)], P["gold"])
+    for y in range(5, 18, 3):   # wax cells
+        for x in range(7 + (y // 3) % 2, 13, 2):
+            c.px(x, y, P["thatch_xd"])
+    c.px(8, 5, P["gold_lt"]); c.px(9, 8, P["gold_lt"])
+    c.px(10, 21, P["fire"]); c.px(10, 22, P["fire"])                              # a drip of honey
+    return finish(c)
+
+
+def mushrooms():
+    """Wild mushrooms come up on the jungle floor after rain."""
+    c = Canvas(18, 12)
+    for x, y, w in ((5, 6, 3), (11, 5, 4), (14, 8, 2), (8, 9, 2)):
+        c.rect(x - 1, y, 2, 11 - y, P["cream"]); c.px(x - 1, y, P["sand_dk"])
+        c.ellipse(x - 0.5, y - 0.5, w, 1.8, P["litter"])
+        c.ellipse(x - 1, y - 1, w * 0.5, 0.9, P["thatch"])
+    c.rect(2, 10, 14, 1, P["litter_dk"])
+    return finish(c)
+
+
 def hornbill(f):
     """Great hornbill flying right, seen from above: broad black wings with a white bar, a
     white tail with a black band, and the big yellow casque on its bill.
@@ -1747,6 +1773,8 @@ def build_all(save, out):
     save(f"{out}/hornbill.png", [hornbill(f) for f in range(2)])
     save(f"{out}/ground_detail.png", [ground_detail(v) for v in range(8)])
     save(f"{out}/street_lamp.png", street_lamp())
+    save(f"{out}/bee_nest.png", bee_nest())
+    save(f"{out}/mushrooms.png", mushrooms())
 
 
 def build_crops(save, out):
