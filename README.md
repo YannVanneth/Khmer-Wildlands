@@ -48,6 +48,26 @@ Touch controls switch on automatically on touch screens. You can toggle them in 
   on corvée), Chapter 2 "The Buffalo and the Night" (age 13: axe, hoe, jungle, boars,
   tax). Tax day ends the demo with four outcomes: pay in coins, pay and work corvée,
   borrow from Neang Kim, or cannot pay (confiscation, then debt). Free play continues afterwards.
+- **Saving up for a better life (after tax day):** buy the three rice fields for sale on
+  the Srae Thom plain (150 / 220 / 350 coins), build the tiled-roof house, earn a good
+  name (reputation 10), clear all debt and save 500 coins. Then the milestone at the end of
+  the provincial road offers the move to **Battambang province** (300 coins for the ox carts).
+- **Battambang:** a second region: the family's new farm and big paddy on the west bank of
+  the Sangker, the town across the river (market, shophouses, Towkay Lim's rice mill, which
+  pays 1.5× for rice), more fields to buy, and the Angkorian ruins of Ek Phnom.
+- **Exploring:** the home district is 112×72 tiles: the village, the temple jungle, the rice
+  plain and the hamlet of Phum Tbong, the lake village Kampong Prak (its market sells prahok and
+  grilled fish and pays more for rice), and the provincial road. New places are named when you
+  first reach them; the pause menu has a **Map** with the explored areas and the family goals.
+- **Everyday troubles:** escaped hens to catch (no eggs until they're back), monkeys that
+  snatch food in the jungle (scare them and pick it up), a stray buffalo blocking the road,
+  muddy roads in the rain, dry-season midday heat, leeches in the flooded paddy. Villagers
+  greet Dara with speech bubbles; adults shoo off dogs that chase a child.
+- **Village life:** every background villager has a daily routine (`ROUTINES` in the
+  layouts): out of the house at dawn, along the roads to work (hoeing, fetching water, selling
+  at the market, weaving, fishing off the pier, mending nets, herding the buffalo, the boys'
+  lessons at the pagoda), home to eat at midday, back to work, and indoors at dusk. They
+  walk with A* pathfinding (`World.nav`) that prefers the roads.
 - **Farming:** till, plant, water, grow, harvest. Water spinach takes 3 days, corn 6, rice 8.
   Rice only grows in the flooded paddy, which waters itself. Garden beds need the bucket.
 - **Survival:** hunger, energy, health. If health hits 0, Dara faints: he wakes at home
@@ -61,10 +81,18 @@ Touch controls switch on automatically on touch screens. You can toggle them in 
   until a trap is set, boars raid at night. At 19:00 you choose to keep watch (scare the
   boars yourself) or sleep (damage = threat − defence).
 - **Market:** buy seeds, sell produce, repay debt (it grows 10 % every 14 days).
-- **Save:** JSON at `user://save.json`. Autosaves every morning and when Android pauses the app.
+- **Save:** three save slots (`user://save_1.json` … `save_3.json`). Autosaves every morning and when Android pauses the app.
 - **Languages:** English and Khmer (Noto Sans Khmer), switchable on the title screen and in the pause menu.
 - **History notes:** Grandmother tells a story each evening, which unlocks a page that
   separates documented history from the game's fiction.
+
+## Releases (GitHub Actions)
+
+`.github/workflows/release.yml` tests the game, builds the Android APK and the iOS app, and
+publishes a GitHub Release. Push a tag (`git tag v0.2.0 && git push origin v0.2.0`) or run
+**Actions → Release → Run workflow**. Without signing secrets you get a debug-signed APK and
+an unsigned iOS `.ipa` (re-sign it with AltStore/Sideloadly) plus the Xcode project; the
+secrets to add for real signing are listed at the top of the workflow file.
 
 ## Tests
 
@@ -74,8 +102,9 @@ godot --headless res://tests/parse_all.tscn  # every script compiles
 godot --headless res://tests/smoke_test.tscn # plays prologue → tax day, save/load, fainting
 ```
 
-The smoke test checks about 50 rules (chores, story transitions, growth, raids,
-fences, tax options, save round-trip, faint penalty). It exits with a non-zero code on failure.
+The smoke test checks about 90 rules (chores, story transitions, growth, raids,
+fences, tax options, save round-trip, faint penalty, challenges, buying fields, the move to
+Battambang). It exits with a non-zero code on failure.
 
 ## Project layout
 
@@ -83,7 +112,8 @@ fences, tax options, save round-trip, faint penalty). It exits with a non-zero c
 autoload/      global state: Db, GameClock, Inventory, Survival, FarmState, Progress, Story, Settings, SaveManager
 data/          items, crops, recipes, buildings as .tres resources (all balance numbers live here)
 scripts/types  ItemData, CropData, RecipeData, BuildingData
-scripts/world  map layout (MapData), ground & farm drawing, pests/night raids, World
+scripts/world  map layouts (MapData = home district, ProvinceData = Battambang), ground & farm
+               drawing, pests/night raids, alms round, challenges, World
 scripts/objects resource nodes, build spots, NPCs, props, boar, bird
 scripts/player Dara's controller
 scripts/ui     HUD, dialogue, menus, touch controls, title, theme
@@ -111,8 +141,11 @@ docs/          GDD, Dev Guide, style bible, palette, licence log
   Split them into scenes when the artist starts placing real sprites.
 - Corvée in Chapter 2 is 5 days or 40 coins, on top of a 100-coin head tax (guide §2.5).
   Tax day is 14 days after Chapter 2 starts. The mekhum reminds you 7 days before.
-- The buffalo, the jungle "ruins" (a teaser of stone blocks), seasons, festivals and
-  Chapters 3–5 are not implemented. They are listed for the updates in guide §2.9.
+- Festivals, fishing, buffalo ploughing and story Chapters 3–5 are not implemented yet
+  (guide §2.9). The ruins near the village are fictional; Ek Phnom is real but its place on the map is simplified.
+- Regions: both layouts share one map size and the same fields (`PAINT`, `DECOR`, `SPOTS`,
+  `PROPS`, `ALMS_ROUTE`…). `MapData.layout()` picks one from the `moved_province` flag, so the
+  region is saved with `Progress`. Moving reloads `scenes/main.tscn`.
 
 ## Before a public release
 
