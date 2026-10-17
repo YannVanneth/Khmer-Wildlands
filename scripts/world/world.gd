@@ -25,7 +25,7 @@ var spots: Dictionary[StringName, BuildSpot] = {}
 var npcs: Dictionary[StringName, Npc] = {}
 var villagers: Array[Npc] = []          # ambient villagers going about their day
 var dogs: Array[VillageDog] = []
-var dog: Node2D
+var dog: FamilyDog
 var atmosphere: Atmosphere
 var wildlife: Wildlife
 var fishing: Fishing
@@ -232,9 +232,9 @@ func _place_objects() -> void:
 		var ch := preload("res://scripts/objects/chicken.gd").new()
 		ch.setup(MapData.cell_bottom(c[0], c[1]), i % 3 != 0)
 		entities.add_child(ch)
-	dog = Node2D.new()
+	dog = FamilyDog.new()
+	dog.world = self
 	dog.position = MapData.cell_bottom(L.HOME.x + 2, L.HOME.y + 2)
-	dog.draw.connect(func() -> void: Px.dog(dog, 0))
 	entities.add_child(dog)
 
 
@@ -407,9 +407,11 @@ func wear_fences() -> void:
 
 func dog_chase(to: Vector2) -> void:
 	var home := dog.position
+	dog.chasing = true
 	var t := create_tween()
 	t.tween_property(dog, "position", to, 0.6)
 	t.tween_property(dog, "position", home, 1.2)
+	t.tween_callback(func() -> void: dog.chasing = false)
 
 
 func _process(delta: float) -> void:

@@ -87,8 +87,8 @@ func new_game() -> void:
 func save() -> bool:
 	if not in_game:
 		return false
-	var player := get_tree().get_first_node_in_group(&"player") as Node2D
-	if player:
+	var player := get_tree().get_first_node_in_group(&"player") as Player
+	if player and not player.locked:   # not mid-race out on the water
 		Progress.player_pos = player.global_position
 	var data := {
 		"version": VERSION,

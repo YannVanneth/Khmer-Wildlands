@@ -103,6 +103,7 @@ func _ready() -> void:
 		add_child(p)
 		_audio.append(p)
 	Story.event_requested.connect(queue_event)
+	Inventory.changed.connect(_tips)
 	Story.message.connect(_on_story_message)
 	_yesterday = _day_counters()
 	Survival.fainted.connect(_on_fainted)
@@ -147,6 +148,13 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 # --- feedback -------------------------------------------------------------------
+
+## One-time tips the first time Dara holds something new.
+func _tips() -> void:
+	if Inventory.equipped == &"fishing_rod" and not Progress.has_flag(&"tip_fishing"):
+		Progress.set_flag(&"tip_fishing")
+		toast(tr("MSG_TIP_FISHING"), &"fishing_rod")
+
 
 func toast(text: String, icon_id: StringName = &"") -> void:
 	hud.toast(text, icon_id)
@@ -573,6 +581,7 @@ func apply_move() -> void:
 	Progress.counters[&"rice_before_move"] = Progress.count(&"harvested_rice")
 	Progress.counters[&"hens_loose"] = 0
 	Progress.depleted.clear()
+	Village.requests.clear()           # the old neighbours' requests stay behind
 	Progress.player_pos = Vector2.ZERO
 	Progress.set_flag(&"moved_province")
 	Progress.set_flag(&"arrive_pending")
