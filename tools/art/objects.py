@@ -1014,8 +1014,9 @@ def naga_head():
         c.px(hx, hy, P["sandstone_xd"])
     c.ellipse(13, 18, 5, 5, P["sandstone"])
     c.px(12, 18, P["sandstone_xd"]); c.px(15, 18, P["sandstone_xd"])
+    rnd = random.Random(4)
     for _ in range(6):
-        c.px(random.randrange(5, 21), random.randrange(10, 28), P["moss"])
+        c.px(rnd.randrange(5, 21), rnd.randrange(10, 28), P["moss"])
     return finish(c)
 
 
@@ -1209,8 +1210,76 @@ def rice_mill():
     return finish(c)
 
 
+def egret(f):
+    """Great egret, the white heron of Cambodian rice fields, facing right:
+    0 standing, 1 pecking at the water, 2-3 flying (wings up / down)."""
+    c = Canvas(20, 20)
+    W, Wd = P["white"], P["grey"]
+    if f < 2:
+        c.ellipse(9, 13, 4.5, 2.5, W)                        # body
+        c.poly([(5, 12), (1, 15), (6, 14)], W)               # tail plumes
+        c.px(8, 12, P["grey_hl"]); c.rect(7, 14, 4, 1, Wd)
+        if f == 0:                                           # S-curved neck up
+            for x, y in ((12, 11), (13, 10), (13, 9), (12, 8), (12, 7), (13, 6)):
+                c.px(x, y, W)
+            c.ellipse(14, 5, 1.5, 1.2, W)
+        else:                                                # neck stretched down
+            for x, y in ((13, 12), (14, 13), (15, 14), (16, 15)):
+                c.px(x, y, W)
+            c.ellipse(17, 16, 1.4, 1.2, W)
+        finish(c, ink=True)
+        if f == 0:
+            c.line(16, 5, 19, 6, P["beak"]); c.px(14, 4, P["eye"])
+        else:
+            c.line(18, 17, 19, 19, P["beak"]); c.px(17, 16, P["eye"])
+        c.line(8, 16, 8, 19, P["hair"]); c.line(10, 16, 11, 19, P["hair"])   # long dark legs
+        return c
+    c.ellipse(10, 11, 5, 2, W)                               # body in flight
+    c.ellipse(15, 10, 1.6, 1.3, W)                           # head, neck tucked in
+    if f == 2:
+        c.poly([(8, 10), (12, 10), (15, 1), (10, 3)], W)     # wings up
+        c.line(11, 4, 14, 2, Wd)
+    else:
+        c.poly([(7, 12), (12, 12), (12, 19), (6, 17)], Wd)   # wings down
+    finish(c, ink=True)
+    c.line(17, 10, 19, 11, P["beak"]); c.px(15, 10, P["eye"])
+    c.line(4, 11, 1, 12, P["hair"])                          # legs trailing behind
+    return c
+
+
+# --- night: lit windows ------------------------------------------------------------------
+# Window and door openings of each building sprite: name -> (w, h, frames, [(x, y, w, h, kind)]),
+# kind "w" = window, "d" = doorway. At night the game draws <name>_lit.png over the building,
+# outside the darkness, so the openings glow like oil lamps are burning inside.
+LIT = {
+    "house": (64, 64, 4, [(14, 28, 8, 5, "w"), (42, 28, 8, 5, "w"), (37, 28, 2, 3, "w")]),
+    "house_gable": (64, 62, 1, [(16, 27, 7, 5, "w"), (41, 27, 7, 5, "w")]),
+    "house_hipped": (64, 58, 1, [(15, 23, 7, 5, "w"), (42, 23, 7, 5, "w")]),
+    "house_tiled": (64, 58, 1, [(15, 23, 7, 5, "w"), (42, 23, 7, 5, "w")]),
+    "house_hut": (48, 44, 1, [(21, 18, 5, 8, "d")]),
+    "house_stilt": (52, 60, 1, [(12, 19, 6, 4, "w"), (35, 19, 6, 4, "w"), (23, 19, 6, 9, "d")]),
+    "shophouse": (56, 56, 3, [(9, 19, 4, 7, "w"), (14, 19, 4, 7, "w"), (23, 19, 4, 7, "w"), (37, 19, 4, 7, "w"),
+                              (42, 19, 4, 7, "w"), (8, 38, 40, 5, "d")]),
+    "pagoda": (96, 86, 1, [(21, 56, 6, 9, "w"), (69, 56, 6, 9, "w"), (43, 55, 10, 17, "d")]),
+}
+
+
+def lit(w, h, rects):
+    c = Canvas(w, h)
+    for x, y, rw, rh, kind in rects:
+        if kind == "d":   # a doorway left ajar: dimmer, oranger light
+            c.rect(x, y, rw, rh, P["fire"]); c.rect(x, y, rw, 1, P["yellow"])
+            continue
+        c.rect(x, y, rw, rh, P["yellow"]); c.rect(x, y, rw, 1, P["fire_lt"])
+        if rw >= 6:
+            c.rect(x + rw // 2, y, 1, rh, P["fire"])   # window bar
+    return c
+
+
 def build_all(save, out):
     save(f"{out}/shadow.png", shadow())
+    for name, (w, h, n, rects) in LIT.items():
+        save(f"{out}/{name}_lit.png", [lit(w, h, rects) for _ in range(n)])
     save(f"{out}/buffalo.png", [buffalo(0), buffalo(1)])
     save(f"{out}/elephant.png", [elephant(0), elephant(1)])
     save(f"{out}/fish_trap.png", [fish_trap(False), fish_trap(True)])
@@ -1276,6 +1345,7 @@ def build_all(save, out):
     save(f"{out}/shophouse.png", [shophouse(v) for v in range(3)])
     save(f"{out}/rice_mill.png", rice_mill())
     save(f"{out}/monkey.png", [monkey(0), monkey(1), monkey(0, True), monkey(1, True)])
+    save(f"{out}/egret.png", [egret(f) for f in range(4)])
 
 
 def build_crops(save, out):

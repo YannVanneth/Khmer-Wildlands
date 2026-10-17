@@ -20,6 +20,11 @@ var _step_t := 0.0
 var _startled := 0.0        # a dog barked right at him: jumpy and slow for a moment
 var _startle_cooldown := 0.0
 var _dog_hint_day := -1
+var _shake := 0.0
+var _shake_power := 0.0
+var _act_t := 0.0             # a tool swing or a pick-up in progress (seconds left)
+var _act_kind := &""
+const ACT_TIME := 0.3
 
 
 func _init() -> void:
@@ -113,6 +118,29 @@ func _physics_process(delta: float) -> void:
 	target_changed.emit()
 
 
+## Plays a short work animation: &"swing" (hoe, axe), &"pour" (bucket), &"pick" (hands).
+func act(kind: StringName) -> void:
+	_act_kind = kind
+	_act_t = ACT_TIME
+	queue_redraw()
+
+
+## A small camera shake (thunder, a boar crashing past).
+func shake(power: float, secs: float) -> void:
+	_shake_power = maxf(_shake_power, power)
+	_shake = maxf(_shake, secs)
+
+
+func _process(delta: float) -> void:
+	_act_t = maxf(_act_t - delta, 0.0)
+	if _shake > 0.0:
+		_shake -= delta
+		camera.offset = Vector2(randf_range(-1, 1), randf_range(-1, 1)).round() * _shake_power
+		if _shake <= 0.0:
+			_shake_power = 0.0
+			camera.offset = Vector2.ZERO
+
+
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("interact"):
 		get_viewport().set_input_as_handled()
@@ -176,7 +204,12 @@ func target_cell() -> Vector2i:
 
 func _draw() -> void:
 	var jump := Vector2(0, -2) if _startled > 0.9 else Vector2.ZERO   # a little start
-	draw_set_transform(jump)
+	var k := 1.0 - _act_t / ACT_TIME   # 0 → 1 through a work animation
+	var squash := Vector2.ONE
+	if _act_t > 0.0:   # lean into the work: squash down, then spring back
+		var s := sin(k * PI) * 0.08
+		squash = Vector2(1.0 + s, 1.0 - s)
+	draw_set_transform(jump, 0.0, squash)
 	Px.person(self, &"dara", facing, _frame if _moving else 0, height())
 	draw_set_transform(Vector2.ZERO)
 	if _startled > 0.0:   # "!" over his head
@@ -184,5 +217,16 @@ func _draw() -> void:
 		draw_rect(Rect2(-1, -height() - 6, 2, 2), Color("f4d265"))
 	var eq := Inventory.equipped
 	if eq != &"":
-		var hand := Vector2(6 if facing.x >= 0 else -6, -height() * 0.45)
-		Px.item_icon(self, eq, hand, 0.5)
+		var side := 1.0 if facing.x >= 0 else -1.0
+		var hand := Vector2(6 * side, -height() * 0.45)
+		var angle := 0.0
+		if _act_t > 0.0:
+			match _act_kind:
+				&"swing":   # raised high, then brought down hard
+					angle = lerpf(-1.4, 0.7, ease(k, 0.4)) * side
+					hand += Vector2(0, -4.0 * sin(k * PI))
+				&"pour":
+					angle = sin(k * PI) * 0.9 * side
+		draw_set_transform(hand, angle)
+		Px.item_icon(self, eq, Vector2.ZERO, 0.5)
+		draw_set_transform(Vector2.ZERO)

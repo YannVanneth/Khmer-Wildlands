@@ -2,7 +2,8 @@ extends Node
 ## Seasons and rain. The year has a wet season and a dry season of 14 days each
 ## (Dev Guide §2.7). In the wet season the paddy is flooded and rice can be
 ## planted; rainy days water every garden bed. In the dry season the paddy dries
-## out and every crop needs the bucket.
+## out and every crop needs the bucket. Some wet-season rain comes as monsoon
+## thunderstorms: heavier rain, gusts of wind and lightning.
 
 signal changed
 
@@ -10,8 +11,10 @@ enum Season { WET, DRY }
 
 const SEASON_DAYS := 14
 const RAIN_CHANCE := {Season.WET: 0.4, Season.DRY: 0.05}
+const STORM_CHANCE := 0.35        # of wet-season rainy days
 
 var rain_today := false
+var storm_today := false
 
 
 func _ready() -> void:
@@ -20,6 +23,7 @@ func _ready() -> void:
 
 func reset() -> void:
 	rain_today = false
+	storm_today = false
 
 
 func season(day := -1) -> int:
@@ -44,6 +48,26 @@ func raining() -> bool:
 	return rain_today
 
 
+func stormy() -> bool:
+	return rain_today and storm_today
+
+
+## How hard the wind blows (trees sway, rain slants): a breeze on clear days, gusts in a storm.
+func wind() -> float:
+	if stormy():
+		return 1.6
+	if rain_today:
+		return 0.8
+	return 0.45 if is_wet() else 0.3
+
+
+## How much of the sky is cloud (0 clear … 1 overcast).
+func cloud_cover() -> float:
+	if rain_today:
+		return 0.9
+	return 0.42 if is_wet() else 0.28
+
+
 func season_name() -> String:
 	return tr("SEASON_WET") if is_wet() else tr("SEASON_DRY")
 
@@ -57,15 +81,17 @@ func _on_day_started(day: int) -> void:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = day * 7919 + 17
 	rain_today = rng.randf() < RAIN_CHANCE[season()]
+	storm_today = rain_today and is_wet() and rng.randf() < STORM_CHANCE
 	if rain_today:
 		FarmState.rain()
 	changed.emit()
 
 
 func to_save() -> Dictionary:
-	return {"rain": rain_today}
+	return {"rain": rain_today, "storm": storm_today}
 
 
 func from_save(d: Dictionary) -> void:
 	rain_today = bool(d.get("rain", false))
+	storm_today = bool(d.get("storm", false))
 	changed.emit()

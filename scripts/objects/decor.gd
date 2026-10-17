@@ -1,6 +1,9 @@
 extends Node2D
 ## Scenery: sugar palms, neighbours' houses, the pagoda, stalls, fences, plants.
 ## Most block movement with a small footprint; flowers don't block at all.
+## Plants sway in the wind and cast a soft shadow; at night the houses' oil lamps
+## light their windows (the building's *_lit overlay, drawn by NightGlow) and the
+## ground in front of them.
 
 ## kind -> [sprite path, solid footprint size (zero = walk-through), frame, frames]
 const KINDS := {
@@ -44,10 +47,16 @@ const KINDS := {
 	&"shophouse": ["objects/shophouse", Vector2(50, 8), 0, 3],
 	&"rice_mill": ["objects/rice_mill", Vector2(64, 10)],
 }
+## Plants that sway in the wind.
+const PLANTS: Array[StringName] = [&"palm", &"palm_ladder", &"banana", &"mango_tree", &"flowers"]
+## Ground shadows for things the sprite has none for: kind -> [width, x offset].
+const SHADES := {&"palm": [12, 2], &"palm_ladder": [12, 2], &"banana": [14, 2], &"mango_tree": [26, 3],
+	&"haystack": [22, 2], &"root_tree": [34, 3], &"well": [18, 1], &"spirit_house": [8, 1]}
 const Smoke := preload("res://scripts/world/smoke.gd")
 
 var kind: StringName
 var variant := 0
+var _lit := ""   # the night overlay ("objects/house_lit"), if the building has lit windows
 
 
 func setup(k: StringName, at: Vector2) -> void:
@@ -60,6 +69,22 @@ func setup(k: StringName, at: Vector2) -> void:
 		add_child(smoke)
 	if k == &"buffalo_tied":
 		set_process(true)
+	if k in PLANTS:
+		material = Atmosphere.sway_material()
+	if k in [&"mango_tree", &"root_tree"]:
+		add_to_group(&"leafy")
+	if Px.has(String(KINDS[k][0]) + "_lit"):
+		_lit = String(KINDS[k][0]) + "_lit"
+		add_to_group(&"night_lights")
+		var lamp := PointLight2D.new()   # lamplight spilling onto the yard
+		lamp.texture = Atmosphere.light_texture()
+		lamp.texture_scale = clampf(KINDS[k][1].x / 48.0, 0.8, 1.6)
+		lamp.color = Color(1.0, 0.7, 0.4)
+		lamp.position = Vector2(0, -10)
+		lamp.enabled = false
+		lamp.set_meta(&"base", 0.55)
+		lamp.add_to_group(&"lamp_lights")
+		add_child(lamp)
 	var size: Vector2 = KINDS[k][1]
 	if size == Vector2.ZERO:
 		return
@@ -83,14 +108,36 @@ func _process(delta: float) -> void:
 		queue_redraw()
 
 
-func _draw() -> void:
+## [frame, frames] of the sprite sheet this decoration shows.
+func _frame() -> Array:
 	var cfg: Array = KINDS[kind]
 	if kind == &"flowers" or kind == &"shophouse":
-		Px.sprite(self, cfg[0], variant, 3)
-	elif kind == &"buffalo_tied":
+		return [variant, 3]
+	if cfg.size() > 2:
+		return [cfg[2], cfg[3]]
+	return [0, 1]
+
+
+func _draw() -> void:
+	var cfg: Array = KINDS[kind]
+	if SHADES.has(kind):
+		Px.shadow(self, SHADES[kind][0], 4.0, SHADES[kind][1])
+	if kind == &"buffalo_tied":
 		Px.shadow(self, 26)
 		Px.sprite(self, cfg[0], int(_t / 1.6) % 2, 2, variant == 1)
-	elif cfg.size() > 2:
-		Px.sprite(self, cfg[0], cfg[2], cfg[3])
-	else:
-		Px.sprite(self, cfg[0])
+		return
+	var f := _frame()
+	Px.sprite(self, cfg[0], f[0], f[1])
+
+
+## Lit windows at night (called by NightGlow, above the darkness).
+func draw_windows(ci: CanvasItem, lamps: float) -> void:
+	var f := _frame()
+	ci.draw_set_transform(global_position)
+	Px.sprite(ci, _lit, f[0], f[1], false, Vector2.ZERO, 1.0, Color(1, 1, 1, lamps))
+
+
+func draw_halos(ci: CanvasItem, lamps: float, _dark: float, halo: Texture2D) -> void:
+	ci.draw_set_transform(global_position)
+	for p in Px.lit_spots(_lit, _frame()[1]):
+		ci.draw_texture_rect(halo, Rect2(p - Vector2(11, 9), Vector2(22, 18)), false, Color(1.0, 0.62, 0.3, 0.45 * lamps))

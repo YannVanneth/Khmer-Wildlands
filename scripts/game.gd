@@ -252,6 +252,7 @@ func tile_error(cell: Vector2i) -> String:
 
 
 func _do_tile_action(act: StringName, cell: Vector2i) -> void:
+	world.player.act({&"till": &"swing", &"water": &"pour", &"refill": &"pour"}.get(act, &"pick"))
 	match act:
 		&"harvest":
 			var c := FarmState.harvest(cell)

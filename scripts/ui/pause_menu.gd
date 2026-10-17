@@ -66,6 +66,9 @@ func _build_settings() -> void:
 	v.add_child(UI.button(tr("UI_HINTS") % (tr("UI_ON") if Settings.hints else tr("UI_OFF")), func() -> void:
 		Settings.toggle_hints()
 		rebuild()))
+	v.add_child(UI.button(tr("UI_EFFECTS") % (tr("UI_EFFECTS_RICH") if Settings.effects else tr("UI_EFFECTS_SIMPLE")), func() -> void:
+		Settings.toggle_effects()
+		rebuild()))
 	v.add_child(UI.button(tr("UI_TOUCH") % (tr("UI_ON") if Settings.touch_controls else tr("UI_OFF")), func() -> void:
 		Settings.set_touch_controls(not Settings.touch_controls)
 		Game.current.touch.visible = Settings.touch_controls

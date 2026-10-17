@@ -29,6 +29,10 @@ func setup(k: StringName, cell: Vector2i) -> void:
 	add_hitbox(Vector2(14, 14))
 	if k in [&"tree", &"bamboo"]:
 		_solid = add_solid(Vector2(8, 5))
+	if k in [&"tree", &"bamboo", &"fruit", &"herb", &"fibre"]:
+		material = Atmosphere.sway_material()   # leaves move in the wind
+	if k == &"tree":
+		add_to_group(&"leafy")   # strong wind blows leaves off it
 
 
 func _ready() -> void:
@@ -59,7 +63,7 @@ func prompt() -> String:
 	return tr(verb) % Db.item_name(cfg.drop)
 
 
-func interact(_player: Node) -> void:
+func interact(player: Node) -> void:
 	if is_depleted():
 		return
 	var game := Game.current
@@ -69,6 +73,8 @@ func interact(_player: Node) -> void:
 	Survival.spend_energy(cfg.energy)
 	hits_left -= 1
 	shake()
+	if player is Player:
+		player.act(&"swing" if cfg.tool == &"axe" else &"pick")
 	game.sfx(&"chop" if cfg.tool == &"axe" else &"pick")
 	if cfg.tool == &"axe":
 		Fx.chips(get_parent(), global_position + Vector2(0, -8))
@@ -84,6 +90,10 @@ func interact(_player: Node) -> void:
 
 
 func _draw() -> void:
+	match kind:   # soft shadows first (the sun is in the top-left)
+		&"tree": Px.shadow(self, 24, 5.0, 3)
+		&"bamboo": Px.shadow(self, 14, 4.0, 2)
+		&"fruit", &"herb": Px.shadow(self, 16, 4.0, 1)
 	match kind:
 		&"branch": Px.sprite(self, "objects/branches")
 		&"stone": Px.sprite(self, "objects/rock")

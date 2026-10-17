@@ -474,3 +474,6 @@ BUBBLE_WORK_STUDY,"Kor, khor, kor, khor…",ក ខ គ ឃ…
 BUBBLE_WORK_EAT,"Eaten rice yet, Dara?",ញ៉ាំបាយហើយឬនៅ ដារ៉ា?
 BUBBLE_WORK_WATER,These jars are heavy!,ក្អមទាំងនេះធ្ងន់ណាស់!
 BUBBLE_WORK_HERD,"Come on, buffalo, this way!",មក ក្របី មកតាមនេះ!
+UI_EFFECTS,Effects: %s,បែបផែន៖ %s
+UI_EFFECTS_RICH,Rich,ពេញលេញ
+UI_EFFECTS_SIMPLE,Simple,សាមញ្ញ

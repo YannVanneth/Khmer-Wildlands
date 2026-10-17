@@ -211,6 +211,59 @@ def rain(b, total):
         add(b, rnd.uniform(0, total), [noise() * math.exp(-j / 40) for j in range(200)], 0.25)
 
 
+def thunder(length=2.8):
+    """A crack, then a long low rumble rolling away."""
+    b = buf(length)
+    lp1, lp2 = Filter(160), Filter(160)
+    for i in range(len(b)):
+        t = i / RATE
+        env = min(1.0, t / 0.05) * math.exp(-t * 1.3) * (0.7 + 0.3 * math.sin(t * 9.0) * math.sin(t * 3.3))
+        b[i] = lp2.lp(lp1.lp(noise())) * env * 7.0
+    hp = Filter(1800)
+    for i in range(int(0.12 * RATE)):
+        b[i] += hp.hp(noise()) * math.exp(-i / 900) * 0.6
+    return b
+
+
+def whoosh(length=0.42, f0=900, f1=2600):
+    """A rod swishing through the air (band-passed noise sweeping up)."""
+    out, lo, hi = [], Filter(f0), Filter(f0)
+    n = int(length * RATE)
+    for i in range(n):
+        k = i / n
+        lo.a = math.exp(-math.tau * (f0 + (f1 - f0) * k) / RATE)
+        x = lo.lp(noise()) - hi.lp(noise()) * 0.3
+        out.append(x * math.sin(math.pi * k) * 1.4)
+    return out
+
+
+def plop():
+    out = sweep(520, 240, 0.16, "sin", 16)
+    add(out, 0.0, [Filter(1500).lp(noise()) * math.exp(-j / 250) for j in range(int(0.08 * RATE))], 0.5)
+    return out
+
+
+def ratchet(clicks=7, gap=0.055):
+    b = buf(clicks * gap + 0.05)
+    for k in range(clicks):
+        add(b, k * gap, [Filter(4000).hp(noise()) * math.exp(-j / 40) for j in range(int(0.012 * RATE))], 0.9)
+    return b
+
+
+def melody(notes, step=0.11, decay=8):
+    b = buf(step * len(notes) + 0.45)
+    for k, f in enumerate(notes):
+        add(b, k * step, ping(f, 0.45, ((1, 1), (2.0, 0.25), (3.0, 0.1)), decay), 0.8)
+    return b
+
+
+def skor():
+    """The skor drum that keeps the rowers' rhythm: a deep skin thump."""
+    out = sweep(150, 70, 0.32, "sin", 9)
+    add(out, 0.0, [Filter(700).lp(noise()) * math.exp(-j / 180) for j in range(int(0.05 * RATE))], 0.6)
+    return out
+
+
 def write(name, b, peak=0.7):
     m = max(1e-6, max(abs(x) for x in b))
     path = os.path.join(OUT, name + ".wav")
@@ -256,6 +309,22 @@ def main():
     write("ambience_day", loop_bed(24.0, day_ambience), 0.35)
     write("ambience_night", loop_bed(24.0, night_ambience), 0.35)
     write("ambience_rain", loop_bed(12.0, rain), 0.4)
+    # --- added with the weather, fishing and festival update (kept last, so the
+    # sounds above come out identical when the script is run again)
+    write("thunder", thunder(), 0.7)
+    cast = whoosh()
+    add(cast, 0.36, plop(), 0.5)
+    write("cast", cast, 0.5)
+    write("bite", plop(), 0.6)
+    write("reel", ratchet(), 0.4)
+    write("catch", melody([784, 988, 1175, 1568]), 0.5)        # pentatonic run up
+    write("escape", melody([659, 523, 392], 0.13, 10), 0.4)
+    gift = ping(1760, 0.5, ((1, 1), (2.76, 0.3)), 7)
+    add(gift, 0.12, ping(2349, 0.5, ((1, 1), (2.76, 0.3)), 7), 0.7)
+    write("gift", gift, 0.4)
+    write("quest", melody([587, 659, 784, 988, 1175], 0.09), 0.5)
+    write("drum", skor(), 0.75)
+    write("flap", rustle(0.3, 1400, 5), 0.45)
 
 
 if __name__ == "__main__":

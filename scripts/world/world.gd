@@ -26,7 +26,8 @@ var npcs: Dictionary[StringName, Npc] = {}
 var villagers: Array[Npc] = []          # ambient villagers going about their day
 var dogs: Array[VillageDog] = []
 var dog: Node2D
-var night_tint: CanvasModulate
+var atmosphere: Atmosphere
+var wildlife: Wildlife
 var _barriers: Array[StaticBody2D] = []
 var nav := AStarGrid2D.new()   # walking grid for villagers (they keep to the roads)
 var _hint_cooldown := 0.0
@@ -45,9 +46,14 @@ func _ready() -> void:
 				layer.tiles = tiles
 				layer.animated = animated
 				layer.area = Rect2i(cx, cy, mini(CHUNK, MapData.W - cx), mini(CHUNK, MapData.H - cy))
+				if animated:
+					layer.material = Atmosphere.water_material()   # glints on the water
 				ground.add_child(layer)
 	farm_layer = FarmLayer.new()
 	add_child(farm_layer)
+	wildlife = Wildlife.new()   # under the villagers in draw order (its flying things draw above)
+	wildlife.world = self
+	add_child(wildlife)
 	_build_collision()
 	entities = Node2D.new()
 	entities.y_sort_enabled = true
@@ -70,17 +76,13 @@ func _ready() -> void:
 	hint.world = self
 	hint.z_index = 20
 	add_child(hint)
-	night_tint = CanvasModulate.new()
-	add_child(night_tint)
 	for at in L.BARRIERS:
 		_build_barrier(at)
-	var rain_layer := CanvasLayer.new()
-	rain_layer.layer = 5
-	rain_layer.add_child(preload("res://scripts/world/rain.gd").new())
-	add_child(rain_layer)
+	atmosphere = Atmosphere.new()
+	atmosphere.world = self
+	add_child(atmosphere)
 	Story.objectives_changed.connect(refresh_cast)
 	refresh_cast()
-	_update_tint()
 
 
 func home_position() -> Vector2:
@@ -369,7 +371,6 @@ func dog_chase(to: Vector2) -> void:
 
 
 func _process(delta: float) -> void:
-	_update_tint()
 	_update_cursor()
 	_hint_cooldown -= delta
 	_snake_cooldown -= delta
@@ -408,20 +409,3 @@ func _update_cursor() -> void:
 	var cell := player.target_cell()
 	var show := FarmState.soil_at(cell) != FarmState.Soil.NONE and player.closest_interactable() == null
 	farm_layer.set_cursor(cell if show else Vector2i(-1, -1), show and Game.current.tile_action_key(cell) != "")
-
-
-## Day/night colour: dawn → day → dusk → night.
-func _update_tint() -> void:
-	var h := GameClock.minutes / 60.0
-	var keys := [[5.0, Color(0.55, 0.5, 0.7)], [7.0, Color(1, 0.95, 0.9)], [9.0, Color.WHITE],
-		[16.5, Color.WHITE], [18.5, Color(1, 0.8, 0.65)], [20.0, Color(0.38, 0.42, 0.62)], [26.0, Color(0.3, 0.33, 0.52)]]
-	var c: Color = keys[0][1]
-	for i in keys.size() - 1:
-		if h >= keys[i][0] and h < keys[i + 1][0]:
-			c = keys[i][1].lerp(keys[i + 1][1], (h - keys[i][0]) / (keys[i + 1][0] - keys[i][0]))
-	if h >= 26.0:
-		c = keys[-1][1]
-	if Weather.raining():
-		c *= Color(0.78, 0.82, 0.92)
-	night_tint.color = c
-	player.lantern.energy = clampf((h - 18.5) / 1.5, 0.0, 1.0) * 0.9

@@ -14,6 +14,7 @@ var zoom := 1.5           # camera zoom on Dara
 var music_volume := 0.8
 var sfx_volume := 1.0
 var hints := true        # guiding arrow towards the next chore
+var effects := true      # rich effects (lights, clouds, mist, swaying plants); off for older phones
 
 
 func _ready() -> void:
@@ -26,6 +27,7 @@ func _ready() -> void:
 		music_volume = cfg.get_value("general", "music_volume", music_volume)
 		sfx_volume = cfg.get_value("general", "sfx_volume", sfx_volume)
 		hints = cfg.get_value("general", "hints", hints)
+		effects = cfg.get_value("general", "effects", effects)
 	TranslationServer.set_locale(locale)
 
 
@@ -95,6 +97,12 @@ func toggle_hints() -> void:
 	changed.emit()
 
 
+func toggle_effects() -> void:
+	effects = not effects
+	save()
+	changed.emit()
+
+
 func save() -> void:
 	var cfg := ConfigFile.new()
 	cfg.set_value("general", "locale", locale)
@@ -103,4 +111,5 @@ func save() -> void:
 	cfg.set_value("general", "music_volume", music_volume)
 	cfg.set_value("general", "sfx_volume", sfx_volume)
 	cfg.set_value("general", "hints", hints)
+	cfg.set_value("general", "effects", effects)
 	cfg.save(PATH)

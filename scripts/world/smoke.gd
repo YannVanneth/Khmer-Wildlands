@@ -1,13 +1,37 @@
 extends Node2D
-## Thin smoke from a family's cooking fire at mealtimes (early morning, evening).
+## Thin smoke from a family's cooking fire at mealtimes (early morning, evening);
+## in the dusk and before dawn the fire under the house glows too.
 
 var _puffs: Array[Vector3] = []   # x, y, age
 var _spawn := 0.0
+var _t := 0.0
+
+
+func _ready() -> void:
+	add_to_group(&"night_lights")
+
+
+func _cooking() -> bool:
+	var h := GameClock.hour()
+	return (h >= 5 and h < 8) or (h >= 17 and h < 19)
+
+
+func draw_windows(_ci: CanvasItem, _lamps: float) -> void:
+	pass
+
+
+func draw_halos(ci: CanvasItem, _lamps: float, dark: float, halo: Texture2D) -> void:
+	if not _cooking() or dark < 0.1:
+		return
+	var flicker := 0.8 + 0.2 * sin(_t * 11.0 + global_position.x)
+	ci.draw_set_transform(global_position)
+	ci.draw_texture_rect(halo, Rect2(-8, -8, 16, 14), false, Color(1.0, 0.5, 0.2, 0.6 * dark * flicker))
+	ci.draw_rect(Rect2(-1, 3, 2, 1), Color(1.0, 0.65, 0.25, 0.9 * dark))
 
 
 func _process(delta: float) -> void:
-	var h := GameClock.hour()
-	var cooking := (h >= 6 and h < 8) or (h >= 17 and h < 19)
+	_t += delta
+	var cooking := _cooking()
 	if cooking:
 		_spawn -= delta
 		if _spawn <= 0.0:

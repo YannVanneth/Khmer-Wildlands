@@ -32,7 +32,8 @@ static func tex_flipped(path: String) -> Texture2D:
 
 
 ## Draws frame `frame` of a horizontal sheet with `frames` frames, bottom-centred.
-static func sprite(ci: CanvasItem, path: String, frame := 0, frames := 1, flip := false, offset := Vector2.ZERO, scale := 1.0) -> void:
+static func sprite(ci: CanvasItem, path: String, frame := 0, frames := 1, flip := false, offset := Vector2.ZERO,
+		scale := 1.0, modulate := Color.WHITE) -> void:
 	var t := tex_flipped(path) if flip else tex(path)
 	if t == null:
 		return
@@ -41,16 +42,61 @@ static func sprite(ci: CanvasItem, path: String, frame := 0, frames := 1, flip :
 	var size := Vector2(w, h) * scale
 	var dest := Rect2(offset + Vector2(-size.x / 2.0, -size.y), size)
 	var f := frames - 1 - frame if flip else frame   # mirrored sheets list frames right-to-left
-	ci.draw_texture_rect_region(t, dest, Rect2(f * w, 0, w, h))
+	ci.draw_texture_rect_region(t, dest, Rect2(f * w, 0, w, h), modulate)
+
+
+static var _spots: Dictionary[String, PackedVector2Array] = {}
+
+
+## Whether res://art/<path>.png exists (e.g. a building's night-time "_lit" overlay).
+static func has(path: String) -> bool:
+	return _cache.has(path) or ResourceLoader.exists("res://art/" + path + ".png")
+
+
+## Centres of the lit openings in frame 0 of an overlay sheet, relative to the sprite's
+## ground point (found once from the picture: each separate patch of pixels is one window).
+static func lit_spots(path: String, frames := 1, scale := 1.0) -> PackedVector2Array:
+	var key := "%s|%d|%.2f" % [path, frames, scale]
+	if _spots.has(key):
+		return _spots[key]
+	var out := PackedVector2Array()
+	var t := tex(path)
+	if t:
+		var img := t.get_image()
+		var w := img.get_width() / frames
+		var h := img.get_height()
+		var seen := {}
+		for y in h:
+			for x in w:
+				if seen.has(Vector2i(x, y)) or img.get_pixel(x, y).a < 0.5:
+					continue
+				var sum := Vector2.ZERO
+				var n := 0
+				var stack: Array[Vector2i] = [Vector2i(x, y)]
+				seen[Vector2i(x, y)] = true
+				while not stack.is_empty():
+					var c: Vector2i = stack.pop_back()
+					sum += Vector2(c)
+					n += 1
+					for d in [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN]:
+						var q: Vector2i = c + d
+						if q.x >= 0 and q.y >= 0 and q.x < w and q.y < h and not seen.has(q) and img.get_pixel(q.x, q.y).a >= 0.5:
+							seen[q] = true
+							stack.append(q)
+				out.append((sum / n + Vector2(0.5, 0.5) - Vector2(w / 2.0, h)) * scale)
+	_spots[key] = out
+	return out
 
 
 static func rect(ci: CanvasItem, x: float, y: float, w: float, h: float, c: Color) -> void:
 	ci.draw_rect(Rect2(x, y, w, h), c)
 
 
-static func shadow(ci: CanvasItem, w: float) -> void:
+## Soft ground shadow, w wide and h tall; dx shifts it (the sun is in the top-left,
+## so tall things cast their shadow a little to the right).
+static func shadow(ci: CanvasItem, w: float, h := 4.0, dx := 0.0) -> void:
 	var t := tex("objects/shadow")
-	ci.draw_texture_rect(t, Rect2(-w / 2.0, -2, w, 4), false)
+	ci.draw_texture_rect(t, Rect2(dx - w / 2.0, -h / 2.0, w, h), false)
 
 
 ## A villager. who = sheet name; facing picks the row; frame 0-3 walks.
