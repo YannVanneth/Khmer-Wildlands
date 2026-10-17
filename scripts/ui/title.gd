@@ -2,6 +2,8 @@ extends Control
 ## Title screen: continue the latest save, pick a save slot, change language.
 
 var _menu: VBoxContainer
+var _menu_box: CenterContainer
+var _backing: PanelContainer
 var _logo: VBoxContainer
 var _footer: Label
 var _page := &"main"          # main | slots
@@ -23,17 +25,15 @@ func _ready() -> void:
 	_logo.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_logo)
 	# the menu over the paddy fields
-	var menu_box := CenterContainer.new()
-	menu_box.set_anchors_preset(Control.PRESET_FULL_RECT)
-	menu_box.offset_top = 92
-	menu_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(menu_box)
-	var backing := PanelContainer.new()
-	backing.self_modulate = Color(1, 1, 1, 0.92)
-	menu_box.add_child(backing)
+	_menu_box = CenterContainer.new()
+	_menu_box.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_menu_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(_menu_box)
+	_backing = PanelContainer.new()
+	_menu_box.add_child(_backing)
 	_menu = UI.vbox(3)
 	_menu.custom_minimum_size = Vector2(150, 0)
-	backing.add_child(_menu)
+	_backing.add_child(_menu)
 	_footer = UI.label("", UI.MUTED, 7)
 	_footer.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
 	_footer.offset_top = -12
@@ -69,6 +69,12 @@ func _build() -> void:
 	_footer.text = UI.num(tr("UI_VERSION") % ProjectSettings.get_setting("application/config/version", "0.1.0")) \
 		+ "  ·  " + tr("UI_FICTION_NOTE")
 	_logo.visible = _page != &"slots"
+	# the main menu: a slim column over the paddy, leaving the sunset in view; the save
+	# slots get a panel of their own
+	_menu_box.offset_top = 150 if _page == &"main" else 0
+	_menu_box.offset_bottom = -14 if _page == &"main" else 0
+	_backing.self_modulate = Color(1, 1, 1, 0.0 if _page == &"main" else 0.94)
+	_menu.custom_minimum_size = Vector2(128 if _page == &"main" else 150, 0)
 	if _page == &"slots":
 		_build_slots()
 		return
