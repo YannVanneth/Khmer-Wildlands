@@ -32,6 +32,8 @@ var _boat_t := 4.0
 var bubbles: Array[Dictionary] = []  # where fish are feeding: casting there brings a quicker, bigger bite
 var _bubble_t := 2.0
 var ducks: Array[Dictionary] = []    # {pos, vel, phase, flap, brown}
+var bats: Array[Vector4] = []        # x, y, age, phase: the evening stream out of the hill's cave
+var _bat_acc := 0.0
 var _duck_goal := Vector2.ZERO
 var _duck_t := 3.0
 var _quack_t := 0.0
@@ -63,6 +65,7 @@ func _process(delta: float) -> void:
 	_update_boats(delta, view, h >= 5.5 and h < 22.5 and not Weather.stormy())
 	_update_bubbles(delta, view)
 	_update_ducks(delta, view, h >= 6.5 and h < 17.5 and not Weather.stormy())
+	_update_bats(delta, h >= 17.6 and h < 18.7 and not Weather.raining())
 	_filled = true
 	queue_redraw()
 	air.queue_redraw()
@@ -221,6 +224,42 @@ func _update_ducks(delta: float, view: Rect2, active: bool) -> void:
 	if _quack_t <= -6.0 and randf() < delta * 0.3 and player.distance_to(center) < 120.0 and Game.current:
 		_quack_t = 0.0   # a contented quack now and then
 		Game.current.sfx(&"quack", -16.0)
+
+
+# --- bats ---------------------------------------------------------------------------------
+
+## In Battambang, at dusk, bats pour out of a cave in the wooded hill east of town and
+## stream away over the town in a long winding ribbon (like those of Phnom Sampeau).
+const BAT_CAVE := Vector2(69, 38)   # tiles
+const BAT_HEADING := Vector2(0.75, -0.66)
+const BAT_SPEED := 58.0
+const BAT_LIFE := 14.0
+
+
+func _update_bats(delta: float, active: bool) -> void:
+	if not MapData.in_province():
+		bats.clear()
+		return
+	var cave := BAT_CAVE * MapData.TILE
+	var side := Vector2(-BAT_HEADING.y, BAT_HEADING.x)
+	if active:
+		_bat_acc += delta * 70.0
+		while _bat_acc >= 1.0:
+			_bat_acc -= 1.0
+			bats.append(Vector4(cave.x, cave.y, 0.0, randf() * TAU))
+	for i in range(bats.size() - 1, -1, -1):
+		var b := bats[i]
+		b.z += delta
+		if b.z > BAT_LIFE:
+			bats.remove_at(i)
+			continue
+		# the whole ribbon winds slowly; each bat flutters about its place in it
+		var along := b.z * BAT_SPEED
+		var sway := sin(b.z * 0.7 - _t * 0.35) * 26.0 + sin(b.z * 3.1 + b.w) * 4.0
+		var p := cave + BAT_HEADING * along + side * sway + Vector2(sin(b.w * 3.0), cos(b.w * 5.0)) * (5.0 + b.z * 0.6)
+		b.x = p.x
+		b.y = p.y
+		bats[i] = b
 
 
 # --- fish jumping --------------------------------------------------------------------
@@ -457,6 +496,17 @@ func _draw() -> void:
 ## In the air: butterflies, dragonflies, the flock, jumping fish, falling leaves; kites.
 func _draw_air() -> void:
 	_draw_kites()
+	if not bats.is_empty():
+		var view := Atmosphere.view_rect(self).grow(8)
+		var ink := Color(0.16, 0.11, 0.14, 0.9)
+		for b in bats:
+			var p := Vector2(b.x, b.y).round()
+			if not view.has_point(p):
+				continue
+			var up := sin(_t * 18.0 + b.w) > 0.0   # quick wingbeats
+			air.draw_rect(Rect2(p, Vector2.ONE), ink)
+			air.draw_rect(Rect2(p + Vector2(-1, -1 if up else 0), Vector2.ONE), ink)
+			air.draw_rect(Rect2(p + Vector2(1, -1 if up else 0), Vector2.ONE), ink)
 	for b in _butterflies:
 		var p: Vector2 = b.pos.round()
 		var open := sin(_t * (11.0 if b.big else 16.0) + b.phase) > 0.0

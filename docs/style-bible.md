@@ -123,6 +123,8 @@ Once a PNG is hand-drawn, stop regenerating that file: remove its line from `bui
   is boiled down in a wok over a clay stove into palm sugar (*skor thnot*). The main tapping season
   is the dry season. Fresh sap is drunk as a sweet drink; *num plae ai* are sticky-rice balls with
   palm sugar inside, rolled in grated coconut.
+- **Bats at dusk (Battambang):** near Battambang, millions of bats stream out of the cave of Phnom
+  Sampeau at sunset. In the game a wooded hill east of town has its own (fictional) bat cave.
 - **The provincial town:** packed-earth streets, shophouses with lit shop fronts, shade trees, and
   kerosene lamps in glass boxes on wooden posts along the main street (no electric street lights).
 - **The jungle:** lowland evergreen forest with tall dipterocarps (*chheuteal*, pale straight trunks
@@ -170,4 +172,5 @@ Sources: [Bon Om Touk](https://en.wikipedia.org/wiki/Bon_Om_Touk) ·
 [Pileated gibbon](https://en.wikipedia.org/wiki/Pileated_gibbon) ·
 [Uposatha](https://en.wikipedia.org/wiki/Uposatha) ·
 [Borassus flabellifer](https://en.wikipedia.org/wiki/Borassus_flabellifer) ·
-[Palm sugar](https://en.wikipedia.org/wiki/Palm_sugar)
+[Palm sugar](https://en.wikipedia.org/wiki/Palm_sugar) ·
+[Phnom Sampeau](https://en.wikipedia.org/wiki/Phnom_Sampov)

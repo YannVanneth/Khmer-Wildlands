@@ -68,6 +68,7 @@ const SHOTS := {
 	"lake_dry": [false, 84, 18, 11 * 60, 0.5, false, false],
 	"heart": [false, 87, 15.4, 9 * 60, 2.0, false, false],
 	"lake_night": [false, 92, 15.2, 20 * 60 + 30, 1.0, false, false],
+	"bats": [true, 74, 28, 18 * 60 + 5, 0.75, false, false],
 }
 
 var out_dir := ""
@@ -176,6 +177,10 @@ func _stage(name: String, s: Array) -> void:
 	game.hud.visible = s[6]
 	game.world.refresh_cast()
 	game.touch.visible = name == "touch"   # the phone controls, for checking their layout
+	if name == "bats":   # the evening stream of bats over the town
+		var w := game.world.wildlife
+		for i in 240:
+			w._update_bats(0.05, true)
 	if name == "lake_night":   # fishing boats out with their lanterns
 		var w := game.world.wildlife
 		for i in 5:   # (the camera has to arrive first, or the boats count as out of sight)
