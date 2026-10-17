@@ -200,6 +200,12 @@ func player_interact() -> void:
 	if world.fishing.active():
 		world.fishing.press()
 		return
+	if world.festival.race.active():
+		world.festival.race.press()
+		return
+	if world.chol_chhoung.active():
+		world.chol_chhoung.press()
+		return
 	var obj := p.closest_interactable()
 	if obj:
 		obj.interact(p)
@@ -341,6 +347,10 @@ func current_prompt() -> String:
 		return ""
 	if world.fishing.active():
 		return world.fishing.prompt()
+	if world.festival.race.active():
+		return tr("PROMPT_RACE")
+	if world.chol_chhoung.active():
+		return tr("PROMPT_CHHOUNG") % [world.chol_chhoung.caught, world.chol_chhoung.throws]
 	var obj := world.player.closest_interactable()
 	if obj:
 		return obj.prompt()
@@ -509,6 +519,27 @@ func use_prop(prop: Prop) -> void:
 				requests_panel.open()
 			else:
 				await say("", "DLG_BOARD_CHILD")
+		&"race_drum":
+			await _race_drum()
+		&"float_spot":
+			await _float_lantern()
+		&"sand_stupa":
+			if not prop.stupa_built():
+				Progress.counters[StringName("stupa_%d" % prop.index)] = GameClock.day
+				Survival.spend_energy(1.0)
+				world.player.act(&"pick")
+				sfx(&"build")
+				Fx.burst(world.entities, prop.global_position, [Color("ead5a6"), Color("f5e6c4")], 10, 30.0, 25.0, 0.5)
+				prop.queue_redraw()
+				var built := 0
+				for i in world.L.FESTIVAL.stupas.size():
+					if Progress.count(StringName("stupa_%d" % i)) == GameClock.day:
+						built += 1
+				if built == world.L.FESTIVAL.stupas.size():
+					Progress.reputation += 2
+					toast(tr("MSG_STUPAS_DONE"))
+				else:
+					toast(tr("MSG_STUPA_BUILT") % [built, world.L.FESTIVAL.stupas.size()])
 		&"province_sign":
 			if Story.province_ready():
 				var pick := await ask("", tr("DLG_PROVINCE_READY") % Story.MOVE_COST, [tr("CHOICE_MOVE_PROVINCE"), tr("CHOICE_NOT_NOW")])
@@ -544,6 +575,96 @@ func apply_move() -> void:
 	GameClock.day += 3                 # three days on the road
 	GameClock.minutes = 8 * 60
 	Weather.refresh_today()
+
+
+# --- festivals ------------------------------------------------------------------------
+
+## The race drum on the shore: join the village boat as its drummer (once a festival).
+func _race_drum() -> void:
+	var h := GameClock.hour()
+	if Progress.count(&"raced_day") == GameClock.day:
+		await say("", "DLG_RACE_OVER")
+	elif h < 14:
+		await say("", "DLG_RACE_LATER")
+	elif h >= 18:
+		await say("", "DLG_RACE_OVER")
+	elif Story.is_child():
+		await say("", "DLG_RACE_CHILD")
+	else:
+		var pick := await ask("", tr("DLG_RACE_ASK"), [tr("CHOICE_RACE_YES"), tr("CHOICE_NOT_NOW")])
+		if pick == 0:
+			Progress.counters[&"raced_day"] = GameClock.day
+			world.festival.race.start()
+
+
+func finish_race(won: bool) -> void:
+	if won:
+		Inventory.add_money(30)
+		Progress.add_count(&"coins_earned", 30)
+		Progress.reputation += 2
+		Progress.add_count(&"races_won")
+		toast(tr("MSG_RACE_WON"), &"")
+	else:
+		Inventory.add_money(5)
+		toast(tr("MSG_RACE_LOST"), &"")
+
+
+## Setting a lotus lantern on the water at night, with a wish.
+func _float_lantern() -> void:
+	if not world.festival.lantern_night():
+		await say("", "DLG_FLOAT_LATER")
+	elif Progress.count(&"lantern_day") == GameClock.day:
+		await say("", "DLG_FLOAT_DONE")
+	elif not Inventory.has(&"pratip"):
+		await say("", "DLG_FLOAT_NEED")
+	else:
+		Inventory.remove(&"pratip")
+		Progress.counters[&"lantern_day"] = GameClock.day
+		Progress.reputation += 1
+		world.festival.float_lantern(world.player.global_position + world.player.facing.normalized() * 14.0)
+		sfx(&"water", -6.0)
+		await say("", "DLG_FLOAT_WISH")
+
+
+func finish_chol_chhoung(id: StringName, caught: int) -> void:
+	var first := Progress.count(&"chhoung_day") != GameClock.day
+	Progress.counters[&"chhoung_day"] = GameClock.day
+	var sp := "NPC_" + String(id).to_upper()
+	if caught >= 4:
+		if first:
+			Inventory.add(&"num_ansom", 2)
+			Village.add_friendship(id, 40)
+		say(sp, "DLG_CHHOUNG_WON", [caught])
+	else:
+		if first:
+			Inventory.add(&"num_ansom", 1)
+			Village.add_friendship(id, 15)
+		say(sp, "DLG_CHHOUNG_LOST", [caught])
+
+
+## At New Year Dara pours scented water over an elder's hands, and is blessed.
+const ELDERS: Array[StringName] = [&"grandma", &"ta_mao", &"chea", &"lim"]
+
+
+func _new_year_blessing(id: StringName, sp: String) -> bool:
+	if Village.festival() != &"new_year" or not id in ELDERS or Progress.count(StringName("blessed_" + String(id))) == GameClock.day:
+		return false
+	if Inventory.water <= 0:
+		if Progress.count(&"bless_hint_day") != GameClock.day:
+			Progress.counters[&"bless_hint_day"] = GameClock.day
+			toast(tr("MSG_BLESS_HINT"))
+		return false
+	Inventory.water -= 1
+	Inventory.changed.emit()
+	Progress.counters[StringName("blessed_" + String(id))] = GameClock.day
+	sfx(&"water", -4.0)
+	var who := _npc_node(id)
+	if who:
+		Fx.splash(world.entities, who.global_position + Vector2(0, -8))
+		Fx.hearts(world.entities, who.global_position + Vector2(0, -who.height - 4), 3)
+	await say(sp, "DLG_BLESSING")
+	Village.add_friendship(id, 60)
+	return true
 
 
 ## A rice field for sale on the plain: the commune chief's notice names the price.
@@ -630,6 +751,8 @@ func _show_morning(overnight: PackedStringArray) -> void:
 	if _playing or card.visible or suppress_morning or not is_inside_tree():
 		for line in overnight:   # don't lose the news: show it as messages instead
 			toast(line)
+		if is_inside_tree() and Village.festival() != &"":
+			queue_event(&"festival")
 		return
 	var lines: PackedStringArray = []
 	var coins: int = _yesterday.coins - before.get("coins", 0)
@@ -657,7 +780,14 @@ func _show_morning(overnight: PackedStringArray) -> void:
 	if Story.chapter == Story.Chapter.BUFFALO_NIGHT and not Progress.has_flag(&"tax_resolved"):
 		var left := Story.tax_day - GameClock.day
 		today.append(tr("MORNING_TAX_TODAY") if left == 0 else tr("MORNING_TAX") % [left, Story.tax_total()])
+	if Village.festival(GameClock.day + 1) != &"":
+		today.append(tr("MORNING_FESTIVAL_TOMORROW") % tr("FESTIVAL_" + String(Village.festival(GameClock.day + 1)).to_upper()))
+	if not Village.requests.is_empty() and Village.board_open():
+		today.append(tr("MORNING_REQUESTS") % Village.requests.size())
 	morning_panel.show_summary(lines, today)
+	if Village.festival() != &"":   # after the summary: today's festival
+		await morning_panel.closed
+		queue_event(&"festival")
 
 
 func _on_fainted(lost: Dictionary) -> void:
@@ -677,6 +807,21 @@ func talk(id: StringName) -> void:
 	if Db.villagers.has(id):
 		Village.chat(id)
 	var sp := "NPC_" + String(id).to_upper()
+	if await _new_year_blessing(id, sp):
+		return
+	if id == &"grandma" and Village.festival() == &"water_festival" and GameClock.hour() >= 19 \
+			and Progress.count(&"ambok_day") != GameClock.day:   # ak ambok under the full moon
+		Progress.counters[&"ambok_day"] = GameClock.day
+		await say(sp, "DLG_AMBOK")
+		Inventory.add(&"ambok", 3)
+		gained(&"ambok", 3)
+		return
+	if id in [&"pich", &"bora", &"samnang"] and Village.festival() == &"new_year" and not Story.is_child() \
+			and GameClock.hour() >= 9 and GameClock.hour() < 18:
+		var pick := await ask(sp, tr("DLG_CHHOUNG_ASK"), [tr("CHOICE_CHHOUNG_YES"), tr("CHOICE_NOT_NOW")])
+		if pick == 0:
+			world.chol_chhoung.start(_npc_node(id))
+		return
 	var ch := Story.chapter
 	match id:
 		&"grandma":
@@ -890,6 +1035,14 @@ func _pump() -> void:
 
 func _play_event(id: StringName) -> void:
 	match id:
+		&"festival":
+			var f := Village.festival()
+			if f == &"":
+				return
+			var key := String(f).to_upper()
+			await card.show_card(tr("CARD_%s_TITLE" % key), tr("CARD_%s_TEXT" % key), "", &"festival")
+			if Progress.unlock_note(StringName("NOTE_" + key)):
+				toast(tr("MSG_NOTE_UNLOCKED"))
 		&"intro":
 			await card.show_card(tr("CARD_PROLOGUE_TITLE"), tr("CARD_PROLOGUE_TEXT"), "1922", &"dawn")
 			await say("NPC_GRANDMA", "DLG_INTRO_1")
@@ -968,7 +1121,7 @@ func _prepare_chapter1_fields() -> void:
 
 ## Where the guiding arrow points: the target of the first unfinished objective.
 func hint_target() -> Vector2:
-	if is_busy() or world == null:
+	if is_busy() or world == null or world.player.locked or world.fishing.active():
 		return Vector2.INF
 	for o in Story.objectives():
 		if o.done:

@@ -27,6 +27,9 @@ const SHOTS := {
 	"friends": [false, 26, 17, 9 * 60, 1.5, false, true],
 	"journal": [false, 26, 17, 9 * 60, 1.5, false, true],
 	"town_board": [true, 83.5, 26, 11 * 60, 1.0, false, true],
+	"race": [false, 96, 14, 15 * 60, 1.0, false, true],
+	"lanterns": [false, 88, 15, 20 * 60 + 30, 1.0, false, false],
+	"new_year": [false, 24, 6, 10 * 60, 1.0, false, false],
 }
 
 var out_dir := ""
@@ -118,6 +121,26 @@ func _shot(name: String, s: Array) -> void:
 		game.world.fishing.fish = Db.fish[&"trey_ros"]
 		game.world.fishing.state = Fishing.State.BITE
 		game.world.fishing.press()
+	if name in ["race", "lanterns", "new_year"]:   # festival days
+		GameClock.day = 14 if name != "new_year" else 28
+		game.world.festival.setup()
+		for i in 5:
+			await get_tree().process_frame
+		if name == "race":
+			var r := game.world.festival.race
+			r.start()
+			r.count = 0.0
+			for i in 3:
+				await get_tree().process_frame
+			r.a = r._lanes[0].lerp(r._lanes[1], 0.45)
+			r.b = r._lanes[2].lerp(r._lanes[3], 0.4)
+			r.power = 0.8
+			r.beat_t = 6.1
+			r.judgement = &"perfect"
+			r.judge_t = 0.5
+		if name == "new_year":
+			for i in 3:
+				Progress.counters[StringName("stupa_%d" % i)] = GameClock.day
 	if name in ["requests", "friends", "journal"]:
 		Village.requests = [{"who": &"ta_mao", "item": &"wood", "n": 4, "reward": 16, "due": GameClock.day},
 			{"who": &"sreymom", "item": &"water_spinach", "n": 3, "reward": 21, "due": GameClock.day + 1},

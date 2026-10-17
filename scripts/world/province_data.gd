@@ -114,7 +114,18 @@ const AREAS := [
 	[&"ekphnom", 90, 43, 21, 22],
 ]
 
-const WATERS := [[&"pond", 26, 9, 5, 4], [&"pond", 92, 46, 17, 17]]   # the farm pond, Ek Phnom's moat
+const WATERS := [[&"pond", 26, 9, 5, 4], [&"pond", 92, 46, 17, 17]]
+## Festivals (see MapData.FESTIVAL): the boat race runs up the Sangker river between the bridges.
+const FESTIVAL := {
+	"flags": [[58, 19.5, 107, 19.5], [1, 19.5, 53, 19.5], [66.5, 9, 66.5, 19]],
+	"race": [Vector2(55, 47), Vector2(55, 24), Vector2(57, 47), Vector2(57, 24)],
+	"race_spot": Vector2(59.5, 46),
+	"crowd": Vector2(60, 36),
+	"lanterns": Rect2(54, 22, 4, 27),
+	"float_spot": Vector2(59.5, 49.5),
+	"stupas": [Vector2(61, 4), Vector2(62.5, 6.5), Vector2(72.5, 4), Vector2(71.5, 6.5), Vector2(61.5, 8.5)],
+	"gather": Vector2(68, 11),
+}   # the farm pond, Ek Phnom's moat
 const HOME := Vector2(14, 15)
 const BARRIERS := []
 const POND_MAX_X := 40

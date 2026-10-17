@@ -23,7 +23,7 @@ DYNAMIC = (
     + [f"AREA_{a}" for a in ("VILLAGE", "JUNGLE", "TEMPLE", "PLAIN", "TBONG", "LAKE", "ROAD", "FARM", "TOWN", "EKPHNOM")]
     + [f"DLG_V_{n}_{a}" for n in VILLAGERS for a in ("CHILD", "YOUTH")]
     + [f"DLG_V_SMALLTALK_{i}" for i in range(1, 6)]
-    + [f"BUBBLE_WORK_{a}" for a in ("FARM", "FISH", "SELL", "STUDY", "EAT", "WATER", "HERD")]
+    + [f"BUBBLE_WORK_{a}" for a in ("FARM", "FISH", "SELL", "STUDY", "EAT", "WATER", "HERD", "CHEER")]
     + [f"BUBBLE_KIDS_{i}" for i in (1, 2)] + [f"BUBBLE_HELLO_{i}" for i in (1, 2, 3)]
     + [f"{n}_{s}" for n in ("NOTE_VILLAGE", "NOTE_TAX", "NOTE_1916", "NOTE_RICE") for s in ("TITLE", "TELL", "BODY")]
     + [f"{n}_{s}" for n in ("NOTE_ANGKOR", "NOTE_EKPHNOM", "NOTE_BATTAMBANG") for s in ("TITLE", "BODY")]
@@ -31,8 +31,11 @@ DYNAMIC = (
     + [f"FISH_{f[:-5].upper()}_DESC" for f in sorted(os.listdir(os.path.join(ROOT, "data", "fish"))) if f.endswith(".tres")]
     + [f"WATER_{w}" for w in ("POND", "RIVER", "LAKE", "PADDY")]
     + [f"GIFT_{r}_{i}" for r in ("LOVE", "LIKE", "NICE", "DISLIKE") for i in (1, 2)]
+    + [f"{k}_{f}{s}" for f in ("WATER_FESTIVAL", "NEW_YEAR") for k, s in (("CARD", "_TITLE"), ("CARD", "_TEXT"),
+       ("NOTE", "_TITLE"), ("NOTE", "_BODY"), ("FESTIVAL", ""))]
 )
-IGNORE_PREFIXES = ("NOTE_VILLAGE", "NOTE_TAX", "NOTE_1916", "NOTE_RICE", "NOTE_ANGKOR", "NOTE_EKPHNOM", "NOTE_BATTAMBANG")
+IGNORE_PREFIXES = ("NOTE_VILLAGE", "NOTE_TAX", "NOTE_1916", "NOTE_RICE", "NOTE_ANGKOR", "NOTE_EKPHNOM", "NOTE_BATTAMBANG",
+                   "NOTE_WATER_FESTIVAL", "NOTE_NEW_YEAR")
 
 
 def main():

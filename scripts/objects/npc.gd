@@ -12,7 +12,7 @@ const WALK_SPEED := 20.0      # on the way somewhere
 ## Activities that move about a little while working, and how far.
 const ROAM := {&"farm": 10.0, &"play": -1.0, &"herd": 14.0, &"water": 4.0}
 ## Activities with a greeting of their own (BUBBLE_WORK_<ACT>).
-const WORK_BUBBLES: Array[StringName] = [&"farm", &"fish", &"sell", &"study", &"eat", &"water", &"herd"]
+const WORK_BUBBLES: Array[StringName] = [&"farm", &"fish", &"sell", &"study", &"eat", &"water", &"herd", &"cheer"]
 const NOTICE := 34.0          # turns to look at Dara
 const GREET_RADIUS := 56.0    # notices him and calls out a greeting
 const GREET_EVERY := 180      # game minutes between greetings from the same person
@@ -43,6 +43,7 @@ var _path := PackedVector2Array()
 var _inside := false
 var _work_t := 0.0
 var _base_wander := 14.0
+var _cheer_t := 1.0
 
 
 func setup(id: StringName, at: Vector2, h := 26.0) -> void:
@@ -57,6 +58,12 @@ func setup(id: StringName, at: Vector2, h := 26.0) -> void:
 	add_hitbox(Vector2(16, h))
 	add_solid(Vector2(10, 5))
 	_wait = randf_range(1.0, 4.0)
+
+
+## Starts the routine afresh (a new routine was set, e.g. for a festival day).
+func restart_routine() -> void:
+	_slot = -2
+	_last_min = -1
 
 
 ## Moves the villager (for story scenes / chapter changes) and resets their wander.
@@ -159,6 +166,11 @@ func _process(delta: float) -> void:
 	elif ambient:   # no routine: out in daylight, home after dark
 		_set_out(GameClock.minutes >= 6 * 60 and GameClock.minutes < 19 * 60)
 	_work_t += delta
+	if activity == &"cheer" and _path.is_empty() and visible:   # watching the race: little jumps of joy
+		_cheer_t -= delta
+		if _cheer_t <= 0.0:
+			_cheer_t = randf_range(0.7, 2.2)
+			_hop = 0.25
 	var player: Node2D = Game.current.world.player if Game.current and Game.current.world else null
 	_bubble_t -= delta
 	_hop = maxf(_hop - delta, 0.0)

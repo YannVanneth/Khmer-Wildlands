@@ -290,6 +290,34 @@ def machu():
     return c
 
 
+def ambok():
+    c = _c()   # ambok: young rice, roasted and pounded flat, eaten at the Water Festival
+    c.poly([(1, 9), (8, 4), (15, 9), (8, 14)], P["leaf"])                 # banana-leaf plate
+    c.ellipse(8, 9, 5, 3, P["leaf_lt"])
+    for x, y in ((5, 8), (7, 9), (9, 8), (11, 10), (6, 10), (10, 9), (8, 7)):
+        c.px(x, y, P["leaf_xl"]); c.px(x + 1, y, P["bamboo_lt"])
+    c.px(9, 10, P["cream"]); c.px(6, 9, P["cream"])                       # flakes of coconut
+    return done(c)
+
+
+def ansom():
+    c = _c()   # num ansom: sticky rice wrapped in banana leaf and tied
+    c.rect(3, 4, 10, 8, P["leaf"]); c.rect(3, 4, 10, 1, P["leaf_lt"]); c.rect(3, 11, 10, 1, P["leaf_dk"])
+    c.ellipse(3, 8, 1.5, 4, P["leaf_dk"]); c.ellipse(13, 8, 1.5, 4, P["leaf_dk"])
+    for x in (5, 8, 11):
+        c.line(x, 4, x, 11, P["palmleaf"])                                 # bamboo string
+    return done(c)
+
+
+def pratip():
+    c = _c()   # a little lotus float with a candle, set on the water at night
+    c.ellipse(8, 13, 6, 1.8, P["w2"])
+    for x0, h, col in ((2, 5, "pink"), (11, 5, "pink"), (4, 7, "lotus"), (9, 7, "lotus"), (6, 6, "white")):
+        c.poly([(x0, 12), (x0 + 1.5, 12 - h), (x0 + 3, 12)], P[col])        # pointed petals
+    c.rect(7, 4, 2, 4, P["cream"]); c.px(7, 2, P["fire_lt"]); c.px(7, 3, P["fire"]); c.px(8, 3, P["fire_lt"])
+    return done(c)
+
+
 FISH = {
     "trey_riel": lambda: _fish(9, 4, "fish", "fish_lt", spot="ink"),
     "trey_kranh": lambda: _fish(10, 6, "leaf_dk", "palmleaf", tail="round", spot="ink"),
@@ -316,6 +344,7 @@ ICONS = {
     "corn_seed": lambda: seed_bag("corn_dk"), "hoe": hoe, "axe": axe, "bucket": bucket,
     "rat_trap": rat_trap, "clapper": clapper,
     "fishing_rod": rod, "fish_amok": amok, "samlor_machu": machu,
+    "ambok": ambok, "num_ansom": ansom, "pratip": pratip,
     **FISH,
 }
 

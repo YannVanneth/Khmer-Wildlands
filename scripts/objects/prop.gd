@@ -4,6 +4,7 @@ extends Interactable
 
 var kind: StringName
 var field: Array = []   # land_sign: the MapData.FIELDS entry it advertises
+var index := 0          # sand_stupa: which of the New Year mounds this is
 
 
 func setup(k: StringName, at: Vector2) -> void:
@@ -31,6 +32,15 @@ func setup(k: StringName, at: Vector2) -> void:
 		&"notice_board":
 			add_hitbox(Vector2(28, 30))
 			add_solid(Vector2(22, 5))
+		&"race_drum":
+			add_hitbox(Vector2(20, 20))
+			add_solid(Vector2(14, 5))
+			animated = true   # the race flag flutters
+		&"float_spot":
+			add_hitbox(Vector2(20, 14))
+		&"sand_stupa":
+			add_hitbox(Vector2(18, 18))
+			add_solid(Vector2(12, 4))
 
 
 func prompt() -> String:
@@ -54,7 +64,18 @@ func prompt() -> String:
 		&"notice_board":
 			var n := Village.requests.size()
 			return tr("PROMPT_BOARD") + (" (%d)" % n if n > 0 and Village.board_open() else "")
+		&"race_drum":
+			return tr("PROMPT_RACE_DRUM")
+		&"float_spot":
+			return tr("PROMPT_FLOAT_LANTERN") if Game.current.world.festival.lantern_night() else ""
+		&"sand_stupa":
+			return "" if stupa_built() else tr("PROMPT_STUPA")
 	return ""
+
+
+## A New Year sand mound already shaped into a stupa today.
+func stupa_built() -> bool:
+	return Progress.count(StringName("stupa_%d" % index)) == GameClock.day
 
 
 func interact(_player: Node) -> void:
@@ -85,3 +106,15 @@ func _draw() -> void:
 			Px.sprite(self, "objects/milestone")
 		&"notice_board":
 			Px.sprite(self, "objects/notice_board")
+		&"race_drum":   # the skor drum on a stand, a race flag beside it
+			Px.shadow(self, 16)
+			draw_rect(Rect2(-6, -14, 12, 9), Color("845537"))
+			draw_rect(Rect2(-6, -15, 12, 2), Color("f4e8cc"))
+			draw_rect(Rect2(-5, -5, 2, 5), Color("5f3d2b"))
+			draw_rect(Rect2(3, -5, 2, 5), Color("5f3d2b"))
+			draw_rect(Rect2(-6, -11, 12, 1), Color("d0584f"))
+			draw_rect(Rect2(9, -26, 1, 26), Color("82a046"))
+			var wave := sin(_time * 4.0)
+			draw_colored_polygon(PackedVector2Array([Vector2(10, -26), Vector2(18, -23 + wave), Vector2(10, -20)]), Color("d0584f"))
+		&"sand_stupa":
+			Px.sprite(self, "objects/sand_stupa", 1 if stupa_built() else 0, 2)

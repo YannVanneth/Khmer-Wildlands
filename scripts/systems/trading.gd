@@ -53,7 +53,7 @@ static func trend(id: StringName, buying := false) -> int:
 ## Whether the current stall sells `id`.
 static func sells_here(id: StringName) -> bool:
 	match market:
-		&"lake": return id in LAKE_GOODS or id == &"fishing_rod"
+		&"lake": return id in LAKE_GOODS or id in [&"fishing_rod", &"pratip"]
 		&"mill": return id in MILL_GOODS
 	return not id in LAKE_GOODS
 

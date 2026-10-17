@@ -558,3 +558,51 @@ UI_FRIENDS,Neighbours,អ្នកជិតខាង
 UI_FRIENDS_HINT,"Chat every day and bring gifts. To give one, talk to a neighbour, or open your bag next to them.",និយាយលេងរាល់ថ្ងៃ ហើយយកអំណោយទៅជូន។ ដើម្បីជូនអំណោយ ចូរនិយាយជាមួយអ្នកជិតខាង ឬបើកកាបូបពេលនៅក្បែរគេ។
 UI_FRIENDS_LOVES,Loves:,ចូលចិត្ត៖
 UI_FRIENDS_NONE,You haven't talked with anyone yet.,អ្នកមិនទាន់បាននិយាយជាមួយនរណាម្នាក់នៅឡើយទេ។
+FESTIVAL_WATER_FESTIVAL,the Water Festival,បុណ្យអុំទូក
+FESTIVAL_NEW_YEAR,Khmer New Year,បុណ្យចូលឆ្នាំខ្មែរ
+MORNING_FESTIVAL_TOMORROW,Tomorrow is %s!,ថ្ងៃស្អែកជា%s!
+MORNING_REQUESTS,Requests on the sala board: %d,សំណើនៅលើក្ដារសាលា៖ %d
+CARD_WATER_FESTIVAL_TITLE,Bon Om Touk — the Water Festival,បុណ្យអុំទូក
+CARD_WATER_FESTIVAL_TEXT,"The rains are over and the waters begin to fall. In the afternoon the village races its long boat — go to the race drum on the shore and keep the rowers' rhythm. After dark, lotus lanterns float on the water: set your own, with a wish.",រដូវភ្លៀងបានចប់ ហើយទឹកចាប់ផ្ដើមស្រក។ នៅពេលរសៀល ភូមិប្រណាំងទូកង — ចូរទៅស្គរប្រណាំងនៅមាត់ទឹក ហើយវាយស្គរឱ្យអ្នកអុំអុំស្របចង្វាក់។ ពេលងងឹត ប្រទីបផ្កាឈូកអណ្ដែតលើទឹក៖ ចូរបណ្ដែតប្រទីបរបស់អ្នក ហើយបន់ស្រន់។
+CARD_NEW_YEAR_TITLE,Choul Chnam Thmey — Khmer New Year,បុណ្យចូលឆ្នាំខ្មែរ
+CARD_NEW_YEAR_TEXT,"The harvest is in and the new year begins. At the pagoda, shape the sand mounds into little stupas. Bring water in your bucket to pour over the elders' hands for their blessing, and play chol chhoung with the children.",ការប្រមូលផលចប់ហើយ ឆ្នាំថ្មីចូលមកដល់។ នៅវត្ត ចូរពូនភ្នំខ្សាច់ឱ្យទៅជាចេតិយតូចៗ។ យកទឹកក្នុងធុងទៅស្រង់ដៃចាស់ទុំ ដើម្បីទទួលពរ ហើយលេងចោលឈូងជាមួយក្មេងៗ។
+NOTE_WATER_FESTIVAL_TITLE,"Bon Om Touk, the Water Festival",បុណ្យអុំទូក
+NOTE_WATER_FESTIVAL_BODY,"The Water Festival is held at the full moon of the month of Kadeuk (around November), when the rainy season ends and the Tonle Sap river turns back to flow from the great lake into the Mekong. Villages race long, narrow boats, the paddlers pulling in time with a drum. At night people float illuminated boats and small lanterns on the water to give thanks to the river, salute the moon, and eat ak ambok — young rice roasted and pounded flat.",បុណ្យអុំទូកប្រារព្ធនៅថ្ងៃពេញបូណ៌មីខែកត្តិក (ប្រហែលខែវិច្ឆិកា) ពេលរដូវវស្សាចប់ ហើយទន្លេសាបបញ្ច្រាសទិសហូរពីបឹងទន្លេសាបចូលទន្លេមេគង្គវិញ។ ភូមិនានាប្រណាំងទូកងវែងៗ ដែលអ្នកអុំអុំតាមចង្វាក់ស្គរ។ ពេលយប់ គេបណ្ដែតប្រទីប និងចង្កៀងតូចៗលើទឹក ដើម្បីអរគុណទន្លេ សំពះព្រះខែ និងអកអំបុក — ស្រូវខ្ចីលីងហើយបុកឱ្យសំប៉ែត។
+NOTE_NEW_YEAR_TITLE,"Choul Chnam Thmey, Khmer New Year",បុណ្យចូលឆ្នាំខ្មែរ
+NOTE_NEW_YEAR_BODY,"Khmer New Year falls in mid-April, in the hottest weeks of the dry season after the harvest, and lasts three days. Families clean their homes and bring food to the monks. In the pagoda grounds people heap up mounds of sand shaped like stupas, pour scented water over the hands of their elders and over Buddha statues for blessings, and play traditional games such as chol chhoung and teanh prot (tug-of-war).",បុណ្យចូលឆ្នាំខ្មែរធ្លាក់នៅពាក់កណ្ដាលខែមេសា ក្នុងរដូវប្រាំងក្ដៅបំផុតបន្ទាប់ពីការប្រមូលផល ហើយមានរយៈពេលបីថ្ងៃ។ គ្រួសារនានាសម្អាតផ្ទះ ហើយយកម្ហូបទៅប្រគេនព្រះសង្ឃ។ នៅទីធ្លាវត្ត គេពូនភ្នំខ្សាច់ជារាងចេតិយ ស្រង់ទឹកអប់ដល់ចាស់ទុំ និងព្រះពុទ្ធរូប ដើម្បីទទួលពរ ហើយលេងល្បែងប្រជាប្រិយដូចជា ចោលឈូង និងទាញព្រ័ត្រ។
+PROMPT_RACE_DRUM,The race drum,ស្គរប្រណាំងទូក
+PROMPT_FLOAT_LANTERN,Float a lantern,បណ្ដែតប្រទីប
+PROMPT_STUPA,Shape the sand stupa,ពូនភ្នំខ្សាច់
+PROMPT_RACE,Press on each drum beat!,ចុចតាមចង្វាក់ស្គរ!
+PROMPT_CHHOUNG,Catch it as the ring closes! %d/%d,ចាប់ពេលរង្វង់បិទ! %d/%d
+DLG_RACE_ASK,The village boat needs a drummer! Sit at the bow and beat the skor — the paddlers pull on every beat. Keep the rhythm and we'll beat the boat from the next village!,ទូកភូមិយើងត្រូវការអ្នកវាយស្គរ! អង្គុយនៅក្បាលទូក ហើយវាយស្គរ — អ្នកអុំទាញចែវតាមរាល់ចង្វាក់។ រក្សាចង្វាក់ឱ្យល្អ យើងនឹងឈ្នះទូកភូមិជិតខាង!
+CHOICE_RACE_YES,I'll beat the drum!,ខ្ញុំនឹងវាយស្គរ!
+DLG_RACE_LATER,"The boats race in the afternoon, from two o'clock. Come back then!",ទូកប្រណាំងនៅពេលរសៀល ចាប់ពីម៉ោងពីរ។ ចាំត្រឡប់មកវិញពេលនោះ!
+DLG_RACE_OVER,The race is over for this year. What a day!,ការប្រណាំងឆ្នាំនេះចប់ហើយ។ ជាថ្ងៃដ៏សប្បាយ!
+DLG_RACE_CHILD,The rowers are grown men. Watch from the shore and cheer!,អ្នកអុំសុទ្ធតែមនុស្សពេញវ័យ។ មើលពីមាត់ទឹក ហើយស្រែកលើកទឹកចិត្តពួកគេ!
+MSG_RACE_WON,Our boat won the race! +30 coins,ទូកយើងឈ្នះការប្រណាំង! +៣០ កាក់
+MSG_RACE_LOST,The other village won this year. +5 coins for rowing,ភូមិម្ខាងទៀតឈ្នះឆ្នាំនេះ។ +៥ កាក់សម្រាប់ការអុំ
+UI_RACE_PERFECT,Perfect!,ល្អណាស់!
+UI_RACE_GOOD,Good,ល្អ
+UI_RACE_MISS,Miss,ខុសចង្វាក់
+UI_RACE_GO,Row!,អុំ!
+UI_RACE_WON,We win!,យើងឈ្នះ!
+UI_RACE_LOST,They win!,គេឈ្នះ!
+DLG_FLOAT_LATER,The lanterns are set on the water after dark.,គេបណ្ដែតប្រទីបលើទឹកពេលងងឹត។
+DLG_FLOAT_DONE,Your lantern is already drifting out with the others.,ប្រទីបរបស់អ្នកកំពុងអណ្ដែតទៅជាមួយប្រទីបផ្សេងៗហើយ។
+DLG_FLOAT_NEED,"You need a lotus lantern: make one from bamboo and fibre, or buy one at the market.",អ្នកត្រូវការប្រទីបផ្កាឈូក៖ ធ្វើពីឫស្សី និងសរសៃ ឬទិញនៅផ្សារ។
+DLG_FLOAT_WISH,Dara sets the little lantern on the water and makes a wish for the family. It drifts out to join the others.,ដារ៉ាដាក់ប្រទីបតូចលើទឹក ហើយបន់ស្រន់សុំសេចក្ដីសុខដល់គ្រួសារ។ វាអណ្ដែតទៅជាមួយប្រទីបផ្សេងៗ។
+DLG_AMBOK,"The moon is full — time for ak ambok! Here, some for you, still warm from the mortar.",ព្រះខែពេញវង់ហើយ — ដល់ពេលអកអំបុក! នេះ យកខ្លះទៅ ទើបបុកពីត្បាល់ក្ដៅៗ។
+DLG_CHHOUNG_ASK,"Play chol chhoung with us! I throw the chhoung, you catch it!",មកលេងចោលឈូងជាមួយយើង! ខ្ញុំបោះឈូង អ្នកចាប់!
+CHOICE_CHHOUNG_YES,Let's play!,តោះលេង!
+DLG_CHHOUNG_WON,You caught %d! You're good at this!,អ្នកចាប់បាន %d! ពូកែណាស់!
+DLG_CHHOUNG_LOST,Only %d… Let's play again next year!,បានតែ %d… ឆ្នាំក្រោយលេងម្ដងទៀត!
+DLG_BLESSING,"Dara pours scented water over the elder's hands. ""May you have long life, good health and happiness in the new year.""",ដារ៉ាស្រង់ទឹកអប់លើដៃចាស់ទុំ។ «សូមឱ្យមានអាយុវែង សុខភាពល្អ និងសុភមង្គលក្នុងឆ្នាំថ្មី។»
+MSG_BLESS_HINT,Bring water in your bucket to pour over the elders' hands.,យកទឹកក្នុងធុងមកស្រង់ដៃចាស់ទុំ។
+MSG_STUPA_BUILT,Sand stupa shaped: %d/%d,ពូនភ្នំខ្សាច់បាន៖ %d/%d
+MSG_STUPAS_DONE,All the sand stupas are made. The monks bless the village (+2 reputation).,ភ្នំខ្សាច់ពូនរួចរាល់ទាំងអស់។ ព្រះសង្ឃប្រទានពរដល់ភូមិ (+២ កិត្តិយស)។
+MSG_NUM_ANSOM,Mother wrapped num ansom for the New Year: +2,ម្ដាយវេចនំអន្សមសម្រាប់ចូលឆ្នាំ៖ +២
+ITEM_AMBOK,Ambok (pounded rice),អំបុក
+ITEM_NUM_ANSOM,Num ansom,នំអន្សម
+ITEM_PRATIP,Lotus lantern,ប្រទីបផ្កាឈូក
+BUBBLE_WORK_CHEER,Row! Row!,អុំៗ!

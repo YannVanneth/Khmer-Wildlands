@@ -457,6 +457,77 @@ func _run() -> void:
 	Village.from_save(JSON.parse_string(village_save))
 	check(JSON.stringify(Village.to_save()) == village_save, "friendships and requests survive saving")
 
+	print("== Festivals")
+	check(Village.festival(14) == &"water_festival" and Village.festival(28) == &"new_year" and Village.festival(20) == &"",
+		"the Water Festival ends the wet season, New Year the dry season")
+	var fest_day_before := GameClock.day
+	var fest: Festival = game.world.festival
+	GameClock.day = 14 + 28 * (GameClock.day / 28 + 1)
+	fest.setup()
+	check(fest.today == &"water_festival" and _find_prop(&"race_drum") != null, "Water Festival: the race drum is on the shore")
+	check(game.world.villagers.any(func(v: Npc) -> bool: return v.routine.any(func(e: Array) -> bool: return e[3] == "cheer")),
+		"villagers go to watch the boat race")
+	GameClock.minutes = 15 * 60
+	choice = 0
+	game.use_prop(_find_prop(&"race_drum"))
+	await _frames(3)
+	var race := fest.race
+	check(race.active() and game.world.player.locked, "Dara joins the village boat as its drummer")
+	race.count = 0.0
+	await _frames(2)
+	race.beat_t = BoatRace.BEAT * 3.0
+	race._judged = 2
+	race.press()
+	check(race.judgement == &"perfect", "a hit right on the beat is perfect")
+	var coins_race := Inventory.money
+	race.a = race._lanes[1] - Vector2(1, 0)
+	var until := Time.get_ticks_msec() + 4000   # the boats cross the line, then everyone comes ashore
+	while race.active() and Time.get_ticks_msec() < until:
+		_skip_ui()
+		await get_tree().process_frame
+	check(not race.active() and not game.world.player.locked and game.world.player.visible, "the race ends and Dara is back on the shore")
+	check(Inventory.money > coins_race, "rowing in the race pays (won: %s)" % race.won)
+	GameClock.minutes = 20 * 60
+	Inventory.add(&"pratip")
+	var rep_l := Progress.reputation
+	game.use_prop(_find_prop(&"float_spot"))
+	await _settle()
+	check(Progress.count(&"lantern_day") == GameClock.day and Progress.reputation == rep_l + 1, "floated a lotus lantern with a wish")
+	GameClock.minutes = 19 * 60 + 30
+	game.talk(&"grandma")
+	await _settle()
+	check(Inventory.has(&"ambok", 3), "Grandmother shares ak ambok under the full moon")
+	GameClock.day += 14
+	GameClock.minutes = 9 * 60
+	fest.setup()
+	check(fest.today == &"new_year" and Inventory.has(&"num_ansom", 2), "New Year: Mother's num ansom")
+	var rep_s := Progress.reputation
+	for n in game.world.entities.get_children():
+		if n is Prop and n.kind == &"sand_stupa":
+			game.use_prop(n)
+	check(Progress.reputation == rep_s + 2, "all the sand stupas shaped: the monks bless the village")
+	Inventory.water = 2
+	var gm: int = Village.friendship.get(&"grandma", 0)
+	game.talk(&"grandma")
+	await _settle()
+	check(Progress.count(&"blessed_grandma") == GameClock.day and Village.friendship[&"grandma"] > gm, "poured water over Grandmother's hands for her blessing")
+	var pich: Npc = game._npc_node(&"pich")
+	var ansom := Inventory.count(&"num_ansom")
+	var cc := game.world.chol_chhoung
+	cc.start(pich)
+	for t in CholChhoung.THROWS:
+		cc.state = CholChhoung.State.FLY
+		cc._t = cc._air
+		cc.press()
+		cc._t = 1.0
+		cc._process(0.0)
+	await _settle()
+	check(cc.caught == CholChhoung.THROWS and Inventory.count(&"num_ansom") == ansom + 2 and not game.world.player.locked,
+		"played chol chhoung: caught every throw")
+	GameClock.day = fest_day_before
+	fest.setup()
+	check(fest.today == &"" and _find_prop(&"race_drum") == null, "an ordinary day again")
+
 	print("== Cannot pay path")
 	Inventory.money = 0
 	Inventory.items.clear()

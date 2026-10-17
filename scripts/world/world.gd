@@ -29,6 +29,8 @@ var dog: Node2D
 var atmosphere: Atmosphere
 var wildlife: Wildlife
 var fishing: Fishing
+var festival: Festival
+var chol_chhoung: CholChhoung
 var _barriers: Array[StaticBody2D] = []
 var nav := AStarGrid2D.new()   # walking grid for villagers (they keep to the roads)
 var _hint_cooldown := 0.0
@@ -61,6 +63,14 @@ func _ready() -> void:
 	add_child(entities)
 	_place_objects()
 	_build_nav()
+	festival = Festival.new()   # flags above the villagers (z), lanterns in the glow layer
+	festival.world = self
+	festival.z_index = 5
+	add_child(festival)
+	chol_chhoung = CholChhoung.new()
+	chol_chhoung.world = self
+	chol_chhoung.z_index = 6
+	add_child(chol_chhoung)
 	player = Player.new()
 	player.position = Progress.player_pos if Progress.player_pos != Vector2.ZERO else home_position()
 	entities.add_child(player)
@@ -307,6 +317,16 @@ func _add_prop(kind: StringName, at: Vector2) -> void:
 	var p := Prop.new()
 	p.setup(kind, at)
 	entities.add_child(p)
+
+
+## Today's routines for the villagers: their usual day, or the festival's.
+func apply_routines() -> void:
+	for i in villagers.size():
+		var v := villagers[i]
+		var normal: Array = L.ROUTINES.get(v.npc_id, [])
+		var fest: Array = festival.routine_for(i, normal) if festival else []
+		v.routine = fest if not fest.is_empty() else normal
+		v.restart_routine()
 
 
 ## Who is in the village depends on the chapter.

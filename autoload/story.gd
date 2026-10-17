@@ -24,7 +24,8 @@ const START_YEAR := {Chapter.PROLOGUE: 1922, Chapter.LONG_ROAD: 1922, Chapter.BU
 const NOTES: Array[StringName] = [&"NOTE_VILLAGE", &"NOTE_TAX", &"NOTE_1916", &"NOTE_RICE"]
 ## Notes about documented history (the rest describe the game's fiction or daily life).
 ## Every fact must be checked against reliable sources before release.
-const NOTE_FACTS: Array[StringName] = [&"NOTE_TAX", &"NOTE_1916", &"NOTE_ANGKOR", &"NOTE_EKPHNOM", &"NOTE_BATTAMBANG"]
+const NOTE_FACTS: Array[StringName] = [&"NOTE_TAX", &"NOTE_1916", &"NOTE_ANGKOR", &"NOTE_EKPHNOM", &"NOTE_BATTAMBANG",
+	&"NOTE_WATER_FESTIVAL", &"NOTE_NEW_YEAR"]
 
 
 ## Grandmother's next untold story, or &"" when she has told them all.

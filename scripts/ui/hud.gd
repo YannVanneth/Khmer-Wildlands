@@ -178,6 +178,10 @@ func _build_bottom() -> void:
 	_reel.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	bottom.add_child(_reel)
 	bottom.move_child(_reel, 0)
+	var drum := preload("res://scripts/ui/drum_bar.gd").new()
+	drum.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	bottom.add_child(drum)
+	bottom.move_child(drum, 0)
 	_hotbar = UI.hbox(2)
 	_hotbar.alignment = BoxContainer.ALIGNMENT_CENTER
 	bottom.add_child(_hotbar)

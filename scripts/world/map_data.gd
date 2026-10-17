@@ -238,6 +238,20 @@ const WATERS := [
 	[&"pond", 50, 44, 7, 4],     # the lotus marsh by the road
 	[&"lake", 85, 3, 25, 26],
 ]
+## The festivals (see Festival), in tiles: Buddhist flags strung along the roads [x0, y0, x1, y1];
+## the Water Festival boat race on the lake (lane A start/finish, lane B start/finish), the race
+## drum on the shore, where the crowd watches, the water where lanterns float at night and where
+## Dara sets his own; the New Year sand stupas at the pagoda and where the village gathers.
+const FESTIVAL := {
+	"flags": [[2, 16.5, 39, 16.5], [20.5, 4, 20.5, 16], [27, 21.3, 38, 21.3], [80.5, 4, 80.5, 30]],
+	"race": [Vector2(92, 11), Vector2(108, 11), Vector2(92, 17), Vector2(108, 17)],
+	"race_spot": Vector2(84, 13.5),
+	"crowd": Vector2(82, 12),
+	"lanterns": Rect2(86, 4, 23, 24),
+	"float_spot": Vector2(90.5, 14.6),
+	"stupas": [Vector2(23, 2), Vector2(25, 1.5), Vector2(27, 2), Vector2(24, 3.3), Vector2(26, 3.3)],
+	"gather": Vector2(24, 11),
+}
 const PROVINCE_SIGN := Vector2(108, 55)   # the milestone at the end of the provincial road
 
 # --- anchors every layout defines (see ProvinceData for the other region) ---------------

@@ -69,7 +69,8 @@ func show_card(title: String, text: String, sub := "", scene := &"dawn") -> void
 func _draw_art() -> void:
 	var w := _art.size.x
 	var y := _art.size.y - 40
-	var sky := {&"dawn": Color("e9a77a"), &"night": Color("1f2a4a"), &"road": Color("cdbf9a"), &"end": Color("c9775a")}
+	var sky := {&"dawn": Color("e9a77a"), &"night": Color("1f2a4a"), &"road": Color("cdbf9a"), &"end": Color("c9775a"),
+		&"festival": Color("e8b36a")}
 	_art.draw_rect(Rect2(0, y - 30, w, 30), sky.get(_scene, Color("e9a77a")).darkened(0.35))
 	_art.draw_rect(Rect2(0, y, w, 40), Color("3d5a2e") if _scene != &"road" else Color("8c7a55"))
 	_art.draw_set_transform(Vector2(w * 0.2, y + 6))
@@ -82,6 +83,14 @@ func _draw_art() -> void:
 		_art.draw_set_transform(Vector2(w * 0.65, y + 20))
 		Px.boar(_art, -1.0, 0, true)
 	_art.draw_set_transform(Vector2.ZERO)
+	if _scene == &"festival":   # a string of Buddhist flags across the strip
+		var colors := Festival.FLAG_COLORS
+		for i in int(w / 8.0):
+			var x := i * 8.0
+			var sag := sin(x / w * PI) * 6.0
+			_art.draw_rect(Rect2(x, y - 26 + sag, 8, 1), Color("5f3d2b"))
+			_art.draw_colored_polygon(PackedVector2Array([Vector2(x + 1, y - 25 + sag), Vector2(x + 6, y - 25 + sag),
+				Vector2(x + 3.5, y - 19 + sag)]), colors[i % colors.size()])
 
 
 func _gui_input(event: InputEvent) -> void:

@@ -23,6 +23,7 @@ var _dog_hint_day := -1
 var _shake := 0.0
 var _shake_power := 0.0
 var fishing := false          # standing still with the line out (see Fishing)
+var locked := false           # in a festival game (boat race, chol chhoung): no walking
 var _act_t := 0.0             # a tool swing or a pick-up in progress (seconds left)
 var _act_kind := &""
 const ACT_TIME := 0.3
@@ -99,7 +100,7 @@ func _physics_process(delta: float) -> void:
 		slow *= 0.55
 	if Game.current and Game.current.world and Game.current.world.challenges:
 		slow *= Game.current.world.challenges.ground_speed()   # mud, wading
-	if fishing:
+	if fishing or locked:
 		dir = Vector2.ZERO
 	velocity = dir * speed * slow
 	move_and_slide()

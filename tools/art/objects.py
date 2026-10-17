@@ -1231,6 +1231,50 @@ def notice_board():
     return finish(c)
 
 
+def race_boat(f, team):
+    """A festival racing boat seen from above, bow up: a long narrow hull with a painted
+    naga-head prow and a double row of paddlers; frame 0/1 = paddles forward/back."""
+    c = Canvas(18, 64)
+    hull, trim, cloth = (("wood_dk", "gold", "krama_blue") if team == 0 else ("wood_xd", "tile_green", "krama"))
+    c.poly([(9, 2), (13, 10), (13, 56), (9, 63), (5, 56), (5, 10)], P[hull])
+    c.poly([(9, 4), (12, 11), (12, 55), (9, 61), (6, 55), (6, 11)], P["wood"])
+    c.line(5, 10, 5, 56, P[trim]); c.line(13, 10, 13, 56, P[trim])
+    c.ellipse(9, 4, 2, 3, P[trim]); c.px(9, 2, P["red"])                    # naga head at the prow
+    c.rect(8, 58, 3, 4, P[trim])                                               # curled tail
+    for i, y in enumerate(range(15, 54, 7)):
+        for side in (-1, 1):
+            c.rect(9 - 2 if side < 0 else 9 + 1, y, 2, 2, P["hair"])               # paddlers' heads
+            c.px(9 - 2 if side < 0 else 10, y + 2, P[cloth])                        # krama on the shoulders
+            dy = -3 if f == 0 else 3                                                 # paddles dipping forward / pulling back
+            c.line(9 + side * 4, y + 1, 9 + side * 6, y + 1 + dy, P["wood_lt"])
+            c.rect(9 + side * 6 - (1 if side < 0 else 0), y + 1 + dy, 2, 1, P["palmleaf"])   # paddle blade
+    c.rect(8, 9, 2, 2, P["red"])                                               # the drummer at the front
+    return finish(c)
+
+
+def sand_stupa(built):
+    """A sand mound heaped in the pagoda grounds at Khmer New Year; when finished it is
+    shaped into a little stupa with a flag, flowers and incense."""
+    c = Canvas(18, 22)
+    c.ellipse(9, 19, 8, 3, P["sand_dk"])
+    if not built:
+        c.ellipse(9, 17, 6, 3.5, P["sand"]); c.ellipse(8, 16, 3, 1.5, P["sand_lt"])
+        return finish(c)
+    c.poly([(2, 19), (9, 7), (16, 19)], P["sand"])
+    for y in (11, 15):
+        for x in range(18):
+            if c.get(x, y) == P["sand"]:
+                c.px(x, y, P["sand_dk"])
+    c.poly([(3, 19), (9, 8), (8, 19)], P["sand_lt"])
+    c.line(9, 1, 9, 7, P["wood_dk"])                                           # flag pole
+    for i, col in enumerate(("krama_blue", "yellow", "red", "white", "orange")):   # Buddhist flag
+        c.rect(10, 1 + i, 4, 1, P[col])
+    for x in (4, 14):
+        c.px(x, 18, P["pink"]); c.px(x + 1, 18, P["yellow"])                   # flowers at the foot
+    c.line(12, 14, 12, 17, P["clay"]); c.px(12, 13, P["fire"])                 # an incense stick
+    return finish(c)
+
+
 def egret(f):
     """Great egret, the white heron of Cambodian rice fields, facing right:
     0 standing, 1 pecking at the water, 2-3 flying (wings up / down)."""
@@ -1368,6 +1412,9 @@ def build_all(save, out):
     save(f"{out}/monkey.png", [monkey(0), monkey(1), monkey(0, True), monkey(1, True)])
     save(f"{out}/egret.png", [egret(f) for f in range(4)])
     save(f"{out}/notice_board.png", notice_board())
+    save(f"{out}/race_boat_a.png", [race_boat(0, 0), race_boat(1, 0)])
+    save(f"{out}/race_boat_b.png", [race_boat(0, 1), race_boat(1, 1)])
+    save(f"{out}/sand_stupa.png", [sand_stupa(False), sand_stupa(True)])
 
 
 def build_crops(save, out):

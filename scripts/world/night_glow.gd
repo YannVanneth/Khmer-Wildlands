@@ -41,7 +41,8 @@ func _process(delta: float) -> void:
 func _sources() -> Array:
 	var view := Atmosphere.view_rect(self).grow(96)
 	return get_tree().get_nodes_in_group(&"night_lights").filter(func(n: Node) -> bool:
-		return n.is_visible_in_tree() and view.has_point(n.global_position))
+		return n.is_visible_in_tree() and view.has_point(n.global_position)) \
+		+ get_tree().get_nodes_in_group(&"night_lights_any")   # spread over the map; they cull themselves
 
 
 func _draw() -> void:

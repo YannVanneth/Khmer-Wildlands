@@ -117,6 +117,17 @@ func give(id: StringName, item: StringName) -> StringName:
 	return r
 
 
+# --- festivals ---------------------------------------------------------------------------
+
+## The festival held on `day`: &"water_festival" — Bon Om Touk, on the last day of the wet
+## season — or &"new_year" — Choul Chnam Thmey, on the last day of the dry season — or &"".
+func festival(day := -1) -> StringName:
+	var d := GameClock.day if day < 0 else day
+	if (d - 1) % Weather.SEASON_DAYS != Weather.SEASON_DAYS - 1:
+		return &""
+	return &"water_festival" if Weather.is_wet(d) else &"new_year"
+
+
 # --- the sala board -----------------------------------------------------------------------
 
 ## Requests open from the time Dara is old enough to help the neighbours.
