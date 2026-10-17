@@ -1210,6 +1210,27 @@ def rice_mill():
     return finish(c)
 
 
+def notice_board():
+    """The sala board: palm-leaf notes tied to a plank under a little thatch roof,
+    where neighbours leave word of what they need."""
+    c = Canvas(30, 34)
+    c.rect(4, 31, 22, 3, P["shadow"])
+    c.rect(5, 12, 2, 21, P["wood_dk"]); c.rect(23, 12, 2, 21, P["wood_dk"])          # posts
+    c.rect(5, 12, 1, 21, P["wood"]); c.rect(23, 12, 1, 21, P["wood"])
+    c.rect(3, 12, 24, 13, P["wood"]); c.rect(3, 12, 24, 1, P["wood_lt"]); c.rect(3, 24, 24, 1, P["wood_dk"])
+    for x in range(3, 27, 5):
+        c.rect(x, 13, 1, 11, P["wood_dk"])
+    for x, y, w, h in ((5, 14, 5, 7), (11, 15, 6, 5), (18, 14, 6, 8)):              # palm-leaf notes
+        c.rect(x, y, w, h, P["palmleaf"]); c.rect(x, y, w, 1, lighter(P["palmleaf"], 0.3))
+        for yy in range(y + 2, y + h - 1, 2):
+            c.rect(x + 1, yy, w - 2, 1, P["palmleaf_dk"])
+        c.px(x + w // 2, y, P["red"])                                              # a pin of red thread
+    c.poly([(0, 13), (6, 4), (24, 4), (30, 13)], P["thatch"])
+    _thatch_rows(c, 4, 13, P["thatch"], P["thatch_dk"], P["thatch_lt"])
+    c.rect(0, 12, 30, 1, P["thatch_xd"])
+    return finish(c)
+
+
 def egret(f):
     """Great egret, the white heron of Cambodian rice fields, facing right:
     0 standing, 1 pecking at the water, 2-3 flying (wings up / down)."""
@@ -1346,6 +1367,7 @@ def build_all(save, out):
     save(f"{out}/rice_mill.png", rice_mill())
     save(f"{out}/monkey.png", [monkey(0), monkey(1), monkey(0, True), monkey(1, True)])
     save(f"{out}/egret.png", [egret(f) for f in range(4)])
+    save(f"{out}/notice_board.png", notice_board())
 
 
 def build_crops(save, out):

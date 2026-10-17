@@ -135,7 +135,7 @@ const SPOTS := [
 	[&"fence_4", [&"fence"], 26, 37, Vector2(46, 12), Vector2.ZERO],
 	[&"fence_5", [&"fence"], 30, 37, Vector2(46, 12), Vector2.ZERO],
 ]
-const PROPS := [["coop", 8, 17], ["water_jar", 8.5, 13], ["stele_ekphnom", 97.5, 48]]
+const PROPS := [["coop", 8, 17], ["water_jar", 8.5, 13], ["stele_ekphnom", 97.5, 48], ["notice_board", 83.5, 24]]
 const NPC_SPOTS := {
 	&"grandma": Vector2(9, 14), &"mother": Vector2(19, 15), &"father": Vector2(13, 15),
 }

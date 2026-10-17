@@ -15,6 +15,8 @@ const DialogueBox := preload("res://scripts/ui/dialogue_box.gd")
 const Card := preload("res://scripts/ui/card.gd")
 const MorningPanel := preload("res://scripts/ui/morning_panel.gd")
 const BugReportPanel := preload("res://scripts/ui/bug_report_panel.gd")
+const GiftPanel := preload("res://scripts/ui/gift_panel.gd")
+const RequestsPanel := preload("res://scripts/ui/requests_panel.gd")
 
 static var current: Game
 
@@ -35,6 +37,8 @@ var _events: Array[StringName] = []
 var _playing := false
 var morning_panel: Modal
 var bug_report_panel: Modal
+var gift_panel: Modal
+var requests_panel: Modal
 var _audio: Array[AudioStreamPlayer] = []
 var _audio_next := 0
 var _sfx: Dictionary[StringName, AudioStream] = {}
@@ -87,8 +91,10 @@ func _ready() -> void:
 	card = Card.new()
 	morning_panel = MorningPanel.new()
 	bug_report_panel = BugReportPanel.new()
+	gift_panel = GiftPanel.new()
+	requests_panel = RequestsPanel.new()
 	for c in [hud, touch, inventory_panel, craft_panel, shop_panel, storage_panel, build_panel, pause_menu,
-			morning_panel, bug_report_panel, dialogue, _fade, card]:
+			morning_panel, bug_report_panel, gift_panel, requests_panel, dialogue, _fade, card]:
 		root.add_child(c)
 	for i in 4:   # a few voices so quick sounds don't cut each other off
 		var p := AudioStreamPlayer.new()
@@ -498,6 +504,11 @@ func use_prop(prop: Prop) -> void:
 				toast(tr("MSG_NOTE_UNLOCKED"))
 		&"land_sign":
 			await _buy_field(prop.field)
+		&"notice_board":
+			if Village.board_open():
+				requests_panel.open()
+			else:
+				await say("", "DLG_BOARD_CHILD")
 		&"province_sign":
 			if Story.province_ready():
 				var pick := await ask("", tr("DLG_PROVINCE_READY") % Story.MOVE_COST, [tr("CHOICE_MOVE_PROVINCE"), tr("CHOICE_NOT_NOW")])
@@ -663,6 +674,8 @@ func _on_fainted(lost: Dictionary) -> void:
 func talk(id: StringName) -> void:
 	if _playing:
 		return
+	if Db.villagers.has(id):
+		Village.chat(id)
 	var sp := "NPC_" + String(id).to_upper()
 	var ch := Story.chapter
 	match id:
@@ -739,11 +752,49 @@ func talk(id: StringName) -> void:
 ## Villagers: their own line once a day (different for little Dara and for the
 ## youth), then a bit of small talk.
 func _talk_villager(id: StringName, sp: String) -> void:
+	var key := "DLG_V_SMALLTALK_%d" % (posmod(hash(String(id)) + GameClock.day, 5) + 1)
 	if _talked_today.get(id, -1) != GameClock.day:
 		_talked_today[id] = GameClock.day
-		await say(sp, "DLG_V_%s_%s" % [String(id).to_upper(), "CHILD" if Story.is_child() else "YOUTH"])
+		key = "DLG_V_%s_%s" % [String(id).to_upper(), "CHILD" if Story.is_child() else "YOUTH"]
+	if Village.can_gift(id) and not Village.giftable_items().is_empty():
+		var pick := await ask(sp, tr(key), [tr("CHOICE_GIVE_GIFT"), tr("CHOICE_GOODBYE")])
+		if pick == 0:
+			var item: StringName = await gift_panel.choose(id)
+			if item != &"":
+				await give_gift(id, item)
 	else:
-		await say(sp, "DLG_V_SMALLTALK_%d" % (posmod(hash(String(id)) + GameClock.day, 5) + 1))
+		await say(sp, key)
+
+
+## Hands a gift to a neighbour and plays their reaction (hearts rise if they like it).
+func give_gift(id: StringName, item: StringName) -> void:
+	var r := Village.give(id, item)
+	if r == &"":
+		return
+	var who := _npc_node(id)
+	if who:
+		who.facing = (world.player.global_position - who.global_position).normalized()
+		if r in [&"love", &"like"]:
+			Fx.hearts(world.entities, who.global_position + Vector2(0, -who.height - 4), 4 if r == &"love" else 2)
+	sfx(&"gift" if r != &"dislike" else &"ui")
+	await say("NPC_" + String(id).to_upper(), "GIFT_%s_%d" % [String(r).to_upper(), randi_range(1, 2)])
+
+
+func deliver_request(i: int) -> void:
+	var r: Dictionary = Village.requests[i] if i < Village.requests.size() else {}
+	if r.is_empty() or not Village.deliver(i):
+		return
+	sfx(&"quest")
+	toast(tr("MSG_REQUEST_DONE") % [tr("NPC_" + String(r.who).to_upper()), r.reward], &"")
+
+
+func _npc_node(id: StringName) -> Npc:
+	if world.npcs.has(id):
+		return world.npcs[id]
+	for v in world.villagers:
+		if v.npc_id == id:
+			return v
+	return null
 
 
 func _story_ready() -> bool:

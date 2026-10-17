@@ -28,6 +28,9 @@ func setup(k: StringName, at: Vector2) -> void:
 		&"province_sign":
 			add_hitbox(Vector2(20, 26))
 			add_solid(Vector2(12, 5))
+		&"notice_board":
+			add_hitbox(Vector2(28, 30))
+			add_solid(Vector2(22, 5))
 
 
 func prompt() -> String:
@@ -48,6 +51,9 @@ func prompt() -> String:
 			return tr("PROMPT_FIELD_OWNED") if Progress.has_flag(field[0]) else tr("PROMPT_FIELD_FOR_SALE") % field[5]
 		&"province_sign":
 			return tr("PROMPT_PROVINCE_ROAD")
+		&"notice_board":
+			var n := Village.requests.size()
+			return tr("PROMPT_BOARD") + (" (%d)" % n if n > 0 and Village.board_open() else "")
 	return ""
 
 
@@ -77,3 +83,5 @@ func _draw() -> void:
 				draw_rect(Rect2(-3, -12, 6, 2), Color("4f6fa0"))
 		&"province_sign":
 			Px.sprite(self, "objects/milestone")
+		&"notice_board":
+			Px.sprite(self, "objects/notice_board")

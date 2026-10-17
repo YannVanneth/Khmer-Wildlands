@@ -22,6 +22,11 @@ const SHOTS := {
 	"town": [true, 72, 22, 10 * 60, 1.0, false, true],
 	"town_night": [true, 72, 22, 20 * 60, 1.0, false, false],
 	"fishing": [false, 24, 7.4, 16 * 60, 1.5, false, true],
+	"board": [false, 32, 18, 9 * 60, 1.5, false, true],
+	"requests": [false, 26, 17, 9 * 60, 1.5, false, true],
+	"friends": [false, 26, 17, 9 * 60, 1.5, false, true],
+	"journal": [false, 26, 17, 9 * 60, 1.5, false, true],
+	"town_board": [true, 83.5, 26, 11 * 60, 1.0, false, true],
 }
 
 var out_dir := ""
@@ -113,7 +118,27 @@ func _shot(name: String, s: Array) -> void:
 		game.world.fishing.fish = Db.fish[&"trey_ros"]
 		game.world.fishing.state = Fishing.State.BITE
 		game.world.fishing.press()
+	if name in ["requests", "friends", "journal"]:
+		Village.requests = [{"who": &"ta_mao", "item": &"wood", "n": 4, "reward": 16, "due": GameClock.day},
+			{"who": &"sreymom", "item": &"water_spinach", "n": 3, "reward": 21, "due": GameClock.day + 1},
+			{"who": &"rith", "item": &"bamboo", "n": 3, "reward": 16, "due": GameClock.day + 1}]
+		Inventory.add(&"wood", 6)
+		for id in [&"sok", &"ta_mao", &"pich", &"phalla", &"rith", &"grandma", &"mother", &"bora"]:
+			Village.friendship[id] = randi_range(20, 420)
+		Village.known[&"sok"] = [&"grilled_fish", &"rice"]
+		Village.known[&"pich"] = [&"wild_fruit"]
+		for f in [&"trey_riel", &"trey_kranh", &"trey_ros", &"bangkear", &"trey_chhdau"]:
+			Progress.counters[StringName("fish_" + String(f))] = 2
+			Progress.counters[StringName("fish_cm_" + String(f))] = Db.fish[f].max_cm - 3
+		if name == "requests":
+			game.requests_panel.open()
+		else:
+			game.pause_menu.open()
+			game.pause_menu._go(game.pause_menu.Page.FRIENDS if name == "friends" else game.pause_menu.Page.FISH)
 	for i in 45:
 		await get_tree().process_frame
 	await RenderingServer.frame_post_draw
 	sv.get_texture().get_image().save_png(out_dir.path_join(name + ".png"))
+	for m in [game.requests_panel, game.pause_menu]:
+		if m.visible:
+			m.close()

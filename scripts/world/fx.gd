@@ -9,6 +9,7 @@ var _parts: Array[Dictionary] = []
 var _life := 0.0
 var _label := ""
 var _icon: Texture2D
+var _floaty := false   # particles drift up instead of falling
 
 
 static func burst(parent: Node, at: Vector2, colors: Array, count := 8, speed := 40.0,
@@ -36,6 +37,19 @@ static func pickup(parent: Node, at: Vector2, item_id: StringName, amount: int) 
 	fx._label = UI.num("+%d" % amount)
 	fx._icon = Px.tex("icons/" + String(item_id))
 	fx._life = 1.2
+	parent.add_child(fx)
+
+
+## Little hearts rising over someone who liked a gift.
+static func hearts(parent: Node, at: Vector2, count := 3) -> void:
+	var fx := Fx.new()
+	fx.position = at
+	fx.z_index = 30
+	fx._floaty = true
+	for i in count:
+		fx._parts.append({"p": Vector2(randf_range(-7, 7), randf_range(-2, 2)),
+			"v": Vector2(randf_range(-5, 5), randf_range(-20, -12)), "c": Color("d0584f"), "s": 1.0, "heart": true})
+	fx._life = 1.3
 	parent.add_child(fx)
 
 
@@ -70,7 +84,8 @@ func _process(delta: float) -> void:
 		queue_free()
 		return
 	for p in _parts:
-		p.v.y += GRAVITY * delta
+		if not _floaty:
+			p.v.y += GRAVITY * delta
 		p.p += p.v * delta
 	if _label != "":
 		position.y -= 14.0 * delta
@@ -87,4 +102,9 @@ func _draw() -> void:
 		draw_string(font, Vector2(-2, 1), _label, HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color(1, 0.95, 0.75, a))
 	for p in _parts:
 		var c: Color = p.c
+		if p.get("heart", false):   # a 5x4 pixel heart
+			var o: Vector2 = p.p.round()
+			for r in [[0, 1], [0, 3], [1, 0], [1, 1], [1, 2], [1, 3], [1, 4], [2, 1], [2, 2], [2, 3], [3, 2]]:
+				draw_rect(Rect2(o + Vector2(r[1], r[0]), Vector2.ONE), Color(c, c.a * a))
+			continue
 		draw_rect(Rect2(p.p.round(), Vector2(p.s, p.s)), Color(c, c.a * a))

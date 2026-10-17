@@ -30,6 +30,7 @@ DYNAMIC = (
     + [f"END_{s}" for s in ("COINS", "CORVEE", "BORROW", "CANNOT")]
     + [f"FISH_{f[:-5].upper()}_DESC" for f in sorted(os.listdir(os.path.join(ROOT, "data", "fish"))) if f.endswith(".tres")]
     + [f"WATER_{w}" for w in ("POND", "RIVER", "LAKE", "PADDY")]
+    + [f"GIFT_{r}_{i}" for r in ("LOVE", "LIKE", "NICE", "DISLIKE") for i in (1, 2)]
 )
 IGNORE_PREFIXES = ("NOTE_VILLAGE", "NOTE_TAX", "NOTE_1916", "NOTE_RICE", "NOTE_ANGKOR", "NOTE_EKPHNOM", "NOTE_BATTAMBANG")
 

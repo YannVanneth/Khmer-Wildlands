@@ -166,6 +166,32 @@ def ic_coin():
     c.outline(P["ink"]); return c
 
 
+def ic_heart(full=True):
+    c = _i()   # friendship hearts
+    col = P["red"] if full else P["lacquer_lt"]
+    c.stamp([".XX...XX.", "XXXX.XXXX", "XXXXXXXXX", "XXXXXXXXX", ".XXXXXXX.", "..XXXXX..", "...XXX...", "....X...."],
+            {"X": col}, 1, 2)
+    c.px(2, 3, P["pink"] if full else P["lacquer"]); c.px(3, 3, P["pink"] if full else P["lacquer"])
+    c.outline(P["ink"]); return c
+
+
+def ic_gift():
+    c = _i()   # a gift wrapped in a krama, tied on top
+    c.rect(2, 5, 8, 6, P["krama_blue"]); c.rect(2, 5, 8, 1, P["krama_lt"])
+    for x in (4, 7):
+        c.rect(x, 5, 1, 6, P["krama_lt"])
+    c.ellipse(4.5, 3.5, 1.6, 1.4, P["krama_blue"]); c.ellipse(7.5, 3.5, 1.6, 1.4, P["krama_blue"])
+    c.outline(P["ink"]); return c
+
+
+def ic_board():
+    c = _i()   # the sala board with palm-leaf notes
+    c.rect(1, 2, 10, 7, P["wood"]); c.rect(1, 2, 10, 1, P["wood_lt"])
+    c.rect(2, 3, 3, 4, P["palmleaf"]); c.rect(6, 4, 4, 3, P["palmleaf"]); c.px(3, 4, P["wood_dk"]); c.px(8, 5, P["wood_dk"])
+    c.rect(2, 9, 1, 3, P["wood_dk"]); c.rect(9, 9, 1, 3, P["wood_dk"])
+    c.outline(P["ink"]); return c
+
+
 def ic_moon():
     c = _i()
     c.ellipse(6, 6, 4.5, 4.5, P["cream"])
@@ -382,7 +408,8 @@ def build_all(save, out):
     save(f"{out}/icon_close.png", ic_close())
     for name, fn in [("hunger", ic_hunger), ("energy", ic_energy), ("health", ic_health), ("coin", ic_coin),
                      ("moon", ic_moon), ("rain", ic_rain), ("wet", ic_wet), ("dry", ic_dry), ("bag", ic_bag),
-                     ("craft", ic_craft), ("menu", ic_menu), ("scroll", ic_scroll)]:
+                     ("craft", ic_craft), ("menu", ic_menu), ("scroll", ic_scroll), ("heart", ic_heart),
+                     ("heart_empty", lambda: ic_heart(False)), ("gift", ic_gift), ("board", ic_board)]:
         save(f"{out}/icon_{name}.png", fn())
     for who in PORTRAIT:
         save(f"{out}/portrait_{who}.png", portrait(who))

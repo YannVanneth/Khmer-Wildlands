@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="VillagerData" format=3]
+
+[ext_resource type="Script" path="res://scripts/types/villager_data.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+id = &"mother"
+loves = Array[StringName]([&"samlor_machu", &"spinach_soup"])
+likes = Array[StringName]([&"egg", &"water_spinach", &"corn"])
+dislikes = Array[StringName]([&"wood"])
+present = &"samlor_machu"
+present_amount = 1
+asks = Array[StringName]([])

@@ -1,7 +1,7 @@
 extends Modal
 ## Pause menu pages: main, settings, history notes, and the district map with goals.
 
-enum Page { MAIN, SETTINGS, NOTES, MAP, FISH }
+enum Page { MAIN, SETTINGS, NOTES, MAP, FISH, FRIENDS }
 
 ## Map colours per tile type (MapData.T order).
 const MAP_COLORS := ["8cbf63", "dcbc8c", "6fb3d9", "8cc2a6", "a8794e", "5f9a4e", "9fc56a", "356438",
@@ -24,6 +24,7 @@ func rebuild() -> void:
 		Page.NOTES: _build_notes()
 		Page.MAP: _build_map()
 		Page.FISH: _build_fish()
+		Page.FRIENDS: _build_friends()
 
 
 func _go(p: Page) -> void:
@@ -41,6 +42,7 @@ func _build_main() -> void:
 	v.add_child(UI.button(tr("UI_MAP"), _go.bind(Page.MAP)))
 	v.add_child(UI.button(tr("UI_NOTES") + " (%d)" % Progress.notes.size(), _go.bind(Page.NOTES)))
 	v.add_child(UI.button(tr("UI_FISH_JOURNAL") + " (%d/%d)" % [_fish_caught(), Db.fish.size()], _go.bind(Page.FISH)))
+	v.add_child(UI.button(tr("UI_FRIENDS"), _go.bind(Page.FRIENDS)))
 	v.add_child(UI.button(tr("UI_SETTINGS"), _go.bind(Page.SETTINGS)))
 	if Game.current.has_method("open_bug_report"):
 		v.add_child(UI.button(tr("UI_REPORT"), func() -> void:
@@ -142,6 +144,49 @@ func _column() -> GridContainer:
 	return g
 
 
+## Neighbours Dara knows: hearts of friendship, and the gifts found to please them.
+func _build_friends() -> void:
+	title_label.text = tr("UI_FRIENDS")
+	var list := scroll_list(Vector2(352, 168))
+	var hint := UI.label(tr("UI_FRIENDS_HINT"), UI.MUTED, 7)
+	hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	hint.custom_minimum_size = Vector2(340, 0)
+	list.add_child(hint)
+	var ids: Array = Village.friendship.keys()
+	ids.sort_custom(func(a: StringName, b: StringName) -> bool: return Village.friendship[a] > Village.friendship[b])
+	if ids.is_empty():
+		list.add_child(UI.label(tr("UI_FRIENDS_NONE"), UI.MUTED, 8))
+	var g := UI.grid(2)
+	g.add_theme_constant_override("h_separation", 3)
+	g.add_theme_constant_override("v_separation", 3)
+	list.add_child(g)
+	for id: StringName in ids:
+		var card := PanelContainer.new()
+		card.add_theme_stylebox_override("panel", UI.box(Color("2a1816"), Color("8a6a3a"), 3))
+		card.custom_minimum_size = Vector2(170, 0)
+		var row := UI.hbox(UI.GAP)
+		card.add_child(row)
+		row.add_child(UI.picture("ui/portrait_" + String(id), Vector2(22, 22)))
+		var v := UI.vbox(1)
+		row.add_child(v)
+		v.add_child(UI.label(tr("NPC_" + String(id).to_upper()), UI.CREAM, 8))
+		var hearts := UI.hbox(1)
+		for i in Village.MAX_HEARTS:
+			hearts.add_child(UI.picture("ui/icon_heart" if i < Village.hearts(id) else "ui/icon_heart_empty", Vector2(8, 8)))
+		if not Village.can_gift(id) and Db.villagers.has(id):
+			hearts.add_child(UI.picture("ui/icon_gift", Vector2(8, 8)))
+		v.add_child(hearts)
+		var loves: Array = Village.known.get(id, [])
+		if not loves.is_empty():
+			var l := UI.hbox(1)
+			l.add_child(UI.label(tr("UI_FRIENDS_LOVES"), UI.MUTED, 7))
+			for item in loves.slice(0, 6):
+				l.add_child(UI.picture("icons/" + String(item), Vector2(9, 9)))
+			v.add_child(l)
+		g.add_child(card)
+	body.add_child(UI.button(tr("UI_BACK"), _go.bind(Page.MAIN)))
+
+
 func _fish_caught() -> int:
 	var n := 0
 	for id in Db.fish:
@@ -153,7 +198,7 @@ func _fish_caught() -> int:
 ## The fish journal: every kind Dara has caught with the biggest one, and for the
 ## others a hint of where and when they bite.
 func _build_fish() -> void:
-	title_label.text = tr("UI_FISH_JOURNAL") + "  %d/%d" % [_fish_caught(), Db.fish.size()]
+	title_label.text = UI.num(tr("UI_FISH_JOURNAL") + "  %d/%d" % [_fish_caught(), Db.fish.size()])
 	var list := scroll_list(Vector2(352, 176))
 	var g := UI.grid(3)
 	g.add_theme_constant_override("h_separation", 3)

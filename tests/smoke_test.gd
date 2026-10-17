@@ -426,6 +426,37 @@ func _run() -> void:
 	check(Trading.price(&"trey_kranh") > 0, "fish can be sold at the market")
 	Inventory.equip(&"")
 
+	print("== Neighbours: friendship, gifts, the sala board")
+	var sok_hearts := Village.hearts(&"sok")
+	Village.chatted.erase(&"sok")
+	Village.chat(&"sok")
+	Village.chat(&"sok")
+	check(Village.friendship.get(&"sok", 0) >= Village.TALK_POINTS and Village.friendship[&"sok"] < Village.TALK_POINTS * 2 + sok_hearts * 100,
+		"a chat warms the friendship once a day")
+	Inventory.add(&"grilled_fish")
+	var rep_g := Progress.reputation
+	check(Village.give(&"sok", &"grilled_fish") == &"love" and not Village.can_gift(&"sok"), "Sok loves grilled fish (one gift a day)")
+	check(&"grilled_fish" in Village.known.get(&"sok", []), "Dara now knows what Sok loves")
+	Village.friendship[&"sok"] = 295
+	Village.add_friendship(&"sok", 10)
+	check(Village.hearts(&"sok") == 3 and Progress.has_flag(&"present_sok") and Inventory.has(&"rice_seed", 5), "three hearts: Sok gives a present")
+	check(Progress.reputation > rep_g, "new hearts raise the family's reputation")
+	Village.requests.clear()
+	for k in 6:   # some mornings nobody needs anything
+		Village._on_day_started(GameClock.day + k)
+		if not Village.requests.is_empty():
+			break
+	check(not Village.requests.is_empty() and MapData.VILLAGERS.any(func(v: Array) -> bool: return v[0] == String(Village.requests[0].who)),
+		"neighbours leave requests on the sala board")
+	Village.requests = [{"who": &"ta_mao", "item": &"wood", "n": 3, "reward": 14, "due": GameClock.day}]
+	Inventory.add(&"wood", 3)
+	var coins_r := Inventory.money
+	game.deliver_request(0)
+	check(Village.requests.is_empty() and Inventory.money == coins_r + 14 and Village.requests_done >= 1, "delivered wood to Grandpa Mao for 14 coins")
+	var village_save := JSON.stringify(Village.to_save())
+	Village.from_save(JSON.parse_string(village_save))
+	check(JSON.stringify(Village.to_save()) == village_save, "friendships and requests survive saving")
+
 	print("== Cannot pay path")
 	Inventory.money = 0
 	Inventory.items.clear()

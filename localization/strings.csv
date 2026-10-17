@@ -525,3 +525,36 @@ UI_FISH_SIZE,%d cm,%d សង់ទីម៉ែត្រ
 UI_FISH_JOURNAL,Fish journal,សៀវភៅត្រី
 UI_FISH_BEST,Biggest %d cm · caught %d,ធំបំផុត %d ស.ម · ចាប់បាន %d
 UI_ANY_TIME,any time,គ្រប់ពេល
+ITEM_KRAMA,Woven krama,ក្រមាត្បាញ
+CHOICE_GIVE_GIFT,Give a gift,ជូនអំណោយ
+CHOICE_GOODBYE,Goodbye,លាហើយ
+UI_GIFT_FOR,A gift for %s,អំណោយជូន %s
+UI_GIFT_HINT,Pick something from your bag.,ជ្រើសរើសរបស់មួយពីកាបូប។
+UI_GIVE_TO,Give to %s,ជូន %s
+GIFT_LOVE_1,Oh! This is my favourite. Thank you so much!,អូ! នេះជារបស់ដែលខ្ញុំចូលចិត្តបំផុត។ អរគុណច្រើនណាស់!
+GIFT_LOVE_2,You remembered what I love! Thank you!,ចាំបានថាខ្ញុំចូលចិត្តអ្វី! អរគុណណាស់!
+GIFT_LIKE_1,How kind of you. Thank you.,ចិត្តល្អណាស់។ អរគុណ។
+GIFT_LIKE_2,"Ah, this will be useful. Thank you!",អា នេះមានប្រយោជន៍ណាស់។ អរគុណ!
+GIFT_NICE_1,For me? Thank you.,ឱ្យខ្ញុំឬ? អរគុណ។
+GIFT_NICE_2,That's thoughtful of you.,គិតគូរល្អណាស់។
+GIFT_DISLIKE_1,"Oh… thank you, I suppose.",អូ… អរគុណហើយ។
+GIFT_DISLIKE_2,Hmm. I don't really need this.,ហឹម។ ខ្ញុំមិនសូវត្រូវការរបស់នេះទេ។
+MSG_FRIENDSHIP_UP,Friendship with %s grew: %d hearts,មិត្តភាពជាមួយ %s កើនឡើង៖ %d បេះដូង
+MSG_PRESENT,%s gave you a present: %d %s,%s ជូនអំណោយអ្នក៖ %d %s
+MSG_REQUEST_EXPIRED,%s found someone else to help.,%s រកអ្នកផ្សេងជួយបានហើយ។
+MSG_NEW_REQUESTS,Neighbours left new requests on the sala board.,អ្នកជិតខាងបានទុកសំណើថ្មីនៅលើក្ដារសាលា។
+MSG_REQUEST_MERIT,People speak well of you (+1 reputation).,អ្នកភូមិនិយាយល្អពីអ្នក (+១ កិត្តិយស)។
+MSG_REQUEST_DONE,%s thanks you: +%d coins,%s អរគុណអ្នក៖ +%d កាក់
+UI_REQUESTS,Sala board,ក្ដារសាលា
+UI_REQ_NEEDS,%s needs %d %s,%s ត្រូវការ %d %s
+UI_REQ_REWARD,%d coins,%d កាក់
+UI_REQ_DUE_TODAY,by tonight,ត្រឹមយប់នេះ
+UI_REQ_DUE_TOMORROW,by tomorrow,ត្រឹមថ្ងៃស្អែក
+UI_DELIVER,Give,ប្រគល់
+UI_REQ_NONE,No requests today. Neighbours leave new ones in the morning.,ថ្ងៃនេះគ្មានសំណើទេ។ អ្នកជិតខាងទុកសំណើថ្មីនៅពេលព្រឹក។
+DLG_BOARD_CHILD,"Palm-leaf notes from the neighbours, asking the grown-ups for help. Dara is still too young.",ស្លឹករឹតពីអ្នកជិតខាង សុំជំនួយពីមនុស្សធំ។ ដារ៉ានៅក្មេងពេកនៅឡើយ។
+PROMPT_BOARD,Read the sala board,អានក្ដារសាលា
+UI_FRIENDS,Neighbours,អ្នកជិតខាង
+UI_FRIENDS_HINT,"Chat every day and bring gifts. To give one, talk to a neighbour, or open your bag next to them.",និយាយលេងរាល់ថ្ងៃ ហើយយកអំណោយទៅជូន។ ដើម្បីជូនអំណោយ ចូរនិយាយជាមួយអ្នកជិតខាង ឬបើកកាបូបពេលនៅក្បែរគេ។
+UI_FRIENDS_LOVES,Loves:,ចូលចិត្ត៖
+UI_FRIENDS_NONE,You haven't talked with anyone yet.,អ្នកមិនទាន់បាននិយាយជាមួយនរណាម្នាក់នៅឡើយទេ។

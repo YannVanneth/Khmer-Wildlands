@@ -83,7 +83,21 @@ func _details() -> Control:
 		var holding := Inventory.equipped == _selected
 		v.add_child(UI.button(tr("UI_PUT_AWAY") if holding else tr("UI_HOLD"),
 			func() -> void: Inventory.equip(&"" if holding else _selected)))
+	var near := _neighbour()
+	if near != &"" and it.kind != ItemData.Kind.TOOL and Village.can_gift(near):
+		var item := _selected
+		v.add_child(UI.icon_button("ui/icon_gift", tr("UI_GIVE_TO") % tr("NPC_" + String(near).to_upper()), func() -> void:
+			close()
+			Game.current.give_gift(near, item)))
 	return v
+
+
+## The neighbour standing right in front of Dara (gifts can be given from the bag).
+func _neighbour() -> StringName:
+	var obj := Game.current.world.player.closest_interactable()
+	if obj is Npc and Db.villagers.has(obj.npc_id):
+		return obj.npc_id
+	return &""
 
 
 func _food_text(it: ItemData) -> String:
