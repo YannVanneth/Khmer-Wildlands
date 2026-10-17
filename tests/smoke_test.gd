@@ -503,6 +503,15 @@ func _run() -> void:
 	Village.from_save(JSON.parse_string(village_save))
 	check(JSON.stringify(Village.to_save()) == village_save, "friendships and requests survive saving")
 
+	print("== Heart events")
+	Village.friendship[&"rith"] = Village.HEART * 2
+	check(Village.heart_event(&"rith") == [2, &"fish_trap", 1], "at two hearts Rith has something to tell Dara")
+	var traps_before := Inventory.count(&"fish_trap")
+	game._talked_today.erase(&"rith")
+	game.talk(&"rith")
+	await _settle()
+	check(Progress.has_flag(&"heart_rith_2") and Inventory.count(&"fish_trap") == traps_before + 1 \
+		and Village.heart_event(&"rith").is_empty(), "Rith shares his fishing secret and a trap")
 	print("== Palm sugar")
 	var palm := _find_prop(&"sugar_palm")
 	check(palm != null and not Story.is_child(), "the family's sugar palms stand round the paddy")

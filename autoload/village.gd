@@ -9,6 +9,18 @@ signal changed
 const HEART := 100
 const MAX_HEARTS := 5
 const PRESENT_HEARTS := 3
+## Heart events: as a friendship grows, a neighbour shares something of their life
+## (lines HEART_<ID>_<HEARTS>_1..3) and a keepsake. id -> [[hearts, item, amount], ...];
+## the item &"reputation" means the whole village hears of Dara's kindness.
+const HEART_EVENTS := {
+	&"sok": [[2, &"rice_seed", 4], [4, &"corn_seed", 3]],
+	&"phalla": [[2, &"krama", 1], [4, &"silk_krama", 1]],
+	&"sreymom": [[2, &"egg", 2], [4, &"reputation", 1]],
+	&"ta_mao": [[2, &"herb", 3], [4, &"palm_sugar", 2]],
+	&"rith": [[2, &"fish_trap", 1], [4, &"prahok", 1]],
+	&"pich": [[2, &"flower_pots", 1], [4, &"sankya_lapov", 1]],
+}
+const HEART_LINES := 3
 const TALK_POINTS := 8
 const GIFT_POINTS := {&"love": 80, &"like": 45, &"nice": 20, &"dislike": -15}
 const REQUEST_POINTS := 40
@@ -40,6 +52,14 @@ func reset() -> void:
 
 func hearts(id: StringName) -> int:
 	return clampi(friendship.get(id, 0) / HEART, 0, MAX_HEARTS)
+
+
+## The next heart event `id` has to share (hearts reached, not seen yet), or [].
+func heart_event(id: StringName) -> Array:
+	for e: Array in HEART_EVENTS.get(id, []):
+		if hearts(id) >= e[0] and not Progress.has_flag(StringName("heart_%s_%d" % [id, e[0]])):
+			return e
+	return []
 
 
 func met(id: StringName) -> bool:

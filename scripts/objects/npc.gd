@@ -276,6 +276,9 @@ func _draw() -> void:
 		_draw_work()
 	if _bubble_t > 0.0:
 		Bubble.draw(self, _bubble, -height, clampf(_bubble_t * 2.0, 0.0, 1.0))
+	elif ambient and visible and not Story.is_child() and not Village.heart_event(npc_id).is_empty():
+		var lift := roundf(sin(_work_t * 3.0))   # a little heart: they have something to tell Dara
+		draw_texture_rect(Px.tex("ui/icon_heart"), Rect2(-4, -height - 11 + lift, 8, 8), false)
 
 
 ## Sets how far this villager ambles from their spot.

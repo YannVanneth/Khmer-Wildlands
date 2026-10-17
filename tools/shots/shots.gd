@@ -65,6 +65,7 @@ const SHOTS := {
 	"dialogue": [false, 8, 12.5, 9 * 60, 1.5, false, true],
 	"lake_wide": [false, 84, 18, 11 * 60, 0.5, false, false],
 	"lake_dry": [false, 84, 18, 11 * 60, 0.5, false, false],
+	"heart": [false, 87, 15.4, 9 * 60, 2.0, false, false],
 }
 
 var out_dir := ""
@@ -172,6 +173,8 @@ func _stage(name: String, s: Array) -> void:
 	game.hud.visible = s[6]
 	game.world.refresh_cast()
 	game.touch.visible = name == "touch"   # the phone controls, for checking their layout
+	if name == "heart":   # Rith on the pier has a story for Dara
+		Village.friendship[&"rith"] = Village.HEART * 2 + 10
 	if name == "dialogue":   # chatting with Grandmother in the yard
 		game.world.player.facing = Vector2.LEFT
 		for i in 5:   # let the morning light settle before the talk pauses the world

@@ -1236,6 +1236,8 @@ func talk(id: StringName) -> void:
 ## Villagers: their own line once a day (different for little Dara and for the
 ## youth), then a bit of small talk.
 func _talk_villager(id: StringName, sp: String) -> void:
+	if _talked_today.get(id, -1) != GameClock.day and await _heart_event(id, sp):
+		return
 	var key := "DLG_V_SMALLTALK_%d" % (posmod(hash(String(id)) + GameClock.day, 5) + 1)
 	if _talked_today.get(id, -1) != GameClock.day:
 		_talked_today[id] = GameClock.day
@@ -1248,6 +1250,30 @@ func _talk_villager(id: StringName, sp: String) -> void:
 				await give_gift(id, item)
 	else:
 		await say(sp, key)
+
+
+## A friend's story (see Village.HEART_EVENTS): plays it and hands over the keepsake.
+func _heart_event(id: StringName, sp: String) -> bool:
+	var e := Village.heart_event(id)
+	if e.is_empty() or Story.is_child():
+		return false
+	_talked_today[id] = GameClock.day
+	Progress.set_flag(StringName("heart_%s_%d" % [id, e[0]]))
+	var who := _npc_node(id)
+	if who:
+		who.facing = (world.player.global_position - who.global_position).normalized()
+		Fx.hearts(world.entities, who.global_position + Vector2(0, -who.height - 4), 3)
+	for i in Village.HEART_LINES:
+		await say(sp, "HEART_%s_%d_%d" % [String(id).to_upper(), e[0], i + 1])
+	if e[1] == &"reputation":
+		Progress.add_reputation(e[2])
+		toast(tr("MSG_HEART_MERIT"))
+	else:
+		Inventory.add(e[1], e[2])
+		gained(e[1], e[2])
+	sfx(&"gift")
+	toast(tr("MSG_HEART_STORY") % tr(sp))
+	return true
 
 
 ## A good friend (three hearts) sometimes shares something personal instead of the usual line.
