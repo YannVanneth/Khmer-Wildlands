@@ -40,7 +40,7 @@ DYNAMIC = (
        ("NOTE", "_TITLE"), ("NOTE", "_BODY"), ("FESTIVAL", ""))]
     + [f"HEART_{n}_{h}_{i}" for n in ("SOK", "PHALLA", "SREYMOM", "TA_MAO", "RITH", "PICH") for h in (2, 4) for i in (1, 2, 3)]
     + [f"GUIDE_{g}{s}" for g in ("RICE", "FISHING", "TRAPS", "SUGAR", "HONEY", "MUSHROOMS", "FRIENDS", "REQUESTS",
-       "SEL", "FESTIVALS", "PEDDLER", "CARTS") for s in ("", "_DESC")]
+       "SEL", "FESTIVALS", "PEDDLER", "CARTS", "FROGS") for s in ("", "_DESC")]
 )
 IGNORE_PREFIXES = ("NOTE_VILLAGE", "NOTE_TAX", "NOTE_1916", "NOTE_RICE", "NOTE_ANGKOR", "NOTE_EKPHNOM", "NOTE_BATTAMBANG",
                    "NOTE_WATER_FESTIVAL", "NOTE_NEW_YEAR")

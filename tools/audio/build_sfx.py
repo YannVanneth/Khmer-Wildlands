@@ -419,6 +419,10 @@ def main():
     write("wings", wingbeats(), 0.45)
     write("quack", quack(), 0.4)
     write("step_wood", thunk(240, 0.09, 0.4), 0.3)                       # hollow planks of a pier or bridge
+    frog = buf(0.3)
+    for k in range(2):
+        add(frog, k * 0.12, sweep(300, 190, 0.08, "saw", 20), 1.0)
+    write("frog", frog, 0.4)
     write("step_sand", [Filter(2400).lp(noise()) * math.exp(-i / 260) for i in range(int(0.07 * RATE))], 0.22)
 
 

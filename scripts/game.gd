@@ -196,7 +196,7 @@ func _on_story_message(text: String) -> void:
 
 
 func say(speaker: String, key: String, args: Array = []) -> void:
-	dialogue.happy = key.begins_with("GIFT_LOVE") or key.begins_with("GIFT_LIKE") or key.ends_with("_FRIEND") \
+	dialogue.happy = (key.begins_with("GIFT") and key.get_slice("_", 1) in ["LOVE", "LIKE"]) or key.ends_with("_FRIEND") \
 		or (key.begins_with("HEART_") and key.ends_with("_3")) or key in ["DLG_AMBOK"]
 	await dialogue.say(speaker, tr(key) % args if not args.is_empty() else tr(key))
 

@@ -462,6 +462,23 @@ def plae_ai():
     return done(c)
 
 
+def frog_icon():
+    c = _c()
+    c.ellipse(8, 10, 5, 3.5, P["leaf"]); c.ellipse(7, 9, 2.5, 1.5, P["leaf_lt"])
+    c.px(5, 7, P["leaf_dk"]); c.px(11, 7, P["leaf_dk"]); c.px(5, 6, P["yellow"]); c.px(11, 6, P["yellow"])
+    c.rect(2, 12, 3, 1, P["leaf_dk"]); c.rect(12, 12, 3, 1, P["leaf_dk"])
+    return done(c)
+
+
+def kang_kep():
+    c = _c()   # kang kep ang: frogs stuffed with lemongrass paste, grilled on bamboo skewers
+    c.line(2, 14, 14, 2, P["bamboo_dk"])
+    for x, y in ((5, 10), (9, 6)):
+        c.ellipse(x, y, 3, 2.2, P["wood"]); c.px(x - 1, y - 1, P["wood_lt"]); c.px(x + 1, y, P["wood_dk"])
+    c.px(12, 11, P["leaf"]); c.px(13, 12, P["leaf_lt"])
+    return done(c)
+
+
 def from_object(build):
     """A yard decoration's icon: its world sprite fitted into 16x16."""
     def make():
@@ -516,6 +533,7 @@ ICONS = {
     "wild_honey": honey, "mushroom": mushroom, "samlor_phsit": phsit,
     "palm_sap": palm_sap, "palm_sugar": palm_sugar, "num_plae_ai": plae_ai,
     "ox_cart": from_object(objects.ox_cart),
+    "frog": frog_icon, "kang_kep_ang": kang_kep,
     **FISH,
 }
 

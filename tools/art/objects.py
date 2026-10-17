@@ -1655,6 +1655,22 @@ def duck(f):
     return finish(c, ink=True)
 
 
+def frog(f):
+    """A paddy frog: 0 sitting (eyes catching the lantern light), 1 mid-hop."""
+    c = Canvas(12, 10)
+    G, Gd, Gl = P["leaf"], P["leaf_dk"], P["leaf_lt"]
+    if f == 0:
+        c.ellipse(6, 7, 4, 2.5, G); c.ellipse(5, 6, 2, 1.2, Gl)
+        c.px(3, 5, Gd); c.px(8, 5, Gd)                                  # eye bumps
+        c.px(3, 4, P["yellow"]); c.px(8, 4, P["yellow"])                # bright eyes
+        c.rect(1, 8, 2, 1, Gd); c.rect(9, 8, 2, 1, Gd)                  # folded legs
+    else:
+        c.ellipse(6, 4, 3.5, 2, G); c.px(5, 3, Gl)
+        c.px(3, 3, P["yellow"]); c.px(8, 3, P["yellow"])
+        c.line(3, 6, 1, 9, Gd); c.line(9, 6, 11, 9, Gd)                 # legs kicking out
+    return finish(c, ink=True)
+
+
 def hornbill(f):
     """Great hornbill flying right, seen from above: broad black wings with a white bar, a
     white tail with a black band, and the big yellow casque on its bill.
@@ -1793,6 +1809,7 @@ def build_all(save, out):
     save(f"{out}/jungle_floor.png", [jungle_floor(v) for v in range(6)])
     save(f"{out}/hornbill.png", [hornbill(f) for f in range(2)])
     save(f"{out}/duck.png", [duck(f) for f in range(4)])
+    save(f"{out}/frog.png", [frog(f) for f in range(2)])
     save(f"{out}/ground_detail.png", [ground_detail(v) for v in range(8)])
     save(f"{out}/street_lamp.png", street_lamp())
     save(f"{out}/bee_nest.png", bee_nest())

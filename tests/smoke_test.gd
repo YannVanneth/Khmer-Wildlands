@@ -570,6 +570,14 @@ func _run() -> void:
 	var e_after := Survival.energy
 	dog_pat.petted()
 	check(Survival.energy == e_after, "once a day")
+	print("== Frogs")
+	var frog := Frog.new()
+	frog.setup(game.world.player.position + Vector2(12, 0))
+	game.world.entities.add_child(frog)
+	var frogs_before := Inventory.count(&"frog")
+	frog.interact(game.world.player)
+	check(Inventory.count(&"frog") == frogs_before + 1 and Db.recipes.any(func(r: RecipeData) -> bool: return r.id == &"kang_kep_ang"),
+		"caught a paddy frog, for kang kep ang")
 	print("== Storm shelter")
 	var storm_min := GameClock.minutes
 	GameClock.minutes = 10 * 60

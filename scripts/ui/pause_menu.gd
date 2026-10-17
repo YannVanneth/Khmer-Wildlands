@@ -6,7 +6,7 @@ enum Page { MAIN, SETTINGS, NOTES, MAP, FISH, FRIENDS, CALENDAR, GUIDE }
 const GUIDE := [["icons/rice", "RICE"], ["icons/fishing_rod", "FISHING"], ["icons/fish_trap", "TRAPS"],
 	["icons/palm_sugar", "SUGAR"], ["icons/wild_honey", "HONEY"], ["icons/mushroom", "MUSHROOMS"],
 	["ui/icon_gift", "FRIENDS"], ["ui/icon_board", "REQUESTS"], ["ui/moon_4", "SEL"],
-	["icons/pratip", "FESTIVALS"], ["icons/silk_krama", "PEDDLER"], ["icons/ox_cart", "CARTS"]]
+	["icons/pratip", "FESTIVALS"], ["icons/silk_krama", "PEDDLER"], ["icons/ox_cart", "CARTS"], ["icons/frog", "FROGS"]]
 
 ## Map colours per tile type (MapData.T order).
 const MAP_COLORS := ["8cbf63", "dcbc8c", "6fb3d9", "8cc2a6", "a8794e", "5f9a4e", "9fc56a", "356438",

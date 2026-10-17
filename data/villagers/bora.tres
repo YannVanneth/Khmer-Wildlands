@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1_s")
 id = &"bora"
-loves = Array[StringName]([&"roasted_corn", &"trey_kranh"])
+loves = Array[StringName]([&"roasted_corn", &"trey_kranh", &"kang_kep_ang"])
 likes = Array[StringName]([&"wild_fruit", &"grilled_fish", &"cucumber"])
 dislikes = Array[StringName]([&"herb", &"prahok"])
 present = &"trey_kranh"

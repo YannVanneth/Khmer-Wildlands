@@ -69,6 +69,7 @@ const SHOTS := {
 	"heart": [false, 87, 15.4, 9 * 60, 2.0, false, false],
 	"lake_night": [false, 92, 15.2, 20 * 60 + 30, 1.0, false, false],
 	"bats": [true, 74, 28, 18 * 60 + 5, 0.75, false, false],
+	"frogs": [false, 9, 21.4, 21 * 60, 2.0, false, true],
 }
 
 var out_dir := ""
@@ -177,6 +178,13 @@ func _stage(name: String, s: Array) -> void:
 	game.hud.visible = s[6]
 	game.world.refresh_cast()
 	game.touch.visible = name == "touch"   # the phone controls, for checking their layout
+	if name == "frogs":   # a wet-season night by the paddy, frogs' eyes in the lantern light
+		for off in [Vector2(-22, 26), Vector2(18, 34), Vector2(40, 18), Vector2(-40, 44)]:
+			var f := Frog.new()
+			f.setup(game.world.player.position + off)
+			f.add_to_group(&"frogs")
+			game.world.entities.add_child(f)
+		game.world.player.facing = Vector2.DOWN
 	if name == "bats":   # the evening stream of bats over the town
 		var w := game.world.wildlife
 		for i in 240:

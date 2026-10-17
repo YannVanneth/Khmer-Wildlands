@@ -101,6 +101,7 @@ BUILD_SCARECROW,Scarecrow,តុក្កតាបំភ័យសត្វស្
 BUILD_SCARECROW_DESC,Fewer birds land on the crops.,សត្វស្លាបចុះមកលើដំណាំតិចជាងមុន។
 PROMPT_TALK,Talk to %s,និយាយជាមួយ %s
 PROMPT_PET_DOG,Pet the dog,អង្អែលឆ្កែ
+PROMPT_CATCH_FROG,Catch the frog,ចាប់កង្កែប
 PROMPT_CHOP,Chop (%s),កាប់ (%s)
 PROMPT_GATHER,Gather %s,ប្រមូល %s
 PROMPT_HONEY,Smoke out the bees for %s (1 fibre),ប្រើផ្សែងបណ្ដេញឃ្មុំ ដើម្បីយក%s (សរសៃ ១)
@@ -639,6 +640,8 @@ ITEM_SAMLOR_PHSIT,Mushroom soup,សម្លផ្សិត
 ITEM_PALM_SAP,Palm sap,ទឹកត្នោត
 ITEM_PALM_SUGAR,Palm sugar,ស្ករត្នោត
 ITEM_NUM_PLAE_AI,Num plae ai,នំផ្លែអាយ
+ITEM_FROG,Paddy frog,កង្កែបស្រែ
+ITEM_KANG_KEP_ANG,Kang kep ang (grilled frog),កង្កែបអាំង
 ITEM_CARRYING_POLE,Carrying pole,ដងរែក
 MSG_STORM_BRANCHES,Last night's storm brought branches down all over the village.,ព្យុះកាលពីយប់មិញបានធ្វើឱ្យមែកឈើធ្លាក់ពេញភូមិ។
 MSG_CARRYING_POLE,With the carrying pole Dara carries two buckets: %d waterings.,ដោយមានដងរែក ដារ៉ាអាចរែកធុងពីរ៖ ស្រោចបាន %d ដង។
@@ -702,6 +705,8 @@ GUIDE_PEDDLER,The peddler,អ្នកលក់ដូរ
 GUIDE_PEDDLER_DESC,"Every seventh day Uncle Heng comes to the market with rare goods: a better rod, a kerosene lantern, silk.",រៀងរាល់ថ្ងៃទីប្រាំពីរ ពូហេងមកផ្សារជាមួយទំនិញកម្រ៖ សន្ទូចល្អជាងមុន ចង្កៀងប្រេងកាត និងសូត្រ។
 GUIDE_CARTS,Ox carts,រទេះគោ
 GUIDE_CARTS_DESC,"Wait at a cart stop and ride between the village, the hamlet, the lake and the road for a couple of coins.",ចាំនៅចំណតរទេះ ហើយជិះទៅភូមិ ភូមិតូច បឹង និងផ្លូវធំ ដោយបង់ប្រាក់បន្តិច។
+GUIDE_FROGS,Frogs,កង្កែប
+GUIDE_FROGS_DESC,"On wet-season nights frogs sit along the flooded paddy. Walk up quietly to catch them; grill them with herbs.",នៅយប់រដូវវស្សា កង្កែបអង្គុយតាមស្រែទឹកលិច។ ដើរចូលទៅស្ងាត់ៗដើម្បីចាប់វា ហើយអាំងជាមួយឱសថព្រៃ។
 UI_CAL_PEDDLER,Peddler,អ្នកលក់ដូរ
 UI_CAL_TAX,Tax day,ថ្ងៃបង់ពន្ធ
 UI_CAL_SEL,Holy day (thngai sel),ថ្ងៃសីល

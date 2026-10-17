@@ -33,6 +33,8 @@ var bubbles: Array[Dictionary] = []  # where fish are feeding: casting there bri
 var _bubble_t := 2.0
 var ducks: Array[Dictionary] = []    # {pos, vel, phase, flap, brown}
 var bats: Array[Vector4] = []        # x, y, age, phase: the evening stream out of the hill's cave
+var _frog_t := 2.0
+const MAX_FROGS := 5
 var _bat_acc := 0.0
 var _duck_goal := Vector2.ZERO
 var _duck_t := 3.0
@@ -66,6 +68,7 @@ func _process(delta: float) -> void:
 	_update_bubbles(delta, view)
 	_update_ducks(delta, view, h >= 6.5 and h < 17.5 and not Weather.stormy())
 	_update_bats(delta, h >= 17.6 and h < 18.7 and not Weather.raining())
+	_update_frogs(delta, view, Weather.is_wet() and (h >= 19.5 or h < 4.5) and not Weather.stormy())
 	_filled = true
 	queue_redraw()
 	air.queue_redraw()
@@ -224,6 +227,29 @@ func _update_ducks(delta: float, view: Rect2, active: bool) -> void:
 	if _quack_t <= -6.0 and randf() < delta * 0.3 and player.distance_to(center) < 120.0 and Game.current:
 		_quack_t = 0.0   # a contented quack now and then
 		Game.current.sfx(&"quack", -16.0)
+
+
+# --- frogs -------------------------------------------------------------------------------
+
+## On wet-season nights frogs sit along the edges of the flooded paddy, to be caught.
+func _update_frogs(delta: float, view: Rect2, active: bool) -> void:
+	_frog_t -= delta
+	if _frog_t > 0.0:
+		return
+	_frog_t = randf_range(1.5, 4.0)
+	var frogs := get_tree().get_nodes_in_group(&"frogs")
+	for f: Node2D in frogs:
+		if not active or not view.grow(200).has_point(f.global_position):
+			f.queue_free()   # dawn, or far behind
+	if not active or frogs.size() >= MAX_FROGS:
+		return
+	var p := _spot(view, [T.PADDY], 10)
+	if p == Vector2.INF or p.distance_to(world.player.global_position) < 50.0:
+		return
+	var frog := Frog.new()
+	frog.setup(p + Vector2(0, 6))
+	frog.add_to_group(&"frogs")
+	world.entities.add_child(frog)
 
 
 # --- bats ---------------------------------------------------------------------------------
