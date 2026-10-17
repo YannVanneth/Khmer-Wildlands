@@ -32,8 +32,21 @@
   `godot --headless res://tests/parse_all.tscn` and `godot --headless res://tests/smoke_test.tscn`.
 - History: the village and characters are fiction. Real history appears only as background, and every
   "fact" note must be checked with sources (`Story.NOTE_FACTS`).
-- Music: the `Music` autoload plays `audio/music/day_*` (06:00–18:00) and `night_*` files with quiet gaps.
+- Music: the `Music` autoload plays `audio/music/day_*` (06:00–18:00), `night_*` and, on festival days,
+  `festival_*` files with quiet gaps.
   Never add copyrighted recordings (e.g. 1960s Khmer pop) without a licence in `docs/licence-log.md`.
 - UI: build panels with the theme from `UI.theme()` (lacquer/gold nine-slices from `art/ui/`); use
   `UI.picture`, `UI.icon_button`, `UI.divider`. Modals pop in; dialogue shows `art/ui/portrait_<npc>.png`.
 - Culture: follow the notes and sources in `docs/style-bible.md` (blue-and-white krama, phteah keung house…).
+- **Look of the world:** `DayLight` gives the time-of-day tint, darkness and lamp hours; `Atmosphere`
+  (in World) owns the CanvasModulate, cloud shadows, mist, rain, lightning and the shared materials
+  (`sway_material()` for plants, `water_material()`, `season_material()`). Things that glow at night join
+  the `night_lights` group and implement `draw_windows(ci, lamps)` / `draw_halos(ci, lamps, dark, halo)`;
+  `NightGlow` draws them on a layer the night tint doesn't darken. Buildings get lit windows from an
+  `<sprite>_lit.png` overlay (`LIT` in `tools/art/objects.py`). Costly effects check `Settings.effects`.
+- **Village life systems:** `Village` (autoload) holds friendships, gifts, sala-board requests and the
+  festival calendar; tastes and requests come from `data/villagers/*.tres`. Fish are `data/fish/*.tres`
+  (`FishData`, with a matching item). Mini-games (Fishing, BoatRace, CholChhoung) lock the player with
+  `player.fishing` / `player.locked` and take the interact button through `Game.player_interact()`.
+- Screenshots of the real game for reviews and store pages: `tools/shots/shots.tscn`; frame times:
+  `tools/shots/bench.tscn`.
