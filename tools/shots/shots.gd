@@ -26,7 +26,7 @@ const SHOTS := {
 	"province_farm": [true, 14, 19, 8 * 60, 1.0, false, false],
 	"ekphnom": [true, 100, 50, 16 * 60, 1.0, false, false],
 	"town_night": [true, 72, 22, 20 * 60, 1.0, false, false],
-	"fishing": [false, 24, 7.4, 16 * 60, 1.5, false, true],
+	"fishing": [false, 24, 8.2, 16 * 60, 1.5, false, true],
 	"board": [false, 32, 18, 9 * 60, 1.5, false, true],
 	"requests": [false, 26, 17, 9 * 60, 1.5, false, true],
 	"friends": [false, 26, 17, 9 * 60, 1.5, false, true],
