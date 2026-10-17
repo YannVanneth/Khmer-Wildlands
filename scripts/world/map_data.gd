@@ -282,6 +282,7 @@ const PROPS := [["coop", 4, 13], ["water_jar", 6.5, 10], ["tax_table", 24, 15], 
 const NPC_SPOTS := {
 	&"grandma": Vector2(7, 11), &"mother": Vector2(17, 10), &"father": Vector2(9, 11),
 	&"trader": Vector2(28, 24), &"mekhum": Vector2(26, 16), &"vannak": Vector2(33, 21),
+	&"heng": Vector2(33.5, 25.5),   # the peddler, every seventh day
 }
 ## The monks' alms round: waypoints in tiles; a third value pauses there (seconds) at a household.
 const ALMS_ROUTE := [

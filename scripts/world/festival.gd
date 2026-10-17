@@ -159,6 +159,8 @@ func draw_windows(ci: CanvasItem, _lamps: float) -> void:
 
 
 func draw_halos(ci: CanvasItem, _lamps: float, dark: float, halo: Texture2D) -> void:
+	if today == &"":
+		return
 	ci.draw_set_transform(Vector2.ZERO)
 	for f in _floats:
 		var p: Vector2 = f.pos + Vector2(0, sin(_t * 1.3 + f.phase))

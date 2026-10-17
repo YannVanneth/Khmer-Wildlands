@@ -31,6 +31,7 @@ var wildlife: Wildlife
 var fishing: Fishing
 var festival: Festival
 var chol_chhoung: CholChhoung
+var peddler_goods: Node2D
 var _barriers: Array[StaticBody2D] = []
 var nav := AStarGrid2D.new()   # walking grid for villagers (they keep to the roads)
 var _hint_cooldown := 0.0
@@ -96,6 +97,8 @@ func _ready() -> void:
 	atmosphere.world = self
 	add_child(atmosphere)
 	Story.objectives_changed.connect(refresh_cast)
+	GameClock.hour_changed.connect(func(_h: int) -> void: refresh_cast())   # the peddler comes and goes
+	GameClock.day_started.connect(func(_d: int) -> void: refresh_cast())
 	refresh_cast()
 
 
@@ -202,6 +205,10 @@ func _place_objects() -> void:
 		npc.setup(id, MapData.cell_bottom(L.NPC_SPOTS[id].x, L.NPC_SPOTS[id].y), 26.0)
 		npcs[id] = npc
 		entities.add_child(npc)
+	if L.NPC_SPOTS.has(&"heng"):   # the peddler's baskets beside him
+		peddler_goods = Decor.new()
+		peddler_goods.setup(&"peddler_goods", MapData.cell_bottom(L.NPC_SPOTS[&"heng"].x + 1.6, L.NPC_SPOTS[&"heng"].y))
+		entities.add_child(peddler_goods)
 	for p in L.PROPS:
 		_add_prop(StringName(p[0]), MapData.cell_bottom(p[1], p[2]))
 	for c in L.CART_STOPS:
@@ -339,6 +346,9 @@ func refresh_cast() -> void:
 	_set_present(&"father", c != Story.Chapter.LONG_ROAD)
 	_set_present(&"mekhum", Story.is_tax_day() or Progress.has_flag(&"mekhum_here"))
 	_set_present(&"vannak", c >= Story.Chapter.LONG_ROAD and not Progress.has_flag(&"vannak_left"))
+	_set_present(&"heng", Village.peddler_here())
+	if peddler_goods:
+		peddler_goods.visible = Village.peddler_here()
 	if c == Story.Chapter.PROLOGUE and not MapData.in_province():
 		_move_npc(&"father", MapData.cell_bottom(12, 20))
 	else:

@@ -565,6 +565,33 @@ func _run() -> void:
 	Survival.buff_until = 0
 	check(Survival.active_buff() == &"", "the meal wears off")
 
+	print("== The peddler")
+	var pday := GameClock.day
+	var peddler_day := ((pday / 7) + 1) * 7
+	while not Village.peddler_day(peddler_day):
+		peddler_day += 7
+	GameClock.day = peddler_day
+	GameClock.minutes = 10 * 60
+	game.world.refresh_cast()
+	check(game.world.npcs[&"heng"].visible and game.world.peddler_goods.visible, "Uncle Heng sets out his baskets on day %d" % peddler_day)
+	Inventory.money = 200
+	Trading.market = &"peddler"
+	check(Trading.sells_here(&"iron_hoe") and not Trading.sells_here(&"rice_seed"), "he sells his own goods")
+	game.buy(&"iron_hoe")
+	check(Inventory.has(&"iron_hoe") and not Inventory.has(&"hoe") and Inventory.equipped == &"iron_hoe", "the iron hoe replaces the old hoe")
+	var bed := Vector2i(16, 13)
+	for c in [bed + Vector2i.LEFT, bed, bed + Vector2i.RIGHT]:
+		FarmState.plots.erase(c)
+	game.world.player.facing = Vector2.UP
+	game._do_tile_action(&"till", bed)
+	check(FarmState.plot(bed + Vector2i.LEFT).get("tilled", false) and FarmState.plot(bed + Vector2i.RIGHT).get("tilled", false),
+		"the iron hoe turns three beds at once")
+	Trading.market = &"village"
+	GameClock.day = pday
+	game.world.refresh_cast()
+	check(not game.world.npcs[&"heng"].visible, "the peddler has moved on")
+	Inventory.equip(&"")
+
 	print("== Ox cart rides")
 	var cart: Prop = null
 	for n in game.world.entities.get_children():

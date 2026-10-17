@@ -1304,6 +1304,21 @@ def sand_stupa(built):
     return finish(c)
 
 
+def peddler_goods():
+    """The peddler's two baskets and carrying pole set down on a mat: cloth, pots, lamps."""
+    c = Canvas(40, 18)
+    c.rect(1, 14, 38, 3, P["palmleaf"]); c.rect(1, 14, 38, 1, P["palmleaf_dk"])
+    for x in (9, 30):
+        c.ellipse(x, 11, 7, 4, P["bamboo_dk"]); c.ellipse(x, 10, 6, 3, P["bamboo"])
+        for k in range(-5, 6, 2):
+            c.px(x + k, 12, P["bamboo_dk"])
+    c.rect(5, 6, 4, 3, P["purple"]); c.rect(9, 6, 4, 3, P["krama_blue"]); c.px(6, 6, P["gold_lt"])       # cloth
+    c.ellipse(27, 7, 2.5, 2.5, P["clay"]); c.ellipse(33, 7, 2, 2, P["gold_dk"])                            # a pot, a lamp
+    c.px(33, 6, P["fire_lt"])
+    c.line(2, 3, 38, 3, P["bamboo_dk"]); c.line(9, 3, 9, 6, P["wood_xd"]); c.line(30, 3, 30, 5, P["wood_xd"])
+    return finish(c)
+
+
 def egret(f):
     """Great egret, the white heron of Cambodian rice fields, facing right:
     0 standing, 1 pecking at the water, 2-3 flying (wings up / down)."""
@@ -1441,6 +1456,7 @@ def build_all(save, out):
     save(f"{out}/monkey.png", [monkey(0), monkey(1), monkey(0, True), monkey(1, True)])
     save(f"{out}/egret.png", [egret(f) for f in range(4)])
     save(f"{out}/notice_board.png", notice_board())
+    save(f"{out}/peddler_goods.png", peddler_goods())
     save(f"{out}/race_boat_a.png", [race_boat(0, 0), race_boat(1, 0)])
     save(f"{out}/race_boat_b.png", [race_boat(0, 1), race_boat(1, 1)])
     save(f"{out}/sand_stupa.png", [sand_stupa(False), sand_stupa(True)])

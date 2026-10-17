@@ -53,12 +53,13 @@ STYLE = {
     "chea": ("short", "wrap"), "nary": ("long", "bun"), "rith": ("short", "wrap"), "mealea": ("long", "bun"),
     "samnang": ("short", None),
     "kosal": ("short", "wrap"), "sophea": ("long", "bun"), "lim": ("short", "cap"),
+    "heng": ("short", "wrap"),
 }
 GREY_HAIR = {"grandma", "ta_mao", "chea"}
 # Krama colours per person: blue-and-white for most villagers, madder brown for Father.
 KRAMA = {"dara": "krama_blue", "father": "krama_brown", "ta_mao": "krama_blue", "kid_boy": "krama_blue",
          "sok": "krama_blue", "bora": "krama_blue", "chea": "krama_brown", "rith": "krama_blue",
-         "samnang": "krama_blue"}
+         "samnang": "krama_blue", "heng": "krama_brown"}
 SASH = {"mother": "krama_blue", "chanthy": "krama_brown", "phalla": "krama_blue", "sreymom": "krama_brown", "nary": "krama_blue", "mealea": "krama_brown"}
 SAMPOT = {"grandma", "mother", "trader", "chanthy", "kid_girl", "phalla", "sreymom", "pich", "nary", "mealea", "sophea"}   # patterned cloth
 JACKET = {"mekhum"}                                              # official's buttoned jacket

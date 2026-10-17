@@ -13,7 +13,7 @@ func _ready() -> void:
 
 
 func rebuild() -> void:
-	title_label.text = tr({&"lake": "UI_LAKE_MARKET", &"mill": "UI_RICE_MILL"}.get(Trading.market, "UI_MARKET"))
+	title_label.text = tr({&"lake": "UI_LAKE_MARKET", &"mill": "UI_RICE_MILL", &"peddler": "UI_PEDDLER"}.get(Trading.market, "UI_MARKET"))
 	UI.clear(body)
 	var top := UI.hbox(4)
 	top.add_child(UI.picture("ui/icon_coin", Vector2(10, 10)))

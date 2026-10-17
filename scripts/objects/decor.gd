@@ -46,6 +46,7 @@ const KINDS := {
 	&"lotus": ["objects/lotus", Vector2.ZERO],
 	&"shophouse": ["objects/shophouse", Vector2(50, 8), 0, 3],
 	&"rice_mill": ["objects/rice_mill", Vector2(64, 10)],
+	&"peddler_goods": ["objects/peddler_goods", Vector2.ZERO],
 }
 ## Plants that sway in the wind.
 const PLANTS: Array[StringName] = [&"palm", &"palm_ladder", &"banana", &"mango_tree", &"flowers"]

@@ -267,6 +267,7 @@ PORTRAIT = {   # hair style, extra, hair colour key
     "chea": ("short", "beard"), "nary": ("bun", None), "rith": ("short", "wrap"), "mealea": ("bun", "earrings"),
     "samnang": ("short", None),
     "kosal": ("short", "wrap"), "sophea": ("bun", "earrings"), "lim": ("short", "cap"),
+    "heng": ("short", "wrap"),
 }
 GREY = {"grandma", "ta_mao", "chea"}
 KRAMA_NECK = {"dara": "krama_blue", "father": "krama_brown", "ta_mao": "krama_blue", "dara_child": "krama_blue",

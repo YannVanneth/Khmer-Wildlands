@@ -11,6 +11,9 @@ const LAKE_PAYS := {&"rice": 1.25, &"corn": 1.15, &"water_spinach": 1.15, &"egg"
 const MILL_PAYS := {&"rice": 1.5, &"corn": 1.1}
 const MILL_GOODS: Array[StringName] = [&"rice_seed"]
 
+## What Uncle Heng the peddler brings from the city every seventh day (nobody else sells it).
+const PEDDLER_GOODS: Array[StringName] = [&"iron_hoe", &"fine_rod", &"kerosene_lantern", &"silk_krama", &"pumpkin_seed", &"chili_seed"]
+
 static var market := &"village"   # which stall the shop panel is showing
 
 
@@ -55,7 +58,8 @@ static func sells_here(id: StringName) -> bool:
 	match market:
 		&"lake": return id in LAKE_GOODS or id in [&"fishing_rod", &"pratip"]
 		&"mill": return id in MILL_GOODS
-	return not id in LAKE_GOODS
+		&"peddler": return id in PEDDLER_GOODS
+	return not id in LAKE_GOODS and not (id in PEDDLER_GOODS and not id.ends_with("_seed"))
 
 
 static func buyable() -> Array[ItemData]:

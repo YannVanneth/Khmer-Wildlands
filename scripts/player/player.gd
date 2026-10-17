@@ -232,7 +232,7 @@ func _draw() -> void:
 		var side := 1.0 if facing.x >= 0 else -1.0
 		var hand := Vector2(6 * side, -height() * 0.45)
 		var angle := 0.0
-		if fishing and eq == &"fishing_rod":   # rod held up and out over the water
+		if fishing and eq in Fishing.RODS:   # rod held up and out over the water
 			angle = -0.75 * side
 			hand += Vector2(2 * side, -2)
 		elif _act_t > 0.0:

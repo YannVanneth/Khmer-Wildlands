@@ -151,7 +151,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 ## One-time tips the first time Dara holds something new.
 func _tips() -> void:
-	if Inventory.equipped == &"fishing_rod" and not Progress.has_flag(&"tip_fishing"):
+	if Inventory.equipped in Fishing.RODS and not Progress.has_flag(&"tip_fishing"):
 		Progress.set_flag(&"tip_fishing")
 		toast(tr("MSG_TIP_FISHING"), &"fishing_rod")
 
@@ -242,9 +242,9 @@ func tile_action(cell: Vector2i) -> StringName:
 			return &"refill"
 		if Inventory.water > 0 and FarmState.needs_water(cell):
 			return &"water"
-	elif eq == &"hoe" and FarmState.can_till(cell):
+	elif eq in [&"hoe", &"iron_hoe"] and FarmState.can_till(cell):
 		return &"till"
-	elif eq == &"fishing_rod" and world.water_kind(cell) != &"":
+	elif eq in Fishing.RODS and world.water_kind(cell) != &"":
 		return &"fish"
 	elif item and item.kind == ItemData.Kind.SEED and FarmState.plant_error(cell, eq) == "":
 		return &"plant"
@@ -267,7 +267,7 @@ func tile_error(cell: Vector2i) -> String:
 	var item := Db.item(eq) if eq != &"" else null
 	var farm := FarmState.soil_at(cell) != FarmState.Soil.NONE
 	if world.tile_at(cell) == MapData.T.WATER:
-		return "MSG_BUCKET_FULL" if eq == &"bucket" else ("" if eq == &"fishing_rod" else "MSG_HOLD_BUCKET")
+		return "MSG_BUCKET_FULL" if eq == &"bucket" else ("" if eq in Fishing.RODS else "MSG_HOLD_BUCKET")
 	if item and item.kind == ItemData.Kind.SEED and farm:
 		return FarmState.plant_error(cell, eq)
 	if eq == &"bucket" and Inventory.water == 0 and FarmState.needs_water(cell):
@@ -307,6 +307,12 @@ func _do_tile_action(act: StringName, cell: Vector2i) -> void:
 			Fx.splash(world.entities, _cell_ground(cell))
 		&"till":
 			FarmState.till(cell)
+			if Inventory.equipped == &"iron_hoe":   # the iron blade turns the beds on either side too
+				var side := Vector2i(1, 0) if absf(world.player.facing.y) >= absf(world.player.facing.x) else Vector2i(0, 1)
+				for c in [cell + side, cell - side]:
+					if FarmState.can_till(c):
+						FarmState.till(c)
+						Fx.soil(world.entities, _cell_ground(c))
 			Survival.spend_energy(2.0)
 			sfx(&"chop", -3.0)
 			Fx.soil(world.entities, _cell_ground(cell))
@@ -411,9 +417,18 @@ func craft(r: RecipeData) -> void:
 			toast(tr("MSG_CARRYING_POLE") % Inventory.POLE_CAPACITY)
 
 
+## Better tools from the peddler replace the old ones (the hoe, the bamboo rod).
+const UPGRADES := {&"iron_hoe": &"hoe", &"fine_rod": &"fishing_rod"}
+
+
 func buy(id: StringName) -> void:
 	if Trading.buy(id):
 		sfx(&"coin")
+		if UPGRADES.has(id):
+			Inventory.remove(UPGRADES[id])
+			Inventory.equip(id)
+		if id in [&"iron_hoe", &"fine_rod", &"kerosene_lantern"]:
+			toast(tr("MSG_BOUGHT_%s" % String(id).to_upper()), id)
 
 
 func sell(id: StringName, n: int) -> void:
@@ -550,7 +565,7 @@ func use_prop(prop: Prop) -> void:
 					if Progress.count(StringName("stupa_%d" % i)) == GameClock.day:
 						built += 1
 				if built == world.L.FESTIVAL.stupas.size():
-					Progress.reputation += 2
+					Progress.add_reputation(2)
 					Progress.set_flag(&"stupas_done")
 					toast(tr("MSG_STUPAS_DONE"))
 				else:
@@ -661,7 +676,7 @@ func finish_race(won: bool) -> void:
 	if won:
 		Inventory.add_money(30)
 		Progress.add_count(&"coins_earned", 30)
-		Progress.reputation += 2
+		Progress.add_reputation(2)
 		Progress.add_count(&"races_won")
 		toast(tr("MSG_RACE_WON"), &"")
 	else:
@@ -680,7 +695,7 @@ func _float_lantern() -> void:
 	else:
 		Inventory.remove(&"pratip")
 		Progress.counters[&"lantern_day"] = GameClock.day
-		Progress.reputation += 1
+		Progress.add_reputation(1)
 		world.festival.float_lantern(world.player.global_position + world.player.facing.normalized() * 14.0)
 		sfx(&"water", -6.0)
 		await say("", "DLG_FLOAT_WISH")
@@ -844,6 +859,8 @@ func _show_morning(overnight: PackedStringArray) -> void:
 		today.append(tr("MORNING_FESTIVAL_TOMORROW") % tr("FESTIVAL_" + String(Village.festival(GameClock.day + 1)).to_upper()))
 	if not Village.requests.is_empty() and Village.board_open():
 		today.append(tr("MORNING_REQUESTS") % Village.requests.size())
+	if Village.peddler_day():
+		today.append(tr("MORNING_PEDDLER"))
 	morning_panel.show_summary(lines, today)
 	if Village.festival() != &"":   # after the summary: today's festival
 		await morning_panel.closed
@@ -943,6 +960,12 @@ func talk(id: StringName) -> void:
 				await say(sp, "DLG_LIM_HELLO")
 			Trading.market = &"mill"
 			shop_panel.open()
+		&"heng":
+			if _talked_today.get(id, -1) != GameClock.day:
+				_talked_today[id] = GameClock.day
+				await say(sp, "DLG_HENG_HELLO")
+			Trading.market = &"peddler"
+			shop_panel.open()
 		&"mekhum":
 			if Story.is_tax_day():
 				await _tax_conversation()
@@ -1016,7 +1039,7 @@ func _talk_vannak(sp: String) -> void:
 		var pick := await ask(sp, tr("DLG_VANNAK_ASK"), [tr("CHOICE_GIVE_SPINACH"), tr("CHOICE_NOT_NOW")])
 		if pick == 0:
 			Inventory.remove(&"water_spinach", 3)
-			Progress.reputation += 1
+			Progress.add_reputation(1)
 			Progress.set_flag(&"helped_vannak")
 			await say(sp, "DLG_VANNAK_THANKS")
 	else:

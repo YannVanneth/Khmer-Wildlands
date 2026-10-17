@@ -637,3 +637,14 @@ MSG_BUFF_STRONG,Well fed: work tires you less for %d hours.,ឆ្អែតល�
 MSG_BUFF_SWIFT,Light on your feet: you walk faster for %d hours.,ជើងស្រាល៖ អ្នកដើរលឿនជាងមុនក្នុងរយៈពេល %d ម៉ោង។
 UI_BUFF_STRONG,Well fed,ឆ្អែតល្អ
 UI_BUFF_SWIFT,Light-footed,ជើងស្រាល
+NPC_HENG,"Uncle Heng, the peddler",ពូហេង អ្នកលក់ដូរ
+DLG_HENG_HELLO,"Iron from Phnom Penh, silk from Takeo, lamp oil from the city! Have a look — I'm only here until the afternoon.",ដែកពីភ្នំពេញ សូត្រពីតាកែវ ប្រេងចង្កៀងពីទីក្រុង! មកមើលសិន — ខ្ញុំនៅទីនេះត្រឹមតែពេលរសៀលទេ។
+UI_PEDDLER,Uncle Heng's baskets,កញ្ជើរបស់ពូហេង
+MORNING_PEDDLER,"Uncle Heng the peddler is at the market today, until the afternoon.",ថ្ងៃនេះពូហេងអ្នកលក់ដូរមកផ្សារ រហូតដល់ពេលរសៀល។
+ITEM_IRON_HOE,Iron hoe,ចបដែក
+ITEM_FINE_ROD,Rattan rod,ដងសន្ទូចផ្ដៅ
+ITEM_KEROSENE_LANTERN,Kerosene lantern,ចង្កៀងប្រេងកាត
+ITEM_SILK_KRAMA,Silk krama,ក្រមាសូត្រ
+MSG_BOUGHT_IRON_HOE,The iron hoe turns three beds in one stroke.,ចបដែកជីកបានរងបីក្នុងមួយដង។
+MSG_BOUGHT_FINE_ROD,The springy rattan rod makes it easier to keep a fish on the line.,ដងសន្ទូចផ្ដៅយឺតៗ ធ្វើឱ្យងាយរក្សាត្រីឱ្យជាប់សន្ទូច។
+MSG_BOUGHT_KEROSENE_LANTERN,The kerosene lantern lights a wider circle at night.,ចង្កៀងប្រេងកាតបំភ្លឺបានទូលាយជាងមុននៅពេលយប់។

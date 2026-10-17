@@ -150,6 +150,7 @@ const SPOTS := [
 const PROPS := [["coop", 8, 17], ["water_jar", 8.5, 13], ["stele_ekphnom", 97.5, 48], ["notice_board", 83.5, 24]]
 const NPC_SPOTS := {
 	&"grandma": Vector2(9, 14), &"mother": Vector2(19, 15), &"father": Vector2(13, 15),
+	&"heng": Vector2(75, 25.5),
 }
 const ALMS_ROUTE := [
 	[67, 9], [67, 20], [56, 20], [40, 20, 5.0], [30, 20, 5.0], [15, 20, 7.0], [30, 20], [56, 20],

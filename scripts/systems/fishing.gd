@@ -11,6 +11,9 @@ enum State { IDLE, CAST, WAIT, BITE, REEL }
 const BITE_WINDOW := 0.9
 const ENERGY := 1.0
 const REACH_TILES := 3      # how far the float can land
+const RODS: Array[StringName] = [&"fishing_rod", &"fine_rod"]
+const FINE_ZONE := 0.04     # the peddler's rattan rod: a wider gold zone
+const FINE_PULL := 1.2      #   and the catch meter fills faster
 
 var world: World
 var state := State.IDLE
@@ -34,7 +37,8 @@ func active() -> bool:
 
 
 func zone_half() -> float:
-	return lerpf(0.2, 0.11, fish.difficulty) if fish else 0.2
+	var fine := FINE_ZONE if Inventory.equipped == &"fine_rod" else 0.0
+	return (lerpf(0.2, 0.11, fish.difficulty) if fish else 0.2) + fine
 
 
 ## What bites in `water_kind` right now, picked by weight (null if nothing does).
@@ -117,7 +121,7 @@ func _process(delta: float) -> void:
 		return
 	_t += delta
 	var p := world.player
-	if Input.get_vector("move_left", "move_right", "move_up", "move_down") != Vector2.ZERO or Inventory.equipped != &"fishing_rod":
+	if Input.get_vector("move_left", "move_right", "move_up", "move_down") != Vector2.ZERO or not Inventory.equipped in RODS:
 		_end()   # walked off: the line comes in
 		return
 	match state:
@@ -167,7 +171,8 @@ func _reel(delta: float) -> void:
 		_fish_target = clampf(fish_pos + randf_range(-0.6, 0.6) * (0.5 + d), 0.05, 0.95)
 	fish_pos = move_toward(fish_pos, _fish_target, delta * (0.22 + d * 0.95))
 	var inside := absf(fish_pos - zone) <= half
-	progress += ((0.34 - d * 0.12) if inside else -(0.16 + d * 0.14)) * delta
+	var pull := FINE_PULL if Inventory.equipped == &"fine_rod" else 1.0
+	progress += ((0.34 - d * 0.12) * pull if inside else -(0.16 + d * 0.14)) * delta
 	_click -= delta
 	if inside and _click <= 0.0:
 		_click = 0.45
@@ -191,7 +196,7 @@ func _land() -> void:
 	if cm > Progress.count(StringName("fish_cm_" + String(f.id))):
 		Progress.counters[StringName("fish_cm_" + String(f.id))] = cm
 	if f.legendary and first:
-		Progress.reputation += 2   # the whole village talks about it
+		Progress.add_reputation(2)   # the whole village talks about it
 	if first and caught_all():
 		Progress.set_flag(&"fish_journal_done")
 	Fx.splash(world.entities, _float + Vector2(0, 2))

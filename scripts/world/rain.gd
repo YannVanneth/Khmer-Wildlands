@@ -9,7 +9,7 @@ var _drops: Array[Vector3] = []   # x, y (0..1), speed
 
 
 func _ready() -> void:
-	set_anchors_preset(Control.PRESET_FULL_RECT)
+	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	for i in MAX_DROPS:
 		_drops.append(Vector3(randf(), randf(), randf_range(0.8, 1.3)))
@@ -32,7 +32,7 @@ func _process(delta: float) -> void:
 
 
 func _draw() -> void:
-	var s := size
+	var s := get_viewport_rect().size   # (a Control under a CanvasLayer may not have been sized yet)
 	var n := MAX_DROPS if Weather.stormy() else RAIN_DROPS
 	var lean := -(1.5 + 2.5 * Weather.wind())
 	var length := 12.0 if Weather.stormy() else 9.0

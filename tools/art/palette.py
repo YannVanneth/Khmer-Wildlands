@@ -85,6 +85,8 @@ CLOTHES = {
     "kosal": ("b5c98f", "99ad74", "4a4a5a", "3a3a48"),      # west-bank neighbour
     "sophea": ("8fb8d9", "749cbd", "8a4a5a", "703b48"),     # market woman
     "lim": ("f2efe6", "d6d2c6", "2f3a4a", "252e3b"),        # rice merchant at the mill
+    # travellers
+    "heng": ("6f8fb0", "57748f", "3d3a4a", "302d3a"),       # the peddler who comes every seventh day
 }
 
 # Which villagers are children (shorter sprite sheets)

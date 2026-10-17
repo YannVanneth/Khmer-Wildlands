@@ -54,7 +54,7 @@ func add_friendship(id: StringName, points: int) -> void:
 	var now := hearts(id)
 	var who := tr("NPC_" + String(id).to_upper())
 	if now > before:
-		Progress.reputation += now - before
+		Progress.add_reputation(now - before)
 		Story.message.emit(tr("MSG_FRIENDSHIP_UP") % [who, now])
 		var taste: VillagerData = Db.villagers.get(id)
 		if now >= PRESENT_HEARTS and taste and taste.present != &"" and not Progress.has_flag(StringName("present_" + String(id))):
@@ -92,6 +92,8 @@ func taste(id: StringName, item: StringName) -> StringName:
 	var t: VillagerData = Db.villagers.get(id)
 	if t == null:
 		return &"nice"
+	if item == &"silk_krama":   # a silk krama from Takeo is a gift everyone treasures
+		return &"love"
 	if item in t.loves:
 		return &"love"
 	if item in t.likes:
@@ -126,6 +128,16 @@ func festival(day := -1) -> StringName:
 	if (d - 1) % Weather.SEASON_DAYS != Weather.SEASON_DAYS - 1:
 		return &""
 	return &"water_festival" if Weather.is_wet(d) else &"new_year"
+
+
+## Uncle Heng the peddler comes every seventh day (not on festival days), 07:00–17:00.
+func peddler_day(day := -1) -> bool:
+	var d := GameClock.day if day < 0 else day
+	return d % 7 == 0 and festival(d) == &""
+
+
+func peddler_here() -> bool:
+	return peddler_day() and GameClock.hour() >= 7 and GameClock.hour() < 17
 
 
 # --- the sala board -----------------------------------------------------------------------
@@ -196,7 +208,7 @@ func deliver(i: int) -> bool:
 	requests_done += 1
 	add_friendship(r.who, REQUEST_POINTS)
 	if requests_done % REQUESTS_PER_MERIT == 0:
-		Progress.reputation += 1
+		Progress.add_reputation(1)
 		Story.message.emit(tr("MSG_REQUEST_MERIT"))
 	changed.emit()
 	return true

@@ -188,8 +188,10 @@ func update_now() -> void:
 	var dark := DayLight.darkness()
 	var rich := Settings.effects
 	tint.color = DayLight.tint()
-	if world.player:
-		world.player.lantern.energy = dark * 0.9
+	if world.player:   # the kerosene lantern from the peddler lights a wider circle
+		var kerosene := Inventory.has(&"kerosene_lantern")
+		world.player.lantern.energy = dark * (1.05 if kerosene else 0.9)
+		world.player.lantern.texture_scale = 1.7 if kerosene else 1.0
 	var wind := Weather.wind()
 	sway_material().set_shader_parameter("strength", wind * 0.9 if rich else 0.0)
 	sway_material().set_shader_parameter("speed", 1.1 + wind * 0.6)

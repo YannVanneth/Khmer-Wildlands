@@ -88,7 +88,7 @@ func hen_caught(hen: Node) -> void:
 func buffalo_cleared() -> void:
 	if Progress.count(&"buffalo_help_day") != GameClock.day:
 		Progress.counters[&"buffalo_help_day"] = GameClock.day
-		Progress.reputation += 1
+		Progress.add_reputation(1)
 	for v in world.villagers:
 		if v.npc_id == &"sok" and v.visible:
 			v.bubble(tr("BUBBLE_THANKS"))

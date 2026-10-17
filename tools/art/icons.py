@@ -290,6 +290,45 @@ def machu():
     return c
 
 
+def iron_hoe():
+    c = _c()
+    c.line(3, 14, 11, 4, P["wood"]); c.line(4, 14, 12, 4, P["wood_dk"])
+    c.rect(9, 2, 6, 2, P["stone_dk"])
+    c.rect(12, 4, 3, 6, P["buffalo"]); c.rect(12, 4, 1, 6, P["buffalo_lt"]); c.rect(12, 9, 3, 1, P["buffalo_dk"])
+    return done(c)
+
+
+def fine_rod():
+    c = _c()   # a springy rattan rod with a silk line
+    c.line(2, 14, 13, 1, P["wood_lt"]); c.line(3, 14, 14, 1, P["wood"])
+    for k in (3, 6, 9):
+        c.px(2 + k, 14 - k - 1, P["wood_dk"])
+    c.line(14, 1, 14, 11, P["gold_lt"])
+    c.rect(13, 11, 2, 2, P["red"])
+    c.rect(2, 12, 3, 2, P["krama_brown"])
+    return done(c)
+
+
+def kerosene_lantern():
+    c = _c()
+    c.rect(5, 3, 6, 2, P["gold_dk"]); c.line(6, 1, 9, 1, P["gold_dk"]); c.px(5, 2, P["gold_dk"]); c.px(10, 2, P["gold_dk"])
+    c.ellipse(8, 9, 3.5, 4, P["fire_lt"]); c.ellipse(8, 9, 2, 2.5, P["yellow"]); c.px(8, 9, P["white"])
+    c.line(4, 5, 4, 13, P["gold"]); c.line(11, 5, 11, 13, P["gold"])
+    c.rect(4, 13, 8, 2, P["gold_dk"])
+    return done(c)
+
+
+def silk_krama():
+    c = _c()
+    c.poly([(2, 4), (14, 3), (13, 12), (3, 13)], P["purple"])
+    for x in range(3, 14, 3):
+        c.line(x, 3, x, 13, P["gold_lt"])
+    c.line(2, 8, 14, 8, P["gold"])
+    for x in range(4, 14, 2):
+        c.px(x, 14, P["purple"])
+    return done(c)
+
+
 def carrying_pole():
     c = _c()   # a bamboo pole across the shoulders, a bucket hanging from each end
     c.line(1, 4, 14, 4, P["bamboo"]); c.line(1, 5, 14, 5, P["bamboo_dk"])
@@ -391,7 +430,8 @@ ICONS = {
     "rat_trap": rat_trap, "clapper": clapper,
     "fishing_rod": rod, "fish_amok": amok, "samlor_machu": machu,
     "ambok": ambok, "num_ansom": ansom, "pratip": pratip,
-    "carrying_pole": carrying_pole, "cucumber": cucumber, "chili": chili, "pumpkin": pumpkin, "sankya_lapov": sankya,
+    "carrying_pole": carrying_pole, "iron_hoe": iron_hoe, "fine_rod": fine_rod,
+    "kerosene_lantern": kerosene_lantern, "silk_krama": silk_krama, "cucumber": cucumber, "chili": chili, "pumpkin": pumpkin, "sankya_lapov": sankya,
     "cucumber_seed": lambda: seed_bag("leaf"), "chili_seed": lambda: seed_bag("red"),
     "pumpkin_seed": lambda: seed_bag("orange"),
     **FISH,

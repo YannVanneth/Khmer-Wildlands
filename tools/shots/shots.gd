@@ -31,6 +31,7 @@ const SHOTS := {
 	"dry_season": [false, 14, 22, 10 * 60, 1.0, false, false],
 	"cart_village": [false, 31, 30, 10 * 60, 1.5, false, false],
 	"cart_lake": [false, 78, 29, 10 * 60, 1.5, false, false],
+	"peddler": [false, 33, 27.5, 10 * 60, 1.5, false, false],
 	"lanterns": [false, 88, 15, 20 * 60 + 30, 1.0, false, false],
 	"new_year": [false, 24, 6, 10 * 60, 1.0, false, false],
 }
@@ -115,7 +116,7 @@ func _new_game(province: bool) -> void:
 
 
 func _shot(name: String, s: Array) -> void:
-	GameClock.day = 20 if name == "dry_season" else 2
+	GameClock.day = {"dry_season": 20, "peddler": 7}.get(name, 2)
 	Weather.changed.emit()
 	Weather.rain_today = s[5]
 	Weather.storm_today = name == "storm"
@@ -125,6 +126,7 @@ func _shot(name: String, s: Array) -> void:
 	game.world.player.camera.zoom = Vector2.ONE * float(s[4])
 	game.world.player.camera.reset_smoothing()
 	game.hud.visible = s[6]
+	game.world.refresh_cast()
 	if name == "fishing":   # a snakehead on the line at the lotus pond
 		Inventory.add(&"fishing_rod")
 		Inventory.equip(&"fishing_rod")

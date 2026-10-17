@@ -42,6 +42,12 @@ func add_count(c: StringName, n := 1) -> void:
 	changed.emit()
 
 
+## The family's good name in the village; listeners (goals, HUD) hear about it.
+func add_reputation(n: int) -> void:
+	reputation += n
+	changed.emit()
+
+
 func level(spot: StringName) -> int:
 	return built.get(spot, {}).get("level", 0)
 
