@@ -79,6 +79,12 @@ ox-cart rides, new music and an epilogue. Details below.
   hands for their blessing, play chol chhoung with the children; Mother wraps num ansom.
 - **Ox carts** wait at the market, Phum Tbong, the lake road and the end of the provincial road
   (and in Battambang): 2 coins take Dara to any stop he has already found.
+- **Uncle Heng the peddler** comes to the market every seventh day (not on festival days) with
+  goods from the city: an iron hoe that turns three beds at once, a rattan rod that makes fish easier
+  to land, a kerosene lantern that lights a wider circle at night, a silk krama every neighbour loves.
+- **Good meals** give a buff for a few hours: *well fed* (work tires less) or *light-footed*
+  (faster walking). **The family dog** trots after Dara. Villagers wear straw hats in the rain.
+- The pause menu's **Calendar** shows the year: seasons, festivals, the peddler's days and tax day.
 - **An epilogue** when the family's new life in Battambang is complete, then life goals: every
   fish, a best friend, the boat race, twenty requests and the New Year stupas.
 

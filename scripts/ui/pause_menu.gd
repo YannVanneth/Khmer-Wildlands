@@ -1,7 +1,7 @@
 extends Modal
 ## Pause menu pages: main, settings, history notes, and the district map with goals.
 
-enum Page { MAIN, SETTINGS, NOTES, MAP, FISH, FRIENDS }
+enum Page { MAIN, SETTINGS, NOTES, MAP, FISH, FRIENDS, CALENDAR }
 
 ## Map colours per tile type (MapData.T order).
 const MAP_COLORS := ["8cbf63", "dcbc8c", "6fb3d9", "8cc2a6", "a8794e", "5f9a4e", "9fc56a", "356438",
@@ -25,6 +25,7 @@ func rebuild() -> void:
 		Page.MAP: _build_map()
 		Page.FISH: _build_fish()
 		Page.FRIENDS: _build_friends()
+		Page.CALENDAR: _build_calendar()
 
 
 func _go(p: Page) -> void:
@@ -43,6 +44,7 @@ func _build_main() -> void:
 	v.add_child(UI.button(tr("UI_NOTES") + " (%d)" % Progress.notes.size(), _go.bind(Page.NOTES)))
 	v.add_child(UI.button(tr("UI_FISH_JOURNAL") + " (%d/%d)" % [_fish_caught(), Db.fish.size()], _go.bind(Page.FISH)))
 	v.add_child(UI.button(tr("UI_FRIENDS"), _go.bind(Page.FRIENDS)))
+	v.add_child(UI.button(tr("UI_CALENDAR"), _go.bind(Page.CALENDAR)))
 	v.add_child(UI.button(tr("UI_SETTINGS"), _go.bind(Page.SETTINGS)))
 	if Game.current.has_method("open_bug_report"):
 		v.add_child(UI.button(tr("UI_REPORT"), func() -> void:
@@ -142,6 +144,48 @@ func _column() -> GridContainer:
 			n.size_flags_horizontal = Control.SIZE_EXPAND_FILL)
 	body.add_child(g)
 	return g
+
+
+## The village year at a glance: 28 days, the wet season then the dry; festivals on the
+## last day of each, Uncle Heng every seventh day, and tax day while it is still to come.
+func _build_calendar() -> void:
+	title_label.text = tr("UI_CALENDAR")
+	var first := ((GameClock.day - 1) / (Weather.SEASON_DAYS * 2)) * Weather.SEASON_DAYS * 2 + 1
+	var g := UI.grid(7)
+	g.add_theme_constant_override("h_separation", 2)
+	g.add_theme_constant_override("v_separation", 2)
+	body.add_child(g)
+	for d in range(first, first + Weather.SEASON_DAYS * 2):
+		var wet := Weather.is_wet(d)
+		var cell := PanelContainer.new()
+		var border := Color("e3b04b") if d == GameClock.day else Color(0, 0, 0, 0)
+		cell.add_theme_stylebox_override("panel", UI.box(Color("3a5a6a") if wet else Color("6a5a3a"), border, 1))
+		cell.custom_minimum_size = Vector2(46, 24)
+		if d < GameClock.day:
+			cell.modulate = Color(1, 1, 1, 0.45)
+		var row := UI.hbox(1)
+		cell.add_child(row)
+		row.add_child(UI.label(str(d), UI.CREAM if d != GameClock.day else UI.GOLD, 8))
+		var icon := ""
+		if Village.festival(d) == &"water_festival":
+			icon = "icons/pratip"
+		elif Village.festival(d) == &"new_year":
+			icon = "icons/num_ansom"
+		elif Village.peddler_day(d):
+			icon = "icons/silk_krama"
+		if Story.chapter == Story.Chapter.BUFFALO_NIGHT and d == Story.tax_day and not Progress.has_flag(&"tax_resolved"):
+			icon = "ui/icon_coin"
+		if icon != "":
+			row.add_child(UI.picture(icon, Vector2(12, 12)))
+		g.add_child(cell)
+	var legend := UI.hbox(UI.GAP)
+	for e in [["icons/pratip", "FESTIVAL_WATER_FESTIVAL"], ["icons/num_ansom", "FESTIVAL_NEW_YEAR"],
+			["icons/silk_krama", "UI_CAL_PEDDLER"], ["ui/icon_coin", "UI_CAL_TAX"]]:
+		legend.add_child(UI.picture(e[0], Vector2(9, 9)))
+		legend.add_child(UI.label(tr(e[1]), UI.MUTED, 7))
+	body.add_child(legend)
+	body.add_child(UI.label(tr("UI_CAL_SEASONS"), UI.MUTED, 7))
+	body.add_child(UI.button(tr("UI_BACK"), _go.bind(Page.MAIN)))
 
 
 ## Neighbours Dara knows: hearts of friendship, and the gifts found to please them.

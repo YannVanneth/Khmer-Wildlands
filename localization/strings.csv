@@ -648,3 +648,23 @@ ITEM_SILK_KRAMA,Silk krama,ក្រមាសូត្រ
 MSG_BOUGHT_IRON_HOE,The iron hoe turns three beds in one stroke.,ចបដែកជីកបានរងបីក្នុងមួយដង។
 MSG_BOUGHT_FINE_ROD,The springy rattan rod makes it easier to keep a fish on the line.,ដងសន្ទូចផ្ដៅយឺតៗ ធ្វើឱ្យងាយរក្សាត្រីឱ្យជាប់សន្ទូច។
 MSG_BOUGHT_KEROSENE_LANTERN,The kerosene lantern lights a wider circle at night.,ចង្កៀងប្រេងកាតបំភ្លឺបានទូលាយជាងមុននៅពេលយប់។
+UI_CALENDAR,Calendar,ប្រតិទិន
+UI_CAL_PEDDLER,Peddler,អ្នកលក់ដូរ
+UI_CAL_TAX,Tax day,ថ្ងៃបង់ពន្ធ
+UI_CAL_SEASONS,Blue: the wet season · brown: the dry season,ពណ៌ខៀវ៖ រដូវវស្សា · ពណ៌ត្នោត៖ រដូវប្រាំង
+MORNING_RAIN_TOMORROW,Grandmother looks at the sky: rain tomorrow.,យាយមើលមេឃ៖ ថ្ងៃស្អែកភ្លៀង។
+MORNING_STORM_TOMORROW,Grandmother looks at the sky: a storm is coming tomorrow.,យាយមើលមេឃ៖ ថ្ងៃស្អែកនឹងមានព្យុះ។
+DLG_V_PHALLA_FRIEND,When I weave a pattern I count the threads like prayers. This one is for your mother — don't tell her yet!,ពេលខ្ញុំត្បាញ ខ្ញុំរាប់សរសៃអំបោះដូចសូត្រធម៌។ ក្បាច់នេះសម្រាប់ម្ដាយក្មួយ — កុំទាន់ប្រាប់គាត់អី!
+DLG_V_SOK_FRIEND,My buffalo is older than you. She knows the paddy better than I do — I just walk behind her.,ក្របីខ្ញុំចាស់ជាងក្មួយទៅទៀត។ វាស្គាល់ស្រែច្បាស់ជាងខ្ញុំ — ខ្ញុំគ្រាន់តែដើរតាមក្រោយវា។
+DLG_V_TA_MAO_FRIEND,"When I was young the river rose to the pagoda steps and we paddled to the market. Times change, but the river remembers.",កាលខ្ញុំនៅក្មេង ទឹកទន្លេឡើងដល់ជណ្ដើរវត្ត ហើយយើងចែវទូកទៅផ្សារ។ ពេលវេលាប្រែប្រួល ប៉ុន្តែទន្លេនៅចាំ។
+DLG_V_SREYMOM_FRIEND,"One day I want to see Phnom Penh, the palace roofs shining like gold. Will you come with me?",ថ្ងៃណាមួយ ខ្ញុំចង់ទៅមើលភ្នំពេញ ដំបូលវាំងភ្លឺដូចមាស។ ទៅជាមួយខ្ញុំទេ?
+DLG_V_PICH_FRIEND,"I found a nest of baby egrets by the paddy! Shh, it's our secret.",ខ្ញុំឃើញសំបុកកូនកុកនៅក្បែរស្រែ! ស្ងាត់ៗ វាជាអាថ៌កំបាំងរបស់យើង។
+DLG_V_BORA_FRIEND,The monks say I read well. Maybe one day I'll teach the little ones at the pagoda school!,ព្រះសង្ឃថាខ្ញុំអានពូកែ។ ប្រហែលថ្ងៃណាមួយ ខ្ញុំនឹងបង្រៀនក្មេងៗនៅសាលាវត្ត!
+DLG_V_CHEA_FRIEND,"When the frogs sing loudly at dusk, the rain comes before morning. Fifty years they have never lied to me.",ពេលកង្កែបយំខ្លាំងពេលល្ងាច ភ្លៀងនឹងធ្លាក់មុនព្រឹក។ ហាសិបឆ្នាំហើយ វាមិនដែលកុហកខ្ញុំទេ។
+DLG_V_NARY_FRIEND,My little sister is getting married after the harvest. The whole of Phum Tbong will dance!,ប្អូនស្រីខ្ញុំនឹងរៀបការក្រោយច្រូតកាត់។ ភូមិត្បូងទាំងមូលនឹងរាំលេង!
+DLG_V_RITH_FRIEND,"My grandfather once saw a trey reach in the lake at dawn, in the rainy season — longer than his boat. I'm still waiting for mine.",ជីតាខ្ញុំធ្លាប់ឃើញត្រីរាជក្នុងបឹងពេលព្រលឹម នៅរដូវវស្សា — វែងជាងទូករបស់គាត់។ ខ្ញុំនៅរង់ចាំត្រីរាជរបស់ខ្ញុំនៅឡើយ។
+DLG_V_MEALEA_FRIEND,"The fish come back with the floods every year. As long as the lake breathes, we eat.",ត្រីត្រឡប់មកវិញជាមួយទឹកជំនន់រៀងរាល់ឆ្នាំ។ ដរាបណាបឹងនៅដកដង្ហើម យើងមានបាយហូប។
+DLG_V_SAMNANG_FRIEND,"Dad says the giant barb hides in the deep lake in the dry season, early in the morning. Let's catch one!",ប៉ាថាត្រីគល់រាំងលាក់ខ្លួនក្នុងបឹងជ្រៅនៅរដូវប្រាំង ពេលព្រឹកព្រលឹម។ តោះចាប់មួយ!
+DLG_V_KOSAL_FRIEND,The Sangker floods every year and leaves the fields rich. That's why they call Battambang the rice bowl of the country.,ស្ទឹងសង្កែលិចរៀងរាល់ឆ្នាំ ហើយធ្វើឱ្យដីស្រែមានជីជាតិ។ ហេតុនេះហើយបានជាគេហៅបាត់ដំបងថាជាជង្រុកស្រូវរបស់ប្រទេស។
+DLG_V_SOPHEA_FRIEND,My stall has been here since my mother's time. Every coin I earn goes to my son's schooling.,តូបខ្ញុំនៅទីនេះតាំងពីជំនាន់ម្ដាយខ្ញុំ។ កាក់ដែលខ្ញុំរកបាន ខ្ញុំទុកឱ្យកូនប្រុសរៀនសូត្រ។
+DLG_V_LIM_FRIEND,"My father came from far away with nothing but a sack of rice. Work hard and honestly, and the rice will grow for you too.",ឪពុកខ្ញុំមកពីឆ្ងាយដោយគ្មានអ្វីក្រៅពីស្រូវមួយបាវ។ ខំធ្វើការដោយស្មោះត្រង់ ស្រូវនឹងដុះសម្រាប់ក្មួយដែរ។

@@ -23,6 +23,7 @@ DYNAMIC = (
     + [f"AREA_{a}" for a in ("VILLAGE", "JUNGLE", "TEMPLE", "PLAIN", "TBONG", "LAKE", "ROAD", "FARM", "TOWN", "EKPHNOM")]
     + [f"DLG_V_{n}_{a}" for n in VILLAGERS for a in ("CHILD", "YOUTH")]
     + [f"DLG_V_SMALLTALK_{i}" for i in range(1, 6)]
+    + [f"DLG_V_{n}_FRIEND" for n in VILLAGERS + TRADERS]
     + [f"BUBBLE_WORK_{a}" for a in ("FARM", "FISH", "SELL", "STUDY", "EAT", "WATER", "HERD", "CHEER")]
     + [f"BUBBLE_KIDS_{i}" for i in (1, 2)] + [f"BUBBLE_HELLO_{i}" for i in (1, 2, 3)]
     + [f"{n}_{s}" for n in ("NOTE_VILLAGE", "NOTE_TAX", "NOTE_1916", "NOTE_RICE") for s in ("TITLE", "TELL", "BODY")]

@@ -861,6 +861,11 @@ func _show_morning(overnight: PackedStringArray) -> void:
 		today.append(tr("MORNING_REQUESTS") % Village.requests.size())
 	if Village.peddler_day():
 		today.append(tr("MORNING_PEDDLER"))
+	var tomorrow := Weather.roll(GameClock.day + 1)   # Grandmother reads the sky
+	if tomorrow[1]:
+		today.append(tr("MORNING_STORM_TOMORROW"))
+	elif tomorrow[0]:
+		today.append(tr("MORNING_RAIN_TOMORROW"))
 	morning_panel.show_summary(lines, today)
 	if Village.festival() != &"":   # after the summary: today's festival
 		await morning_panel.closed
@@ -945,19 +950,19 @@ func talk(id: StringName) -> void:
 		&"mealea":
 			if _talked_today.get(id, -1) != GameClock.day:
 				_talked_today[id] = GameClock.day
-				await say(sp, "DLG_MEALEA_HELLO")
+				await say(sp, _friend_line(id, "DLG_MEALEA_HELLO"))
 			Trading.market = &"lake"
 			shop_panel.open()
 		&"sophea":
 			if _talked_today.get(id, -1) != GameClock.day:
 				_talked_today[id] = GameClock.day
-				await say(sp, "DLG_SOPHEA_HELLO")
+				await say(sp, _friend_line(id, "DLG_SOPHEA_HELLO"))
 			Trading.market = &"village"
 			shop_panel.open()
 		&"lim":
 			if _talked_today.get(id, -1) != GameClock.day:
 				_talked_today[id] = GameClock.day
-				await say(sp, "DLG_LIM_HELLO")
+				await say(sp, _friend_line(id, "DLG_LIM_HELLO"))
 			Trading.market = &"mill"
 			shop_panel.open()
 		&"heng":
@@ -983,7 +988,7 @@ func _talk_villager(id: StringName, sp: String) -> void:
 	var key := "DLG_V_SMALLTALK_%d" % (posmod(hash(String(id)) + GameClock.day, 5) + 1)
 	if _talked_today.get(id, -1) != GameClock.day:
 		_talked_today[id] = GameClock.day
-		key = "DLG_V_%s_%s" % [String(id).to_upper(), "CHILD" if Story.is_child() else "YOUTH"]
+		key = _friend_line(id, "DLG_V_%s_%s" % [String(id).to_upper(), "CHILD" if Story.is_child() else "YOUTH"])
 	if Village.can_gift(id) and not Village.giftable_items().is_empty():
 		var pick := await ask(sp, tr(key), [tr("CHOICE_GIVE_GIFT"), tr("CHOICE_GOODBYE")])
 		if pick == 0:
@@ -992,6 +997,13 @@ func _talk_villager(id: StringName, sp: String) -> void:
 				await give_gift(id, item)
 	else:
 		await say(sp, key)
+
+
+## A good friend (three hearts) sometimes shares something personal instead of the usual line.
+func _friend_line(id: StringName, usual: String) -> String:
+	if Village.hearts(id) >= Village.PRESENT_HEARTS and GameClock.day % 2 == 0:
+		return "DLG_V_%s_FRIEND" % String(id).to_upper()
+	return usual
 
 
 ## Hands a gift to a neighbour and plays their reaction (hearts rise if they like it).
