@@ -22,6 +22,7 @@ var _toasts: VBoxContainer
 var _round_buttons: HBoxContainer
 var _saved: Label
 var _reel: Control
+var _last_seed: StringName = &""
 var _buff: TextureRect
 var _catch: PanelContainer
 
@@ -209,32 +210,56 @@ func _rebuild_buttons() -> void:
 	_round_buttons.add_child(UI.round_button("ui/icon_menu", 22, func() -> void: if not g.is_busy(): g.pause_menu.open(), tr("UI_MENU")))
 
 
-## One slot per tool or seed; tap to hold it, tap again to put it away.
+## One slot per tool; tap to hold it, tap again to put it away. All the seeds share one
+## slot (so the bar stays short on a phone): tap it to hold seeds, again for the next kind.
 func _rebuild_hotbar() -> void:
 	if _hotbar == null:
 		return
 	UI.clear(_hotbar)
+	var seeds: Array[StringName] = []
 	for id in Inventory.equippable_ids():
-		var b := Button.new()
-		b.custom_minimum_size = Vector2(22, 22)
-		b.focus_mode = Control.FOCUS_NONE
-		var selected := Inventory.equipped == id
-		var st := UI.art_box("ui/slot_selected" if selected else "ui/slot", 4, 2)
-		for s in ["normal", "hover", "pressed"]:
-			b.add_theme_stylebox_override(s, st)
-		b.icon = Px.tex("icons/" + String(id))
-		b.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		b.tooltip_text = Db.item_name(id)
-		b.pressed.connect(func() -> void: Inventory.equip(&"" if Inventory.equipped == id else id))
-		var count := ""
-		if id == &"bucket":
-			count = "%d/%d" % [Inventory.water, Inventory.bucket_capacity()] if Inventory.water > 0 else ""
-		elif Inventory.count(id) > 1:
-			count = str(Inventory.count(id))
-		var n := _small_label(count, Color.WHITE, 7)
-		n.position = Vector2(12 if count.length() < 3 else 6, 12)
-		b.add_child(n)
-		_hotbar.add_child(b)
+		if Db.item(id).kind == ItemData.Kind.SEED:
+			seeds.append(id)
+		else:
+			_hotbar.add_child(_slot(id, func() -> void: Inventory.equip(&"" if Inventory.equipped == id else id)))
+	if seeds.is_empty():
+		return
+	var shown: StringName = Inventory.equipped if Inventory.equipped in seeds else (_last_seed if _last_seed in seeds else seeds[0])
+	_hotbar.add_child(_slot(shown, func() -> void:
+		if Inventory.equipped in seeds:
+			var i := seeds.find(Inventory.equipped)
+			Inventory.equip(seeds[i + 1] if i + 1 < seeds.size() else &"")   # the next kind, then hands free
+		else:
+			Inventory.equip(shown), seeds.size() > 1))
+	if Inventory.equipped in seeds:
+		_last_seed = Inventory.equipped
+
+
+func _slot(id: StringName, on_press: Callable, more := false) -> Button:
+	var b := Button.new()
+	b.custom_minimum_size = Vector2(22, 22)
+	b.focus_mode = Control.FOCUS_NONE
+	var selected := Inventory.equipped == id
+	var st := UI.art_box("ui/slot_selected" if selected else "ui/slot", 4, 2)
+	for s in ["normal", "hover", "pressed"]:
+		b.add_theme_stylebox_override(s, st)
+	b.icon = Px.tex("icons/" + String(id))
+	b.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	b.tooltip_text = Db.item_name(id)
+	b.pressed.connect(on_press)
+	var count := ""
+	if id == &"bucket":
+		count = "%d/%d" % [Inventory.water, Inventory.bucket_capacity()] if Inventory.water > 0 else ""
+	elif Inventory.count(id) > 1:
+		count = str(Inventory.count(id))
+	var n := _small_label(count, Color.WHITE, 7)
+	n.position = Vector2(12 if count.length() < 3 else 6, 12)
+	b.add_child(n)
+	if more:   # a small mark: more kinds of seed behind this slot
+		var dots := _small_label("•••", UI.GOLD, 6)
+		dots.position = Vector2(4, -4)
+		b.add_child(dots)
+	return b
 
 
 func _notification(what: int) -> void:

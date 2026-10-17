@@ -100,6 +100,10 @@ func _new_game(province: bool) -> void:
 	Inventory.add(&"hoe")
 	Inventory.add(&"bucket")
 	Inventory.add(&"rice_seed", 12)
+	Inventory.add(&"corn_seed", 4)
+	Inventory.add(&"chili_seed", 3)
+	Inventory.add(&"fishing_rod")
+	Inventory.add(&"sickle")
 	Inventory.add_money(240)
 	GameClock.day = 2
 	GameClock.minutes = 6 * 60
