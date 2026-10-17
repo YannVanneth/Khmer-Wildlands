@@ -670,6 +670,18 @@ func use_prop(prop: Prop) -> void:
 			await _use_trap(prop)
 		&"yard_spot":
 			await _decorate(prop)
+		&"lost_page":
+			Progress.set_flag(StringName("page_%d" % prop.index))
+			Progress.unlock_note(StringName("TALE_%d" % prop.index))
+			sfx(&"gift")
+			Fx.build(world.entities, prop.global_position)
+			prop.queue_free()
+			var found := 0
+			for i in range(1, Story.TALES + 1):
+				if Progress.has_flag(StringName("page_%d" % i)):
+					found += 1
+			await say("", "DLG_PAGE_FOUND", [tr("TALE_%d_TITLE" % prop.index)])
+			toast(tr("MSG_PAGES") % [found, Story.TALES])
 		&"float_spot":
 			await _float_lantern()
 		&"sand_stupa":

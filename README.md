@@ -90,6 +90,11 @@ ox-cart rides, new music and an epilogue. Details below.
   untilled paddy bed in one go (once a day); rice seedlings are transplanted three in a row; the
   **sickle** (market) cuts a row of three ripe plants. **Bamboo fish traps (lop)** set in a pond,
   the river or the lake hold a few fish each morning (up to three traps).
+- **The family yard** has six spots for decorations from the market — flower pots, paper lanterns
+  that glow at night, a bamboo bench, a lotus jar, bougainvillea (they go onto the carts when the
+  family moves). **Eight lost palm-leaf pages** are hidden around both regions; each holds a village
+  tale (the game's own folk-style stories, marked as such in the notes). Bubbles on the water show
+  where fish are feeding: cast there for a quicker, bigger bite.
 - More life: children fly kites (khleng ek) on dry-season afternoons, fishermen paddle across the
   lake, the rice mill's chimney smokes all day. At three hearts, neighbours share something
   personal — Rith and Samnang know where the giants of the lake bite.

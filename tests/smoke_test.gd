@@ -653,6 +653,17 @@ func _run() -> void:
 	check(not Progress.yard.has(0) and Inventory.has(&"hanging_lantern"), "took the lantern back in")
 	choice = 0
 
+	print("== Lost pages")
+	check(_pages_reachable(), "every lost page in the district lies where Dara can walk")
+	var page: Prop = null
+	for n in game.world.entities.get_children():
+		if n is Prop and n.kind == &"lost_page":
+			page = n
+	var tale := StringName("TALE_%d" % page.index)
+	game.use_prop(page)
+	await _settle()
+	check(tale in Progress.notes, "found a lost page: a tale in the notes")
+
 	print("== Ox cart rides")
 	var cart: Prop = null
 	for n in game.world.entities.get_children():
@@ -717,6 +728,7 @@ func _run() -> void:
 	check(not Progress.has_flag(&"arrive_pending") and &"NOTE_BATTAMBANG" in Progress.notes, "arrival scene played")
 	check(FarmState.soil_at(Vector2i(4, 25)) == FarmState.Soil.PADDY, "the family's new paddy is farmable")
 	check(game.world.villagers.any(func(v: Npc) -> bool: return v.npc_id == &"lim"), "Towkay Lim is at the rice mill")
+	check(_pages_reachable(), "the lost pages in Battambang can be reached")
 	Trading.market = &"mill"
 	var village_rice := Inventory.money
 	Inventory.add(&"rice", 1)
@@ -738,6 +750,15 @@ func _run() -> void:
 	await _settle()
 	check(Progress.has_flag(&"epilogue_seen"), "all the new-life goals met: the epilogue plays")
 	check(Story.objectives()[0].id == "LIFE_FISH", "life goals follow the epilogue")
+
+
+func _pages_reachable() -> bool:
+	for pg in game.world.L.PAGES:
+		var cell := Vector2i(floori(pg[1] + 0.5), floori(pg[2]))
+		if game.world.nav.is_point_solid(cell) or game.world.tile_at(cell) == MapData.T.WATER:
+			print("    page %d at %s is blocked" % [pg[0], cell])
+			return false
+	return true
 
 
 func _find_prop(kind: StringName) -> Prop:

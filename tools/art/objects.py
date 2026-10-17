@@ -1319,6 +1319,18 @@ def peddler_goods():
     return finish(c)
 
 
+def lost_page():
+    """A bundle of palm-leaf pages (sleuk rith) tied with red thread, lost in the grass."""
+    c = Canvas(14, 9)
+    for i, y in enumerate((2, 4, 6)):
+        c.rect(1 + i, y, 11, 2, P["palmleaf"] if i % 2 == 0 else lighter(P["palmleaf"], 0.2))
+        c.rect(1 + i, y + 1, 11, 1, P["palmleaf_dk"])
+        for x in range(3 + i, 11 + i, 2):
+            c.px(x, y, P["wood_dk"])                     # lines of writing
+    c.rect(6, 2, 1, 6, P["red"])
+    return finish(c)
+
+
 # --- yard decorations (placed by the player on the yard spots) ---------------------------
 
 def flower_pots():
@@ -1511,6 +1523,7 @@ def build_all(save, out):
     save(f"{out}/notice_board.png", notice_board())
     save(f"{out}/peddler_goods.png", peddler_goods())
     save(f"{out}/flower_pots.png", flower_pots())
+    save(f"{out}/lost_page.png", lost_page())
     save(f"{out}/hanging_lantern.png", hanging_lantern())
     save(f"{out}/bench.png", bench())
     save(f"{out}/lotus_jar.png", lotus_jar())

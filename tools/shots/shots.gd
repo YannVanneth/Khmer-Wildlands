@@ -40,6 +40,8 @@ const SHOTS := {
 	"peddler": [false, 33, 27.5, 10 * 60, 1.5, false, false],
 	"buffalo": [false, 14, 22, 10 * 60, 2.0, false, false],
 	"kites": [false, 23, 18, 15 * 60, 1.5, false, false],
+	"page_temple": [false, 57, 6, 10 * 60, 2.0, false, false],
+	"page_jungle": [false, 62, 33, 10 * 60, 2.0, false, false],
 	"yard": [false, 9.5, 12, 18 * 60 + 50, 1.4, false, false],
 	"province_yard": [true, 13.5, 13.5, 10 * 60, 1.4, false, false],
 	"lake_boats": [false, 96, 20, 9 * 60, 1.5, false, false],

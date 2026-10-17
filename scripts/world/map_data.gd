@@ -252,6 +252,8 @@ const FESTIVAL := {
 	"stupas": [Vector2(23, 2), Vector2(25, 1.5), Vector2(27, 2), Vector2(24, 3.3), Vector2(26, 3.3)],
 	"gather": Vector2(24, 11),
 }
+## Lost palm-leaf pages hidden around the district, each with a village tale: [number, x, y].
+const PAGES := [[1, 58, 4], [2, 57.5, 46], [3, 63, 31], [4, 23, 69], [5, 107, 30], [6, 64, 58]]
 ## Spots in the family yard where Dara can set out a decoration (tile positions).
 const YARD := [Vector2(4.3, 10.8), Vector2(7.1, 14.3), Vector2(7.9, 12.4), Vector2(13.2, 14.4), Vector2(13.9, 12.6),
 	Vector2(2.9, 10.2)]

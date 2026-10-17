@@ -213,6 +213,12 @@ func _place_objects() -> void:
 		_add_prop(StringName(p[0]), MapData.cell_bottom(p[1], p[2]))
 	for t in Progress.traps:
 		add_trap(Vector2i(t.x, t.y))
+	for pg in L.PAGES:
+		if not Progress.has_flag(StringName("page_%d" % pg[0])):
+			var page := Prop.new()
+			page.index = pg[0]
+			page.setup(&"lost_page", MapData.cell_bottom(pg[1], pg[2]))
+			entities.add_child(page)
 	for i in L.YARD.size():
 		var spot := Prop.new()
 		spot.index = i

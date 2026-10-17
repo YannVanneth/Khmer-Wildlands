@@ -127,6 +127,7 @@ const FESTIVAL := {
 	"gather": Vector2(68, 11),
 }   # the farm pond, Ek Phnom's moat
 const CART_STOPS := [[&"farm", 8, 23], [&"town", 103, 25]]
+const PAGES := [[7, 102, 51], [8, 63, 46]]
 const YARD := [Vector2(7.8, 10.8), Vector2(15.6, 12.5), Vector2(10.6, 17.1), Vector2(6.9, 14.7), Vector2(16.7, 10.0),
 	Vector2(17.1, 17.7)]
 const HOME := Vector2(14, 15)

@@ -46,6 +46,9 @@ func setup(k: StringName, at: Vector2) -> void:
 			add_solid(Vector2(12, 4))
 		&"fish_trap":
 			add_hitbox(Vector2(16, 14))
+		&"lost_page":
+			add_hitbox(Vector2(18, 14))
+			animated = true   # it glints in the grass
 		&"yard_spot":
 			add_hitbox(Vector2(18, 16))
 			add_to_group(&"night_lights")   # a hanging lantern glows at night
@@ -93,6 +96,8 @@ func prompt() -> String:
 			return tr("PROMPT_BUFFALO")
 		&"fish_trap":
 			return tr("PROMPT_TRAP_READY") if trap_ready() else tr("PROMPT_TRAP_SET")
+		&"lost_page":
+			return tr("PROMPT_PAGE")
 		&"yard_spot":
 			if decoration() != &"":
 				return Db.item_name(decoration())
@@ -192,6 +197,13 @@ func _draw() -> void:
 			Px.sprite(self, "objects/sand_stupa", 1 if stupa_built() else 0, 2)
 		&"fish_trap":
 			Px.sprite(self, "objects/fish_trap", 1 if trap_ready() else 0, 2, false, Vector2(0, 4))
+		&"lost_page":
+			Px.sprite(self, "objects/lost_page", 0, 1, false, Vector2(0, -1))
+			var glint := fmod(_time, 2.4)
+			if glint < 0.5:   # a little sparkle catching the eye
+				var a := sin(glint / 0.5 * PI)
+				draw_rect(Rect2(3, -12, 1, 5), Color(1, 1, 0.8, a))
+				draw_rect(Rect2(1, -10, 5, 1), Color(1, 1, 0.8, a))
 		&"yard_spot":
 			var d := decoration()
 			if d != &"":

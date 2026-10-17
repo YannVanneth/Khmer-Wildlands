@@ -313,7 +313,8 @@ func _build_notes() -> void:
 	for n in Progress.notes:
 		var fact := n in Story.NOTE_FACTS
 		list.add_child(UI.label(tr(String(n) + "_TITLE"), UI.GOLD))
-		list.add_child(UI.label(tr("NOTE_KIND_FACT") if fact else tr("NOTE_KIND_FICTION"), UI.GOOD if fact else UI.MUTED, 8))
+		var kind := "NOTE_KIND_TALE" if String(n).begins_with("TALE_") else ("NOTE_KIND_FACT" if fact else "NOTE_KIND_FICTION")
+		list.add_child(UI.label(tr(kind), UI.GOOD if fact else UI.MUTED, 8))
 		var body_l := UI.label(tr(String(n) + "_BODY"))
 		body_l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		body_l.custom_minimum_size = Vector2(330, 0)
