@@ -267,7 +267,8 @@ func _draw() -> void:
 	if _path.is_empty() and activity in [&"farm", &"mend", &"weave"]:
 		bob = -absf(sin(_work_t * 3.0)) * 1.0   # bending to the work
 	draw_set_transform(Vector2(0, hop + bob))
-	Px.person(self, npc_id, facing, _frame, height)
+	var blink := _frame == 0 and Px.blink(float(posmod(hash(String(npc_id)), 997)) / 97.0)
+	Px.person(self, npc_id, facing, 4 if blink else _frame, height)
 	if Weather.raining() and npc_id != &"monk":   # straw hats against the rain
 		Px.rain_hat(self, is_child or height < 22.0)
 	draw_set_transform(Vector2.ZERO)

@@ -223,7 +223,8 @@ func _draw() -> void:
 		var s := sin(k * PI) * 0.08
 		squash = Vector2(1.0 + s, 1.0 - s)
 	draw_set_transform(jump, 0.0, squash)
-	Px.person(self, &"dara", facing, _frame if _moving else 0, height())
+	var f := _frame if _moving else 0
+	Px.person(self, &"dara", facing, 4 if f == 0 and Px.blink(0.4) else f, height())
 	if Weather.raining():
 		Px.rain_hat(self, Story.is_child())
 	draw_set_transform(Vector2.ZERO)

@@ -37,8 +37,8 @@ def main():
     save_png(os.path.join(ROOT, "icon.png"), ui.scaled(ui.app_icon(), 16))   # 1024x1024 app icon
     from palette import CHILDREN
     for who in characters.CLOTHES:
-        save_png(os.path.join(out("characters"), f"{who}.png"), characters.sheet(who, child=who in CHILDREN), 4)
-    save_png(os.path.join(out("characters"), "dara_child.png"), characters.sheet("dara", child=True), 4)
+        save_png(os.path.join(out("characters"), f"{who}.png"), characters.sheet(who, child=who in CHILDREN), 5)
+    save_png(os.path.join(out("characters"), "dara_child.png"), characters.sheet("dara", child=True), 5)
     # palette swatch for the style bible
     names = list(P)
     sw = Canvas(8 * 16, 8 * ((len(names) + 15) // 16))

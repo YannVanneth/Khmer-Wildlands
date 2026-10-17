@@ -123,9 +123,17 @@ static func person(ci: CanvasItem, who: StringName, facing: Vector2, frame: int,
 	if t == null:
 		return
 	shadow(ci, 12)
-	var col := 3 - frame % 4 if flip else frame % 4   # mirrored sheet: columns are reversed
+	var cols := t.get_width() / CHAR_W   # 4 walk frames and a blink
+	var f := frame if frame < cols else frame % 4
+	var col := cols - 1 - f if flip else f   # mirrored sheet: columns are reversed
 	var dest := Rect2(-CHAR_W / 2.0, -CHAR_H + 1, CHAR_W, CHAR_H)
 	ci.draw_texture_rect_region(t, dest, Rect2(col * CHAR_W, row * CHAR_H, CHAR_W, CHAR_H))
+
+
+## Whether someone is blinking right now (frame 4 of their sheet): a quick blink every few
+## seconds, out of step with everyone else (`phase` differs per person).
+static func blink(phase: float) -> bool:
+	return fmod(Time.get_ticks_msec() / 1000.0 + phase, 3.9 + fmod(phase, 1.3)) < 0.13
 
 
 ## A conical straw hat for the rain, on the head of a person sprite (children are shorter).
