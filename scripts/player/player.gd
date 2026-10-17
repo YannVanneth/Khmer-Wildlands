@@ -178,6 +178,9 @@ func startle() -> void:
 		game.toast(tr("MSG_DOG_BARKS"))
 
 
+var _left_foot := false
+
+
 func _footstep() -> void:
 	var game := Game.current
 	if game == null:
@@ -190,7 +193,11 @@ func _footstep() -> void:
 		return
 	game.sfx(&"step", -16.0 if t in [MapData.T.GRASS, MapData.T.JUNGLE, MapData.T.TALL_GRASS] else -10.0)
 	if t in [MapData.T.PATH, MapData.T.SAND, MapData.T.GARDEN]:
-		Fx.dust(get_parent(), global_position)
+		_left_foot = not _left_foot
+		if Weather.wetness() > 0.25:   # muddy prints instead of dust
+			game.world.wet_ground.step(global_position, _left_foot)
+		else:
+			Fx.dust(get_parent(), global_position)
 	elif t == MapData.T.TALL_GRASS:   # pushing through: blades flick up round his legs
 		Fx.burst(get_parent(), global_position + Vector2(0, -3), [Color("74a855"), Color("a9d47a"), Color("5e8f49")], 4, 22.0, 14.0, 0.35)
 		game.sfx(&"pick", -24.0)

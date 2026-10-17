@@ -6,6 +6,7 @@ extends Node2D
 const T := MapData.T
 const GroundLayer := preload("res://scripts/world/ground_layer.gd")
 const GroundDetail := preload("res://scripts/world/ground_detail.gd")
+const WetGround := preload("res://scripts/world/wet_ground.gd")
 const FarmLayer := preload("res://scripts/world/farm_layer.gd")
 const Pests := preload("res://scripts/world/pests.gd")
 const Decor := preload("res://scripts/objects/decor.gd")
@@ -32,6 +33,7 @@ var wildlife: Wildlife
 var fishing: Fishing
 var festival: Festival
 var jungle: Jungle
+var wet_ground: Node2D
 var chol_chhoung: CholChhoung
 var peddler_goods: Node2D
 var _barriers: Array[StaticBody2D] = []
@@ -60,6 +62,9 @@ func _ready() -> void:
 			detail.tiles = tiles
 			detail.area = Rect2i(cx, cy, mini(CHUNK, MapData.W - cx), mini(CHUNK, MapData.H - cy))
 			ground.add_child(detail)
+	wet_ground = WetGround.new()   # puddles and footprints after rain, on the ground
+	wet_ground.world = self
+	ground.add_child(wet_ground)
 	farm_layer = FarmLayer.new()
 	add_child(farm_layer)
 	wildlife = Wildlife.new()   # under the villagers in draw order (its flying things draw above)
