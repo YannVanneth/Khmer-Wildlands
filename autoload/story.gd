@@ -147,6 +147,8 @@ func life_goals() -> Array[Dictionary]:
 	o.append({"id": "LIFE_REQUESTS", "text": tr("LIFE_REQUESTS") % [mini(Village.requests_done, LIFE_REQUESTS), LIFE_REQUESTS],
 		"done": Village.requests_done >= LIFE_REQUESTS})
 	o.append(_obj("LIFE_STUPAS", Progress.has_flag(&"stupas_done")))
+	o.append({"id": "LIFE_HOME", "text": tr("LIFE_HOME") % [Progress.yard.size(), ProvinceData.YARD.size()],
+		"done": Progress.yard.size() >= ProvinceData.YARD.size()})
 	return o
 
 

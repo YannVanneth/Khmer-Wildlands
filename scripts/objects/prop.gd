@@ -4,7 +4,10 @@ extends Interactable
 
 var kind: StringName
 var field: Array = []   # land_sign: the MapData.FIELDS entry it advertises
-var index := 0          # sand_stupa: which of the New Year mounds this is
+var index := 0          # sand_stupa: which of the New Year mounds; yard_spot: which spot
+
+## Decorations for the yard spots (items sold at the market).
+const DECORATIONS: Array[StringName] = [&"flower_pots", &"hanging_lantern", &"bench", &"lotus_jar", &"bougainvillea"]
 
 
 func setup(k: StringName, at: Vector2) -> void:
@@ -43,6 +46,10 @@ func setup(k: StringName, at: Vector2) -> void:
 			add_solid(Vector2(12, 4))
 		&"fish_trap":
 			add_hitbox(Vector2(16, 14))
+		&"yard_spot":
+			add_hitbox(Vector2(18, 16))
+			add_to_group(&"night_lights")   # a hanging lantern glows at night
+			animated = true
 		&"family_buffalo":
 			add_hitbox(Vector2(30, 20))
 			add_solid(Vector2(24, 6))
@@ -86,7 +93,37 @@ func prompt() -> String:
 			return tr("PROMPT_BUFFALO")
 		&"fish_trap":
 			return tr("PROMPT_TRAP_READY") if trap_ready() else tr("PROMPT_TRAP_SET")
+		&"yard_spot":
+			if decoration() != &"":
+				return Db.item_name(decoration())
+			return tr("PROMPT_YARD_EMPTY") if owned_decorations().size() > 0 else ""
 	return ""
+
+
+## The decoration set out on this yard spot, or &"".
+func decoration() -> StringName:
+	return Progress.yard.get(index, &"")
+
+
+static func owned_decorations() -> Array[StringName]:
+	var out: Array[StringName] = []
+	for id in DECORATIONS:
+		if Inventory.has(id):
+			out.append(id)
+	return out
+
+
+func draw_windows(ci: CanvasItem, lamps: float) -> void:
+	if kind == &"yard_spot" and decoration() == &"hanging_lantern":
+		ci.draw_set_transform(global_position)
+		ci.draw_rect(Rect2(3, -24, 3, 5), Color(1.0, 0.55, 0.35, lamps))
+		ci.draw_rect(Rect2(4, -23, 1, 3), Color(1.0, 0.9, 0.55, lamps))
+
+
+func draw_halos(ci: CanvasItem, lamps: float, _dark: float, halo: Texture2D) -> void:
+	if kind == &"yard_spot" and decoration() == &"hanging_lantern":
+		ci.draw_set_transform(global_position)
+		ci.draw_texture_rect(halo, Rect2(-8, -34, 24, 24), false, Color(1.0, 0.45, 0.25, 0.6 * lamps))
 
 
 ## The Progress.traps entry for this fish trap.
@@ -155,6 +192,14 @@ func _draw() -> void:
 			Px.sprite(self, "objects/sand_stupa", 1 if stupa_built() else 0, 2)
 		&"fish_trap":
 			Px.sprite(self, "objects/fish_trap", 1 if trap_ready() else 0, 2, false, Vector2(0, 4))
+		&"yard_spot":
+			var d := decoration()
+			if d != &"":
+				Px.shadow(self, 16, 4.0, 2 if d in [&"bougainvillea", &"hanging_lantern"] else 0)
+				Px.sprite(self, "objects/" + String(d))
+			elif owned_decorations().size() > 0 and Game.current and Game.current.world \
+					and Game.current.world.player.global_position.distance_to(global_position) < 40.0:
+				Px.build_marker(self, Vector2(16, 12), _time)   # "something could go here"
 		&"family_buffalo":   # the family's buffalo, tied by the paddy with the wooden plough beside it
 			Px.shadow(self, 26)
 			draw_line(Vector2(-18, -2), Vector2(-9, -9), Color("845537"), 1.0)

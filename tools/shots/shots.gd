@@ -19,7 +19,12 @@ const SHOTS := {
 	"rain": [false, 20, 18, 10 * 60, 1.0, true, true],
 	"temple": [false, 55, 12, 9 * 60, 1.0, false, false],
 	"lake": [false, 88, 18, 16 * 60, 1.0, false, false],
+	"tbong": [false, 31, 64, 11 * 60, 1.0, false, false],
+	"jungle": [false, 52, 26, 13 * 60, 1.0, false, false],
+	"temple_night": [false, 55, 18, 21 * 60, 1.0, false, false],
 	"town": [true, 72, 22, 10 * 60, 1.0, false, true],
+	"province_farm": [true, 14, 19, 8 * 60, 1.0, false, false],
+	"ekphnom": [true, 100, 50, 16 * 60, 1.0, false, false],
 	"town_night": [true, 72, 22, 20 * 60, 1.0, false, false],
 	"fishing": [false, 24, 7.4, 16 * 60, 1.5, false, true],
 	"board": [false, 32, 18, 9 * 60, 1.5, false, true],
@@ -35,6 +40,8 @@ const SHOTS := {
 	"peddler": [false, 33, 27.5, 10 * 60, 1.5, false, false],
 	"buffalo": [false, 14, 22, 10 * 60, 2.0, false, false],
 	"kites": [false, 23, 18, 15 * 60, 1.5, false, false],
+	"yard": [false, 9.5, 12, 18 * 60 + 50, 1.4, false, false],
+	"province_yard": [true, 13.5, 13.5, 10 * 60, 1.4, false, false],
 	"lake_boats": [false, 96, 20, 9 * 60, 1.5, false, false],
 	"mill": [true, 93, 23, 10 * 60, 1.5, false, false],
 	"lanterns": [false, 88, 15, 20 * 60 + 30, 1.0, false, false],
@@ -183,6 +190,12 @@ func _shot(name: String, s: Array) -> void:
 		else:
 			game.pause_menu.open()
 			game.pause_menu._go({"friends": game.pause_menu.Page.FRIENDS, "calendar": game.pause_menu.Page.CALENDAR}.get(name, game.pause_menu.Page.FISH))
+	if name == "yard":   # a decorated yard in the evening
+		var items := [&"flower_pots", &"hanging_lantern", &"bench", &"lotus_jar", &"bougainvillea", &"hanging_lantern"]
+		for i in items.size():
+			Progress.yard[i] = items[i]
+		for n in game.world.entities.get_children():
+			n.queue_redraw()
 	if name == "lake_boats":   # bring a fisherman's boat into view
 		var w := game.world.wildlife
 		for i in 5:   # let the camera arrive first

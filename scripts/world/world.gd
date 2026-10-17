@@ -213,6 +213,11 @@ func _place_objects() -> void:
 		_add_prop(StringName(p[0]), MapData.cell_bottom(p[1], p[2]))
 	for t in Progress.traps:
 		add_trap(Vector2i(t.x, t.y))
+	for i in L.YARD.size():
+		var spot := Prop.new()
+		spot.index = i
+		spot.setup(&"yard_spot", MapData.cell_bottom(L.YARD[i].x, L.YARD[i].y))
+		entities.add_child(spot)
 	for c in L.CART_STOPS:
 		var cart := Prop.new()
 		cart.field = [c[0]]

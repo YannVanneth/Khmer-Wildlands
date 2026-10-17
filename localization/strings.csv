@@ -688,3 +688,15 @@ CHOICE_LEAVE_TRAP,Leave it,ទុកវាចុះ
 CHOICE_TAKE_TRAP,Take it up,លើកវាមកវិញ
 MORNING_TRAPS,Your fish traps have been in the water all night.,លបរបស់អ្នកនៅក្នុងទឹកពេញមួយយប់ហើយ។
 MSG_TIP_FISHING,"Face open water and use the rod (E, Space or the hand button) to cast. Cast where bubbles rise — fish are feeding there.","បែរមុខទៅរកទឹក ហើយប្រើដងសន្ទូច (E, Space ឬប៊ូតុងដៃ) ដើម្បីបោះ។ បោះត្រង់កន្លែងដែលមានពពុះ — ត្រីកំពុងស៊ីចំណីនៅទីនោះ។"
+ITEM_FLOWER_POTS,Flower pots,ផើងផ្កា
+ITEM_HANGING_LANTERN,Paper lantern,គោមក្រដាស
+ITEM_BENCH,Bamboo bench,កៅអីឫស្សី
+ITEM_LOTUS_JAR,Lotus jar,ពាងផ្កាឈូក
+ITEM_BOUGAINVILLEA,Bougainvillea,ផ្កាក្រដាស
+PROMPT_YARD_EMPTY,Decorate the yard here,តុបតែងទីធ្លានៅទីនេះ
+DLG_YARD_CHOOSE,What shall go here?,ដាក់អ្វីនៅទីនេះ?
+DLG_YARD_SET,The %s looks lovely here.,%s មើលទៅស្អាតណាស់នៅទីនេះ។
+CHOICE_KEEP_IT,Leave it,ទុកវាចុះ
+CHOICE_TAKE_IN,Take it in,យកវាចូលវិញ
+MSG_YARD_DONE,The yard looks cosy now. Neighbours stop to admire it.,ទីធ្លាមើលទៅកក់ក្ដៅណាស់។ អ្នកជិតខាងឈប់មើលសរសើរ។
+LIFE_HOME,Make the yard of the new home cosy (%d/%d),តុបតែងទីធ្លាផ្ទះថ្មីឱ្យកក់ក្ដៅ (%d/%d)

@@ -1,6 +1,7 @@
 """16x16 item icons (shown at 1x-2x in menus and in Dara's hand)."""
 from pixel import Canvas, lighter, darker
 from palette import P
+import objects
 
 
 def _c():
@@ -411,6 +412,23 @@ def pratip():
     return done(c)
 
 
+def from_object(build):
+    """A yard decoration's icon: its world sprite fitted into 16x16."""
+    def make():
+        src = build()
+        c = _c()
+        sx, sy = max(1, (src.w + 15) // 16), max(1, (src.h + 15) // 16)
+        k = max(sx, sy)
+        ox, oy = (16 - src.w // k) // 2, 16 - src.h // k
+        for y in range(0, src.h - src.h % k, k):
+            for x in range(0, src.w - src.w % k, k):
+                col = src.p[y][x]
+                if col is not None:
+                    c.px(ox + x // k, oy + y // k, col)
+        return c
+    return make
+
+
 FISH = {
     "trey_riel": lambda: _fish(9, 4, "fish", "fish_lt", spot="ink"),
     "trey_kranh": lambda: _fish(10, 6, "leaf_dk", "palmleaf", tail="round", spot="ink"),
@@ -438,6 +456,9 @@ ICONS = {
     "rat_trap": rat_trap, "clapper": clapper,
     "fishing_rod": rod, "fish_amok": amok, "samlor_machu": machu,
     "ambok": ambok, "num_ansom": ansom, "pratip": pratip,
+    "flower_pots": from_object(objects.flower_pots), "hanging_lantern": from_object(objects.hanging_lantern),
+    "bench": from_object(objects.bench), "lotus_jar": from_object(objects.lotus_jar),
+    "bougainvillea": from_object(objects.bougainvillea),
     "carrying_pole": carrying_pole, "sickle": sickle, "iron_hoe": iron_hoe, "fine_rod": fine_rod,
     "kerosene_lantern": kerosene_lantern, "silk_krama": silk_krama, "cucumber": cucumber, "chili": chili, "pumpkin": pumpkin, "sankya_lapov": sankya,
     "cucumber_seed": lambda: seed_bag("leaf"), "chili_seed": lambda: seed_bag("red"),

@@ -213,11 +213,18 @@ func bubble(text: String, secs := 2.6) -> void:
 	queue_redraw()
 
 
+## One greeting at a time: neighbours standing together take turns calling out.
+static var _last_bubble_ms := -100000
+
+
 func _maybe_greet() -> void:
 	var now := GameClock.day * 1440 + GameClock.minutes
 	if now - _last_greet < GREET_EVERY or (Game.current and Game.current.is_busy()):
 		return
+	if Time.get_ticks_msec() - _last_bubble_ms < 1800:
+		return
 	_last_greet = now
+	_last_bubble_ms = Time.get_ticks_msec()
 	bubble(tr(greeting_key()))
 
 

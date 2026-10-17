@@ -1319,6 +1319,59 @@ def peddler_goods():
     return finish(c)
 
 
+# --- yard decorations (placed by the player on the yard spots) ---------------------------
+
+def flower_pots():
+    c = Canvas(20, 16)
+    for x, col in ((5, "pink"), (14, "yellow")):
+        c.poly([(x - 4, 9), (x + 4, 9), (x + 3, 15), (x - 3, 15)], P["clay"])
+        c.rect(x - 4, 9, 9, 1, P["clay_dk"])
+        c.ellipse(x, 6, 4, 3, P["leaf"]); c.ellipse(x - 1, 5, 2, 1.5, P["leaf_lt"])
+        for dx, dy in ((-2, 5), (1, 4), (2, 7), (-1, 7)):
+            c.px(x + dx, dy, P[col])
+    return finish(c)
+
+
+def hanging_lantern():
+    c = Canvas(14, 30)
+    c.rect(6, 4, 2, 26, P["bamboo_dk"]); c.rect(6, 4, 1, 26, P["bamboo"])        # bamboo post
+    c.rect(6, 3, 6, 1, P["bamboo_dk"]); c.px(11, 4, P["wood_xd"])                 # arm
+    c.ellipse(11, 9, 2.5, 3.5, P["red"]); c.ellipse(10.5, 8.5, 1.2, 2, P["orange"])   # paper lantern
+    c.rect(10, 5, 3, 1, P["gold_dk"]); c.rect(10, 12, 3, 1, P["gold_dk"]); c.px(11, 13, P["yellow"])
+    return finish(c)
+
+
+def bench():
+    c = Canvas(26, 14)
+    c.rect(1, 6, 24, 3, P["bamboo"]); c.rect(1, 6, 24, 1, P["bamboo_lt"]); c.rect(1, 8, 24, 1, P["bamboo_dk"])
+    for x in (3, 21):
+        c.rect(x, 9, 2, 5, P["bamboo_dk"])
+    c.rect(1, 2, 24, 2, P["bamboo"]); c.rect(1, 2, 24, 1, P["bamboo_lt"])          # backrest
+    for x in (3, 21):
+        c.rect(x, 2, 1, 5, P["bamboo_dk"])
+    return finish(c)
+
+
+def lotus_jar():
+    c = Canvas(20, 20)
+    c.ellipse(10, 13, 8, 6, P["clay"]); c.ellipse(8, 11, 3, 3, lighter(P["clay"], 0.25))
+    c.ellipse(10, 8, 7, 2, P["clay_dk"]); c.ellipse(10, 8, 6, 1.5, P["w2"])         # water in the mouth
+    c.ellipse(7, 8, 2, 1, P["leaf"]); c.ellipse(13, 8, 2, 1, P["leaf_lt"])          # pads
+    c.line(10, 8, 10, 3, P["leaf_dk"]); c.ellipse(10, 2.5, 2, 2, P["lotus"]); c.px(10, 1, P["white"])
+    return finish(c)
+
+
+def bougainvillea():
+    c = Canvas(24, 26)
+    c.line(12, 25, 12, 14, P["trunk_dk"]); c.line(12, 14, 7, 9, P["trunk_dk"]); c.line(12, 14, 17, 8, P["trunk_dk"])
+    c.ellipse(12, 10, 10, 8, P["leaf_dk"])
+    for x, y in ((6, 7), (10, 4), (15, 5), (18, 9), (8, 12), (14, 12), (11, 8), (5, 11), (17, 13)):
+        c.ellipse(x, y, 2, 1.6, P["pink"] if (x + y) % 3 else P["lotus"])
+    c.px(10, 4, P["white"]); c.px(15, 5, P["white"])
+    c.ellipse(12, 24, 5, 2, P["clay"])
+    return finish(c)
+
+
 def egret(f):
     """Great egret, the white heron of Cambodian rice fields, facing right:
     0 standing, 1 pecking at the water, 2-3 flying (wings up / down)."""
@@ -1457,6 +1510,11 @@ def build_all(save, out):
     save(f"{out}/egret.png", [egret(f) for f in range(4)])
     save(f"{out}/notice_board.png", notice_board())
     save(f"{out}/peddler_goods.png", peddler_goods())
+    save(f"{out}/flower_pots.png", flower_pots())
+    save(f"{out}/hanging_lantern.png", hanging_lantern())
+    save(f"{out}/bench.png", bench())
+    save(f"{out}/lotus_jar.png", lotus_jar())
+    save(f"{out}/bougainvillea.png", bougainvillea())
     save(f"{out}/race_boat_a.png", [race_boat(0, 0), race_boat(1, 0)])
     save(f"{out}/race_boat_b.png", [race_boat(0, 1), race_boat(1, 1)])
     save(f"{out}/sand_stupa.png", [sand_stupa(False), sand_stupa(True)])

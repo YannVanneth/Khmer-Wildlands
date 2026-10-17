@@ -356,6 +356,37 @@ func _harvest_one(cell: Vector2i) -> void:
 		Fx.harvest(world.entities, _cell_ground(cell), c.ripe_color)
 
 
+# --- the yard -----------------------------------------------------------------------
+
+## Setting out a decoration on a yard spot, or taking one back in.
+func _decorate(prop: Prop) -> void:
+	var d := prop.decoration()
+	if d != &"":
+		var pick := await ask("", tr("DLG_YARD_SET") % Db.item_name(d), [tr("CHOICE_KEEP_IT"), tr("CHOICE_TAKE_IN")])
+		if pick == 1:
+			Progress.yard.erase(prop.index)
+			Inventory.add(d)
+			prop.queue_redraw()
+		return
+	var owned := Prop.owned_decorations()
+	if owned.is_empty():
+		return
+	var labels := []
+	for id in owned:
+		labels.append(Db.item_name(id))
+	labels.append(tr("CHOICE_NOT_NOW"))
+	var pick := await ask("", tr("DLG_YARD_CHOOSE"), labels)
+	if pick >= owned.size() or not Inventory.remove(owned[pick]):
+		return
+	Progress.yard[prop.index] = owned[pick]
+	Progress.changed.emit()
+	sfx(&"build")
+	Fx.build(world.entities, prop.global_position)
+	prop.queue_redraw()
+	if Progress.yard.size() == world.L.YARD.size():
+		toast(tr("MSG_YARD_DONE"))
+
+
 # --- fish traps ---------------------------------------------------------------------
 
 const MAX_TRAPS := 3
@@ -637,6 +668,8 @@ func use_prop(prop: Prop) -> void:
 			await _plough()
 		&"fish_trap":
 			await _use_trap(prop)
+		&"yard_spot":
+			await _decorate(prop)
 		&"float_spot":
 			await _float_lantern()
 		&"sand_stupa":
@@ -687,6 +720,9 @@ func apply_move() -> void:
 	Progress.depleted.clear()
 	Village.requests.clear()           # the old neighbours' requests stay behind
 	Progress.traps.clear()             # so do the fish traps in the old ponds
+	for i in Progress.yard:            # the yard decorations are packed onto the carts
+		Inventory.add(Progress.yard[i])
+	Progress.yard.clear()
 	Progress.player_pos = Vector2.ZERO
 	Progress.set_flag(&"moved_province")
 	Progress.set_flag(&"arrive_pending")

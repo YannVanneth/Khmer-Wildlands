@@ -252,6 +252,9 @@ const FESTIVAL := {
 	"stupas": [Vector2(23, 2), Vector2(25, 1.5), Vector2(27, 2), Vector2(24, 3.3), Vector2(26, 3.3)],
 	"gather": Vector2(24, 11),
 }
+## Spots in the family yard where Dara can set out a decoration (tile positions).
+const YARD := [Vector2(4.3, 10.8), Vector2(7.1, 14.3), Vector2(7.9, 12.4), Vector2(13.2, 14.4), Vector2(13.9, 12.6),
+	Vector2(2.9, 10.2)]
 ## Ox carts that take Dara between places he has found, for a small fare: [area, x, y].
 const CART_STOPS := [[&"village", 32, 28], [&"tbong", 36, 55], [&"lake", 78.5, 27], [&"road", 103, 54]]
 const PROVINCE_SIGN := Vector2(108, 55)   # the milestone at the end of the provincial road

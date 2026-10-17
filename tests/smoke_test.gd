@@ -637,6 +637,22 @@ func _run() -> void:
 	check(not trap_prop.trap_ready() and Progress.traps[0].day == GameClock.day, "emptied the trap in the morning")
 	Inventory.equip(&"")
 
+	print("== The yard")
+	var yard_spot: Prop = null
+	for n in game.world.entities.get_children():
+		if n is Prop and n.kind == &"yard_spot" and n.index == 0:
+			yard_spot = n
+	Inventory.add(&"hanging_lantern")
+	choice = 0
+	game.use_prop(yard_spot)
+	await _settle()
+	check(Progress.yard.get(0, &"") == &"hanging_lantern" and not Inventory.has(&"hanging_lantern"), "hung a paper lantern in the yard")
+	choice = 1
+	game.use_prop(yard_spot)
+	await _settle()
+	check(not Progress.yard.has(0) and Inventory.has(&"hanging_lantern"), "took the lantern back in")
+	choice = 0
+
 	print("== Ox cart rides")
 	var cart: Prop = null
 	for n in game.world.entities.get_children():
