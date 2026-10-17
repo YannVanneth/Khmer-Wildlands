@@ -5,6 +5,7 @@ extends Node2D
 
 const T := MapData.T
 const GroundLayer := preload("res://scripts/world/ground_layer.gd")
+const GroundDetail := preload("res://scripts/world/ground_detail.gd")
 const FarmLayer := preload("res://scripts/world/farm_layer.gd")
 const Pests := preload("res://scripts/world/pests.gd")
 const Decor := preload("res://scripts/objects/decor.gd")
@@ -53,6 +54,12 @@ func _ready() -> void:
 				layer.area = Rect2i(cx, cy, mini(CHUNK, MapData.W - cx), mini(CHUNK, MapData.H - cy))
 				layer.material = Atmosphere.water_material() if animated else Atmosphere.season_material()
 				ground.add_child(layer)
+	for cy in range(0, MapData.H, CHUNK):   # grass clumps, flowers and pebbles over the tiles
+		for cx in range(0, MapData.W, CHUNK):
+			var detail := GroundDetail.new()
+			detail.tiles = tiles
+			detail.area = Rect2i(cx, cy, mini(CHUNK, MapData.W - cx), mini(CHUNK, MapData.H - cy))
+			ground.add_child(detail)
 	farm_layer = FarmLayer.new()
 	add_child(farm_layer)
 	wildlife = Wildlife.new()   # under the villagers in draw order (its flying things draw above)

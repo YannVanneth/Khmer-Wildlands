@@ -115,6 +115,8 @@ Once a PNG is hand-drawn, stop regenerating that file: remove its line from `bui
 - **Light and weather:** lamp-lit windows are yellow-orange like oil lamps (no electric light in a
   1920s village). Monsoon storms come only in the wet season. The dry season yellows the grass.
 - **Wildlife:** great egrets wading in rice fields; dragonflies and butterflies; fish jumping.
+- **The provincial town:** packed-earth streets, shophouses with lit shop fronts, shade trees, and
+  kerosene lamps in glass boxes on wooden posts along the main street (no electric street lights).
 - **The jungle:** lowland evergreen forest with tall dipterocarps (*chheuteal*, pale straight trunks
   on buttress roots, lianas hanging from the crowns), ferns, wild ginger and taro on the floor.
   Great hornbills fly over (their heavy wingbeats are loud); the sound bed has cicadas and the

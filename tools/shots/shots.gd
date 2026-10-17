@@ -18,7 +18,7 @@ const SHOTS := {
 	"night": [false, 13, 18, 21 * 60, 1.0, false, true],
 	"rain": [false, 20, 18, 10 * 60, 1.0, true, true],
 	"temple": [false, 55, 12, 9 * 60, 1.0, false, false],
-	"lake": [false, 88, 18, 16 * 60, 1.0, false, false],
+	"lake": [false, 87, 14.6, 16 * 60, 1.0, false, false],
 	"tbong": [false, 31, 64, 11 * 60, 1.0, false, false],
 	"jungle": [false, 52, 26, 13 * 60, 1.0, false, false],
 	"temple_night": [false, 55, 18, 21 * 60, 1.0, false, false],

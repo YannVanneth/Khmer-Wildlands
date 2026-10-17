@@ -25,6 +25,8 @@ const PAINT := [
 	[T.TALL_GRASS, 40, 30, 6, 5],
 	[T.TALL_GRASS, 44, 52, 7, 5],
 	# east bank: Battambang town
+	[T.SAND, 58, 15, 30, 5],              # packed earth in front of the shophouses
+	[T.SAND, 58, 22, 30, 7],
 	[T.PATH, 58, 20, 50, 2],              # the main street
 	[T.SAND, 60, 2, 14, 7],               # pagoda courtyard
 	[T.PATH, 66, 9, 2, 11],               # pagoda lane
@@ -80,6 +82,11 @@ const DECOR := [
 	["rice_mill", 95, 19], ["haystack", 91, 25], ["mango_tree", 86, 24],
 	["palm", 58, 15], ["palm", 99, 15], ["palm", 106, 24],
 	["boat", 55, 8], ["boat", 56, 36], ["net_rack", 59, 32],
+	# shade trees and kerosene lamps along the main street, an ox cart in from the farms
+	["mango_tree", 64.6, 24.5], ["mango_tree", 59.2, 23.6],
+	["street_lamp", 62, 22.2], ["street_lamp", 68.6, 22.2], ["street_lamp", 75, 22.2], ["street_lamp", 81, 22.2],
+	["street_lamp", 87.2, 22.2], ["street_lamp", 93, 22.2], ["street_lamp", 99, 22.2], ["street_lamp", 104.4, 22.2],
+	["ox_cart", 87.5, 27.5],
 	# Wat Ek Phnom
 	["temple", 100.5, 57], ["naga_head", 98, 45], ["naga_head", 103, 45], ["root_tree", 95, 50],
 	["root_tree", 106, 50], ["ruins_stone", 94, 60], ["ruins_stone", 107, 59], ["lotus", 93, 64],

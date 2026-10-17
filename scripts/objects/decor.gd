@@ -50,6 +50,7 @@ const KINDS := {
 	&"jungle_tree": ["objects/jungle_tree", Vector2(10, 6)],
 	&"fern": ["objects/fern", Vector2.ZERO],
 	&"fallen_log": ["objects/fallen_log", Vector2(30, 6)],
+	&"street_lamp": ["objects/street_lamp", Vector2(4, 3)],
 }
 ## Kinds whose sheet holds variants, picked by where they stand: kind -> frames.
 const VARIANTS := {&"flowers": 3, &"shophouse": 3, &"jungle_tree": 2, &"fern": 3}
@@ -63,7 +64,7 @@ const PLANTS: Array[StringName] = [&"palm", &"palm_ladder", &"banana", &"mango_t
 ## Ground shadows for things the sprite has none for: kind -> [width, x offset].
 const SHADES := {&"palm": [12, 2], &"palm_ladder": [12, 2], &"banana": [14, 2], &"mango_tree": [26, 3],
 	&"haystack": [22, 2], &"root_tree": [34, 3], &"well": [18, 1], &"spirit_house": [8, 1],
-	&"jungle_tree": [44, 3], &"fallen_log": [32, 0], &"fern": [14, 0]}
+	&"jungle_tree": [44, 3], &"fallen_log": [32, 0], &"fern": [14, 0], &"street_lamp": [6, 3]}
 const Smoke := preload("res://scripts/world/smoke.gd")
 
 var kind: StringName

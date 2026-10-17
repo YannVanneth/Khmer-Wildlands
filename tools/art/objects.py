@@ -1552,6 +1552,62 @@ def jungle_floor(v):
     return c
 
 
+def ground_detail(v):
+    """Flat detail scattered over open ground so the tiles never look repeated, drawn under
+    everything: 0 a clump of grass, 1 tiny white and yellow flowers, 2 pink mimosa puffs
+    (the touch-me-not that closes its leaves), 3 pebbles in the grass, 4 clover, 5 a dry
+    tuft; on paths 6 pebbles, 7 a fallen leaf and a twig."""
+    c = Canvas(16, 12)
+    r = random.Random(91 + v * 7)
+    if v == 0:
+        for x in range(4, 13, 2):
+            h = r.randrange(3, 7)
+            c.line(x, 11, x + r.choice((-1, 0, 1)), 11 - h, P["g4"] if x % 4 else P["g2"])
+            c.px(x, 11 - h, P["g3"])
+    elif v == 1:
+        for _ in range(5):
+            x, y = r.randrange(2, 14), r.randrange(3, 11)
+            c.px(x, y, P["white"] if r.random() < 0.6 else P["yellow"])
+            c.px(x, y + 1, P["g4"])
+    elif v == 2:
+        for x0, y0 in ((4, 7), (10, 5), (12, 9)):
+            for dx, dy in ((0, -1), (-1, 0), (1, 0), (0, 1), (0, 0)):
+                c.px(x0 + dx, y0 + dy, P["pink"] if (dx, dy) != (0, 0) else P["lotus"])
+        for x0, y0, x1, y1 in ((2, 10, 7, 9), (8, 10, 13, 11)):   # the little fern-like leaves
+            c.line(x0, y0, x1, y1, P["g4"])
+            for x in range(x0, x1, 2):
+                c.px(x, y0 - 1, P["g2"])
+    elif v == 3:
+        for x, y in ((5, 8), (8, 9), (10, 7)):
+            c.rect(x, y, 2, 1, P["stone_dk"]); c.px(x, y - 1, P["stone_lt"])
+    elif v == 4:
+        for x0, y0 in ((4, 7), (9, 8), (7, 4), (12, 5)):
+            for dx, dy in ((0, 0), (1, 0), (0, 1), (-1, 0)):
+                c.px(x0 + dx, y0 + dy, P["g4"] if dx else P["leaf_lt"])
+    elif v == 5:
+        for x in range(5, 12):
+            c.line(8, 11, x + r.choice((-1, 0)), 11 - r.randrange(3, 6), P["thatch_dk"] if x % 2 else P["palmleaf_dk"])
+    elif v == 6:
+        for x, y in ((4, 6), (7, 8), (11, 5), (12, 9)):
+            c.px(x, y, P["path_dk"]); c.px(x + 1, y, P["stone"]); c.px(x, y - 1, P["path_lt"])
+    else:
+        c.rect(5, 6, 3, 2, P["litter"]); c.px(8, 6, P["litter_dk"]); c.px(6, 5, P["litter"])
+        c.line(9, 9, 13, 8, P["trunk_dk"])
+    return c
+
+
+def street_lamp():
+    """A kerosene lamp in a glass box on a wooden post, lit at dusk along the town's main street."""
+    c = Canvas(12, 34)
+    c.rect(5, 9, 2, 24, P["wood_dk"]); c.rect(5, 9, 1, 24, P["wood"])
+    c.rect(4, 31, 4, 3, P["wood_xd"]); c.rect(4, 31, 1, 3, P["wood_dk"])                # foot
+    c.rect(3, 8, 6, 1, P["wood_xd"])                                                    # bracket
+    c.rect(3, 2, 6, 6, P["lacquer"])                                                    # the lamp box
+    c.rect(4, 3, 4, 4, P["cream"]); c.px(4, 3, P["white"]); c.px(6, 5, P["fire"])       # glass, wick
+    c.rect(2, 1, 8, 1, P["lacquer_lt"]); c.rect(4, 0, 4, 1, P["lacquer"])               # little roof
+    return finish(c)
+
+
 def hornbill(f):
     """Great hornbill flying right, seen from above: broad black wings with a white bar, a
     white tail with a black band, and the big yellow casque on its bill.
@@ -1587,6 +1643,7 @@ LIT = {
     "shophouse": (56, 56, 3, [(9, 19, 4, 7, "w"), (14, 19, 4, 7, "w"), (23, 19, 4, 7, "w"), (37, 19, 4, 7, "w"),
                               (42, 19, 4, 7, "w"), (8, 38, 40, 5, "d")]),
     "pagoda": (96, 86, 1, [(21, 56, 6, 9, "w"), (69, 56, 6, 9, "w"), (43, 55, 10, 17, "d")]),
+    "street_lamp": (12, 34, 1, [(4, 3, 4, 4, "w")]),
 }
 
 
@@ -1688,6 +1745,8 @@ def build_all(save, out):
     save(f"{out}/fallen_log.png", fallen_log())
     save(f"{out}/jungle_floor.png", [jungle_floor(v) for v in range(6)])
     save(f"{out}/hornbill.png", [hornbill(f) for f in range(2)])
+    save(f"{out}/ground_detail.png", [ground_detail(v) for v in range(8)])
+    save(f"{out}/street_lamp.png", street_lamp())
 
 
 def build_crops(save, out):
