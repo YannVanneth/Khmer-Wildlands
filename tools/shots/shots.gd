@@ -41,6 +41,8 @@ const SHOTS := {
 	"buffalo": [false, 14, 22, 10 * 60, 2.0, false, false],
 	"kites": [false, 23, 18, 15 * 60, 1.5, false, false],
 	"page_temple": [false, 57, 6, 10 * 60, 2.0, false, false],
+	"bag_full": [false, 11, 12, 10 * 60, 1.0, false, true],
+	"shop_full": [false, 30, 25, 10 * 60, 1.0, false, true],
 	"card_dawn": [false, 11, 12, 6 * 60, 1.0, false, true],
 	"card_road": [false, 11, 12, 6 * 60, 1.0, false, true],
 	"card_night": [false, 11, 12, 6 * 60, 1.0, false, true],
@@ -196,6 +198,14 @@ func _shot(name: String, s: Array) -> void:
 		else:
 			game.pause_menu.open()
 			game.pause_menu._go({"friends": game.pause_menu.Page.FRIENDS, "calendar": game.pause_menu.Page.CALENDAR}.get(name, game.pause_menu.Page.FISH))
+	if name in ["bag_full", "shop_full"]:   # a bag full of everything the game has
+		for id in Db.items:
+			Inventory.add(id, randi_range(1, 9))
+		if name == "bag_full":
+			game.inventory_panel.open()
+		else:
+			Trading.market = &"village"
+			game.shop_panel.open()
 	if name.begins_with("card_"):   # a story card over the game
 		var kind := StringName(name.trim_prefix("card_"))
 		game.card.show_card(tr("CARD_PROLOGUE_TITLE"), tr("CARD_PROLOGUE_TEXT"), "1922", kind)
@@ -218,7 +228,7 @@ func _shot(name: String, s: Array) -> void:
 		await get_tree().process_frame
 	await RenderingServer.frame_post_draw
 	sv.get_texture().get_image().save_png(out_dir.path_join(name + ".png"))
-	for m in [game.requests_panel, game.pause_menu]:
+	for m in [game.requests_panel, game.pause_menu, game.inventory_panel, game.shop_panel]:
 		if m.visible:
 			m.close()
 	if game.card.visible:

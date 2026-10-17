@@ -20,7 +20,7 @@ func rebuild() -> void:
 	var g := UI.grid(8)
 	for id in Village.giftable_items():
 		g.add_child(UI.item_slot(id, Inventory.count(id), _pick.bind(id), false, "", 24.0))
-	body.add_child(g)
+	body.add_child(UI.scroll(g, 160))
 
 
 func _pick(id: StringName) -> void:

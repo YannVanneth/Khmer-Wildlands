@@ -21,13 +21,13 @@ func rebuild() -> void:
 	info.add_child(UI.label("   " + tr("UI_REPUTATION") % Progress.reputation, UI.MUTED, 8))
 	left.add_child(info)
 	var grid := UI.grid(6)
-	left.add_child(grid)
 	var ids := Inventory.items.keys()
 	ids.sort_custom(func(a, b): return Db.item_name(a) < Db.item_name(b))
 	if _selected not in ids:
 		_selected = ids[0] if not ids.is_empty() else &""
 	for i in maxi(18, ids.size()):
 		grid.add_child(_slot(ids[i] if i < ids.size() else &""))
+	left.add_child(UI.scroll(grid, 168))
 	row.add_child(_details())
 
 

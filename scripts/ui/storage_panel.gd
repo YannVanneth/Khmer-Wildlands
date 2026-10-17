@@ -29,7 +29,6 @@ func _side(title: String, source: Dictionary, move: Callable) -> Control:
 	var v := UI.vbox(2)
 	v.add_child(UI.label(title, UI.GOLD, UI.SMALL_SIZE))
 	var g := UI.grid(5)
-	v.add_child(g)
 	var ids: Array = source.keys().filter(func(id): return Db.item(id) != null and Db.item(id).kind != ItemData.Kind.TOOL)
 	ids.sort_custom(func(a, b): return Db.item_name(a) < Db.item_name(b))
 	for i in maxi(10, ids.size()):
@@ -38,4 +37,5 @@ func _side(title: String, source: Dictionary, move: Callable) -> Control:
 			g.add_child(UI.item_slot(id, source[id], move.bind(id)))
 		else:
 			g.add_child(UI.item_slot(&"", 0, Callable()))
+	v.add_child(UI.scroll(g, 150))
 	return v

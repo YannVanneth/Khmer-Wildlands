@@ -153,6 +153,15 @@ static func item_slot(id: StringName, count: int, on_press: Callable, selected :
 	return box
 
 
+## Wraps `content` in a vertical scroll area of at most `max_h` (items lists grow long).
+static func scroll(content: Control, max_h: float) -> ScrollContainer:
+	var sc := ScrollContainer.new()
+	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	sc.custom_minimum_size = Vector2(content.get_combined_minimum_size().x + 6, minf(content.get_combined_minimum_size().y, max_h))
+	sc.add_child(content)
+	return sc
+
+
 ## A grid container with tight spacing.
 static func grid(columns: int) -> GridContainer:
 	var g := GridContainer.new()
