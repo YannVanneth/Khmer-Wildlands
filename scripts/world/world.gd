@@ -28,6 +28,7 @@ var dogs: Array[VillageDog] = []
 var dog: Node2D
 var atmosphere: Atmosphere
 var wildlife: Wildlife
+var fishing: Fishing
 var _barriers: Array[StaticBody2D] = []
 var nav := AStarGrid2D.new()   # walking grid for villagers (they keep to the roads)
 var _hint_cooldown := 0.0
@@ -63,6 +64,10 @@ func _ready() -> void:
 	player = Player.new()
 	player.position = Progress.player_pos if Progress.player_pos != Vector2.ZERO else home_position()
 	entities.add_child(player)
+	fishing = Fishing.new()
+	fishing.world = self
+	fishing.z_index = 5
+	add_child(fishing)
 	pests = Pests.new()
 	pests.world = self
 	add_child(pests)
@@ -93,6 +98,19 @@ func tile_at(cell: Vector2i) -> int:
 	if cell.x < 0 or cell.y < 0 or cell.x >= MapData.W or cell.y >= MapData.H:
 		return T.FOREST
 	return tiles[cell.y * MapData.W + cell.x]
+
+
+## The kind of water at `cell` for fishing (&"pond", &"river", &"lake", &"paddy"), or &"".
+func water_kind(cell: Vector2i) -> StringName:
+	match tile_at(cell):
+		T.WATER:
+			for w in L.WATERS:
+				if Rect2i(w[1], w[2], w[3], w[4]).has_point(cell):
+					return w[0]
+			return &"river"
+		T.PADDY:
+			return &"paddy" if Weather.is_wet() else &""
+	return &""
 
 
 ## Farmable soil: the garden, the family paddy and any fields they have bought.

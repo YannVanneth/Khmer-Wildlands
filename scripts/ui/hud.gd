@@ -21,6 +21,8 @@ var _prompt: Label
 var _toasts: VBoxContainer
 var _round_buttons: HBoxContainer
 var _saved: Label
+var _reel: Control
+var _catch: PanelContainer
 
 
 func _init() -> void:
@@ -172,6 +174,10 @@ func _build_bottom() -> void:
 	_prompt = UI.label("", Color.WHITE, 8)
 	_prompt.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_prompt_chip.add_child(_prompt)
+	_reel = preload("res://scripts/ui/reel_bar.gd").new()
+	_reel.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	bottom.add_child(_reel)
+	bottom.move_child(_reel, 0)
 	_hotbar = UI.hbox(2)
 	_hotbar.alignment = BoxContainer.ALIGNMENT_CENTER
 	bottom.add_child(_hotbar)
@@ -275,6 +281,34 @@ func _flash_saved() -> void:
 	t.tween_property(_saved, "modulate:a", 1.0, 0.3)
 	t.tween_interval(1.5)
 	t.tween_property(_saved, "modulate:a", 0.0, 0.6)
+
+
+## The catch, shown big at the top of the screen: the fish, its size, "New!" for the journal.
+func show_catch(id: StringName, cm: int, first: bool, legendary: bool) -> void:
+	if is_instance_valid(_catch):
+		_catch.queue_free()
+	_catch = PanelContainer.new()
+	_catch.add_theme_stylebox_override("panel", UI.art_box("ui/panel", 11, 6))
+	_catch.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var row := UI.hbox(UI.GAP)
+	_catch.add_child(row)
+	row.add_child(UI.picture("icons/" + String(id), Vector2(32, 32)))
+	var v := UI.vbox(0)
+	v.alignment = BoxContainer.ALIGNMENT_CENTER
+	row.add_child(v)
+	var head := tr("UI_LEGENDARY_CATCH") if legendary else (tr("UI_NEW_FISH") if first else tr("UI_CAUGHT"))
+	v.add_child(UI.label(head, UI.GOLD if first or legendary else UI.MUTED, 8))
+	v.add_child(UI.label(Db.item_name(id), UI.CREAM, 10))
+	v.add_child(UI.label(tr("UI_FISH_SIZE") % cm, UI.GOOD, 8))
+	add_child(_catch)
+	_catch.reset_size()
+	_catch.position = Vector2((size.x - _catch.size.x) / 2.0, -_catch.size.y)
+	var card := _catch
+	var t := card.create_tween()
+	t.tween_property(card, "position:y", 30.0, 0.35).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	t.tween_interval(2.4 if not legendary else 4.0)
+	t.tween_property(card, "modulate:a", 0.0, 0.5)
+	t.tween_callback(card.queue_free)
 
 
 ## A message chip sliding in on the right, with an optional item icon.

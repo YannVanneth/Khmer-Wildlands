@@ -114,6 +114,7 @@ const AREAS := [
 	[&"ekphnom", 90, 43, 21, 22],
 ]
 
+const WATERS := [[&"pond", 26, 9, 5, 4], [&"pond", 92, 46, 17, 17]]   # the farm pond, Ek Phnom's moat
 const HOME := Vector2(14, 15)
 const BARRIERS := []
 const POND_MAX_X := 40

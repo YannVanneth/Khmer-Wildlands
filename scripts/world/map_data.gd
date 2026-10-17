@@ -230,6 +230,14 @@ const AREAS := [
 	[&"lake", 78, 2, 33, 32],
 	[&"road", 43, 52, 68, 8],
 ]
+## What kind of water each pool is, for fishing: [kind, x, y, w, h]. Water tiles outside
+## these rectangles are the river; the flooded paddy is "paddy" in the wet season.
+const WATERS := [
+	[&"pond", 22, 4, 5, 4],      # the lotus pond by the pagoda
+	[&"pond", 48, 2, 14, 13],    # the temple moat
+	[&"pond", 50, 44, 7, 4],     # the lotus marsh by the road
+	[&"lake", 85, 3, 25, 26],
+]
 const PROVINCE_SIGN := Vector2(108, 55)   # the milestone at the end of the provincial road
 
 # --- anchors every layout defines (see ProvinceData for the other region) ---------------

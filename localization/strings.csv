@@ -477,3 +477,51 @@ BUBBLE_WORK_HERD,"Come on, buffalo, this way!",មក ក្របី មកត�
 UI_EFFECTS,Effects: %s,បែបផែន៖ %s
 UI_EFFECTS_RICH,Rich,ពេញលេញ
 UI_EFFECTS_SIMPLE,Simple,សាមញ្ញ
+ITEM_TREY_RIEL,Riel fish,ត្រីរៀល
+ITEM_TREY_KRANH,Climbing perch,ត្រីក្រាញ់
+ITEM_TREY_CHPIN,Silver barb,ត្រីឆ្ពិន
+ITEM_TREY_ROS,Snakehead,ត្រីរ៉ស់
+ITEM_TREY_ANDAENG,Walking catfish,ត្រីអណ្ដែង
+ITEM_TREY_KANCHOS,Striped catfish,ត្រីកញ្ចុះ
+ITEM_ANTONG,Swamp eel,អន្ទង់
+ITEM_BANGKEAR,River prawn,បង្គា
+ITEM_TREY_CHHDAU,Giant snakehead,ត្រីឆ្ដោ
+ITEM_TREY_PRA,Shark catfish,ត្រីប្រា
+ITEM_TREY_KOL_RAING,Giant barb,ត្រីគល់រាំង
+ITEM_TREY_REACH,Giant catfish,ត្រីរាជ
+ITEM_FISHING_ROD,Fishing rod,ដងសន្ទូច
+ITEM_FISH_AMOK,Fish amok,អាម៉ុកត្រី
+ITEM_SAMLOR_MACHU,Sour fish soup,សម្លម្ជូរត្រី
+ITEM_SAMLOR_KORKO,Samlor korko,សម្លកកូរ
+ITEM_NUM_BANH_CHOK,Num banh chok,នំបញ្ចុក
+FISH_TREY_RIEL_DESC,Little silver fish that swim in huge shoals in the great lake. Much of the prahok is made from them.,ត្រីតូចៗពណ៌ប្រាក់ ហែលជាហ្វូងធំៗក្នុងបឹង។ ប្រហុកភាគច្រើនធ្វើពីត្រីនេះ។
+FISH_TREY_KRANH_DESC,The climbing perch lives in muddy ponds and can even wriggle across wet ground.,ត្រីក្រាញ់រស់នៅក្នុងត្រពាំងភក់ ហើយអាចវារលើដីសើមបានទៀតផង។
+FISH_TREY_CHPIN_DESC,"A silvery barb of rivers and flooded fields, good grilled.",ត្រីពណ៌ប្រាក់នៃទន្លេ និងវាលស្រែលិចទឹក ឆ្ងាញ់ពេលអាំង។
+FISH_TREY_ROS_DESC,The snakehead breathes air at the surface and hides in ponds and paddies. A favourite for amok.,ត្រីរ៉ស់ដកដង្ហើមលើផ្ទៃទឹក ហើយលាក់ខ្លួនក្នុងត្រពាំង និងស្រែ។ គេចូលចិត្តយកធ្វើអាម៉ុក។
+FISH_TREY_ANDAENG_DESC,This catfish comes out at night in the wet season and can cross the ground between ponds.,ត្រីអណ្ដែងចេញរកចំណីពេលយប់នៅរដូវវស្សា ហើយអាចវារលើដីពីត្រពាំងមួយទៅមួយ។
+FISH_TREY_KANCHOS_DESC,"A small striped catfish with long whiskers, cooked in sour soups.",ត្រីតូចមានឆ្នូត និងពុកមាត់វែង គេយកធ្វើសម្លម្ជូរ។
+FISH_ANTONG_DESC,The swamp eel hides in the mud of the paddy and comes out after dark.,អន្ទង់លាក់ខ្លួនក្នុងភក់ស្រែ ហើយចេញមកពេលងងឹត។
+FISH_BANGKEAR_DESC,"The giant river prawn, with long blue claws. Look for it on dry-season nights.",បង្គាទន្លេមានដង្កៀបវែងពណ៌ខៀវ។ រកវាបាននៅយប់រដូវប្រាំង។
+FISH_TREY_CHHDAU_DESC,The giant snakehead guards its young fiercely and fights hard on the line.,ត្រីឆ្ដោការពារកូនរបស់វាយ៉ាងសាហាវ ហើយតស៊ូខ្លាំងពេលជាប់សន្ទូច។
+FISH_TREY_PRA_DESC,"A shark catfish of the big rivers and the lake, fast and strong.",ត្រីប្រានៃទន្លេធំ និងបឹង វាលឿន ហើយខ្លាំង។
+FISH_TREY_KOL_RAING_DESC,"The giant barb, one of the biggest carp in the world. Today it is Cambodia's national fish.",ត្រីគល់រាំង ជាត្រីប្រភេទកាបធំបំផុតមួយក្នុងពិភពលោក។ សព្វថ្ងៃវាជាត្រីជាតិរបស់កម្ពុជា។
+FISH_TREY_REACH_DESC,"The Mekong giant catfish, the ""royal fish"", can grow longer than a man. Very rare.",ត្រីរាជនៃទន្លេមេគង្គ អាចធំវែងជាងមនុស្សម្នាក់។ កម្រណាស់។
+WATER_POND,Pond,ត្រពាំង
+WATER_RIVER,River,ទន្លេ
+WATER_LAKE,Lake,បឹង
+WATER_PADDY,Flooded paddy,ស្រែលិចទឹក
+PROMPT_FISH,Cast the line,បោះសន្ទូច
+PROMPT_FISH_WAIT,Waiting for a bite…,រង់ចាំត្រីស៊ីនុយ…
+PROMPT_FISH_BITE,A bite! Pull now!,ត្រីស៊ីហើយ! ទាញឥឡូវ!
+PROMPT_FISH_REEL,Hold to keep the fish in the gold zone,ចុចជាប់ ដើម្បីទុកត្រីក្នុងតំបន់មាស
+MSG_FISH_TOO_SOON,You pulled the line in too soon.,អ្នកទាញខ្សែលឿនពេក។
+MSG_FISH_NOTHING,Nothing is biting here right now.,ពេលនេះគ្មានត្រីស៊ីនុយនៅទីនេះទេ។
+MSG_FISH_MISSED,Too slow — the fish took the bait and left.,យឺតពេក — ត្រីស៊ីនុយហើយរត់បាត់។
+MSG_FISH_GOT_AWAY,The %s got away!,%s រត់រួចបាត់ហើយ!
+UI_LEGENDARY_CATCH,A legendary catch!,ចាប់បានត្រីដ៏កម្រ!
+UI_NEW_FISH,New fish for the journal!,ត្រីថ្មីសម្រាប់សៀវភៅត្រី!
+UI_CAUGHT,Caught,ចាប់បាន
+UI_FISH_SIZE,%d cm,%d សង់ទីម៉ែត្រ
+UI_FISH_JOURNAL,Fish journal,សៀវភៅត្រី
+UI_FISH_BEST,Biggest %d cm · caught %d,ធំបំផុត %d ស.ម · ចាប់បាន %d
+UI_ANY_TIME,any time,គ្រប់ពេល

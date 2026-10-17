@@ -191,6 +191,9 @@ func player_interact() -> void:
 	if is_busy():
 		return
 	var p := world.player
+	if world.fishing.active():
+		world.fishing.press()
+		return
 	var obj := p.closest_interactable()
 	if obj:
 		obj.interact(p)
@@ -221,6 +224,8 @@ func tile_action(cell: Vector2i) -> StringName:
 			return &"water"
 	elif eq == &"hoe" and FarmState.can_till(cell):
 		return &"till"
+	elif eq == &"fishing_rod" and world.water_kind(cell) != &"":
+		return &"fish"
 	elif item and item.kind == ItemData.Kind.SEED and FarmState.plant_error(cell, eq) == "":
 		return &"plant"
 	return &""
@@ -233,6 +238,7 @@ func tile_action_key(cell: Vector2i) -> String:
 		&"water": return tr("PROMPT_WATER")
 		&"till": return tr("PROMPT_TILL")
 		&"plant": return tr("PROMPT_PLANT") % Db.item_name(Inventory.equipped)
+		&"fish": return tr("PROMPT_FISH")
 	return ""
 
 
@@ -241,7 +247,7 @@ func tile_error(cell: Vector2i) -> String:
 	var item := Db.item(eq) if eq != &"" else null
 	var farm := FarmState.soil_at(cell) != FarmState.Soil.NONE
 	if world.tile_at(cell) == MapData.T.WATER:
-		return "MSG_BUCKET_FULL" if eq == &"bucket" else "MSG_HOLD_BUCKET"
+		return "MSG_BUCKET_FULL" if eq == &"bucket" else ("" if eq == &"fishing_rod" else "MSG_HOLD_BUCKET")
 	if item and item.kind == ItemData.Kind.SEED and farm:
 		return FarmState.plant_error(cell, eq)
 	if eq == &"bucket" and Inventory.water == 0 and FarmState.needs_water(cell):
@@ -252,6 +258,9 @@ func tile_error(cell: Vector2i) -> String:
 
 
 func _do_tile_action(act: StringName, cell: Vector2i) -> void:
+	if act == &"fish":
+		world.fishing.start()
+		return
 	world.player.act({&"till": &"swing", &"water": &"pour", &"refill": &"pour"}.get(act, &"pick"))
 	match act:
 		&"harvest":
@@ -324,6 +333,8 @@ func crop_info(cell: Vector2i) -> String:
 func current_prompt() -> String:
 	if is_busy() or world == null or world.player == null:
 		return ""
+	if world.fishing.active():
+		return world.fishing.prompt()
 	var obj := world.player.closest_interactable()
 	if obj:
 		return obj.prompt()
@@ -576,6 +587,7 @@ func ask_night_choice() -> void:
 
 
 func _on_day_started(day: int) -> void:
+	world.fishing.cancel()
 	world.player.position = world.home_position()
 	world.player.reset_physics_interpolation()
 	if Progress.count(&"coop_fed_day") == day - 1 and Progress.count(&"hens_loose") == 0:   # eggs pile up (up to 6) until collected

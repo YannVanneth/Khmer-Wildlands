@@ -33,7 +33,7 @@ static func price(id: StringName, buying := false) -> int:
 		&"water_spinach", &"corn":
 			m = 0.9 if Weather.is_wet() else 1.3
 	if market == &"lake" and not buying:
-		m *= LAKE_PAYS.get(id, 1.0)
+		m *= LAKE_PAYS.get(id, 0.85 if it.kind == ItemData.Kind.FISH else 1.0)   # the fishing village has fish enough
 	elif market == &"mill" and not buying:
 		m *= MILL_PAYS.get(id, 1.0)
 	var rng := RandomNumberGenerator.new()
@@ -53,7 +53,7 @@ static func trend(id: StringName, buying := false) -> int:
 ## Whether the current stall sells `id`.
 static func sells_here(id: StringName) -> bool:
 	match market:
-		&"lake": return id in LAKE_GOODS
+		&"lake": return id in LAKE_GOODS or id == &"fishing_rod"
 		&"mill": return id in MILL_GOODS
 	return not id in LAKE_GOODS
 

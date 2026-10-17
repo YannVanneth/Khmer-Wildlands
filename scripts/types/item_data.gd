@@ -2,7 +2,7 @@ class_name ItemData
 extends Resource
 ## One item type (material, food, tool, seed). Balance numbers live here, not in code.
 
-enum Kind { MATERIAL, FOOD, TOOL, SEED, CROP }
+enum Kind { MATERIAL, FOOD, TOOL, SEED, CROP, FISH }
 
 @export var id: StringName
 @export var name_key: String            # translation key, e.g. "ITEM_RICE"

@@ -393,6 +393,39 @@ func _run() -> void:
 	check(buffalo._leaving and Progress.reputation == rep_b + 1, "shooed the stray buffalo home")
 	Challenges.enabled = false
 
+	print("== Fishing")
+	var fishing: Fishing = game.world.fishing
+	check(Inventory.has(&"fishing_rod"), "Father gave Dara his fishing rod")
+	check(game.world.water_kind(Vector2i(24, 6)) == &"pond" and game.world.water_kind(Vector2i(95, 10)) == &"lake" \
+		and game.world.water_kind(Vector2i(41, 30)) == &"river", "ponds, the lake and the river are told apart")
+	for w in [&"pond", &"river", &"lake"]:
+		check(Fishing.pick(w) != null, "something bites in the %s at %s" % [w, GameClock.time_text()])
+	Inventory.equip(&"fishing_rod")
+	game.world.player.position = MapData.cell_bottom(24, 8) + Vector2(0, -8)
+	game.world.player.facing = Vector2.UP
+	var pond_cell := game.world.player.target_cell()
+	check(game.tile_action(pond_cell) == &"fish", "holding the rod at the pond: cast the line")
+	game._do_tile_action(&"fish", pond_cell)
+	check(fishing.active() and game.world.player.fishing, "the line is out")
+	fishing.fish = Db.fish[&"trey_ros"]
+	fishing.state = Fishing.State.BITE
+	fishing.press()
+	check(fishing.state == Fishing.State.REEL, "struck at the bite: reeling")
+	fishing.progress = 0.995
+	fishing.fish_pos = fishing.zone
+	fishing._reel(0.1)
+	check(not fishing.active() and Inventory.has(&"trey_ros") and Progress.count(&"fish_trey_ros") == 1, "landed a snakehead")
+	check(Progress.count(&"fish_cm_trey_ros") >= 25, "its size is in the fish journal")
+	game.world.player.position = game.world.spots[&"campfire"].global_position + Vector2(0, 12)
+	Inventory.add(&"herb")
+	Inventory.add(&"egg")
+	for r in Db.recipes:
+		if r.id == &"fish_amok":
+			game.craft(r)
+	check(Inventory.has(&"fish_amok"), "cooked fish amok at the fire")
+	check(Trading.price(&"trey_kranh") > 0, "fish can be sold at the market")
+	Inventory.equip(&"")
+
 	print("== Cannot pay path")
 	Inventory.money = 0
 	Inventory.items.clear()

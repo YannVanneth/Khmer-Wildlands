@@ -88,6 +88,7 @@ func start_chapter(c: int) -> void:
 			Inventory.add(&"spinach_seed", 4)
 		Chapter.BUFFALO_NIGHT:
 			Inventory.add(&"hoe")
+			Inventory.add(&"fishing_rod")   # Father's old bamboo rod
 			Inventory.add(&"rice_seed", 6)
 			Inventory.add_money(20)
 			Survival.energy = Survival.max_energy

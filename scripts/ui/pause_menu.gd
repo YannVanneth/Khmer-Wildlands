@@ -1,7 +1,7 @@
 extends Modal
 ## Pause menu pages: main, settings, history notes, and the district map with goals.
 
-enum Page { MAIN, SETTINGS, NOTES, MAP }
+enum Page { MAIN, SETTINGS, NOTES, MAP, FISH }
 
 ## Map colours per tile type (MapData.T order).
 const MAP_COLORS := ["8cbf63", "dcbc8c", "6fb3d9", "8cc2a6", "a8794e", "5f9a4e", "9fc56a", "356438",
@@ -23,6 +23,7 @@ func rebuild() -> void:
 		Page.SETTINGS: _build_settings()
 		Page.NOTES: _build_notes()
 		Page.MAP: _build_map()
+		Page.FISH: _build_fish()
 
 
 func _go(p: Page) -> void:
@@ -39,6 +40,7 @@ func _build_main() -> void:
 			Game.current.toast(tr("MSG_SAVED"))))
 	v.add_child(UI.button(tr("UI_MAP"), _go.bind(Page.MAP)))
 	v.add_child(UI.button(tr("UI_NOTES") + " (%d)" % Progress.notes.size(), _go.bind(Page.NOTES)))
+	v.add_child(UI.button(tr("UI_FISH_JOURNAL") + " (%d/%d)" % [_fish_caught(), Db.fish.size()], _go.bind(Page.FISH)))
 	v.add_child(UI.button(tr("UI_SETTINGS"), _go.bind(Page.SETTINGS)))
 	if Game.current.has_method("open_bug_report"):
 		v.add_child(UI.button(tr("UI_REPORT"), func() -> void:
@@ -138,6 +140,76 @@ func _column() -> GridContainer:
 			n.size_flags_horizontal = Control.SIZE_EXPAND_FILL)
 	body.add_child(g)
 	return g
+
+
+func _fish_caught() -> int:
+	var n := 0
+	for id in Db.fish:
+		if Progress.count(StringName("fish_" + String(id))) > 0:
+			n += 1
+	return n
+
+
+## The fish journal: every kind Dara has caught with the biggest one, and for the
+## others a hint of where and when they bite.
+func _build_fish() -> void:
+	title_label.text = tr("UI_FISH_JOURNAL") + "  %d/%d" % [_fish_caught(), Db.fish.size()]
+	var list := scroll_list(Vector2(352, 176))
+	var g := UI.grid(3)
+	g.add_theme_constant_override("h_separation", 3)
+	g.add_theme_constant_override("v_separation", 3)
+	list.add_child(g)
+	var ids := Db.fish.keys()
+	ids.sort_custom(func(a: StringName, b: StringName) -> bool:   # common fish first, the giants last
+		var fa: FishData = Db.fish[a]
+		var fb: FishData = Db.fish[b]
+		if fa.legendary != fb.legendary:
+			return fb.legendary
+		return fa.weight > fb.weight)
+	for id: StringName in ids:
+		g.add_child(_fish_card(Db.fish[id]))
+	body.add_child(UI.button(tr("UI_BACK"), _go.bind(Page.MAIN)))
+
+
+func _fish_card(f: FishData) -> Control:
+	var n := Progress.count(StringName("fish_" + String(f.id)))
+	var card := PanelContainer.new()
+	card.add_theme_stylebox_override("panel", UI.box(Color("2a1816"), Color("e3b04b") if f.legendary else Color("8a6a3a"), 3))
+	card.custom_minimum_size = Vector2(112, 0)
+	var row := UI.hbox(3)
+	card.add_child(row)
+	var pic := UI.picture("icons/" + String(f.id), Vector2(20, 20))
+	if n == 0:
+		pic.modulate = Color(0.1, 0.07, 0.08, 0.85)   # not caught yet: a dark shape
+	row.add_child(pic)
+	var v := UI.vbox(0)
+	v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	row.add_child(v)
+	v.add_child(UI.label(Db.item_name(f.id) if n > 0 else "? ? ?", UI.GOLD if f.legendary else UI.CREAM, 8))
+	var info := tr("UI_FISH_BEST") % [Progress.count(StringName("fish_cm_" + String(f.id))), n] if n > 0 else _where(f)
+	var l := UI.label(info, UI.GOOD if n > 0 else UI.MUTED, 7)
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	l.custom_minimum_size = Vector2(84, 0)
+	v.add_child(l)
+	if n > 0:
+		card.tooltip_text = tr("FISH_" + String(f.id).to_upper() + "_DESC")
+	return card
+
+
+## "Lake · 04:00–07:30 · wet season"
+func _where(f: FishData) -> String:
+	var parts: PackedStringArray = []
+	var w: PackedStringArray = []
+	for k in f.waters:
+		w.append(tr("WATER_" + String(k).to_upper()))
+	parts.append(", ".join(w))
+	if f.from_hour == 0.0 and f.to_hour == 24.0:
+		parts.append(tr("UI_ANY_TIME"))
+	else:
+		parts.append("%02d:%02d–%02d:%02d" % [int(f.from_hour), int(fmod(f.from_hour, 1.0) * 60), int(f.to_hour) % 24, int(fmod(f.to_hour, 1.0) * 60)])
+	if f.season >= 0:
+		parts.append(tr("SEASON_WET") if f.season == Weather.Season.WET else tr("SEASON_DRY"))
+	return " · ".join(parts)
 
 
 ## The in-game History Notes page: separates real history from the game's fiction.

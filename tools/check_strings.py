@@ -28,6 +28,8 @@ DYNAMIC = (
     + [f"{n}_{s}" for n in ("NOTE_VILLAGE", "NOTE_TAX", "NOTE_1916", "NOTE_RICE") for s in ("TITLE", "TELL", "BODY")]
     + [f"{n}_{s}" for n in ("NOTE_ANGKOR", "NOTE_EKPHNOM", "NOTE_BATTAMBANG") for s in ("TITLE", "BODY")]
     + [f"END_{s}" for s in ("COINS", "CORVEE", "BORROW", "CANNOT")]
+    + [f"FISH_{f[:-5].upper()}_DESC" for f in sorted(os.listdir(os.path.join(ROOT, "data", "fish"))) if f.endswith(".tres")]
+    + [f"WATER_{w}" for w in ("POND", "RIVER", "LAKE", "PADDY")]
 )
 IGNORE_PREFIXES = ("NOTE_VILLAGE", "NOTE_TAX", "NOTE_1916", "NOTE_RICE", "NOTE_ANGKOR", "NOTE_EKPHNOM", "NOTE_BATTAMBANG")
 

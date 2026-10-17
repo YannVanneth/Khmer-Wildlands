@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://scripts/types/item_data.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+id = &"num_banh_chok"
+name_key = "ITEM_NUM_BANH_CHOK"
+kind = 1
+color = Color(0.95, 0.95, 0.85, 1)
+buy_price = 0
+sell_price = 26
+food_hunger = 60.0
+food_energy = 30.0
+food_health = 5.0
+plants_crop = &""

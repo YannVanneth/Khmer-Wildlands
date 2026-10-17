@@ -21,6 +21,7 @@ const SHOTS := {
 	"lake": [false, 88, 18, 16 * 60, 1.0, false, false],
 	"town": [true, 72, 22, 10 * 60, 1.0, false, true],
 	"town_night": [true, 72, 22, 20 * 60, 1.0, false, false],
+	"fishing": [false, 24, 7.4, 16 * 60, 1.5, false, true],
 }
 
 var out_dir := ""
@@ -102,6 +103,16 @@ func _shot(name: String, s: Array) -> void:
 	game.world.player.camera.zoom = Vector2.ONE * float(s[4])
 	game.world.player.camera.reset_smoothing()
 	game.hud.visible = s[6]
+	if name == "fishing":   # a snakehead on the line at the lotus pond
+		Inventory.add(&"fishing_rod")
+		Inventory.equip(&"fishing_rod")
+		game.world.player.facing = Vector2.UP
+		game.world.fishing.start()
+		for i in 40:
+			await get_tree().process_frame
+		game.world.fishing.fish = Db.fish[&"trey_ros"]
+		game.world.fishing.state = Fishing.State.BITE
+		game.world.fishing.press()
 	for i in 45:
 		await get_tree().process_frame
 	await RenderingServer.frame_post_draw

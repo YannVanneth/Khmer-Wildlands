@@ -22,6 +22,7 @@ var _startle_cooldown := 0.0
 var _dog_hint_day := -1
 var _shake := 0.0
 var _shake_power := 0.0
+var fishing := false          # standing still with the line out (see Fishing)
 var _act_t := 0.0             # a tool swing or a pick-up in progress (seconds left)
 var _act_kind := &""
 const ACT_TIME := 0.3
@@ -98,6 +99,8 @@ func _physics_process(delta: float) -> void:
 		slow *= 0.55
 	if Game.current and Game.current.world and Game.current.world.challenges:
 		slow *= Game.current.world.challenges.ground_speed()   # mud, wading
+	if fishing:
+		dir = Vector2.ZERO
 	velocity = dir * speed * slow
 	move_and_slide()
 	_moving = dir != Vector2.ZERO
@@ -220,7 +223,10 @@ func _draw() -> void:
 		var side := 1.0 if facing.x >= 0 else -1.0
 		var hand := Vector2(6 * side, -height() * 0.45)
 		var angle := 0.0
-		if _act_t > 0.0:
+		if fishing and eq == &"fishing_rod":   # rod held up and out over the water
+			angle = -0.75 * side
+			hand += Vector2(2 * side, -2)
+		elif _act_t > 0.0:
 			match _act_kind:
 				&"swing":   # raised high, then brought down hard
 					angle = lerpf(-1.4, 0.7, ease(k, 0.4)) * side

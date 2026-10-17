@@ -211,6 +211,101 @@ def krama():
     return done(c)
 
 
+# --- fish and other catches (side view, head to the left) ---------------------------------
+
+def _fish(length, depth, back, belly, tail="fork", barbels=False, stripes=None, dorsal=False, spot=None, y=8):
+    """A side-view fish centred in the icon: body ellipse in two tones, tail, eye, fins."""
+    c = _c()
+    x0 = 8 - length / 2
+    c.ellipse(8 - 1, y, length / 2, depth / 2, P[back] if isinstance(back, str) else back)
+    c.ellipse(8 - 1, y + depth / 4, length / 2 - 1, depth / 4, P[belly] if isinstance(belly, str) else belly)
+    tx = int(x0 + length - 1)
+    bk = P[back] if isinstance(back, str) else back
+    if tail == "fork":
+        c.poly([(tx - 1, y), (tx + 3, y - 3), (tx + 2, y), (tx + 3, y + 3)], darker(bk, 0.15))
+    else:
+        c.ellipse(tx + 1, y, 2, depth / 2, darker(bk, 0.15))
+    if dorsal:   # a long fin along the back
+        c.rect(int(x0 + 3), int(y - depth / 2) - 1, int(length - 5), 1, darker(bk, 0.25))
+    else:
+        c.poly([(7, y - depth / 2), (10, y - depth / 2 - 2), (11, y - depth / 2)], darker(bk, 0.2))
+    if stripes:
+        for sx in range(int(x0 + 3), int(x0 + length - 2), 2):
+            c.px(sx, y - 1, P[stripes]); c.px(sx + 1, y, P[stripes])
+    if spot:
+        c.px(tx - 2, y, P[spot])
+    ex = int(x0 + 2)
+    c.px(ex, int(y - 1), P["eye"]); c.px(ex - 1, int(y - 1), P["white"])
+    if barbels:
+        c.line(int(x0), int(y), int(x0) - 2, int(y) + 3, P["ink"]); c.line(int(x0), int(y) - 1, int(x0) - 3, int(y) - 2, P["ink"])
+    c.px(int(x0 + 2), int(y - depth / 4), lighter(bk, 0.35))
+    return done(c)
+
+
+def eel():
+    c = _c()
+    pts = [(2, 11), (4, 9), (6, 8), (8, 9), (10, 11), (12, 11), (14, 9)]
+    for (x0, y0), (x1, y1) in zip(pts, pts[1:]):
+        c.line(x0, y0, x1, y1, P["thatch_xd"]); c.line(x0, y0 + 1, x1, y1 + 1, P["thatch_dk"])
+    c.px(2, 10, P["eye"])
+    return done(c)
+
+
+def prawn():
+    c = _c()   # giant river prawn: curled body, long blue claws reaching forward
+    for i, (x, y, r) in enumerate(((11, 6, 2.4), (12, 8.5, 2.3), (12, 11, 2.1), (10.5, 12.8, 1.8), (8.5, 13.5, 1.5))):
+        c.ellipse(x, y, r, r, P["w3"] if i % 2 else P["w2"])
+    c.poly([(8, 13), (5, 12), (5, 15)], P["w4"])                       # tail fan
+    c.line(9, 6, 3, 5, P["krama_blue"]); c.line(10, 7, 3, 9, P["krama_blue"])   # claws
+    c.rect(1, 4, 2, 2, P["w4"]); c.rect(1, 9, 2, 2, P["w4"])
+    c.line(10, 4, 6, 1, P["ink"])                                      # feeler
+    c.px(10, 5, P["eye"])
+    return done(c)
+
+
+def rod():
+    c = _c()
+    c.line(2, 14, 13, 2, P["bamboo"]); c.line(3, 14, 14, 2, P["bamboo_dk"])
+    for k in (5, 9):
+        c.px(2 + k, 14 - k - 1, P["bamboo_lt"])
+    c.line(14, 2, 14, 11, P["white"])                                  # the line
+    c.rect(13, 11, 2, 2, P["red"])                                     # float
+    c.rect(2, 12, 3, 2, P["krama_blue"])                               # grip wrapped in krama
+    return done(c)
+
+
+def amok():
+    c = _c()   # fish amok steamed in a banana-leaf cup
+    c.poly([(2, 7), (14, 7), (12, 14), (4, 14)], P["leaf"])
+    for x in (4, 7, 10, 13):
+        c.line(x, 7, x - 1, 13, P["leaf_dk"])
+    c.ellipse(8, 7, 5.5, 2, P["corn"]); c.ellipse(7, 6.5, 3, 1, P["gold_lt"])
+    c.px(9, 6, P["red"]); c.px(6, 7, P["leaf_lt"])                     # chilli and a leaf on top
+    return done(c)
+
+
+def machu():
+    c = bowl("w3", "orange")   # samlor machu: a clear sour soup with fish
+    c.px(6, 6, P["fish_lt"]); c.px(9, 6, P["leaf"]); c.px(10, 7, P["yellow"])
+    return c
+
+
+FISH = {
+    "trey_riel": lambda: _fish(9, 4, "fish", "fish_lt", spot="ink"),
+    "trey_kranh": lambda: _fish(10, 6, "leaf_dk", "palmleaf", tail="round", spot="ink"),
+    "trey_chpin": lambda: _fish(11, 7, "stone", "fish_lt", stripes=None),
+    "trey_ros": lambda: _fish(13, 5, "wood_xd", "stone_lt", tail="round", stripes="ink", dorsal=True),
+    "trey_andaeng": lambda: _fish(13, 4, "trunk", "trunk_dk", tail="round", barbels=True, dorsal=True),
+    "trey_kanchos": lambda: _fish(11, 4, "stone_dk", "stone_lt", barbels=True, stripes="ink"),
+    "antong": eel,
+    "bangkear": prawn,
+    "trey_chhdau": lambda: _fish(14, 6, "buffalo_dk", "stone", tail="round", stripes="orange", dorsal=True),
+    "trey_pra": lambda: _fish(13, 5, "buffalo", "fish_lt", barbels=True),
+    "trey_kol_raing": lambda: _fish(13, 9, "stone_dk", "fish_lt", stripes=None),
+    "trey_reach": lambda: _fish(14, 7, "buffalo_dk", "white", tail="fork"),
+}
+
+
 ICONS = {
     "fish": fish, "grilled_fish": lambda: fish(True), "fish_trap": trap_icon, "samlor_korko": korko,
     "num_banh_chok": noodles, "prahok": prahok, "krama": krama,
@@ -220,6 +315,8 @@ ICONS = {
     "rice_seed": lambda: seed_bag("rice_gold_dk"), "spinach_seed": lambda: seed_bag("leaf_dk"),
     "corn_seed": lambda: seed_bag("corn_dk"), "hoe": hoe, "axe": axe, "bucket": bucket,
     "rat_trap": rat_trap, "clapper": clapper,
+    "fishing_rod": rod, "fish_amok": amok, "samlor_machu": machu,
+    **FISH,
 }
 
 
