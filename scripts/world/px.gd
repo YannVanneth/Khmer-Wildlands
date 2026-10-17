@@ -120,6 +120,17 @@ static func person(ci: CanvasItem, who: StringName, facing: Vector2, frame: int,
 	ci.draw_texture_rect_region(t, dest, Rect2(col * CHAR_W, row * CHAR_H, CHAR_W, CHAR_H))
 
 
+## A conical straw hat for the rain, on the head of a person sprite (children are shorter).
+static func rain_hat(ci: CanvasItem, child: bool) -> void:
+	var y := -25.0 if not child else -21.0   # the brim sits on the hair (tools/art/characters.py)
+	ci.draw_rect(Rect2(-1, y, 2, 1), Color("c99a4b"))
+	ci.draw_rect(Rect2(-3, y + 1, 6, 1), Color("e6bd6a"))
+	ci.draw_rect(Rect2(-5, y + 2, 10, 1), Color("e6bd6a"))
+	ci.draw_rect(Rect2(-7, y + 3, 14, 1), Color("c99a4b"))
+	ci.draw_rect(Rect2(-2, y + 1, 1, 1), Color("f5d993"))
+	ci.draw_rect(Rect2(-4, y + 2, 2, 1), Color("f5d993"))
+
+
 static func tree(ci: CanvasItem, _big: bool) -> void:
 	sprite(ci, "objects/tree")
 

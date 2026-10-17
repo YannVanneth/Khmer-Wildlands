@@ -372,12 +372,14 @@ func current_prompt() -> String:
 
 func eat(id: StringName) -> void:
 	var it := Db.item(id)
-	if it and Survival.hunger >= 97.0 and it.food_health <= 0.0 and Survival.energy >= Survival.max_energy - 1.0:
+	if it and Survival.hunger >= 97.0 and it.food_health <= 0.0 and it.buff == &"" and Survival.energy >= Survival.max_energy - 1.0:
 		toast(tr("MSG_NOT_HUNGRY"))
 		return
 	if Survival.eat(id):
 		toast(tr("MSG_ATE") % Db.item_name(id))
 		sfx(&"eat")
+		if it and it.buff != &"":
+			toast(tr("MSG_BUFF_%s" % String(it.buff).to_upper()) % (it.buff_minutes / 60), id)
 
 
 ## The Eat button: picks the most filling food (herbs only when hurt).

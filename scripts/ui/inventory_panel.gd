@@ -108,6 +108,8 @@ func _food_text(it: ItemData) -> String:
 		parts.append("+%d %s" % [it.food_energy, tr("UI_ENERGY")])
 	if it.food_health > 0:
 		parts.append("+%d %s" % [it.food_health, tr("UI_HEALTH")])
+	if it.buff != &"":
+		parts.append("%s · %dh" % [tr("UI_BUFF_%s" % String(it.buff).to_upper()), it.buff_minutes / 60])
 	return "\n".join(parts)
 
 

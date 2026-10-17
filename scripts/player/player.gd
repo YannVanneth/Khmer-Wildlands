@@ -96,6 +96,8 @@ func _physics_process(delta: float) -> void:
 	_startled -= delta
 	_startle_cooldown -= delta
 	var slow := 0.6 if Survival.energy <= 0.0 else 1.0
+	if Survival.active_buff() == &"swift":
+		slow *= Survival.SWIFT_SPEED
 	if _startled > 0.0:
 		slow *= 0.55
 	if Game.current and Game.current.world and Game.current.world.challenges:
@@ -182,6 +184,10 @@ func _footstep() -> void:
 		return
 	var cell := Vector2i(global_position / MapData.TILE)
 	var t: int = game.world.tile_at(cell)
+	if t == MapData.T.PADDY and Weather.is_wet():   # wading: soft splashes and ripples
+		game.sfx(&"water", -22.0)
+		Fx.ripple(get_parent(), global_position)
+		return
 	game.sfx(&"step", -16.0 if t in [MapData.T.GRASS, MapData.T.JUNGLE, MapData.T.TALL_GRASS] else -10.0)
 	if t in [MapData.T.PATH, MapData.T.SAND, MapData.T.GARDEN]:
 		Fx.dust(get_parent(), global_position)
@@ -215,6 +221,8 @@ func _draw() -> void:
 		squash = Vector2(1.0 + s, 1.0 - s)
 	draw_set_transform(jump, 0.0, squash)
 	Px.person(self, &"dara", facing, _frame if _moving else 0, height())
+	if Weather.raining():
+		Px.rain_hat(self, Story.is_child())
 	draw_set_transform(Vector2.ZERO)
 	if _startled > 0.0:   # "!" over his head
 		draw_rect(Rect2(-1, -height() - 12, 2, 5), Color("f4d265"))

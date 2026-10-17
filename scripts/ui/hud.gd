@@ -22,6 +22,7 @@ var _toasts: VBoxContainer
 var _round_buttons: HBoxContainer
 var _saved: Label
 var _reel: Control
+var _buff: TextureRect
 var _catch: PanelContainer
 
 
@@ -71,6 +72,9 @@ func _build_status() -> void:
 	row.add_child(bars)
 	for stat in [&"hunger", &"energy", &"health"]:
 		bars.add_child(_make_bar(stat))
+	_buff = UI.picture("icons/fish_amok", Vector2(10, 10))   # the good meal still keeping Dara going
+	_buff.visible = false
+	row.add_child(_buff)
 	# task tracker: the next unfinished task; tap to see all of them
 	var scroll := PanelContainer.new()
 	scroll.add_theme_stylebox_override("panel", UI.art_box("ui/leaf_panel", 7, 4))
@@ -244,6 +248,12 @@ func _process(_delta: float) -> void:
 	_set_bar(&"energy", Survival.energy, Survival.max_energy)
 	_set_bar(&"health", Survival.health, 100.0)
 	_portrait.texture = Px.tex("ui/portrait_dara_child" if Story.is_child() else "ui/portrait_dara")
+	var b := Survival.active_buff()
+	_buff.visible = b != &""
+	if _buff.visible:
+		_buff.texture = Px.tex("icons/" + String(Survival.buff_food))
+		_buff.tooltip_text = tr("UI_BUFF_%s" % String(b).to_upper()) + UI.num(" (%d:%02d)" % [Survival.buff_minutes_left() / 60, Survival.buff_minutes_left() % 60])
+		_buff.modulate.a = 0.6 + 0.4 * absf(sin(Time.get_ticks_msec() / 400.0)) if Survival.buff_minutes_left() < 20 else 1.0
 	_clock.text = UI.num(tr("UI_DAY_TIME") % [GameClock.day, GameClock.time_text()])
 	_clock_icon.texture = Px.tex("ui/icon_moon" if GameClock.is_night() else ("ui/icon_rain" if Weather.raining() else "ui/icon_energy"))
 	_season_icon.texture = Px.tex("ui/icon_wet" if Weather.is_wet() else "ui/icon_dry")

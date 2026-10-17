@@ -260,6 +260,8 @@ func _draw() -> void:
 		bob = -absf(sin(_work_t * 3.0)) * 1.0   # bending to the work
 	draw_set_transform(Vector2(0, hop + bob))
 	Px.person(self, npc_id, facing, _frame, height)
+	if Weather.raining() and npc_id != &"monk":   # straw hats against the rain
+		Px.rain_hat(self, is_child or height < 22.0)
 	draw_set_transform(Vector2.ZERO)
 	if ambient and _path.is_empty():
 		_draw_work()

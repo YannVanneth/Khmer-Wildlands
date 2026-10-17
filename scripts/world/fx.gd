@@ -58,6 +58,20 @@ static func dust(parent: Node, at: Vector2) -> void:
 	burst(parent, at, [Color("dcbc8c"), Color("c6a273"), Color("ebd3a8")], 3, 14.0, 6.0, 0.35)
 
 
+## A ring of ripples spreading where Dara wades through the flooded paddy.
+static func ripple(parent: Node, at: Vector2) -> void:
+	var fx := Fx.new()
+	fx.position = at
+	fx.z_index = 1
+	fx._floaty = true
+	for i in 10:
+		var a := TAU * i / 10.0
+		fx._parts.append({"p": Vector2(cos(a), sin(a) * 0.5) * 2.0, "v": Vector2(cos(a), sin(a) * 0.5) * 14.0,
+			"c": Color(0.9, 0.97, 1.0, 0.6), "s": 1.0})
+	fx._life = 0.45
+	parent.add_child(fx)
+
+
 static func splash(parent: Node, at: Vector2) -> void:
 	burst(parent, at, [Color("a7dcef"), Color("6cb2d4"), Color("f7f1e3")], 10, 38.0, 40.0, 0.5)
 

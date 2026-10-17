@@ -15,6 +15,8 @@ enum Kind { MATERIAL, FOOD, TOOL, SEED, CROP, FISH }
 @export var food_energy: float = 0.0
 @export var food_health: float = 0.0
 @export var plants_crop: StringName = &""  # seeds only: CropData id
+@export var buff: StringName = &""         # a good meal: &"strong" (work tires less) or &"swift" (walk faster)
+@export var buff_minutes: int = 0
 
 
 func is_edible() -> bool:
