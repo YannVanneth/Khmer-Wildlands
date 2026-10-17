@@ -41,6 +41,10 @@ const SHOTS := {
 	"buffalo": [false, 14, 22, 10 * 60, 2.0, false, false],
 	"kites": [false, 23, 18, 15 * 60, 1.5, false, false],
 	"page_temple": [false, 57, 6, 10 * 60, 2.0, false, false],
+	"card_dawn": [false, 11, 12, 6 * 60, 1.0, false, true],
+	"card_road": [false, 11, 12, 6 * 60, 1.0, false, true],
+	"card_night": [false, 11, 12, 6 * 60, 1.0, false, true],
+	"card_festival": [false, 11, 12, 6 * 60, 1.0, false, true],
 	"page_jungle": [false, 62, 33, 10 * 60, 2.0, false, false],
 	"yard": [false, 9.5, 12, 18 * 60 + 50, 1.4, false, false],
 	"province_yard": [true, 13.5, 13.5, 10 * 60, 1.4, false, false],
@@ -192,6 +196,9 @@ func _shot(name: String, s: Array) -> void:
 		else:
 			game.pause_menu.open()
 			game.pause_menu._go({"friends": game.pause_menu.Page.FRIENDS, "calendar": game.pause_menu.Page.CALENDAR}.get(name, game.pause_menu.Page.FISH))
+	if name.begins_with("card_"):   # a story card over the game
+		var kind := StringName(name.trim_prefix("card_"))
+		game.card.show_card(tr("CARD_PROLOGUE_TITLE"), tr("CARD_PROLOGUE_TEXT"), "1922", kind)
 	if name == "yard":   # a decorated yard in the evening
 		var items := [&"flower_pots", &"hanging_lantern", &"bench", &"lotus_jar", &"bougainvillea", &"hanging_lantern"]
 		for i in items.size():
@@ -214,3 +221,7 @@ func _shot(name: String, s: Array) -> void:
 	for m in [game.requests_panel, game.pause_menu]:
 		if m.visible:
 			m.close()
+	if game.card.visible:
+		game.card._done.emit()
+		for i in 3:
+			await get_tree().process_frame
