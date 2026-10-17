@@ -520,6 +520,18 @@ func _run() -> void:
 	game.use_prop(_find_prop(&"sugar_stove"))
 	check(Inventory.count(&"palm_sugar") > sugar_before and Inventory.count(&"palm_sap") < 3, "the sap boiled down into palm sugar")
 	GameClock.day = sap_day_was
+	print("== The lake's flood pulse")
+	var lake_day := GameClock.day
+	var stilt := Vector2i(89, 6)   # under a stilt house on the flood plain
+	GameClock.day = 2
+	Weather.changed.emit()
+	var wet_water := game.world.tile_at(stilt) == MapData.T.WATER
+	GameClock.day = 20
+	Weather.changed.emit()
+	check(wet_water and game.world.tile_at(stilt) == MapData.T.SAND and game.world.nav.is_point_solid(Vector2i(97, 15)),
+		"the lake floods the stilt houses in the wet season and draws back in the dry")
+	GameClock.day = lake_day
+	Weather.changed.emit()
 	print("== Showers")
 	var shower_day := -1
 	for d in range(GameClock.day + 1, GameClock.day + 400):

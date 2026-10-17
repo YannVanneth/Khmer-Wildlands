@@ -37,6 +37,7 @@ var wet_ground: Node2D
 var chol_chhoung: CholChhoung
 var peddler_goods: Node2D
 var _barriers: Array[StaticBody2D] = []
+var _terrain: StaticBody2D   # the solid tiles (rebuilt when the lake rises or falls)
 var nav := AStarGrid2D.new()   # walking grid for villagers (they keep to the roads)
 var _hint_cooldown := 0.0
 var _snake_cooldown := 0.0
@@ -113,9 +114,49 @@ func _ready() -> void:
 	atmosphere.world = self
 	add_child(atmosphere)
 	Story.objectives_changed.connect(refresh_cast)
+	Weather.changed.connect(_reflood)
 	GameClock.hour_changed.connect(func(_h: int) -> void: refresh_cast())   # the peddler comes and goes
 	GameClock.day_started.connect(func(_d: int) -> void: refresh_cast())
 	refresh_cast()
+
+
+## The season turned: the lake rises over its banks, or draws back to the dry-season shore.
+## Rebuilds what depends on where the water is.
+func _reflood() -> void:
+	var now := MapData.paint()
+	if now == tiles:
+		return
+	tiles = now
+	for layer in ground.get_children():
+		if layer is GroundLayer:
+			layer.tiles = tiles
+			layer._rebuild()
+	_build_collision()
+	_build_nav()
+	atmosphere.refresh_masks()
+	for t in Progress.traps.duplicate():   # traps left high and dry on the mud: taken back up
+		if tile_at(Vector2i(t.x, t.y)) != T.WATER:
+			Progress.traps.erase(t)
+			Inventory.add(&"fish_trap")
+			for n in entities.get_children():
+				if n is Prop and n.kind == &"fish_trap" and n.index == t.x + t.y * 1000:
+					n.queue_free()
+	var cell := Vector2i((player.global_position / MapData.TILE).floor())
+	if tile_at(cell) in MapData.SOLID:   # never left standing in the water
+		player.position = find_land(player.position)
+		player.reset_physics_interpolation()
+
+
+## The nearest walkable spot to `at` (searching outwards ring by ring).
+func find_land(at: Vector2) -> Vector2:
+	var c := Vector2i((at / MapData.TILE).floor())
+	for r in range(1, 12):
+		for dy in range(-r, r + 1):
+			for dx in range(-r, r + 1):
+				var q := c + Vector2i(dx, dy)
+				if maxi(absi(dx), absi(dy)) == r and not tile_at(q) in MapData.SOLID:
+					return MapData.cell_bottom(q.x, q.y)
+	return home_position()
 
 
 func home_position() -> Vector2:
@@ -157,9 +198,12 @@ func register_soil() -> void:
 
 ## One static body; solid tiles merged into horizontal runs to keep shape count low.
 func _build_collision() -> void:
+	if _terrain:
+		_terrain.queue_free()
 	var body := StaticBody2D.new()
 	body.collision_layer = Interactable.LAYER_SOLID
 	add_child(body)
+	_terrain = body
 	var s := MapData.TILE
 	for y in MapData.H:
 		var x := 0

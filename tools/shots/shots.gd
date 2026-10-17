@@ -63,6 +63,8 @@ const SHOTS := {
 	"sugar": [false, 13.5, 29.6, 7 * 60 + 30, 1.5, false, true],
 	"ducks": [false, 9, 21, 9 * 60, 2.0, false, false],
 	"dialogue": [false, 8, 12.5, 9 * 60, 1.5, false, true],
+	"lake_wide": [false, 84, 18, 11 * 60, 0.5, false, false],
+	"lake_dry": [false, 84, 18, 11 * 60, 0.5, false, false],
 }
 
 var out_dir := ""
@@ -157,7 +159,8 @@ func _shot(name: String, s: Array) -> void:
 ## Sets the scene for shot `name`: place, time, weather, and any special set-up.
 func _stage(name: String, s: Array) -> void:
 	UI.clear(game.hud._toasts)
-	GameClock.day = {"dry_season": 20, "peddler": 7, "kites": 20, "full_moon": 13, "sel_morning": 35}.get(name, 2)
+	GameClock.day = {"dry_season": 20, "peddler": 7, "kites": 20, "full_moon": 13, "sel_morning": 35,
+		"lake_dry": 20}.get(name, 2)
 	Weather.changed.emit()
 	Weather.rain_today = s[5]
 	Weather.storm_today = name == "storm"

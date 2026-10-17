@@ -119,16 +119,25 @@ func _process(delta: float) -> void:
 	if lantern_night():
 		var r: Rect2 = F().lanterns
 		var area := Rect2(r.position * MapData.TILE, r.size * MapData.TILE)
-		while _floats.size() < LANTERNS:
-			_floats.append({"pos": area.position + Vector2(randf() * area.size.x, randf() * area.size.y),
-				"vel": Vector2(randf_range(-3, 3), randf_range(-2, 2)), "phase": randf() * TAU, "own": false})
+		var tries := 0
+		while _floats.size() < LANTERNS and tries < LANTERNS * 6:
+			tries += 1
+			var at := area.position + Vector2(randf() * area.size.x, randf() * area.size.y)
+			if _on_water(at):
+				_floats.append({"pos": at, "vel": Vector2(randf_range(-3, 3), randf_range(-2, 2)), "phase": randf() * TAU, "own": false})
 		for f in _floats:
-			f.pos += f.vel * delta
-			if not f.own and not area.has_point(f.pos):
-				f.vel = -f.vel
+			var next: Vector2 = f.pos + f.vel * delta
+			if not f.own and (not area.has_point(next) or not _on_water(next)):
+				f.vel = -f.vel   # bumped the shore: drift back out
+			else:
+				f.pos = next
 	elif not _floats.is_empty():
 		_floats.clear()
 	queue_redraw()
+
+
+func _on_water(at: Vector2) -> bool:
+	return world.tile_at(Vector2i((at / MapData.TILE).floor())) == MapData.T.WATER
 
 
 # --- drawing -----------------------------------------------------------------------------

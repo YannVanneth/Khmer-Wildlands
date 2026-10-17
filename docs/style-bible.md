@@ -115,6 +115,9 @@ Once a PNG is hand-drawn, stop regenerating that file: remove its line from `bui
 - **Light and weather:** lamp-lit windows are yellow-orange like oil lamps (no electric light in a
   1920s village). Monsoon storms come only in the wet season. The dry season yellows the grass.
 - **Wildlife:** great egrets wading in rice fields; dragonflies and butterflies; fish jumping.
+- **The lake's flood pulse:** like the Tonle Sap, the lake swells over its banks in the wet season
+  and draws back in the dry season. Fishing villages build houses on tall stilts on the flood plain:
+  in the water in the wet season, on the sand flats in the dry season.
 - **Palm sugar:** sugar palms (*thnot*, Borassus flabellifer) are tapped by climbing a bamboo
   pole-ladder tied to the trunk; the sap drips overnight into bamboo tubes hung under the crown and
   is boiled down in a wok over a clay stove into palm sugar (*skor thnot*). The main tapping season

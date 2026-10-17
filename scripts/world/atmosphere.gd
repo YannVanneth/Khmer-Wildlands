@@ -176,6 +176,11 @@ static func _noise(freq: float, noise_seed: int) -> NoiseTexture2D:
 	return t
 
 
+## The map's water changed (the lake rose or fell): the mist follows it.
+func refresh_masks() -> void:
+	_mist.material.set_shader_parameter("mask", _water_mask())
+
+
 ## One texel per tile, white over open water and the paddy: where the mist lies.
 func _water_mask() -> ImageTexture:
 	var img := Image.create(MapData.W, MapData.H, false, Image.FORMAT_L8)
