@@ -32,6 +32,7 @@ const SHOTS := {
 	"friends": [false, 26, 17, 9 * 60, 1.5, false, true],
 	"journal": [false, 26, 17, 9 * 60, 1.5, false, true],
 	"calendar": [false, 26, 17, 9 * 60, 1.5, false, true],
+	"guide": [false, 26, 17, 9 * 60, 1.5, false, true],
 	"town_board": [true, 83.5, 26, 11 * 60, 1.0, false, true],
 	"race": [false, 96, 14, 15 * 60, 1.0, false, true],
 	"dry_season": [false, 14, 22, 10 * 60, 1.0, false, false],
@@ -233,7 +234,7 @@ func _stage(name: String, s: Array) -> void:
 		if name == "new_year":
 			for i in 3:
 				Progress.counters[StringName("stupa_%d" % i)] = GameClock.day
-	if name in ["requests", "friends", "journal", "calendar"]:
+	if name in ["requests", "friends", "journal", "calendar", "guide"]:
 		Village.requests = [{"who": &"ta_mao", "item": &"wood", "n": 4, "reward": 16, "due": GameClock.day},
 			{"who": &"sreymom", "item": &"water_spinach", "n": 3, "reward": 21, "due": GameClock.day + 1},
 			{"who": &"rith", "item": &"bamboo", "n": 3, "reward": 16, "due": GameClock.day + 1}]
@@ -249,7 +250,8 @@ func _stage(name: String, s: Array) -> void:
 			game.requests_panel.open()
 		else:
 			game.pause_menu.open()
-			game.pause_menu._go({"friends": game.pause_menu.Page.FRIENDS, "calendar": game.pause_menu.Page.CALENDAR}.get(name, game.pause_menu.Page.FISH))
+			game.pause_menu._go({"friends": game.pause_menu.Page.FRIENDS, "calendar": game.pause_menu.Page.CALENDAR,
+				"guide": game.pause_menu.Page.GUIDE}.get(name, game.pause_menu.Page.FISH))
 	if name in ["bag_full", "shop_full"]:   # a bag full of everything the game has
 		for id in Db.items:
 			Inventory.add(id, randi_range(1, 9))

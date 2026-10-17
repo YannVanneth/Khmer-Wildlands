@@ -515,6 +515,7 @@ ICONS = {
     "pumpkin_seed": lambda: seed_bag("orange"),
     "wild_honey": honey, "mushroom": mushroom, "samlor_phsit": phsit,
     "palm_sap": palm_sap, "palm_sugar": palm_sugar, "num_plae_ai": plae_ai,
+    "ox_cart": from_object(objects.ox_cart),
     **FISH,
 }
 

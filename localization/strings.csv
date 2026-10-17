@@ -674,6 +674,31 @@ MSG_BOUGHT_IRON_HOE,The iron hoe turns three beds in one stroke.,ចបដែក
 MSG_BOUGHT_FINE_ROD,The springy rattan rod makes it easier to keep a fish on the line.,ដងសន្ទូចផ្ដៅយឺតៗ ធ្វើឱ្យងាយរក្សាត្រីឱ្យជាប់សន្ទូច។
 MSG_BOUGHT_KEROSENE_LANTERN,The kerosene lantern lights a wider circle at night.,ចង្កៀងប្រេងកាតបំភ្លឺបានទូលាយជាងមុននៅពេលយប់។
 UI_CALENDAR,Calendar,ប្រតិទិន
+UI_GUIDE,Field guide,សៀវភៅណែនាំ
+GUIDE_RICE,Rice,ស្រូវ
+GUIDE_RICE_DESC,Plant rice in the flooded paddy in the wet season and cut it with the sickle. Rain waters the garden; in the dry season carry water in the bucket.,ដាំស្រូវក្នុងស្រែទឹកលិចនៅរដូវវស្សា ហើយច្រូតដោយកណ្ដៀវ។ ភ្លៀងស្រោចសួនបន្លែឲ្យ ចំណែករដូវប្រាំងត្រូវដងទឹកដោយធុង។
+GUIDE_FISHING,Fishing,ស្ទូចត្រី
+GUIDE_FISHING_DESC,"Cast where bubbles rise, strike when the float plunges, then hold to keep the gold zone on the fish. Fish feed at dawn and dusk.",បោះសន្ទូចត្រង់កន្លែងមានពពុះ ទាញពេលកម្សោលលិច រួចចុចជាប់ដើម្បីរក្សាតំបន់មាសលើត្រី។ ត្រីស៊ីចំណីពេលព្រលឹម និងពេលល្ងាច។
+GUIDE_TRAPS,Fish traps,លប
+GUIDE_TRAPS_DESC,Set a bamboo trap in shallow water and come back the next day for whatever swam in.,ដាក់លបឫស្សីក្នុងទឹករាក់ ហើយត្រឡប់មកវិញថ្ងៃស្អែក ដើម្បីយកត្រីដែលហែលចូល។
+GUIDE_SUGAR,Palm sugar,ស្ករត្នោត
+GUIDE_SUGAR_DESC,"Hang bamboo tubes on the family's sugar palms, climb up each morning for the sap and boil it at the sugar stove. The sap runs best in the dry season.",ព្យួរបំពង់ឫស្សីលើដើមត្នោតរបស់គ្រួសារ ឡើងយកទឹកត្នោតរៀងរាល់ព្រឹក ហើយរំងាស់នៅចង្ក្រានស្ករ។ រដូវប្រាំងបានទឹកច្រើនជាង។
+GUIDE_HONEY,Wild honey,ទឹកឃ្មុំព្រៃ
+GUIDE_HONEY_DESC,"Wild bees build combs in the jungle's giant trees. Bring fibre for a smoky torch, or get stung.",ឃ្មុំព្រៃធ្វើសំបុកលើដើមឈើធំៗក្នុងព្រៃ។ យកសរសៃមកធ្វើចន្លុះផ្សែង បើមិនដូច្នោះទេ នឹងត្រូវឃ្មុំទិច។
+GUIDE_MUSHROOMS,Mushrooms,ផ្សិត
+GUIDE_MUSHROOMS_DESC,Wild mushrooms come up on the jungle floor on rainy days and the day after. Cook them with herbs into soup.,ផ្សិតព្រៃដុះលើដីក្នុងព្រៃនៅថ្ងៃភ្លៀង និងថ្ងៃបន្ទាប់។ យកមកស្លជាមួយឱសថព្រៃធ្វើជាសម្ល។
+GUIDE_FRIENDS,Neighbours,អ្នកជិតខាង
+GUIDE_FRIENDS_DESC,Talk to neighbours and give one gift a day. Find out what each person loves: at three hearts they give you something in return.,និយាយជាមួយអ្នកជិតខាង ហើយជូនកាដូមួយក្នុងមួយថ្ងៃ។ ស្វែងរកអ្វីដែលម្នាក់ៗចូលចិត្ត៖ ពេលបានបីបេះដូង ពួកគេនឹងជូនរបស់អ្នកវិញ។
+GUIDE_REQUESTS,The sala board,ក្ដារសាលា
+GUIDE_REQUESTS_DESC,Neighbours pin requests on the board. Bring what they ask before it is due for coins and friendship.,អ្នកជិតខាងបិទសំណើលើក្ដារ។ យករបស់ដែលគេសុំមកឲ្យទាន់ពេល ដើម្បីបានប្រាក់ និងមិត្តភាព។
+GUIDE_SEL,Holy days,ថ្ងៃសីល
+GUIDE_SEL_DESC,"On the 8th and 15th of the waxing and the waning moon, neighbours take food to the pagoda. Alms to the monks bring more merit that day.",នៅថ្ងៃ ៨ កើត ១៥ កើត ៨ រោច និង ១៥ រោច អ្នកភូមិយកម្ហូបទៅវត្ត។ ការដាក់បាត្រព្រះសង្ឃនៅថ្ងៃនោះបានបុណ្យច្រើនជាងធម្មតា។
+GUIDE_FESTIVALS,Festivals,ពិធីបុណ្យ
+GUIDE_FESTIVALS_DESC,The Water Festival ends the wet season with a boat race and floating lanterns; Khmer New Year ends the dry season. See the calendar.,បុណ្យអុំទូកបិទរដូវវស្សា មានប្រណាំងទូក និងបណ្ដែតប្រទីប។ ចូលឆ្នាំខ្មែរបិទរដូវប្រាំង។ មើលប្រតិទិន។
+GUIDE_PEDDLER,The peddler,អ្នកលក់ដូរ
+GUIDE_PEDDLER_DESC,"Every seventh day Uncle Heng comes to the market with rare goods: a better rod, a kerosene lantern, silk.",រៀងរាល់ថ្ងៃទីប្រាំពីរ ពូហេងមកផ្សារជាមួយទំនិញកម្រ៖ សន្ទូចល្អជាងមុន ចង្កៀងប្រេងកាត និងសូត្រ។
+GUIDE_CARTS,Ox carts,រទេះគោ
+GUIDE_CARTS_DESC,"Wait at a cart stop and ride between the village, the hamlet, the lake and the road for a couple of coins.",ចាំនៅចំណតរទេះ ហើយជិះទៅភូមិ ភូមិតូច បឹង និងផ្លូវធំ ដោយបង់ប្រាក់បន្តិច។
 UI_CAL_PEDDLER,Peddler,អ្នកលក់ដូរ
 UI_CAL_TAX,Tax day,ថ្ងៃបង់ពន្ធ
 UI_CAL_SEL,Holy day (thngai sel),ថ្ងៃសីល

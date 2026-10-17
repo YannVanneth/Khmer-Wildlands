@@ -1,7 +1,12 @@
 extends Modal
 ## Pause menu pages: main, settings, history notes, and the district map with goals.
 
-enum Page { MAIN, SETTINGS, NOTES, MAP, FISH, FRIENDS, CALENDAR }
+enum Page { MAIN, SETTINGS, NOTES, MAP, FISH, FRIENDS, CALENDAR, GUIDE }
+## The field guide: what there is to do, and how (icon, GUIDE_<KEY> title, GUIDE_<KEY>_DESC).
+const GUIDE := [["icons/rice", "RICE"], ["icons/fishing_rod", "FISHING"], ["icons/fish_trap", "TRAPS"],
+	["icons/palm_sugar", "SUGAR"], ["icons/wild_honey", "HONEY"], ["icons/mushroom", "MUSHROOMS"],
+	["ui/icon_gift", "FRIENDS"], ["ui/icon_board", "REQUESTS"], ["ui/moon_4", "SEL"],
+	["icons/pratip", "FESTIVALS"], ["icons/silk_krama", "PEDDLER"], ["icons/ox_cart", "CARTS"]]
 
 ## Map colours per tile type (MapData.T order).
 const MAP_COLORS := ["8cbf63", "dcbc8c", "6fb3d9", "8cc2a6", "a8794e", "5f9a4e", "9fc56a", "356438",
@@ -25,6 +30,7 @@ func rebuild() -> void:
 		Page.MAP: _build_map()
 		Page.FISH: _build_fish()
 		Page.FRIENDS: _build_friends()
+		Page.GUIDE: _build_guide()
 		Page.CALENDAR: _build_calendar()
 
 
@@ -45,6 +51,7 @@ func _build_main() -> void:
 	v.add_child(UI.button(tr("UI_FISH_JOURNAL") + " (%d/%d)" % [_fish_caught(), Db.fish.size()], _go.bind(Page.FISH)))
 	v.add_child(UI.button(tr("UI_FRIENDS"), _go.bind(Page.FRIENDS)))
 	v.add_child(UI.button(tr("UI_CALENDAR"), _go.bind(Page.CALENDAR)))
+	v.add_child(UI.button(tr("UI_GUIDE"), _go.bind(Page.GUIDE)))
 	v.add_child(UI.button(tr("UI_SETTINGS"), _go.bind(Page.SETTINGS)))
 	if Game.current.has_method("open_bug_report"):
 		v.add_child(UI.button(tr("UI_REPORT"), func() -> void:
@@ -187,6 +194,24 @@ func _build_calendar() -> void:
 		legend.add_child(UI.label(tr(e[1]), UI.MUTED, 7))
 	body.add_child(legend)
 	body.add_child(UI.label(tr("UI_CAL_SEASONS"), UI.MUTED, 7))
+	body.add_child(UI.button(tr("UI_BACK"), _go.bind(Page.MAIN)))
+
+
+## What there is to do through the year, and how.
+func _build_guide() -> void:
+	title_label.text = tr("UI_GUIDE")
+	var list := scroll_list(Vector2(352, 168))
+	for e in GUIDE:
+		var row := UI.hbox(UI.GAP)
+		row.add_child(UI.picture(e[0], Vector2(16, 16)))
+		var v := UI.vbox(0)
+		v.add_child(UI.label(tr("GUIDE_" + e[1]), UI.GOLD, 8))
+		var d := UI.label(tr("GUIDE_" + e[1] + "_DESC"), UI.CREAM, 7)
+		d.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		d.custom_minimum_size = Vector2(318, 0)
+		v.add_child(d)
+		row.add_child(v)
+		list.add_child(row)
 	body.add_child(UI.button(tr("UI_BACK"), _go.bind(Page.MAIN)))
 
 
