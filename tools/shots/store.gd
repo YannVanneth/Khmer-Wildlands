@@ -17,7 +17,7 @@ const STORE := [
 	["night_village", "Lamplight and fireflies when night falls", "ពន្លឺចង្កៀង និងអំពិលអំពែកពេលយប់"],
 	["race", "Race the boats at the Water Festival", "ប្រណាំងទូកក្នុងបុណ្យអុំទូក"],
 	["yard", "Make friends and make a home", "រាប់អានអ្នកជិតខាង ហើយកសាងផ្ទះ"],
-	["storm", "Weather the monsoon storms", "ឆ្លងកាត់ខ្យល់ព្យុះរដូវវស្សា"],
+	["jungle", "Forage honey and mushrooms in a living jungle", "បេះផ្សិត និងយកទឹកឃ្មុំក្នុងព្រៃដ៏រស់រវើក"],
 	["town_night", "Save up for a new life in Battambang", "សន្សំប្រាក់ ដើម្បីជីវិតថ្មីនៅបាត់ដំបង"],
 ]
 

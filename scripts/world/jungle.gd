@@ -85,7 +85,7 @@ func _plant(cells: Array[Vector2i]) -> void:
 	var trees: Array[Vector2i] = []
 	for c in cells:
 		var h := _hash(c.x, c.y, 1)
-		if h < 160 and _clear(c, busy, Rect2i(-1, -3, 3, 4)) and _open(c, 0):
+		if h < 210 and _clear(c, busy, Rect2i(-1, -3, 3, 4)) and _open(c, 0) and not _trail_under_crown(c):
 			var far := true
 			for t in trees:
 				if absi(t.x - c.x) < 3 and absi(t.y - c.y) < 3:
@@ -100,11 +100,11 @@ func _plant(cells: Array[Vector2i]) -> void:
 					_add_node(&"honey", c)   # wild bees have built a comb in this one
 					busy[front] = true
 				continue
-		if h >= 160 and h < 175 and _clear(c, busy, Rect2i(-1, -1, 3, 3)) and _open(c, 1):
+		if h >= 210 and h < 225 and _clear(c, busy, Rect2i(-1, -1, 3, 3)) and _open(c, 1):
 			_add(&"fallen_log", c, Vector2(0.5, 0.8))
 			busy[c] = true
 			continue
-		if h >= 175 and h < 310 and not busy.has(c):
+		if h >= 225 and h < 340 and not busy.has(c):
 			var k := _hash(c.x, c.y, 12)   # mostly ferns and taro; the red ginger flowers are rarer
 			var v := 0 if k < 500 else (2 if k < 820 else 1)
 			_add(&"fern", c, Vector2(0.3 + _hash(c.x, c.y, 2) % 40 / 100.0, 0.5 + _hash(c.x, c.y, 3) % 40 / 100.0), v)
@@ -112,7 +112,7 @@ func _plant(cells: Array[Vector2i]) -> void:
 		if h >= 620 and h < 665 and not busy.has(c):   # where mushrooms come up after rain
 			_add_node(&"mushroom", c)
 			continue
-		if h >= 310 and h < 620:
+		if h >= 340 and h < 620:
 			var off := Vector2(_hash(c.x, c.y, 4) % 12 + 2, _hash(c.x, c.y, 5) % 10 + 4)
 			_floor_items.append(Vector3(c.x * MapData.TILE + off.x, c.y * MapData.TILE + off.y, _hash(c.x, c.y, 6) % FLOOR_FRAMES))
 		if h >= 930 and _hash(c.x, c.y, 7) < 500:   # a gap in the canopy: sunlight falls in
@@ -127,6 +127,15 @@ func _clear(c: Vector2i, busy: Dictionary, around: Rect2i) -> bool:
 			if busy.has(c + Vector2i(dx, dy)):
 				return false
 	return true
+
+
+## A trail or bridge where this giant's crown would hang (keeps the trails open to the sky).
+func _trail_under_crown(c: Vector2i) -> bool:
+	for dy in range(-5, 0):
+		for dx in range(-1, 2):
+			if world.tile_at(c + Vector2i(dx, dy)) in [T.PATH, T.BRIDGE, T.PAVING]:
+				return true
+	return false
 
 
 ## Only jungle (no trail, water or ruin) within `r` tiles.

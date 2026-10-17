@@ -20,7 +20,7 @@ const SHOTS := {
 	"temple": [false, 55, 12, 9 * 60, 1.0, false, false],
 	"lake": [false, 87, 14.6, 16 * 60, 1.0, false, false],
 	"tbong": [false, 31, 64, 11 * 60, 1.0, false, false],
-	"jungle": [false, 52, 26, 13 * 60, 1.0, false, false],
+	"jungle": [false, 52, 24.4, 10 * 60, 1.0, false, false],
 	"temple_night": [false, 55, 18, 21 * 60, 1.0, false, false],
 	"town": [true, 69, 17, 14 * 60, 1.0, false, true],
 	"province_farm": [true, 14, 19, 8 * 60, 1.0, false, false],

@@ -57,7 +57,7 @@ const VARIANTS := {&"flowers": 3, &"shophouse": 3, &"jungle_tree": 2, &"fern": 3
 ## Tall things that turn see-through while Dara walks behind them.
 const SEE_THROUGH: Array[StringName] = [&"jungle_tree", &"pagoda", &"temple", &"root_tree", &"mango_tree",
 	&"house", &"house_gable", &"house_hipped", &"house_keung", &"house_tiled", &"house_stilt", &"shophouse",
-	&"rice_mill", &"sala", &"palm", &"palm_ladder"]
+	&"rice_mill", &"sala", &"palm", &"palm_ladder", &"fern", &"banana"]
 const FADED := 0.45
 ## Plants that sway in the wind.
 const PLANTS: Array[StringName] = [&"palm", &"palm_ladder", &"banana", &"mango_tree", &"flowers", &"jungle_tree", &"fern"]
