@@ -49,6 +49,16 @@ func _ready() -> void:
 	refresh()
 
 
+## Bees round a comb, trees fading for Dara (World switches it off while out of view).
+func wants_process() -> bool:
+	if animated:
+		return true
+	if not kind in [&"tree", &"bamboo"]:
+		return false
+	var w: World = Game.current.world if Game.current else null
+	return _fade > 0.0 or (w != null and w.player != null and w.player.global_position.distance_squared_to(global_position) < 120.0 * 120.0)
+
+
 func _process(delta: float) -> void:
 	super(delta)
 	if kind in [&"tree", &"bamboo"] and visible and Game.current and Game.current.world and Game.current.world.player:

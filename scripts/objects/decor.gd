@@ -131,7 +131,21 @@ var _brushed := false
 
 
 func _ready() -> void:
-	set_process(kind == &"buffalo_tied" or _behind.size != Vector2.ZERO or kind in RUSTLE)   # most scenery just stands there
+	set_process(wants_process())   # most scenery just stands there
+
+
+## Whether this needs to process at all (World switches it off while out of view).
+func wants_process() -> bool:
+	if kind == &"buffalo_tied":
+		return true
+	if _behind.size == Vector2.ZERO and not kind in RUSTLE:
+		return false
+	return _fade > 0.0 or _near_player(160.0)   # fading or rustling only matters close to Dara
+
+
+func _near_player(r: float) -> bool:
+	var w: World = Game.current.world if Game.current else null
+	return w != null and w.player != null and w.player.global_position.distance_squared_to(global_position) < r * r
 
 
 func _process(delta: float) -> void:

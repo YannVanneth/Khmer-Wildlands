@@ -40,6 +40,7 @@ var _barriers: Array[StaticBody2D] = []
 var _terrain: StaticBody2D   # the solid tiles (rebuilt when the lake rises or falls)
 var nav := AStarGrid2D.new()   # walking grid for villagers (they keep to the roads)
 var _hint_cooldown := 0.0
+var _cull_t := 0.0
 var _snake_cooldown := 0.0
 
 
@@ -511,6 +512,10 @@ func dog_chase(to: Vector2) -> void:
 
 
 func _process(delta: float) -> void:
+	_cull_t -= delta
+	if _cull_t <= 0.0:
+		_cull_t = 0.25
+		_cull_processing()
 	_update_cursor()
 	_hint_cooldown -= delta
 	_snake_cooldown -= delta
@@ -532,6 +537,17 @@ func _process(delta: float) -> void:
 			Survival.damage(15.0, false)
 			Game.current.toast(tr("MSG_SNAKE"))
 			Game.current.sfx(&"hurt")
+
+
+## Scenery that only animates or fades processes while it is near the camera: hundreds of
+## trees, ferns and props would otherwise each run every frame (it adds up on a phone).
+func _cull_processing() -> void:
+	var view := Atmosphere.view_rect(self).grow(64)
+	for n in entities.get_children():
+		if n.has_method(&"wants_process"):
+			var on: bool = n.wants_process() and view.has_point(n.position)
+			if n.is_processing() != on:
+				n.set_process(on)
 
 
 ## The first visit to a named place shows its name.

@@ -187,6 +187,11 @@ func interact(_player: Node) -> void:
 	Game.current.use_prop(self)
 
 
+## Only animated props need to process (World switches them off while out of view).
+func wants_process() -> bool:
+	return animated
+
+
 func _draw() -> void:
 	match kind:
 		&"coop":

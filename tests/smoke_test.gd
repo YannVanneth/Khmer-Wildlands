@@ -127,12 +127,10 @@ func _run() -> void:
 	check(giants.size() >= 12 and not jungle.shafts.is_empty(), "forest giants stand in the jungle, sunlight falls through the gaps")
 	var giant: Node2D = giants[0]
 	game.world.player.position = giant.position + Vector2(0, -30)
-	for i in 30:
-		await get_tree().process_frame
+	await get_tree().create_timer(0.8).timeout   # (the camera arrives; nearby scenery wakes up every quarter second)
 	check(giant._fade > 0.5, "a forest giant turns see-through while Dara is behind it")
 	game.world.player.position = giant.position + Vector2(0, 30)
-	for i in 30:
-		await get_tree().process_frame
+	await get_tree().create_timer(0.8).timeout
 	check(giant._fade < 0.5, "and solid again when he comes out in front")
 	GameClock.minutes = 10 * 60
 	Music.update_ambience()   # (the clock was set by hand: no hour_changed)
