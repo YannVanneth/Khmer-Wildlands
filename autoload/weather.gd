@@ -90,6 +90,8 @@ func roll(day: int) -> Array[bool]:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = day * 7919 + 17
 	var rain: bool = rng.randf() < RAIN_CHANCE[season(day)]
+	if (day - 1) % SEASON_DAYS == SEASON_DAYS - 1:   # the festival at the season's end gets fair weather
+		rain = false
 	return [rain, rain and is_wet(day) and rng.randf() < STORM_CHANCE]
 
 
