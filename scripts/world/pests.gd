@@ -3,7 +3,7 @@ extends Node2D
 ## At 19:00 the player chooses: keep watch (play the night) or sleep (auto-resolve:
 ## damage = threat power − defence score, applied to random crop tiles).
 
-const BOAR_SPAWN_Y := 35 * MapData.TILE
+var BOAR_SPAWN_Y: float = MapData.layout().BOAR_Y * MapData.TILE
 
 var world: Node
 var watching := false
@@ -71,6 +71,7 @@ func _on_minute(m: int) -> void:
 		_spawn_boar()
 	if watching and _spawn_at.is_empty() and _boars.is_empty() and m >= 21 * 60:
 		watching = false
+		GameClock.watching = false   # go to bed normally now
 		Progress.counters[&"threat_power"] = 0
 		Game.current.toast(tr("MSG_WATCH_CLEAR"))
 

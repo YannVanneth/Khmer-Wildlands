@@ -33,7 +33,7 @@ static func pickup(parent: Node, at: Vector2, item_id: StringName, amount: int) 
 	var fx := Fx.new()
 	fx.position = at + Vector2(0, -30)
 	fx.z_index = 30
-	fx._label = "+%d" % amount
+	fx._label = UI.num("+%d" % amount)
 	fx._icon = Px.tex("icons/" + String(item_id))
 	fx._life = 1.2
 	parent.add_child(fx)

@@ -157,6 +157,21 @@ def ruin(v):
     return c
 
 
+def paving(v):
+    """Weathered sandstone slabs of an old temple platform and causeway."""
+    r = _rng("paving", v)
+    c = Canvas(T, T, wrap=True)
+    c.rect(0, 0, T, T, P["sandstone"])
+    off = 0 if v % 2 else 4
+    c.rect(0, 7, T, 1, P["sandstone_dk"]); c.rect(0, 15, T, 1, P["sandstone_dk"])
+    c.rect(off + 3, 0, 1, 7, P["sandstone_dk"]); c.rect((off + 11) % T, 8, 1, 7, P["sandstone_dk"])
+    for _ in range(4):
+        c.px(r.randrange(T), r.randrange(T), P["sandstone_lt"])
+    for _ in range(2 + v):
+        c.px(r.randrange(T), r.randrange(T), P["moss"])
+    return c
+
+
 # --- edge overlays (transparent; drawn on a tile on the side facing a neighbour) ---
 # order: N, E, S, W
 
@@ -260,7 +275,7 @@ def build_all(save, out):
                      ("path", lambda v: speckled("path", "path", "path_dk", "path_lt", v)),
                      ("sand", lambda v: speckled("sand", "sand", "sand_dk", "sand_lt", v)),
                      ("garden", garden), ("tall_grass", tall_grass), ("forest", forest),
-                     ("bridge", bridge), ("ruin", ruin)]:
+                     ("bridge", bridge), ("ruin", ruin), ("paving", paving)]:
         save(f"{out}/{name}.png", [fn(v) for v in range(4)])
     save(f"{out}/water.png", [water(v, f, lily=False) for f in range(2) for v in range(4)], 4)
     save(f"{out}/pond.png", [water(v, f, lily=True) for f in range(2) for v in range(4)], 4)

@@ -73,13 +73,13 @@ func _build_slots() -> void:
 		text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		row.add_child(text)
 		if not info.exists:
-			text.text = tr("UI_SLOT_EMPTY") % n
+			text.text = UI.num(tr("UI_SLOT_EMPTY") % n)
 			row.add_child(UI.button(tr("UI_NEW_GAME"), _new_game.bind(n), 70))
 		elif info.get("damaged", false):
-			text.text = tr("UI_SLOT_DAMAGED") % n
+			text.text = UI.num(tr("UI_SLOT_DAMAGED") % n)
 			row.add_child(_delete_button(n))
 		else:
-			text.text = tr("UI_SLOT_INFO") % [n, info.day, info.year, String(info.saved_at).replace("T", " ").left(16)]
+			text.text = UI.num(tr("UI_SLOT_INFO") % [n, info.day, info.year, String(info.saved_at).replace("T", " ").left(16)])
 			row.add_child(UI.button(tr("UI_PLAY"), _play.bind(n), 46))
 			row.add_child(_delete_button(n))
 		_menu.add_child(row)

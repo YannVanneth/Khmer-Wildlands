@@ -17,6 +17,7 @@ func _ready() -> void:
 	SaveManager.delete_save()
 	SaveManager.new_game()
 	SaveManager.fresh = true
+	Challenges.enabled = false   # random troubles get their own section below
 	game = load("res://scenes/main.tscn").instantiate()
 	add_child(game)
 	await _frames(5)
@@ -90,6 +91,37 @@ func _run() -> void:
 	Settings.zoom = z
 	Settings.save()   # leave the player's settings as they were
 	check(game.world.spots[&"granary"].is_built() and Inventory.storage.get(&"rice", 0) == 10, "family granary stands with 10 rice")
+	print("== Village life")
+	check(game.world.villagers.size() >= 6 and game.world.dogs.size() >= 3, "villagers and dogs live in the village")
+	var dog: VillageDog = game.world.dogs[0]
+	for d in game.world.dogs:   # little Dara far from home, with no grown-up nearby
+		game.world.player.position = d.global_position + Vector2(40, 0)
+		if VillageDog.child_alone(game.world):
+			dog = d
+			break
+	for i in 60:
+		await get_tree().process_frame
+	check(dog.state in [VillageDog.State.ALERT, VillageDog.State.CHASE], "a village dog barks at a child out alone")
+	game.world.player.position = game.world.home_position()
+	for i in 30:
+		await get_tree().process_frame
+	check(not VillageDog.child_alone(game.world), "at home Dara is not 'alone'")
+	GameClock.minutes = 6 * 60 + 5
+	for i in 5:
+		await get_tree().process_frame
+	check(game.world.alms.is_active() and game.world.alms.monks[0].visible, "monks walk the alms round in the morning")
+	Inventory.add(&"bowl_of_rice")
+	var rep_before := Progress.reputation
+	game.world.alms.offer()
+	check(Progress.reputation == rep_before + 1 and Progress.count(&"alms_day") == GameClock.day, "offering rice to the monks gives merit")
+	game.world.alms.offer()
+	check(Progress.reputation == rep_before + 1, "only one offering a day counts")
+	GameClock.minutes = 20 * 60
+	for i in 5:
+		await get_tree().process_frame
+	check(not game.world.villagers[0].visible, "villagers go home after dark")
+	GameClock.minutes = 9 * 60
+	await _settle()
 	game.talk(&"grandma")
 	await _settle()
 	check(Progress.has_flag(&"talked_grandma"), "talked to grandmother")
@@ -199,9 +231,23 @@ func _run() -> void:
 	Progress.counters[&"threat_power"] = 5
 	var def: int = game.world.defence_score()
 	check(def == 3, "defence score = fence + dog (%d)" % def)
-	await _sleep_days(1)
+	# Sleep through the house menu path (go_to_sleep) — it used to freeze the game.
+	await get_tree().create_timer(1.3, true).timeout   # a summary from an earlier morning may still open
+	await _settle()
+	var day_before_sleep := GameClock.day
+	game.go_to_sleep(1.0)
+	for i in 900:
+		await get_tree().process_frame
+		if game.morning_panel.visible and GameClock.day > day_before_sleep:
+			break
+	check(GameClock.day == day_before_sleep + 1, "go_to_sleep ends the day")
+	check(game.morning_panel.visible and "\n".join(game.morning_panel._yesterday).contains(tr("MSG_RAID_DAMAGE").get_slice("%", 0)),
+		"overnight raid news is in the morning summary")
+	await _settle()
+	check(not get_tree().paused, "game is not left paused after sleeping")
 	check(Progress.durability(&"fence_0") == 2, "fence wore down during the raid")
 	# Keep-watch night with boars that the player scares.
+	FarmState.force_plant(Vector2i(10, 26), &"rice", 2)   # something for the boar to come for
 	Progress.counters[&"threat_power"] = 2
 	GameClock.minutes = 19 * 60 + 1
 	game.world.pests.start_watch()
@@ -211,6 +257,12 @@ func _run() -> void:
 	check(boars.size() == 1, "a boar appeared during the watch")
 	boars[0].scare()
 	check(Progress.count(&"boars_scared") == 1, "scared the boar away")
+	for i in 120:   # let the boar run off
+		await get_tree().process_frame
+	game.world.pests._boars.clear()
+	game.world.pests._spawn_at.clear()
+	game.world.pests._on_minute(21 * 60 + 5)
+	check(not GameClock.watching, "a finished watch lets Dara go to bed normally")
 	# Raids are random and may set the rice back, so give it up to 16 days.
 	for i in 16:
 		if FarmState.is_ripe(paddy) or FarmState.crop_at(paddy) == null:
@@ -258,6 +310,11 @@ func _run() -> void:
 	await _settle()
 	check(Progress.has_flag(&"tax_resolved") and Inventory.money == 60, "paid the tax in coins")
 	check(Story.chapter == Story.Chapter.FREE_PLAY, "demo ending reached")
+	# If the app closed during the ending, it replays on the next load.
+	Story.chapter = Story.Chapter.BUFFALO_NIGHT
+	Story.resume()
+	await _settle()
+	check(Story.chapter == Story.Chapter.FREE_PLAY, "ending replays after an interrupted tax day")
 
 	print("== Fainting")
 	Inventory.add(&"stone", 8)
@@ -268,6 +325,74 @@ func _run() -> void:
 	check(GameClock.day == day + 1 and Survival.health == 50.0, "faint: wake next day with 50 health")
 	check(Inventory.count(&"stone") == stones - stones / 4, "faint: lost a quarter of carried stones")
 
+	print("== Khmer numerals")
+	var locale_before := TranslationServer.get_locale()
+	TranslationServer.set_locale("km")
+	check(UI.num("Day 12, 07:30 (+3)") == "Day ១២, ០៧:៣០ (+៣)", "numbers use Khmer numerals in Khmer")
+	check(UI.label("%d" % 140).text == "១៤០", "labels show Khmer numerals")
+	TranslationServer.set_locale("en")
+	check(UI.num("140") == "140", "numbers stay Western in English")
+	TranslationServer.set_locale(locale_before)
+
+	print("== Villagers' day")
+	var sok: Npc = null
+	for v in game.world.villagers:
+		if v.npc_id == &"sok":
+			sok = v
+	var day_now2 := GameClock.minutes
+	GameClock.minutes = 8 * 60
+	sok._last_min = -1
+	sok._slot = -2
+	for i in 3:
+		await get_tree().process_frame
+	check(sok.visible and sok.activity == &"farm", "Sok heads out to farm in the morning")
+	check(not sok._path.is_empty(), "he walks there along the roads")
+	GameClock.minutes = 20 * 60
+	for i in 3:
+		await get_tree().process_frame
+	check(not sok.visible and sok.activity == &"home", "after dusk he is home indoors")
+	GameClock.minutes = day_now2
+	var p := game.world.find_path(MapData.cell_bottom(12, 17), MapData.cell_bottom(84, 16))
+	check(p.size() > 20, "there is a walking route from the village to the lake village")
+
+	print("== Challenges")
+	Challenges.enabled = true
+	var ch: Challenges = game.world.challenges
+	Progress.counters[&"hens_loose"] = 1
+	ch._respawn_loose_hens()
+	var hens := get_tree().get_nodes_in_group(&"loose_hens")
+	check(hens.size() == 1, "an escaped hen is out")
+	hens[0].interact(game.world.player)
+	check(Progress.count(&"hens_loose") == 0, "caught the escaped hen")
+	for id: StringName in Inventory.items.keys():
+		if Db.item(id) and Db.item(id).is_edible():
+			Inventory.items.erase(id)
+	Inventory.add(&"wild_fruit", 1)
+	var monkey := Monkey.new()
+	monkey.setup(game.world.player.global_position)
+	game.world.entities.add_child(monkey)
+	monkey._steal()
+	check(monkey.stolen == &"wild_fruit" and not Inventory.has(&"wild_fruit"), "a monkey snatched the fruit")
+	monkey.scare()
+	await _frames(2)
+	var drop: ItemDrop = null
+	for n in game.world.entities.get_children():
+		if n is ItemDrop:
+			drop = n
+	check(drop != null, "scared monkey dropped the food")
+	if drop:
+		drop.interact(game.world.player)
+		check(Inventory.has(&"wild_fruit"), "picked the fruit back up")
+	var buffalo := StrayBuffalo.new()
+	buffalo.setup(MapData.cell_bottom(25, 18))
+	game.world.entities.add_child(buffalo)
+	var rep_b := Progress.reputation
+	Inventory.items.erase(&"fibre")
+	for i in StrayBuffalo.SHOOS_NEEDED:
+		buffalo.interact(game.world.player)
+	check(buffalo._leaving and Progress.reputation == rep_b + 1, "shooed the stray buffalo home")
+	Challenges.enabled = false
+
 	print("== Cannot pay path")
 	Inventory.money = 0
 	Inventory.items.clear()
@@ -276,6 +401,54 @@ func _run() -> void:
 	Progress.set_flag(&"tax_resolved", false)
 	Story._confiscate(160)
 	check(Inventory.storage.is_empty() and Inventory.debt == 130 and Progress.has_flag(&"buffalo_held"), "confiscation then debt (debt %d)" % Inventory.debt)
+
+
+	print("== Saving up: fields, goals, the move to Battambang")
+	Inventory.debt = 0
+	Progress.set_flag(&"buffalo_held", false)
+	Inventory.money = 1000
+	var sign: Prop = null
+	for n in game.world.entities.get_children():
+		if n is Prop and n.kind == &"land_sign" and n.field[0] == &"field_1":
+			sign = n
+	check(sign != null and FarmState.soil_at(Vector2i(10, 42)) == FarmState.Soil.NONE, "field 1 is for sale and not farmable yet")
+	choice = 0   # "Buy it"
+	game.use_prop(sign)
+	await _settle()
+	check(Progress.has_flag(&"field_1") and Inventory.money == 850, "bought field 1 for 150 coins")
+	check(FarmState.soil_at(Vector2i(10, 42)) == FarmState.Soil.PADDY, "the bought field can be farmed")
+	check(not Story.province_ready(), "not ready to move yet")
+	Progress.set_flag(&"field_2")
+	Progress.set_flag(&"field_3")
+	Progress.set_level(&"house", 3)
+	Progress.reputation = 10
+	Inventory.money = 800
+	check(Story.province_ready(), "all goals met: the road to Battambang opens")
+	check(Story.objectives().any(func(o: Dictionary) -> bool: return o.id == "GOAL_MOVE"), "the move shows as the next objective")
+	Inventory.spend(Story.MOVE_COST)
+	game.apply_move()
+	check(MapData.in_province() and Inventory.money == 500, "moved, paying for the carts")
+	game.queue_free()
+	for i in 2:
+		await get_tree().process_frame
+	game = load("res://scenes/main.tscn").instantiate()
+	add_child(game)
+	await _settle()
+	check(game.world.L == MapData.ProvinceData, "the world is now Battambang province")
+	check(not Progress.has_flag(&"arrive_pending") and &"NOTE_BATTAMBANG" in Progress.notes, "arrival scene played")
+	check(FarmState.soil_at(Vector2i(4, 25)) == FarmState.Soil.PADDY, "the family's new paddy is farmable")
+	check(game.world.villagers.any(func(v: Npc) -> bool: return v.npc_id == &"lim"), "Towkay Lim is at the rice mill")
+	Trading.market = &"mill"
+	var village_rice := Inventory.money
+	Inventory.add(&"rice", 1)
+	Trading.sell(&"rice")
+	check(Progress.has_flag(&"sold_at_mill") and Inventory.money > village_rice, "sold rice at the mill")
+	Trading.market = &"village"
+	check(Story.objectives()[0].id == "PGOAL_HARVEST", "new-life goals in the province")
+	SaveManager.save()
+	Progress.set_flag(&"moved_province", false)
+	SaveManager.load_game()
+	check(MapData.in_province(), "the province survives save and load")
 
 
 func _find_prop(kind: StringName) -> Prop:

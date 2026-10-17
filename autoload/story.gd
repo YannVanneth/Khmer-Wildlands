@@ -10,6 +10,12 @@ signal message(text: String)
 enum Chapter { PROLOGUE, LONG_ROAD, BUFFALO_NIGHT, FREE_PLAY }
 
 const HEAD_TAX := 100
+## What the family needs before moving to Battambang for a better life.
+const MOVE_SAVINGS := 500
+const MOVE_REPUTATION := 10
+const MOVE_COST := 300           # hiring the ox carts and a deposit on the new land
+const NEW_LIFE_SAVINGS := 1000
+const ProvinceData := preload("res://scripts/world/province_data.gd")
 const CORVEE_FEE := 40          # buys out 5 corvée days
 const CORVEE_DAYS := 5
 const TAX_NOTICE_DAYS := 14     # days from Chapter 2 start to tax day
@@ -18,7 +24,15 @@ const START_YEAR := {Chapter.PROLOGUE: 1922, Chapter.LONG_ROAD: 1922, Chapter.BU
 const NOTES: Array[StringName] = [&"NOTE_VILLAGE", &"NOTE_TAX", &"NOTE_1916", &"NOTE_RICE"]
 ## Notes about documented history (the rest describe the game's fiction or daily life).
 ## Every fact must be checked against reliable sources before release.
-const NOTE_FACTS: Array[StringName] = [&"NOTE_TAX", &"NOTE_1916"]
+const NOTE_FACTS: Array[StringName] = [&"NOTE_TAX", &"NOTE_1916", &"NOTE_ANGKOR", &"NOTE_EKPHNOM", &"NOTE_BATTAMBANG"]
+
+
+## Grandmother's next untold story, or &"" when she has told them all.
+func next_story() -> StringName:
+	for n in NOTES:
+		if n not in Progress.notes:
+			return n
+	return &""
 
 var chapter: int = Chapter.PROLOGUE
 var tax_day := 0
@@ -66,6 +80,7 @@ func _apply_age() -> void:
 func start_chapter(c: int) -> void:
 	if c == Chapter.BUFFALO_NIGHT:
 		tax_day = GameClock.day + TAX_NOTICE_DAYS   # before anything triggers check()
+		Progress.counters[&"rice_before_ch2"] = Progress.count(&"harvested_rice")
 	chapter = c
 	_apply_age()
 	match c:
@@ -103,14 +118,61 @@ func objectives() -> Array[Dictionary]:
 			o.append(_obj("OBJ_REPAIR_HOUSE", Progress.level(&"house") >= 1))
 			o.append(_obj("OBJ_CRAFT_AXE", Progress.has_flag(&"crafted_axe")))
 			o.append(_obj("OBJ_EXPLORE_JUNGLE", Progress.has_flag(&"entered_jungle")))
-			o.append(_obj("OBJ_GROW_RICE", Progress.count(&"harvested_rice") >= 1))
+			o.append(_obj("OBJ_GROW_RICE", Progress.count(&"harvested_rice") > Progress.count(&"rice_before_ch2")))
 			o.append(_obj("OBJ_PROTECT_CROPS", Progress.level(&"field_hut") >= 1 or _any_fence()))
 			if not Progress.has_flag(&"vannak_left"):
 				o.append(_obj("OBJ_HELP_VANNAK", Progress.has_flag(&"helped_vannak")))
 			o.append({"id": "OBJ_PAY_TAX", "text": tr("OBJ_PAY_TAX") % [tax_total(), tax_day], "done": Progress.has_flag(&"tax_resolved")})
 		Chapter.FREE_PLAY:
-			o.append(_obj("OBJ_FREE_PLAY", false))
+			o.append_array(new_life_goals() if MapData.in_province() else province_goals())
 	return o
+
+
+## The family's long-term goals after the first tax day: own land, a good house,
+## a good name and savings — then the provincial road to Battambang opens.
+func province_goals() -> Array[Dictionary]:
+	var o: Array[Dictionary] = []
+	o.append(_obj("GOAL_DEBT", Inventory.debt == 0))
+	o.append({"id": "GOAL_FIELDS", "text": tr("GOAL_FIELDS") % [fields_owned(), MapData.FIELDS.size()],
+		"done": fields_owned() >= MapData.FIELDS.size()})
+	o.append(_obj("GOAL_HOUSE", Progress.level(&"house") >= 3))
+	o.append({"id": "GOAL_REPUTATION", "text": tr("GOAL_REPUTATION") % [Progress.reputation, MOVE_REPUTATION],
+		"done": Progress.reputation >= MOVE_REPUTATION})
+	o.append({"id": "GOAL_SAVINGS", "text": tr("GOAL_SAVINGS") % [Inventory.money, MOVE_SAVINGS],
+		"done": Inventory.money >= MOVE_SAVINGS})
+	if province_ready():
+		o.append(_obj("GOAL_MOVE", false))
+	return o
+
+
+## Goals for the new life in Battambang.
+func new_life_goals() -> Array[Dictionary]:
+	var o: Array[Dictionary] = []
+	o.append(_obj("PGOAL_HARVEST", Progress.count(&"harvested_rice") > Progress.count(&"rice_before_move")))
+	o.append(_obj("PGOAL_MILL", Progress.has_flag(&"sold_at_mill")))
+	o.append(_obj("PGOAL_EKPHNOM", Progress.has_flag(&"seen_ekphnom")))
+	var owned := 0
+	for f in ProvinceData.FIELDS:
+		if Progress.has_flag(f[0]):
+			owned += 1
+	o.append({"id": "PGOAL_FIELDS", "text": tr("PGOAL_FIELDS") % [owned, ProvinceData.FIELDS.size()],
+		"done": owned >= ProvinceData.FIELDS.size()})
+	o.append({"id": "PGOAL_SAVINGS", "text": tr("PGOAL_SAVINGS") % [Inventory.money, NEW_LIFE_SAVINGS],
+		"done": Inventory.money >= NEW_LIFE_SAVINGS})
+	return o
+
+
+func fields_owned() -> int:
+	var n := 0
+	for f in MapData.FIELDS:
+		if Progress.has_flag(f[0]):
+			n += 1
+	return n
+
+
+func province_ready() -> bool:
+	return chapter == Chapter.FREE_PLAY and Inventory.debt == 0 and fields_owned() >= MapData.FIELDS.size() \
+		and Progress.level(&"house") >= 3 and Progress.reputation >= MOVE_REPUTATION and Inventory.money >= MOVE_SAVINGS
 
 
 func _obj(key: String, done: bool) -> Dictionary:
@@ -150,7 +212,9 @@ func check() -> void:
 			if _all_done():
 				_request_session(&"years_pass")
 		Chapter.BUFFALO_NIGHT:
-			if tax_day > 0 and GameClock.day > tax_day and not Progress.has_flag(&"tax_resolved"):
+			if Progress.has_flag(&"tax_resolved"):
+				_request_session(&"ending")   # also replays if the app closed during the ending
+			elif tax_day > 0 and GameClock.day > tax_day:
 				_request_session(&"tax_missed")
 	_checking = false
 
@@ -180,8 +244,6 @@ func _on_day_started(day: int) -> void:
 	if chapter == Chapter.BUFFALO_NIGHT and not Progress.has_flag(&"tax_resolved"):
 		if day == tax_day - 7:
 			_request_once(&"tax_reminder")
-		elif day == tax_day:
-			message.emit(tr("MSG_TAX_DAY"))
 	if chapter == Chapter.BUFFALO_NIGHT and Progress.has_flag(&"helped_vannak") and not Progress.has_flag(&"vannak_left"):
 		Progress.set_flag(&"vannak_left")
 		message.emit(tr("MSG_VANNAK_LEFT"))
@@ -273,4 +335,5 @@ func from_save(d: Dictionary) -> void:
 ## Called by the Game scene once it can play events (after a load or new game).
 func resume() -> void:
 	_requested.clear()
+	Progress.set_flag(&"mekhum_here", false)
 	check()

@@ -3,6 +3,7 @@ extends Interactable
 ## Small story objects: chicken coop, water jar, the tax table under the village tree.
 
 var kind: StringName
+var field: Array = []   # land_sign: the MapData.FIELDS entry it advertises
 
 
 func setup(k: StringName, at: Vector2) -> void:
@@ -18,6 +19,15 @@ func setup(k: StringName, at: Vector2) -> void:
 			add_solid(Vector2(10, 4))
 		&"tax_table":
 			add_hitbox(Vector2(28, 14), Vector2(15, 0))
+		&"stele", &"stele_ekphnom":
+			add_hitbox(Vector2(16, 26))
+			add_solid(Vector2(14, 5))
+		&"land_sign":
+			add_hitbox(Vector2(18, 24))
+			add_solid(Vector2(4, 3))
+		&"province_sign":
+			add_hitbox(Vector2(20, 26))
+			add_solid(Vector2(12, 5))
 
 
 func prompt() -> String:
@@ -25,11 +35,19 @@ func prompt() -> String:
 		&"coop":
 			if Progress.count(&"coop_eggs") > 0:
 				return tr("PROMPT_COLLECT_EGGS")
+			if Progress.count(&"coop_fed_day") == GameClock.day:
+				return tr("PROMPT_COOP_FED")
 			return tr("PROMPT_FEED_CHICKENS")
 		&"water_jar":
-			return tr("PROMPT_WATER_JAR")
+			return tr("PROMPT_WATER_JAR_FULL") if Progress.has_flag(&"water_jar_filled") else tr("PROMPT_WATER_JAR")
 		&"tax_table":
 			return tr("PROMPT_TAX_TABLE")
+		&"stele", &"stele_ekphnom":
+			return tr("PROMPT_STELE")
+		&"land_sign":
+			return tr("PROMPT_FIELD_OWNED") if Progress.has_flag(field[0]) else tr("PROMPT_FIELD_FOR_SALE") % field[5]
+		&"province_sign":
+			return tr("PROMPT_PROVINCE_ROAD")
 	return ""
 
 
@@ -51,3 +69,11 @@ func _draw() -> void:
 			Px.water_jar(self, Progress.has_flag(&"water_jar_filled"))
 		&"tax_table":
 			Px.big_tree_table(self)
+		&"stele", &"stele_ekphnom":
+			Px.sprite(self, "objects/stele")
+		&"land_sign":
+			Px.sprite(self, "objects/land_sign")
+			if Progress.has_flag(field[0]):   # sold: a krama tied on the post
+				draw_rect(Rect2(-3, -12, 6, 2), Color("4f6fa0"))
+		&"province_sign":
+			Px.sprite(self, "objects/milestone")

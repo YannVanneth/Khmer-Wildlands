@@ -49,10 +49,10 @@ func _init() -> void:
 
 ## scene: &"dawn", &"night", &"road" … selects the little illustration strip.
 func show_card(title: String, text: String, sub := "", scene := &"dawn") -> void:
-	_title.text = title
-	_text.text = text
+	_title.text = UI.num(title)
+	_text.text = UI.num(text)
 	_hint.text = tr("UI_TAP_CONTINUE")
-	_sub.text = sub
+	_sub.text = UI.num(sub)   # the year
 	_scene = scene
 	_art.queue_redraw()
 	visible = true

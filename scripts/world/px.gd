@@ -15,18 +15,33 @@ static func tex(path: String) -> Texture2D:
 	return _cache[path]
 
 
+## A horizontally mirrored copy of a sheet (made once, then cached). Mirroring
+## the whole sheet also reverses the frame order in each row — callers account
+## for that. Drawing with a negative width does NOT mirror reliably in Godot
+## (it shifts the sprite instead), so never flip that way.
+static func tex_flipped(path: String) -> Texture2D:
+	var key := path + "#flip"
+	if not _cache.has(key):
+		var t := tex(path)
+		if t == null:
+			return null
+		var img := t.get_image()
+		img.flip_x()
+		_cache[key] = ImageTexture.create_from_image(img)
+	return _cache[key]
+
+
 ## Draws frame `frame` of a horizontal sheet with `frames` frames, bottom-centred.
 static func sprite(ci: CanvasItem, path: String, frame := 0, frames := 1, flip := false, offset := Vector2.ZERO, scale := 1.0) -> void:
-	var t := tex(path)
+	var t := tex_flipped(path) if flip else tex(path)
 	if t == null:
 		return
 	var w := t.get_width() / frames
 	var h := t.get_height()
 	var size := Vector2(w, h) * scale
 	var dest := Rect2(offset + Vector2(-size.x / 2.0, -size.y), size)
-	if flip:   # a negative width mirrors the texture
-		dest = Rect2(dest.position + Vector2(size.x, 0), Vector2(-size.x, size.y))
-	ci.draw_texture_rect_region(t, dest, Rect2(frame * w, 0, w, h))
+	var f := frames - 1 - frame if flip else frame   # mirrored sheets list frames right-to-left
+	ci.draw_texture_rect_region(t, dest, Rect2(f * w, 0, w, h))
 
 
 static func rect(ci: CanvasItem, x: float, y: float, w: float, h: float, c: Color) -> void:
@@ -43,9 +58,6 @@ static func person(ci: CanvasItem, who: StringName, facing: Vector2, frame: int,
 	var sheet := "characters/" + String(who)
 	if who == &"dara" and height < 22.0:
 		sheet = "characters/dara_child"
-	var t := tex(sheet)
-	if t == null:
-		return
 	var row := 0
 	var flip := false
 	if absf(facing.x) > absf(facing.y):
@@ -53,11 +65,13 @@ static func person(ci: CanvasItem, who: StringName, facing: Vector2, frame: int,
 		flip = facing.x < 0
 	elif facing.y < 0:
 		row = 1
+	var t := tex_flipped(sheet) if flip else tex(sheet)
+	if t == null:
+		return
 	shadow(ci, 12)
+	var col := 3 - frame % 4 if flip else frame % 4   # mirrored sheet: columns are reversed
 	var dest := Rect2(-CHAR_W / 2.0, -CHAR_H + 1, CHAR_W, CHAR_H)
-	if flip:
-		dest = Rect2(CHAR_W / 2.0, -CHAR_H + 1, -CHAR_W, CHAR_H)
-	ci.draw_texture_rect_region(t, dest, Rect2(frame % 4 * CHAR_W, row * CHAR_H, CHAR_W, CHAR_H))
+	ci.draw_texture_rect_region(t, dest, Rect2(col * CHAR_W, row * CHAR_H, CHAR_W, CHAR_H))
 
 
 static func tree(ci: CanvasItem, _big: bool) -> void:

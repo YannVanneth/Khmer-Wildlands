@@ -1,7 +1,12 @@
 extends Modal
-## Pause menu with three pages: main, settings and history notes.
+## Pause menu pages: main, settings, history notes, and the district map with goals.
 
-enum Page { MAIN, SETTINGS, NOTES }
+enum Page { MAIN, SETTINGS, NOTES, MAP }
+
+## Map colours per tile type (MapData.T order).
+const MAP_COLORS := ["8cbf63", "dcbc8c", "6fb3d9", "8cc2a6", "a8794e", "5f9a4e", "9fc56a", "356438",
+	"ead5a6", "a8714a", "b3aea4", "c9b99c"]
+const MAP_SCALE := 2
 
 var _page := Page.MAIN
 
@@ -17,6 +22,7 @@ func rebuild() -> void:
 		Page.MAIN: _build_main()
 		Page.SETTINGS: _build_settings()
 		Page.NOTES: _build_notes()
+		Page.MAP: _build_map()
 
 
 func _go(p: Page) -> void:
@@ -31,6 +37,7 @@ func _build_main() -> void:
 	v.add_child(UI.button(tr("UI_SAVE"), func() -> void:
 		if SaveManager.save():
 			Game.current.toast(tr("MSG_SAVED"))))
+	v.add_child(UI.button(tr("UI_MAP"), _go.bind(Page.MAP)))
 	v.add_child(UI.button(tr("UI_NOTES") + " (%d)" % Progress.notes.size(), _go.bind(Page.NOTES)))
 	v.add_child(UI.button(tr("UI_SETTINGS"), _go.bind(Page.SETTINGS)))
 	if Game.current.has_method("open_bug_report"):
@@ -66,11 +73,68 @@ func _build_settings() -> void:
 	v.add_child(UI.button(tr("UI_BACK"), _go.bind(Page.MAIN)))
 
 
-func _column() -> VBoxContainer:
-	var v := UI.vbox(3)
-	v.custom_minimum_size = Vector2(190, 0)
-	body.add_child(v)
-	return v
+## The map of the region: places Dara has found are named, the rest is in mist.
+## The family's goals are listed beside it.
+func _build_map() -> void:
+	title_label.text = tr("AREA_TOWN") if MapData.in_province() else tr("UI_MAP")
+	var row := UI.hbox(UI.GAP_L)
+	body.add_child(row)
+	var L: Script = MapData.layout()
+	var tiles := MapData.paint()
+	var img := Image.create(MapData.W, MapData.H, false, Image.FORMAT_RGBA8)
+	var seen: Array[Rect2i] = []
+	for a in L.AREAS:
+		if Progress.has_flag(StringName("seen_" + String(a[0]))):
+			seen.append(Rect2i(a[1], a[2], a[3], a[4]).grow(3))
+	for y in MapData.H:
+		for x in MapData.W:
+			var c := Color(MAP_COLORS[tiles[y * MapData.W + x]])
+			if not seen.any(func(r: Rect2i) -> bool: return r.has_point(Vector2i(x, y))):
+				c = c.lerp(Color("d9cdb5"), 0.72)   # not explored yet
+			img.set_pixel(x, y, c)
+	var map := TextureRect.new()
+	map.texture = ImageTexture.create_from_image(img)
+	map.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	map.custom_minimum_size = Vector2(MapData.W, MapData.H) * MAP_SCALE
+	map.stretch_mode = TextureRect.STRETCH_SCALE
+	row.add_child(map)
+	for a in L.AREAS:
+		if Progress.has_flag(StringName("seen_" + String(a[0]))):
+			var lbl := UI.label(tr("AREA_" + String(a[0]).to_upper()), UI.CREAM, UI.SMALL_SIZE)
+			lbl.add_theme_color_override("font_outline_color", Color("3b2420"))
+			lbl.add_theme_constant_override("outline_size", 3)
+			lbl.position = Vector2(a[1] + 1, a[2] + 1) * MAP_SCALE
+			map.add_child(lbl)
+	var you := ColorRect.new()   # Dara
+	you.color = Color("d0584f")
+	you.size = Vector2(4, 4)
+	var p: Vector2 = Game.current.world.player.global_position / MapData.TILE
+	you.position = p * MAP_SCALE - Vector2(2, 2)
+	map.add_child(you)
+	var goals := UI.vbox(UI.GAP_S)
+	goals.custom_minimum_size = Vector2(120, 0)
+	goals.add_child(UI.label(tr("UI_GOALS"), UI.GOLD, UI.FONT_SIZE))
+	for o in Story.objectives():
+		var l := UI.label("• " + o.text, UI.MUTED if o.done else UI.CREAM, UI.SMALL_SIZE)
+		l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		l.custom_minimum_size = Vector2(120, 0)
+		goals.add_child(l)
+	goals.add_child(UI.button(tr("UI_BACK"), _go.bind(Page.MAIN)))
+	row.add_child(goals)
+
+
+## Buttons laid out two per row (equal widths) so the menu fits a landscape phone.
+func _column() -> GridContainer:
+	var g := UI.grid(2)
+	g.add_theme_constant_override("h_separation", UI.GAP)
+	g.add_theme_constant_override("v_separation", UI.GAP)
+	g.custom_minimum_size = Vector2(240, 0)
+	g.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	g.child_entered_tree.connect(func(n: Node) -> void:
+		if n is Control:
+			n.size_flags_horizontal = Control.SIZE_EXPAND_FILL)
+	body.add_child(g)
+	return g
 
 
 ## The in-game History Notes page: separates real history from the game's fiction.

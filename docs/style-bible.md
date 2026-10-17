@@ -47,6 +47,16 @@ have Cambodian reviewers check them before release.
   traps (*lop*), metal-tipped wooden ploughs pulled by draft animals, hand sickles.
 - **Pagoda**: a rectangular vihear with tiered, brightly tiled roofs and roof ornaments.
   It is shown as a respectful landmark only; any religious scene needs review.
+- **Morning alms round (bindabat)**: monks in saffron robes walk the village at dawn
+  with alms bowls; families offer rice. Shown quietly, monks never joke or banter.
+- **Neak ta spirit shrine**: a small house-shaped shrine with offerings near the big tree.
+- **Village economy of the period**: palm-sugar boiling under the sugar palms, fishing
+  nets and bamboo traps by the river, rice granaries beside houses, ox carts, looms.
+- **Temple ruin**: an Angkor-*style* ruin (lotus-bud towers in a quincunx, galleries,
+  moat, causeway with naga balustrades, strangler-fig roots) — fictional and placed
+  near a fictional village, *not* Angkor Wat itself (which is in Siem Reap). In the
+  1920s French archaeologists (EFEO, from 1908) were clearing and restoring Angkor.
+- **Village dogs** bark at small children wandering alone; nobody is ever hurt.
 
 Sources: [Rural Khmer house](https://en.wikipedia.org/wiki/Rural_Khmer_house) ·
 [Traditional Khmer housing](https://en.wikipedia.org/wiki/Traditional_Khmer_housing) ·
@@ -85,3 +95,17 @@ godot --headless --import           # re-import into Godot
 An artist can replace any PNG with a hand-drawn one in Aseprite or Pixelorama. Keep the
 same file name, size and frame layout, and the game picks it up with no code changes.
 Once a PNG is hand-drawn, stop regenerating that file: remove its line from `build_art.py`.
+
+## Expansion: the district and Battambang (check before release)
+
+- **Kampong Prak** (fictional) follows the stilt-house fishing villages of the Tonle Sap lake,
+  where houses stand on tall posts above the wet-season water; prahok (fermented fish paste)
+  and dried fish are their trade goods.
+- **Battambang**: under Siamese rule until the Franco-Siamese treaty of 1907 returned it to
+  Cambodia (French protectorate); known as the country's leading rice-growing province. Town
+  shophouses with tiled roofs and shutters, and rice mills often run by Chinese-Khmer merchants
+  ("towkay"), fit the late-colonial period.
+- **Prasat Ek Phnom**: an 11th-century Angkorian temple near Battambang town. Its map position
+  is simplified in the game.
+- Both history notes (`NOTE_BATTAMBANG`, `NOTE_EKPHNOM`) must be checked against reliable
+  sources before release, like the other `Story.NOTE_FACTS`.

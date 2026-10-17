@@ -8,7 +8,14 @@ const CREAM := Color("f1e7cf")
 const MUTED := Color("b3a58a")
 const GOOD := Color("9fd67a")
 const BAD := Color("e08a6a")
-const FONT_SIZE := 10
+const FONT_SIZE := 9
+
+## One spacing scale for the whole UI, so gaps are consistent everywhere.
+const GAP_S := 2      # inside a row (icon + text)
+const GAP := 4        # between rows / buttons
+const GAP_L := 8      # between sections and columns
+const TITLE_SIZE := 10
+const SMALL_SIZE := 8
 
 static var _theme: Theme
 
@@ -25,8 +32,8 @@ static func theme() -> Theme:
 	t.set_color("font_color", "Label", CREAM)
 	t.set_constant("line_spacing", "Label", 1)
 	# Lacquer-and-gold panels with kbach corner spirals; carved-wood buttons.
-	t.set_stylebox("panel", "PanelContainer", art_box("ui/panel", 11, 9))
-	t.set_stylebox("panel", "Panel", art_box("ui/panel", 11, 9))
+	t.set_stylebox("panel", "PanelContainer", art_box("ui/panel", 11, 8))
+	t.set_stylebox("panel", "Panel", art_box("ui/panel", 11, 8))
 	t.set_stylebox("normal", "Button", art_box("ui/button_normal", 5, 6))
 	t.set_stylebox("hover", "Button", art_box("ui/button_hover", 5, 6))
 	t.set_stylebox("pressed", "Button", art_box("ui/button_pressed", 5, 6))
@@ -84,6 +91,77 @@ static func icon_button(icon_path: String, text: String, on_press: Callable, min
 	return b
 
 
+## A round lacquer button with an icon (touch controls, HUD shortcuts).
+static func round_button(icon_path: String, size: float, on_press: Callable, tip := "") -> TextureButton:
+	var b := TextureButton.new()
+	b.texture_normal = Px.tex("ui/round")
+	b.texture_pressed = Px.tex("ui/round_pressed")
+	b.ignore_texture_size = true
+	b.stretch_mode = TextureButton.STRETCH_KEEP_ASPECT_CENTERED
+	b.custom_minimum_size = Vector2(size, size)
+	b.focus_mode = Control.FOCUS_NONE
+	b.tooltip_text = tip
+	var ic := picture(icon_path, Vector2.ZERO)
+	ic.set_anchors_preset(Control.PRESET_FULL_RECT)   # fills the button, inset below
+	var inset := size * 0.24
+	ic.offset_left = inset
+	ic.offset_top = inset
+	ic.offset_right = -inset
+	ic.offset_bottom = -inset
+	b.add_child(ic)
+	if on_press.is_valid():
+		b.pressed.connect(on_press)
+		b.pressed.connect(func() -> void:
+			if Game.current:
+				Game.current.sfx(&"ui", -8.0))
+	return b
+
+
+## An item slot button: icon, count in the corner, optional caption (price) below.
+static func item_slot(id: StringName, count: int, on_press: Callable, selected := false, caption := "", size := 26.0) -> Control:
+	var box := vbox(0)
+	var b := Button.new()
+	b.custom_minimum_size = Vector2(size, size)
+	b.focus_mode = Control.FOCUS_NONE
+	b.add_theme_stylebox_override("normal", art_box("ui/slot_selected" if selected else "ui/slot", 4, 2))
+	b.add_theme_stylebox_override("hover", art_box("ui/slot_selected", 4, 2))
+	b.add_theme_stylebox_override("pressed", art_box("ui/slot_selected", 4, 2))
+	b.add_theme_stylebox_override("disabled", art_box("ui/slot", 4, 2))
+	if id != &"":
+		b.icon = Px.tex("icons/" + String(id))
+		b.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		b.tooltip_text = Db.item_name(id)
+		if on_press.is_valid():
+			b.pressed.connect(on_press)
+			b.pressed.connect(func() -> void:
+				if Game.current:
+					Game.current.sfx(&"ui", -10.0))
+		if count > 1:
+			var n := label(str(count), Color.WHITE, 7)
+			n.add_theme_color_override("font_outline_color", Color("2a1816"))
+			n.add_theme_constant_override("outline_size", 3)
+			n.position = Vector2(size - 10, size - 11)
+			b.add_child(n)
+	else:
+		b.disabled = true
+	box.add_child(b)
+	if caption != "":
+		var c := label(caption, GOLD, 7)
+		c.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		c.custom_minimum_size = Vector2(size, 0)
+		box.add_child(c)
+	return box
+
+
+## A grid container with tight spacing.
+static func grid(columns: int) -> GridContainer:
+	var g := GridContainer.new()
+	g.columns = columns
+	g.add_theme_constant_override("h_separation", 2)
+	g.add_theme_constant_override("v_separation", 2)
+	return g
+
+
 ## The kbach ornament divider line.
 static func divider(width := 120.0) -> TextureRect:
 	var d := picture("ui/divider", Vector2(width, 9))
@@ -104,9 +182,25 @@ static func box(bg: Color, border: Color, margin := 4) -> StyleBoxFlat:
 	return s
 
 
+const KHMER_DIGITS := "០១២៣៤៥៦៧៨៩"
+
+
+## Shows numbers the way the player reads them: Khmer numerals (០–៩) when the game is in
+## Khmer, Western digits otherwise. Use it on any text with numbers in it that is set
+## directly on a Label/Button (UI.label and UI.button already call it).
+static func num(text: String) -> String:
+	if not TranslationServer.get_locale().begins_with("km"):
+		return text
+	var out := ""
+	for ch in text:
+		var c := ch.unicode_at(0)
+		out += KHMER_DIGITS[c - 48] if c >= 48 and c <= 57 else ch
+	return out
+
+
 static func label(text: String, color := CREAM, size := 0) -> Label:
 	var l := Label.new()
-	l.text = text
+	l.text = num(text)
 	l.add_theme_color_override("font_color", color)
 	if size > 0:
 		l.add_theme_font_size_override("font_size", size)
@@ -115,7 +209,7 @@ static func label(text: String, color := CREAM, size := 0) -> Label:
 
 static func button(text: String, on_press: Callable, min_w := 0.0) -> Button:
 	var b := Button.new()
-	b.text = text
+	b.text = num(text)
 	b.custom_minimum_size = Vector2(min_w, 22)   # comfortable for thumbs on phones
 	b.focus_mode = Control.FOCUS_NONE
 	b.pressed.connect(on_press)

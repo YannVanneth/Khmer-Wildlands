@@ -20,10 +20,7 @@ func rebuild() -> void:
 	info.add_child(UI.label(str(Inventory.money), UI.GOLD, 9))
 	info.add_child(UI.label("   " + tr("UI_REPUTATION") % Progress.reputation, UI.MUTED, 8))
 	left.add_child(info)
-	var grid := GridContainer.new()
-	grid.columns = 6
-	grid.add_theme_constant_override("h_separation", 2)
-	grid.add_theme_constant_override("v_separation", 2)
+	var grid := UI.grid(6)
 	left.add_child(grid)
 	var ids := Inventory.items.keys()
 	ids.sort_custom(func(a, b): return Db.item_name(a) < Db.item_name(b))

@@ -29,6 +29,16 @@ HEADS = {
         "hhhhssssss", "hhhsssseSs", "hhhssssbs.", ".hhssssS.."],
 }
 
+HEADS[("shaved", "down")] = ["..........", "..........",
+    "..SSSSSS..", ".SssssssS.", "SssssssssS", "ssssssssss", "ssssssssss",
+    "ssssssssss", "ssessssesS", "ssssssssSS", ".sssssssS."]
+HEADS[("shaved", "up")] = ["..........", "..........",
+    "..SSSSSS..", ".SssssssS.", "SssssssssS", "ssssssssss", "ssssssssss",
+    "ssssssssss", "ssssssssss", ".ssssssss.", "..sssssS.."]
+HEADS[("shaved", "side")] = ["..........", "..........",
+    "..SSSSSS..", ".SssssssS.", "SssssssssS", "ssssssssss", "ssssssssss",
+    "ssssssssss", "sssssseSss", ".ssssssss.", "..sssssS.."]
+
 BUN = {"down": ["...hhhh...", "..hHhhhh.."], "up": ["...hhhh...", "..hHhhhh.."], "side": ["..hhhh....", ".hHhhh...."]}
 WRAP = ["..rRrRrR..", ".RrRrRrRr.", "rRrRrRrRrR"]
 CAP = ["..cccccc..", ".cccccccc.", "CCCCCCCCCC"]
@@ -38,12 +48,19 @@ STYLE = {
     "mekhum": ("short", "cap"), "mother": ("long", "bun"), "trader": ("long", "bun"),
     "grandma": ("long", "bun"),
     "ta_mao": ("short", None), "chanthy": ("long", "bun"), "kid_boy": ("short", None), "kid_girl": ("long", None),
+    "phalla": ("long", "bun"), "sok": ("short", "wrap"), "sreymom": ("long", "bun"), "pich": ("long", None),
+    "bora": ("short", None), "monk": ("shaved", None),
+    "chea": ("short", "wrap"), "nary": ("long", "bun"), "rith": ("short", "wrap"), "mealea": ("long", "bun"),
+    "samnang": ("short", None),
+    "kosal": ("short", "wrap"), "sophea": ("long", "bun"), "lim": ("short", "cap"),
 }
-GREY_HAIR = {"grandma", "ta_mao"}
+GREY_HAIR = {"grandma", "ta_mao", "chea"}
 # Krama colours per person: blue-and-white for most villagers, madder brown for Father.
-KRAMA = {"dara": "krama_blue", "father": "krama_brown", "ta_mao": "krama_blue", "kid_boy": "krama_blue"}
-SASH = {"mother": "krama_blue", "chanthy": "krama_brown"}     # krama worn over one shoulder
-SAMPOT = {"grandma", "mother", "trader", "chanthy", "kid_girl"}   # patterned wrapped cloth
+KRAMA = {"dara": "krama_blue", "father": "krama_brown", "ta_mao": "krama_blue", "kid_boy": "krama_blue",
+         "sok": "krama_blue", "bora": "krama_blue", "chea": "krama_brown", "rith": "krama_blue",
+         "samnang": "krama_blue"}
+SASH = {"mother": "krama_blue", "chanthy": "krama_brown", "phalla": "krama_blue", "sreymom": "krama_brown", "nary": "krama_blue", "mealea": "krama_brown"}
+SAMPOT = {"grandma", "mother", "trader", "chanthy", "kid_girl", "phalla", "sreymom", "pich", "nary", "mealea", "sophea"}   # patterned cloth
 JACKET = {"mekhum"}                                              # official's buttoned jacket
 
 
@@ -118,6 +135,14 @@ def frame(who, direction, f, child=False):
         head[2:5] = WRAP
     elif extra == "cap":
         head[2:5] = CAP
+    if who == "monk":   # robe over the left shoulder, right shoulder bare, alms bowl held in front
+        if direction == "down":
+            c.rect(9, shirt_top - bob, 3, 2, P["skin"])
+            c.line(4, low_top - bob + 2, 10, shirt_top - bob + 1, shirt_sh)
+            c.ellipse(8, low_top - bob - 0.5, 3, 2, P["lacquer_dk"])
+            c.rect(6, low_top - bob - 2, 5, 1, P["lacquer_lt"])
+        elif direction == "side":
+            c.ellipse(11, low_top - bob - 0.5, 2.5, 2, P["lacquer_dk"])
     c.stamp(head, key, 3, head_top - bob)
     c.outline(P["ink"])
     return c

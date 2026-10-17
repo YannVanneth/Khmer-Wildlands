@@ -7,7 +7,7 @@ const RADIUS := 34.0
 var _stick_center := Vector2.ZERO
 var _stick_pos := Vector2.ZERO
 var _touch_index := -1
-var _buttons: VBoxContainer
+var _buttons: Control
 var _touches: Dictionary[int, Vector2] = {}   # fingers that may form a pinch
 var _pinch_start := 0.0
 var _pinch_zoom := 2.0
@@ -16,17 +16,20 @@ var _pinch_zoom := 2.0
 func _init() -> void:
 	set_anchors_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_buttons = UI.vbox(6)
+	# Round buttons in an arc under the right thumb: big Act, smaller Tool and Eat.
+	_buttons = Control.new()   # free placement; also the "button area" for the pinch check
 	_buttons.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_RIGHT)
-	_buttons.grow_horizontal = Control.GROW_DIRECTION_BEGIN
-	_buttons.grow_vertical = Control.GROW_DIRECTION_BEGIN
-	_buttons.offset_right = -12
-	_buttons.offset_bottom = -12
+	_buttons.offset_left = -92
+	_buttons.offset_top = -92
+	_buttons.offset_right = 0
+	_buttons.offset_bottom = 0
+	_buttons.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_buttons)
 
 
 func _ready() -> void:
 	_rebuild()
+	Inventory.changed.connect(_update_tool_icon)
 
 
 func _notification(what: int) -> void:
@@ -34,19 +37,36 @@ func _notification(what: int) -> void:
 		_rebuild()
 
 
+var _tool_icon: TextureRect
+
+
 func _rebuild() -> void:
 	UI.clear(_buttons)
-	_buttons.add_child(_action_button(tr("UI_TOOL"), "cycle_tool", Vector2(50, 30)))
-	_buttons.add_child(_action_button(tr("UI_EAT"), "eat", Vector2(50, 30)))
-	_buttons.add_child(_action_button(tr("UI_ACT"), "interact", Vector2(50, 50)))
+	_place(_action_button("ui/icon_hand", "interact", 46.0), Vector2(-32, -32))
+	var tool := _action_button("ui/icon_swap", "cycle_tool", 30.0)
+	_tool_icon = tool.get_child(0)
+	_place(tool, Vector2(-26, -78))
+	_place(_action_button("ui/icon_hunger", "eat", 30.0), Vector2(-76, -22))
+	_update_tool_icon()
 
 
-## A button that sends a real input event, so _unhandled_input handlers see it.
-func _action_button(text: String, action: String, size: Vector2) -> Button:
-	var b := Button.new()
-	b.text = text
-	b.custom_minimum_size = size
-	b.focus_mode = Control.FOCUS_NONE
+## Places a button by its centre, measured from the bottom-right screen corner.
+func _place(b: Control, center: Vector2) -> void:
+	b.position = Vector2(92, 92) + center - b.custom_minimum_size / 2.0
+	_buttons.add_child(b)
+
+
+## The Tool button shows the item Dara is holding.
+func _update_tool_icon() -> void:
+	if _tool_icon:
+		var eq := Inventory.equipped
+		_tool_icon.texture = Px.tex("icons/" + String(eq)) if eq != &"" else Px.tex("ui/icon_swap")
+
+
+## A round button that sends a real input event, so _unhandled_input handlers see it.
+func _action_button(icon: String, action: String, size: float) -> TextureButton:
+	var b := UI.round_button(icon, size, Callable())
+	b.modulate = Color(1, 1, 1, 0.9)
 	b.button_down.connect(func() -> void: _send(action, true))
 	b.button_up.connect(func() -> void: _send(action, false))
 	return b

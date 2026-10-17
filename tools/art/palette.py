@@ -15,6 +15,8 @@ P = {
     "krama_blue": hexc("4f6fa0"), "krama_brown": hexc("9b5a3c"),
     "tile_orange": hexc("d9773f"), "tile_orange_dk": hexc("b35e2e"), "tile_green": hexc("5f9a6a"),
     "tile_green_dk": hexc("4a7d55"), "plaster": hexc("f1e6cf"), "plaster_dk": hexc("d6c6a6"),
+    "sandstone": hexc("c9b99c"), "sandstone_dk": hexc("a3937a"), "sandstone_lt": hexc("e0d3b8"),
+    "sandstone_xd": hexc("7e705c"),
     "gold": hexc("e3b04b"), "gold_dk": hexc("b5842f"), "gold_lt": hexc("f6d98a"),
     "lacquer": hexc("3b2420"), "lacquer_dk": hexc("2a1816"), "lacquer_lt": hexc("553530"),
     # grass & plants
@@ -66,7 +68,24 @@ CLOTHES = {
     "chanthy": ("e07a8a", "c46374", "c9a03c", "a8832c"),
     "kid_boy": ("f0c25c", "d4a744", "3f5f8a", "334d73"),
     "kid_girl": ("9ccf8a", "80b36f", "b05a6a", "8f4655"),
+    # village families
+    "phalla": ("c9b38a", "ad976f", "6b4f8a", "57406f"),     # weaver
+    "sok": ("8f6b4a", "735539", "3a3a48", "2d2d39"),        # farmer
+    "sreymom": ("f0d9a8", "d4bd8a", "3f7a6a", "336356"),    # at the well
+    "pich": ("f2a9b8", "d68d9c", "8a5a8a", "704870"),       # village girl
+    "bora": ("9fc4e0", "83a8c4", "6b5236", "57432c"),       # village boy
+    "monk": ("e9a13b", "c98226", "e9a13b", "c98226"),       # saffron robe
+    # the southern hamlet and the lake village
+    "chea": ("d9cfb8", "bdb39b", "4a4038", "3a322b"),       # old rice farmer
+    "nary": ("e3b95a", "c79e44", "7a4a3a", "623b2e"),       # young farmer's wife
+    "rith": ("5f8f9f", "4b7584", "3b4a5a", "2f3b48"),       # fisherman
+    "mealea": ("d97a5a", "bb6246", "3f6a5a", "33574a"),     # fish seller at the lake market
+    "samnang": ("e8d06a", "ccb452", "5a6f8a", "485a72"),    # fisherman's boy
+    # Battambang
+    "kosal": ("b5c98f", "99ad74", "4a4a5a", "3a3a48"),      # west-bank neighbour
+    "sophea": ("8fb8d9", "749cbd", "8a4a5a", "703b48"),     # market woman
+    "lim": ("f2efe6", "d6d2c6", "2f3a4a", "252e3b"),        # rice merchant at the mill
 }
 
 # Which villagers are children (shorter sprite sheets)
-CHILDREN = {"kid_boy", "kid_girl"}
+CHILDREN = {"kid_boy", "kid_girl", "pich", "bora", "samnang"}

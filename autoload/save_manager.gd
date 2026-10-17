@@ -16,7 +16,8 @@ var fresh := false     # a new game was just started: play the intro
 
 
 func _ready() -> void:
-	GameClock.day_started.connect(func(_d: int) -> void: save())
+	# Deferred: save after everyone has set up the new morning (Dara home, eggs, threat).
+	GameClock.day_started.connect(func(_d: int) -> void: save.call_deferred())
 	# Saves from before save slots existed become slot 1.
 	if FileAccess.file_exists(LEGACY_PATH) and not FileAccess.file_exists(slot_path(1)):
 		DirAccess.rename_absolute(ProjectSettings.globalize_path(LEGACY_PATH), ProjectSettings.globalize_path(slot_path(1)))

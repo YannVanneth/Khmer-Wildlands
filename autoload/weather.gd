@@ -48,6 +48,11 @@ func season_name() -> String:
 	return tr("SEASON_WET") if is_wet() else tr("SEASON_DRY")
 
 
+## Re-rolls today's weather (used when the story jumps days ahead).
+func refresh_today() -> void:
+	_on_day_started(GameClock.day)
+
+
 func _on_day_started(day: int) -> void:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = day * 7919 + 17

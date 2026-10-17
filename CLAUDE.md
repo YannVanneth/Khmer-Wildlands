@@ -10,6 +10,11 @@
 - **All visible text goes through translation keys** in `localization/strings.csv` (columns `keys,en,km`).
   Add both English and Khmer for every key, and keep the same `%d`/`%s` placeholders in both columns.
   Re-import (`godot --headless --import`) after editing the CSV, and run `python3 tools/check_strings.py`.
+  Numbers: in Khmer the game shows Khmer numerals (០–៩). `UI.label`/`UI.button` convert automatically;
+  when you set `.text` (or draw a string) with numbers yourself, wrap it in `UI.num()`. Write Khmer
+  numerals in the CSV's `km` column too.
+- **Two regions:** `MapData` (home district) and `ProvinceData` (Battambang) define the same constants;
+  always read layout data through `MapData.layout()` (or `world.L`), never hard-code village coordinates.
 - Anything the player can use is an `Interactable` (Area2D on layer 2) with `prompt()` and `interact(player)`.
 - `Story` decides when an event happens (`event_requested`); `Game` plays it (dialogue/cards) and calls
   back (`Story.start_chapter`, `Story.pay_tax`). Chapter-ending events are session-only requests, so a

@@ -12,10 +12,13 @@ const DIRS: Array[Vector2i] = [Vector2i(0, -1), Vector2i(1, 0), Vector2i(0, 1), 
 const SHEETS := {
 	T.GRASS: "grass", T.PATH: "path", T.GARDEN: "garden", T.JUNGLE: "jungle",
 	T.TALL_GRASS: "tall_grass", T.FOREST: "forest", T.SAND: "sand", T.BRIDGE: "bridge", T.RUIN: "ruin",
+	T.PAVING: "paving",
 }
 const WATER_FRAME_SECONDS := 0.8
 
 var tiles: PackedByteArray
+var area := Rect2i(0, 0, MapData.W, MapData.H)   # the chunk of the map this layer draws
+var pond_max_x: int = MapData.layout().POND_MAX_X
 var animated := false          # true = only water/flooded paddy, redrawn each water frame
 var _cells: Array[Vector2i] = []
 
@@ -31,8 +34,8 @@ func _is_animated_tile(t: int) -> bool:
 
 func _rebuild() -> void:
 	_cells.clear()
-	for y in MapData.H:
-		for x in MapData.W:
+	for y in range(area.position.y, area.end.y):
+		for x in range(area.position.x, area.end.x):
 			if _is_animated_tile(at(x, y)) == animated:
 				_cells.append(Vector2i(x, y))
 	queue_redraw()
@@ -42,6 +45,8 @@ var _t := 0.0
 
 func _process(delta: float) -> void:
 	if not animated:
+		return
+	if _cells.is_empty():
 		return
 	_t += delta
 	if _t >= WATER_FRAME_SECONDS:
@@ -68,7 +73,7 @@ func _draw() -> void:
 		var v := 3 if posmod(h, 11) == 0 else posmod(h, 3)
 		match t:
 			T.WATER:
-				_tile("tiles/pond" if x < MapData.JUNGLE_X - 3 else "tiles/water", pos, v + _frame * 4, 4)
+				_tile("tiles/pond" if x < pond_max_x else "tiles/water", pos, v + _frame * 4, 4)
 			T.PADDY:
 				if Weather.is_wet():
 					_tile("tiles/paddy", pos, v + _frame * 4, 4)

@@ -34,6 +34,7 @@ def main():
     objects.build_crops(save_png, out("crops"))
     icons.build_all(save_png, out("icons"))
     ui.build_all(save_png, out("ui"))
+    save_png(os.path.join(ROOT, "icon.png"), ui.scaled(ui.app_icon(), 16))   # 1024x1024 app icon
     from palette import CHILDREN
     for who in characters.CLOTHES:
         save_png(os.path.join(out("characters"), f"{who}.png"), characters.sheet(who, child=who in CHILDREN), 4)

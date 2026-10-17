@@ -17,6 +17,9 @@ var _frame := 0
 var _anim_t := 0.0
 var _moving := false
 var _step_t := 0.0
+var _startled := 0.0        # a dog barked right at him: jumpy and slow for a moment
+var _startle_cooldown := 0.0
+var _dog_hint_day := -1
 
 
 func _init() -> void:
@@ -83,7 +86,13 @@ func height() -> float:
 
 func _physics_process(delta: float) -> void:
 	var dir := Input.get_vector("move_left", "move_right", "move_up", "move_down")
+	_startled -= delta
+	_startle_cooldown -= delta
 	var slow := 0.6 if Survival.energy <= 0.0 else 1.0
+	if _startled > 0.0:
+		slow *= 0.55
+	if Game.current and Game.current.world and Game.current.world.challenges:
+		slow *= Game.current.world.challenges.ground_speed()   # mud, wading
 	velocity = dir * speed * slow
 	move_and_slide()
 	_moving = dir != Vector2.ZERO
@@ -122,6 +131,19 @@ func _unhandled_input(event: InputEvent) -> void:
 		Game.current.eat_best_food()
 
 
+## A village dog is barking right next to him (only happens as a small child).
+func startle() -> void:
+	if _startle_cooldown > 0.0:
+		return
+	_startle_cooldown = 3.0
+	_startled = 1.2
+	Survival.spend_energy(1.0)
+	var game := Game.current
+	if _dog_hint_day != GameClock.day:   # explain once a day
+		_dog_hint_day = GameClock.day
+		game.toast(tr("MSG_DOG_BARKS"))
+
+
 func _footstep() -> void:
 	var game := Game.current
 	if game == null:
@@ -138,7 +160,7 @@ func closest_interactable() -> Interactable:
 	var best: Interactable = null
 	var best_d := INF
 	for area in reach.get_overlapping_areas():
-		if area is Interactable and area.visible:
+		if area is Interactable and area.visible and area.prompt() != "":   # e.g. a dog that ignores a child
 			var d := reach.global_position.distance_to(area.global_position)
 			if d < best_d:
 				best_d = d
@@ -153,7 +175,13 @@ func target_cell() -> Vector2i:
 
 
 func _draw() -> void:
+	var jump := Vector2(0, -2) if _startled > 0.9 else Vector2.ZERO   # a little start
+	draw_set_transform(jump)
 	Px.person(self, &"dara", facing, _frame if _moving else 0, height())
+	draw_set_transform(Vector2.ZERO)
+	if _startled > 0.0:   # "!" over his head
+		draw_rect(Rect2(-1, -height() - 12, 2, 5), Color("f4d265"))
+		draw_rect(Rect2(-1, -height() - 6, 2, 2), Color("f4d265"))
 	var eq := Inventory.equipped
 	if eq != &"":
 		var hand := Vector2(6 if facing.x >= 0 else -6, -height() * 0.45)

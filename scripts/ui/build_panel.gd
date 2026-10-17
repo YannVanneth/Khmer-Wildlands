@@ -35,5 +35,6 @@ func rebuild() -> void:
 	cost.custom_minimum_size = Vector2(260, 0)
 	body.add_child(cost)
 	var btn := UI.button(tr("UI_BUILD"), func() -> void: Game.current.build(spot), 80)
+	btn.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	btn.disabled = not spot.can_afford(b)
 	body.add_child(btn)

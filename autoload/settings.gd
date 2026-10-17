@@ -5,11 +5,12 @@ const PATH := "user://settings.cfg"
 
 signal changed
 
-const ZOOM_STEPS: Array[float] = [1.0, 1.5, 2.0, 2.5, 3.0]
+## Camera zoom levels. 1.5 shows about 20×11 tiles on a phone, like most farming games.
+const ZOOM_STEPS: Array[float] = [1.0, 1.25, 1.5, 2.0, 2.5]
 
 var locale := "en"
 var touch_controls := false
-var zoom := 2.0           # camera zoom on Dara
+var zoom := 1.5           # camera zoom on Dara
 var music_volume := 0.8
 var sfx_volume := 1.0
 var hints := true        # guiding arrow towards the next chore
@@ -21,7 +22,7 @@ func _ready() -> void:
 	if cfg.load(PATH) == OK:
 		locale = cfg.get_value("general", "locale", locale)
 		touch_controls = cfg.get_value("general", "touch_controls", touch_controls)
-		zoom = cfg.get_value("general", "zoom", zoom)
+		zoom = clampf(cfg.get_value("general", "zoom", zoom), ZOOM_STEPS[0], ZOOM_STEPS[-1])
 		music_volume = cfg.get_value("general", "music_volume", music_volume)
 		sfx_volume = cfg.get_value("general", "sfx_volume", sfx_volume)
 		hints = cfg.get_value("general", "hints", hints)

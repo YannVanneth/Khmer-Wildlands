@@ -13,14 +13,23 @@ import re
 import sys
 
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+VILLAGERS = ("PHALLA", "SOK", "TA_MAO", "SREYMOM", "PICH", "BORA", "CHEA", "NARY", "RITH", "SAMNANG", "KOSAL")
+TRADERS = ("MEALEA", "SOPHEA", "LIM")   # villagers who run a stall (no small talk)
 DYNAMIC = (
     [f"DLG_{n}_C{i}" for n in ("GRANDMA", "MOTHER", "FATHER") for i in range(4)]
     + [f"DLG_MOTHER_C1_{i}" for i in range(1, 5)] + [f"DLG_FATHER_HINT_{i}" for i in range(1, 4)]
     + [f"NPC_{n}" for n in ("GRANDMA", "MOTHER", "FATHER", "TRADER", "MEKHUM", "VANNAK")]
+    + [f"NPC_{n}" for n in VILLAGERS + TRADERS]
+    + [f"AREA_{a}" for a in ("VILLAGE", "JUNGLE", "TEMPLE", "PLAIN", "TBONG", "LAKE", "ROAD", "FARM", "TOWN", "EKPHNOM")]
+    + [f"DLG_V_{n}_{a}" for n in VILLAGERS for a in ("CHILD", "YOUTH")]
+    + [f"DLG_V_SMALLTALK_{i}" for i in range(1, 6)]
+    + [f"BUBBLE_WORK_{a}" for a in ("FARM", "FISH", "SELL", "STUDY", "EAT", "WATER", "HERD")]
+    + [f"BUBBLE_KIDS_{i}" for i in (1, 2)] + [f"BUBBLE_HELLO_{i}" for i in (1, 2, 3)]
     + [f"{n}_{s}" for n in ("NOTE_VILLAGE", "NOTE_TAX", "NOTE_1916", "NOTE_RICE") for s in ("TITLE", "TELL", "BODY")]
+    + [f"{n}_{s}" for n in ("NOTE_ANGKOR", "NOTE_EKPHNOM", "NOTE_BATTAMBANG") for s in ("TITLE", "BODY")]
     + [f"END_{s}" for s in ("COINS", "CORVEE", "BORROW", "CANNOT")]
 )
-IGNORE_PREFIXES = ("NOTE_VILLAGE", "NOTE_TAX", "NOTE_1916", "NOTE_RICE")
+IGNORE_PREFIXES = ("NOTE_VILLAGE", "NOTE_TAX", "NOTE_1916", "NOTE_RICE", "NOTE_ANGKOR", "NOTE_EKPHNOM", "NOTE_BATTAMBANG")
 
 
 def main():

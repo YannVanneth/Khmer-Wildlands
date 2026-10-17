@@ -48,8 +48,6 @@ def leaf_panel():
     c.rect(0, 1, 32, 22, P["palmleaf"])
     c.rect(0, 1, 32, 2, lighter(P["palmleaf"], 0.35))
     c.rect(0, 21, 32, 2, P["palmleaf_dk"])
-    for y in (8, 14):
-        c.rect(3, y, 26, 1, lighter(P["palmleaf"], 0.15))
     c.rect(0, 0, 32, 1, P["wood_dk"]); c.rect(0, 23, 32, 1, P["wood_dk"])
     c.rect(0, 0, 1, 24, P["wood_dk"]); c.rect(31, 0, 1, 24, P["wood_dk"])
     return c
@@ -93,6 +91,42 @@ def divider():
     c.poly([(44, 4.5), (48, 0), (52, 4.5), (48, 9)], P["gold"])         # lotus bud
     c.poly([(46, 4.5), (48, 2), (50, 4.5), (48, 7)], P["gold_lt"])
     return c
+
+
+def round_button(pressed=False, size=40):
+    """Round lacquer button with a gold ring, for touch controls and HUD shortcuts."""
+    c = Canvas(size, size)
+    r = size / 2
+    c.ellipse(r, r, r - 0.5, r - 0.5, P["gold_dk"])
+    c.ellipse(r, r, r - 1.5, r - 1.5, P["gold"])
+    c.ellipse(r, r, r - 3, r - 3, P["lacquer_dk"] if pressed else P["lacquer"])
+    if not pressed:   # soft light on the upper-left
+        c.ellipse(r - r * 0.25, r - r * 0.3, r * 0.45, r * 0.3, P["lacquer_lt"])
+    return c
+
+
+def ic_hand():
+    c = Canvas(16, 16)   # open hand: "use / act"
+    c.rect(4, 7, 8, 7, P["skin"])
+    for i, x in enumerate((4, 6, 8, 10)):
+        c.rect(x, 2 + (1 if i in (0, 3) else 0), 2, 6, P["skin"])
+    c.line(12, 9, 14, 6, P["skin"]); c.px(13, 6, P["skin"])
+    c.rect(4, 13, 8, 1, P["skin_sh"])
+    c.outline(P["ink"]); return c
+
+
+def ic_close():
+    c = Canvas(12, 12)
+    c.line(2, 2, 9, 9, P["cream"]); c.line(3, 2, 9, 8, P["cream"])
+    c.line(9, 2, 2, 9, P["cream"]); c.line(9, 3, 3, 9, P["cream"])
+    c.outline(P["ink"]); return c
+
+
+def ic_swap():
+    c = Canvas(16, 16)   # two arrows: "change held item"
+    c.rect(3, 5, 9, 2, P["cream"]); c.poly([(11, 3), (14, 6), (11, 9)], P["cream"])
+    c.rect(4, 10, 9, 2, P["gold_lt"]); c.poly([(5, 8), (2, 11), (5, 14)], P["gold_lt"])
+    c.outline(P["ink"]); return c
 
 
 # --- HUD icons (12x12) -------------------------------------------------------------
@@ -202,9 +236,16 @@ PORTRAIT = {   # hair style, extra, hair colour key
     "mother": ("bun", None), "father": ("short", "wrap"), "trader": ("bun", "earrings"),
     "mekhum": ("short", "cap"), "vannak": ("short", None), "ta_mao": ("short", "beard"),
     "chanthy": ("bun", "flower"), "kid_boy": ("short", None), "kid_girl": ("long", None),
+    "phalla": ("bun", "earrings"), "sok": ("short", "wrap"), "sreymom": ("bun", None), "pich": ("long", "flower"),
+    "bora": ("short", None), "monk": ("shaved", None),
+    "chea": ("short", "beard"), "nary": ("bun", None), "rith": ("short", "wrap"), "mealea": ("bun", "earrings"),
+    "samnang": ("short", None),
+    "kosal": ("short", "wrap"), "sophea": ("bun", "earrings"), "lim": ("short", "cap"),
 }
-GREY = {"grandma", "ta_mao"}
-KRAMA_NECK = {"dara": "krama_blue", "father": "krama_brown", "ta_mao": "krama_blue", "dara_child": "krama_blue"}
+GREY = {"grandma", "ta_mao", "chea"}
+KRAMA_NECK = {"dara": "krama_blue", "father": "krama_brown", "ta_mao": "krama_blue", "dara_child": "krama_blue",
+              "sok": "krama_blue", "bora": "krama_blue", "chea": "krama_brown", "rith": "krama_blue",
+              "samnang": "krama_blue"}
 
 
 def portrait(who):
@@ -214,7 +255,7 @@ def portrait(who):
     hair = P["grey"] if who in GREY else P["hair"]
     hair_hl = P["grey_hl"] if who in GREY else P["hair_hl"]
     style, extra = PORTRAIT[who]
-    child = who in ("dara_child", "kid_boy", "kid_girl")
+    child = who in ("dara_child", "kid_boy", "kid_girl", "pich", "bora", "samnang")
     hx, hy, rx, ry = 20, 19 if not child else 21, 9 if not child else 9.5, 10 if not child else 9.5
     # shoulders and clothes
     c.ellipse(20, 40, 16, 9, shirt)
@@ -245,8 +286,13 @@ def portrait(who):
     c.px(hx, ey + 3, P["skin_sh"])
     c.rect(hx - 1, ey + 5, 3, 1, darker(P["blush"], 0.2))
     c.rect(hx - 7, ey + 3, 2, 1, P["blush"]); c.rect(hx + 5, ey + 3, 2, 1, P["blush"])
-    # hair on top
+    # hair on top (a monk's head is shaved: just a faint shadow)
     top = hy - ry
+    if style == "shaved":
+        c.ellipse(hx, top + 4, rx - 0.5, 4, P["skin_sh"])
+        c.ellipse(hx - 2, top + 3, 3, 1.5, P["skin"])
+        c.outline(P["ink"])
+        return c
     c.ellipse(hx, top + 4, rx + 0.5, 5, hair)
     c.ellipse(hx - 3, top + 2, 4, 2, hair_hl)
     for x in range(int(hx - rx) + 1, int(hx + rx)):     # fringe
@@ -275,6 +321,52 @@ def portrait(who):
     return c
 
 
+def app_icon():
+    """64x64 launcher icon: Dara's portrait on a lacquer tile with a gold kbach frame and rice stalks."""
+    c = Canvas(64, 64)
+    for y in range(64):
+        for x in range(64):
+            # rounded square: cut the corners
+            dx, dy = min(x, 63 - x), min(y, 63 - y)
+            if dx + dy < 6:
+                continue
+            c.px(x, y, P["lacquer"])
+    for i in range(2, 62):
+        for (x, y) in ((i, 2), (i, 61), (2, i), (61, i)):
+            if min(x, 63 - x) + min(y, 63 - y) >= 7:
+                c.px(x, y, P["gold"])
+    for y in range(5, 40):                                             # dusk sky
+        c.rect(4, y, 56, 1, P["lacquer_lt"] if y > 22 else P["lacquer"])
+    c.ellipse(46, 14, 5, 5, P["gold"])                                 # the setting sun
+    for cx, top, half in ((32, 7, 7), (19, 15, 5), (45, 15, 5)):       # Angkor-style towers
+        for y in range(top, 40):
+            w = min(half, 1 + (y - top) // 2)
+            c.rect(cx - w, y, 2 * w + 1, 1, P["sandstone_dk"] if (y - top) % 4 == 3 else P["sandstone"])
+    c.rect(10, 34, 44, 6, P["sandstone_dk"])
+    for y in range(40, 60):
+        c.rect(4, y, 56, 1, P["paddy"] if y % 2 else P["paddy_dk"])   # flooded paddy at the bottom
+    for x in (8, 13, 50, 55):                                          # rice stalks
+        c.rect(x, 30, 1, 14, P["leaf"])
+        c.ellipse(x + 1, 30, 1.5, 2.5, P["rice_gold"])
+    p = portrait("dara")
+    for y in range(p.h):
+        for x in range(p.w):
+            if p.p[y][x] is not None:
+                c.px(12 + x, 18 + y, p.p[y][x])
+    c.outline(P["ink"])
+    return c
+
+
+def scaled(c, s):
+    """Nearest-neighbour upscale, so launchers get crisp pixels instead of blur."""
+    big = Canvas(c.w * s, c.h * s)
+    for y in range(c.h):
+        for x in range(c.w):
+            if c.p[y][x] is not None:
+                big.rect(x * s, y * s, s, s, c.p[y][x])
+    return big
+
+
 def build_all(save, out):
     save(f"{out}/panel.png", panel())
     save(f"{out}/leaf_panel.png", leaf_panel())
@@ -283,6 +375,11 @@ def build_all(save, out):
     save(f"{out}/slot.png", slot(False))
     save(f"{out}/slot_selected.png", slot(True))
     save(f"{out}/divider.png", divider())
+    save(f"{out}/round.png", round_button(False))
+    save(f"{out}/round_pressed.png", round_button(True))
+    save(f"{out}/icon_hand.png", ic_hand())
+    save(f"{out}/icon_swap.png", ic_swap())
+    save(f"{out}/icon_close.png", ic_close())
     for name, fn in [("hunger", ic_hunger), ("energy", ic_energy), ("health", ic_health), ("coin", ic_coin),
                      ("moon", ic_moon), ("rain", ic_rain), ("wet", ic_wet), ("dry", ic_dry), ("bag", ic_bag),
                      ("craft", ic_craft), ("menu", ic_menu), ("scroll", ic_scroll)]:

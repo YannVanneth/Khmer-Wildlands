@@ -27,6 +27,7 @@ func reset() -> void:
 
 func _tick() -> void:
 	hunger = maxf(hunger - HUNGER_PER_MINUTE, 0.0)
+	energy = maxf(energy - preload("res://scripts/world/challenges.gd").heat_drain(), -20.0)   # dry-season midday sun
 	if hunger <= 0.0 or energy < 0.0:
 		health -= STARVING_HEALTH_PER_MINUTE
 	if health <= 0.0:
@@ -40,8 +41,9 @@ func spend_energy(cost: float) -> void:
 	stats_changed.emit()
 
 
-func damage(amount: float) -> void:
-	health -= amount
+## `lethal` = false for small dangers (leeches, snakes): they hurt but never make Dara faint.
+func damage(amount: float, lethal := true) -> void:
+	health = health - amount if lethal else maxf(health - amount, 1.0)
 	if health <= 0.0:
 		faint()
 	else:
@@ -61,15 +63,18 @@ func eat(id: StringName) -> bool:
 
 func wake(energy_ratio: float) -> void:
 	energy = max_energy * energy_ratio
+	health = minf(health + 20.0 * energy_ratio, 100.0)   # a night's rest heals a little
 	hunger = maxf(hunger - SLEEP_HUNGER_COST, 0.0)
 	stats_changed.emit()
 
 
 func faint() -> void:
 	var lost := Inventory.lose_share(0.25)
-	health = 50.0
 	hunger = maxf(hunger, 30.0)
+	health = 50.0
 	GameClock.sleep(0.8)
+	health = 50.0   # a faint is not a restful night: wake at exactly half health
+	stats_changed.emit()
 	fainted.emit(lost)
 
 

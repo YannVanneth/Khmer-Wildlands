@@ -138,6 +138,22 @@ def grunt():
     return out
 
 
+def woof():
+    """Dog bark: a quick pitch-dropping buzzy tone with breathy noise, twice."""
+    out = []
+    for k in range(2):
+        ph, f = 0.0, Filter(1400)
+        for i in range(int(0.13 * RATE)):
+            t = i / RATE
+            fr = 520 - 1800 * t
+            ph += math.tau * fr / RATE
+            saw = 2 * ((ph / math.tau) % 1.0) - 1
+            env = min(1.0, t / 0.008) * math.exp(-t * 18)
+            out.append(f.lp(saw * 0.8 + noise() * 0.5) * env * 1.8)
+        out += [0.0] * int(0.09 * RATE)
+    return out
+
+
 def loop_bed(seconds, fill):
     """Builds a seamless loop: renders extra, then cross-fades the tail into the head."""
     over = 1.0
@@ -236,6 +252,7 @@ def main():
     write("step", [Filter(900).lp(noise()) * math.exp(-i / 120) for i in range(int(0.06 * RATE))], 0.25)
     write("rooster", rooster(), 0.55)
     write("cluck", cluck(), 0.45)
+    write("bark", woof(), 0.55)
     write("ambience_day", loop_bed(24.0, day_ambience), 0.35)
     write("ambience_night", loop_bed(24.0, night_ambience), 0.35)
     write("ambience_rain", loop_bed(12.0, rain), 0.4)

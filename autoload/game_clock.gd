@@ -16,6 +16,7 @@ var day := 1
 var minutes := DAY_START                    # minutes since midnight of `day` (may exceed 24h during a watch)
 var running := true
 var watching := false                       # night watch keeps the clock going past midnight
+var in_transition := false                  # true while one day turns into the next (overnight events)
 var _acc := 0.0
 
 
@@ -27,7 +28,7 @@ func reset() -> void:
 
 
 func _process(delta: float) -> void:
-	if not running:
+	if not running or not SaveManager.in_game:   # the clock stops on the title screen
 		return
 	_acc += delta
 	while _acc >= REAL_SECONDS_PER_GAME_MINUTE:
@@ -57,12 +58,14 @@ func is_night() -> bool:
 ## Ends the day. energy_ratio is the share of max energy restored.
 func sleep(energy_ratio: float = 1.0) -> void:
 	watching = false
+	in_transition = true
 	night_passed.emit(day)
 	day += 1
 	minutes = DAY_START
 	_acc = 0.0
 	Survival.wake(energy_ratio)
 	day_started.emit(day)
+	in_transition = false
 
 
 func to_save() -> Dictionary:
@@ -71,5 +74,5 @@ func to_save() -> Dictionary:
 
 func from_save(d: Dictionary) -> void:
 	day = int(d.get("day", 1))
-	minutes = int(d.get("minutes", DAY_START))
+	minutes = mini(int(d.get("minutes", DAY_START)), MIDNIGHT - 1)   # a save made during a night watch
 	watching = false

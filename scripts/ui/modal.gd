@@ -23,16 +23,21 @@ func _init() -> void:
 	add_child(center)
 	panel = PanelContainer.new()
 	center.add_child(panel)
-	var outer := UI.vbox(4)
+	panel.custom_minimum_size = Vector2(200, 0)
+	var outer := UI.vbox(UI.GAP_S)
 	panel.add_child(outer)
-	var head := UI.hbox()
-	title_label = UI.label("", UI.GOLD, 11)
+	# compact header: title on the left, a small round close button on the right
+	var head := UI.hbox(UI.GAP)
+	title_label = UI.label("", UI.GOLD, UI.TITLE_SIZE)
 	title_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	title_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	head.add_child(title_label)
-	head.add_child(UI.button("×", close, 22))
+	var x := UI.round_button("ui/icon_close", 16, close, tr("UI_CLOSE"))
+	x.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	head.add_child(x)
 	outer.add_child(head)
-	outer.add_child(UI.divider(200))
-	body = UI.vbox(3)
+	outer.add_child(UI.divider(140))
+	body = UI.vbox(UI.GAP)
 	outer.add_child(body)
 
 

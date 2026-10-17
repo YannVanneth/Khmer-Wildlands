@@ -1,5 +1,17 @@
 class_name Trading
-## Market transactions with Neang Kim. Prices live in the item data files.
+## Market transactions with Neang Kim (village) and Bong Mealea (the lake market
+## at Kampong Prak). Prices live in the item data files.
+
+## Fish foods only the lake market sells.
+const LAKE_GOODS: Array[StringName] = [&"prahok", &"grilled_fish"]
+## The fishing village grows no rice: Mealea pays more for farm produce.
+const LAKE_PAYS := {&"rice": 1.25, &"corn": 1.15, &"water_spinach": 1.15, &"egg": 1.2}
+
+## Lim's rice mill in Battambang town pays the best price for paddy rice.
+const MILL_PAYS := {&"rice": 1.5, &"corn": 1.1}
+const MILL_GOODS: Array[StringName] = [&"rice_seed"]
+
+static var market := &"village"   # which stall the shop panel is showing
 
 
 ## Today's price. Rice is cheap right after the dry-season harvest (everyone
@@ -20,6 +32,10 @@ static func price(id: StringName, buying := false) -> int:
 				m *= 0.5
 		&"water_spinach", &"corn":
 			m = 0.9 if Weather.is_wet() else 1.3
+	if market == &"lake" and not buying:
+		m *= LAKE_PAYS.get(id, 1.0)
+	elif market == &"mill" and not buying:
+		m *= MILL_PAYS.get(id, 1.0)
 	var rng := RandomNumberGenerator.new()
 	rng.seed = hash(String(id)) + GameClock.day * 31
 	m *= rng.randf_range(0.92, 1.08)
@@ -34,10 +50,18 @@ static func trend(id: StringName, buying := false) -> int:
 	return 0 if absi(p - base) <= maxi(1, base / 10) else (1 if p > base else -1)
 
 
+## Whether the current stall sells `id`.
+static func sells_here(id: StringName) -> bool:
+	match market:
+		&"lake": return id in LAKE_GOODS
+		&"mill": return id in MILL_GOODS
+	return not id in LAKE_GOODS
+
+
 static func buyable() -> Array[ItemData]:
 	var out: Array[ItemData] = []
 	for id in Db.items:
-		if Db.items[id].buy_price > 0:
+		if Db.items[id].buy_price > 0 and sells_here(id):
 			out.append(Db.items[id])
 	out.sort_custom(func(a, b): return a.buy_price < b.buy_price)
 	return out
@@ -45,7 +69,7 @@ static func buyable() -> Array[ItemData]:
 
 static func buy(id: StringName) -> bool:
 	var it := Db.item(id)
-	if it == null or it.buy_price <= 0 or not Inventory.spend(price(id, true)):
+	if it == null or it.buy_price <= 0 or not sells_here(id) or not Inventory.spend(price(id, true)):
 		return false
 	Inventory.add(id)
 	return true
@@ -58,6 +82,8 @@ static func sell(id: StringName, n := 1) -> bool:
 	var total := price(id) * n
 	Inventory.add_money(total)
 	Progress.set_flag(&"sold_at_market")
+	if market == &"mill" and id == &"rice":
+		Progress.set_flag(&"sold_at_mill")
 	Progress.add_count(&"coins_earned", total)
 	return true
 

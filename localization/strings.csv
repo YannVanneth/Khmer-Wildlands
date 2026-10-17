@@ -24,18 +24,14 @@ UI_COOK,Cook,ចម្អិន
 UI_MAKE,Make,បង្កើត
 UI_NEEDS_FIRE,needs the cooking fire,ត្រូវការចង្ក្រាន
 UI_MARKET,Neang Kim's stall,តូបរបស់នាងគីម
-UI_YOUR_COINS,Your coins: %d,កាក់របស់អ្នក៖ %d
 UI_BUY,Buy,ទិញ
 UI_SELL,Sell,លក់
-UI_ALL,All,ទាំងអស់
 UI_NOTHING_TO_SELL,Nothing to sell.,គ្មានអ្វីលក់ទេ។
 UI_DEBT,Debt: %d,បំណុល៖ %d
 UI_REPAY,Repay,សងបំណុល
 UI_GRANARY,Granary,ជង្រុកស្រូវ
 UI_RATS_WARNING,Rats eat rice here every night. Set a trap!,កណ្ដុរស៊ីស្រូវរៀងរាល់យប់។ ដាក់អន្ទាក់!
 UI_SET_TRAP,Set rat trap,ដាក់អន្ទាក់កណ្ដុរ
-UI_STORE,Store,ទុក
-UI_TAKE,Take,យក
 UI_FULLY_BUILT,Finished. Nothing more to build here.,រួចរាល់ហើយ។ គ្មានអ្វីត្រូវសង់ទៀតទេ។
 UI_DEFENCE,Defence against raids: +%d,ការពារពីការលុកលុយ៖ +%d
 UI_NOT_YET,Dara is too young to build this.,ដារ៉ានៅក្មេងពេក មិនទាន់អាចសង់បានទេ។
@@ -54,8 +50,6 @@ UI_MUSIC,Music: %s,តន្ត្រី៖ %s
 UI_OFF,Off,បិទ
 UI_QUIT_TITLE,Save and quit to title,រក្សាទុក ហើយត្រឡប់ទៅទំព័រដើម
 UI_MENU,Menu,ម៉ឺនុយ
-UI_TOOL,Tool,ឧបករណ៍
-UI_ACT,Act,ប្រើ
 UI_DAY_TIME,Day %d  %s,ថ្ងៃទី %d  %s
 UI_COINS,coins,កាក់
 UI_CHORES,Chores,ការងារផ្ទះ
@@ -161,7 +155,6 @@ MSG_JAR_FULL,The jar is full.,ពាងពេញហើយ។
 MSG_JAR_NEEDS_WATER,Fill the bucket at the pond first.,ទៅដងទឹកនៅស្រះជាមុនសិន។
 MSG_NOTE_UNLOCKED,New history note (Menu → History notes),កំណត់ត្រាប្រវត្តិសាស្ត្រថ្មី (ម៉ឺនុយ → កំណត់ត្រា)
 MSG_TALK_TO_MOTHER,Talk to Mother about today's chores.,និយាយជាមួយម្ដាយអំពីការងារថ្ងៃនេះ។
-MSG_TAX_DAY,Tax day! Mekhum Ouk is waiting under the big tree.,ថ្ងៃបង់ពន្ធ! មេឃុំអ៊ុកកំពុងរង់ចាំនៅក្រោមដើមឈើធំ។
 MSG_VANNAK_LEFT,Vannak has left for the rubber plantations.,វណ្ណៈបានចាកចេញទៅចម្ការកៅស៊ូហើយ។
 MSG_SAVED,Game saved.,បានរក្សាទុក។
 OBJ_TALK_GRANDMA,Talk to Grandmother,និយាយជាមួយយាយ
@@ -192,7 +185,7 @@ CHOICE_NOT_NOW,Not now,មិនទាន់ទេ
 CHOICE_GIVE_SPINACH,Give 3 water spinach,ឲ្យត្រកួន ៣
 CHOICE_TAX_COINS,Pay %d coins,បង់ %d កាក់
 CHOICE_TAX_CORVEE,Pay %d coins and work %d days on the road,បង់ %d កាក់ ហើយធ្វើការលើផ្លូវ %d ថ្ងៃ
-CHOICE_TAX_BORROW,Borrow %d coins from Neang Kim (+10%% interest),ខ្ចី %d កាក់ពីនាងគីម (ការប្រាក់ +10%%)
+CHOICE_TAX_BORROW,Borrow %d coins from Neang Kim (+10%% interest),ខ្ចី %d កាក់ពីនាងគីម (ការប្រាក់ +១០%%)
 CHOICE_TAX_CANNOT,I cannot pay,ខ្ញុំមិនអាចបង់បានទេ
 DLG_INTRO_1,"Dara! The roosters have been crowing since before dawn. Up you get, little one.",ដារ៉ា! មាន់រងាវតាំងពីមុនភ្លឺ។ ក្រោកឡើង កូនតូច។
 DLG_INTRO_2,Come and talk to me by the house. Use the Act button when you are close to someone.,មកនិយាយជាមួយយាយក្បែរផ្ទះ។ ចុចប៊ូតុង «ប្រើ» ពេលនៅជិតនរណាម្នាក់។
@@ -315,6 +308,169 @@ REPORT_SAVE,Save as file,រក្សាទុកជាឯកសារ
 REPORT_COPIED,Copied! Paste it into a message to the Hexanine Team.,បានចម្លង! បិទភ្ជាប់ក្នុងសារផ្ញើទៅក្រុម Hexanine។
 REPORT_SAVED,Saved to: %s,បានរក្សាទុកនៅ៖ %s
 REPORT_FAILED,Could not save the report.,មិនអាចរក្សាទុករបាយការណ៍បានទេ។
-UI_SEASON_LINE,%s season · %d · age %d,រដូវ%s · %d · អាយុ %d
 UI_REPUTATION,Reputation: %d,កិត្តិយស៖ %d
 UI_SELLS_FOR,Sells for %d today,ថ្ងៃនេះលក់បាន %d
+UI_TAP_TO_MOVE,Tap an item to move it between your bag and the granary.,ប៉ះរបស់ណាមួយ ដើម្បីផ្លាស់ទីរវាងកាបូប និងជង្រុក។
+UI_MARKET_HINT,Tap an item to see it. Green prices are good deals today.,ប៉ះរបស់ណាមួយដើម្បីមើល។ តម្លៃពណ៌បៃតងគឺល្អសម្រាប់ថ្ងៃនេះ។
+UI_GROUP_TOOLS,Tools and things,ឧបករណ៍ និងរបស់ប្រើប្រាស់
+UI_GROUP_COOKING,Cooking (at the fire),ម្ហូប (នៅចង្ក្រាន)
+UI_SELL_ONE,Sell 1,លក់ ១
+UI_SELL_ALL,Sell all (%d),លក់ទាំងអស់ (%d)
+THREAT_HIGH,many fresh boar tracks,ស្នាមជើងជ្រូកព្រៃថ្មីៗច្រើន
+THREAT_SOME,some boar tracks,ស្នាមជើងជ្រូកព្រៃខ្លះ
+THREAT_LOW,a few old tracks,ស្នាមជើងចាស់ៗបន្តិចបន្តួច
+NIGHT_ODDS,Signs: %s. Your defence: %d.,សញ្ញា៖ %s។ ការការពាររបស់អ្នក៖ %d។
+MSG_NOT_HUNGRY,Dara is full — save the food for later.,ដារ៉ាឆ្អែតហើយ — ទុកម្ហូបសម្រាប់ពេលក្រោយ។
+MSG_CLAP,Clack-clack! The animals run off.,ក្រឹប ក្រឹប! សត្វរត់ចេញអស់។
+MSG_CLAP_NOTHING,Clack-clack! Nothing to scare here.,ក្រឹប ក្រឹប! គ្មានសត្វត្រូវបណ្ដេញទេ។
+PROMPT_COOP_FED,The chickens are fed,មាន់បានស៊ីចំណីហើយ
+PROMPT_WATER_JAR_FULL,Water jar (full),ពាងទឹក (ពេញ)
+NPC_PHALLA,Aunt Phalla,មីងផល្លា
+NPC_SOK,Uncle Sok,ពូសុខ
+NPC_TA_MAO,Grandpa Mao,តាម៉ៅ
+NPC_SREYMOM,Sister Sreymom,បងស្រីមុំ
+NPC_PICH,Pich,ពេជ្រ
+NPC_BORA,Bora,បូរ៉ា
+PROMPT_PAT_DOG,Pat the dog,អង្អែលឆ្កែ
+MSG_DOG_WAGS,The dog wags its tail. It knows you now.,ឆ្កែគ្រវីកន្ទុយ។ វាស្គាល់អ្នកហើយ។
+MSG_DOG_BARKS,A neighbour's dog barks at you — it doesn't know you yet. Little ones shouldn't wander far alone!,ឆ្កែអ្នកជិតខាងព្រុសដាក់អ្នក — វាមិនទាន់ស្គាល់អ្នកទេ។ ក្មេងតូចមិនគួរដើរឆ្ងាយតែម្នាក់ឯងទេ!
+DLG_V_PHALLA_CHILD,"Dara! Does your mother know you are out here? Come, watch the shuttle fly — this krama is for my daughter's wedding.",ដារ៉ា! ម្ដាយឯងដឹងទេថាឯងមកដល់ទីនេះ? មកមើលត្របាញ់ — ក្រមានេះសម្រាប់ពិធីការកូនស្រីមីង។
+DLG_V_PHALLA_YOUTH,You've grown into a fine young man. Bring me some fibre one day and I'll weave you a new krama.,ឯងធំធាត់ជាយុវជនល្អហើយ។ ថ្ងៃណាយកសរសៃមកឲ្យមីង មីងនឹងត្បាញក្រមាថ្មីឲ្យ។
+DLG_V_SOK_CHILD,"Careful near the paddy, little one. The mud will swallow your sandals!",ប្រយ័ត្នក្បែរស្រែ កូនតូច។ ភក់នឹងស្រូបស្បែកជើងឯងបាត់!
+DLG_V_SOK_YOUTH,"Plant when the rain comes, harvest before the river rises. My father taught me, and his father taught him.",ដាំពេលភ្លៀងមក ច្រូតមុនទឹកទន្លេឡើង។ ឪពុកពូបង្រៀនពូ ហើយជីតាបង្រៀនឪពុកពូ។
+DLG_V_TA_MAO_CHILD,"Sit, sit. When I was your age, there were tigers in that jungle. Don't tell your grandmother I said so.",អង្គុយ អង្គុយ។ កាលតាដូចឯងអ៊ីចឹង មានខ្លានៅព្រៃនោះ។ កុំប្រាប់យាយឯងថាតានិយាយអ៊ីចឹង។
+DLG_V_TA_MAO_YOUTH,"The tax list gets longer every year, and the rice price shorter. Help each other, Dara. That is how a village lasts.",បញ្ជីពន្ធកាន់តែវែងរៀងរាល់ឆ្នាំ ហើយតម្លៃស្រូវកាន់តែខ្លី។ ជួយគ្នាទៅវិញទៅមក ដារ៉ា។ ភូមិរស់បានដោយសារបែបនេះ។
+DLG_V_SREYMOM_CHILD,"The well water is the coolest in the village. Here, have a sip — then run home before the dogs see you.",ទឹកអណ្ដូងនេះត្រជាក់ជាងគេក្នុងភូមិ។ មក ផឹកបន្តិច — ហើយរត់ទៅផ្ទះវិញមុនឆ្កែឃើញ។
+DLG_V_SREYMOM_YOUTH,"Neang Kim pays more for rice in the wet season, you know. Don't sell it all right after the harvest.",នាងគីមទិញស្រូវថ្លៃជាងនៅរដូវវស្សា ដឹងទេ។ កុំលក់អស់ភ្លាមៗក្រោយច្រូត។
+DLG_V_PICH_CHILD,Dara! We're playing hide-and-seek under the big tree. Bora always peeks!,ដារ៉ា! យើងលេងពួនបិទនៅក្រោមដើមឈើធំ។ បូរ៉ាតែងតែលួចមើល!
+DLG_V_PICH_YOUTH,Big brother Dara! Will you play chol chhoung with us at New Year?,បងដារ៉ា! ចូលឆ្នាំបងលេងចោលឈូងជាមួយយើងទេ?
+DLG_V_BORA_CHILD,I did NOT peek! …Maybe a little. Want to catch crickets after?,ខ្ញុំមិនបានលួចមើលទេ! …ប្រហែលបន្តិច។ ចង់ទៅចាប់ចង្រិតទេក្រោយមក?
+DLG_V_BORA_YOUTH,My father says you work harder than three buffalo. Is it true?,ឪពុកខ្ញុំថា បងធ្វើការខ្លាំងជាងក្របីបីក្បាល។ ពិតទេ?
+DLG_V_SMALLTALK_1,Have you eaten rice yet?,ញ៉ាំបាយហើយឬនៅ?
+DLG_V_SMALLTALK_2,Hot again today. The ducks are hiding under the house.,ក្ដៅទៀតហើយថ្ងៃនេះ។ ទាពួនក្រោមផ្ទះអស់។
+DLG_V_SMALLTALK_3,Greet your grandmother for me.,ជម្រាបសួរយាយឯងជំនួសខ្ញុំផង។
+DLG_V_SMALLTALK_4,The monks will walk for alms early tomorrow.,ព្រះសង្ឃនឹងនិមន្តបិណ្ឌបាតពីព្រលឹមស្អែក។
+DLG_V_SMALLTALK_5,Mind the buffalo — it's grumpy until it has eaten.,ប្រយ័ត្នក្របី — វាមួម៉ៅរហូតដល់វាស៊ីឆ្អែត។
+MSG_ALMS_ROUND,The monks are walking their morning alms round.,ព្រះសង្ឃកំពុងនិមន្តបិណ្ឌបាតពេលព្រឹក។
+MSG_ALMS_BLESSING,You offer rice to the monks. They chant a quiet blessing for your family.,អ្នកដាក់បាត្រព្រះសង្ឃ។ ព្រះអង្គសូត្រប្រសិទ្ធិពរដល់គ្រួសារអ្នក។
+MSG_ALMS_ALREADY,You have already made an offering this morning.,អ្នកបានដាក់បាត្ររួចហើយព្រឹកនេះ។
+MSG_ALMS_NO_RICE,Bring a bowl of rice (or some rice) to offer the monks.,យកបាយមួយចាន (ឬស្រូវ) មកដាក់បាត្រព្រះសង្ឃ។
+PROMPT_OFFER_RICE,Offer rice to the monks,ដាក់បាត្រព្រះសង្ឃ
+PROMPT_MONKS,The monks on their alms round,ព្រះសង្ឃនិមន្តបិណ្ឌបាត
+MORNING_ALMS,The monks walk the village at dawn — offer a bowl of rice.,ព្រះសង្ឃនិមន្តបិណ្ឌបាតក្នុងភូមិពីព្រលឹម — ដាក់បាត្របាយមួយចាន។
+UI_CLOSE,Close,បិទ
+PROMPT_STELE,Read the old stone,អានថ្មចាស់
+DLG_STELE,"Old Khmer letters are carved deep into the stone, worn soft by centuries of rain. Grandmother says the ancestors who built Angkor cut stones like this.",អក្សរខ្មែរបុរាណឆ្លាក់យ៉ាងជ្រៅលើថ្ម រលុបរលោងដោយភ្លៀងរាប់សតវត្ស។ យាយថា បុព្វបុរសដែលសាងអង្គរ បានឆ្លាក់ថ្មបែបនេះ។
+NOTE_ANGKOR_TITLE,The temples of Angkor,ប្រាសាទអង្គរ
+NOTE_ANGKOR_BODY,"Angkor Wat was built in the early 12th century under King Suryavarman II, first as a Hindu temple and later a Buddhist one. From 1908 the École française d'Extrême-Orient led the clearing and conservation of Angkor's temples. The ruin near Trapeang Chhuk is fictional, inspired by Angkorian architecture.",អង្គរវត្តត្រូវបានសាងសង់នៅដើមសតវត្សទី ១២ ក្រោមរជ្ជកាលព្រះបាទសូរ្យវរ្ម័នទី ២ ដំបូងជាប្រាសាទហិណ្ឌូ ក្រោយមកជាវត្តពុទ្ធសាសនា។ ចាប់ពីឆ្នាំ ១៩០៨ សាលាបារាំងចុងបូព៌ា (EFEO) បានដឹកនាំការសម្អាត និងអភិរក្សប្រាសាទអង្គរ។ ប្រាសាទបាក់បែកក្បែរត្រពាំងឈូក ជារឿងប្រឌិត ដោយទទួលការបំផុសពីស្ថាបត្យកម្មអង្គរ។
+BUBBLE_GRANDMA,There's my grandson!,ចៅប្រុសរបស់យាយ!
+BUBBLE_MOTHER,"Have you eaten, Dara?",ញ៉ាំបាយហើយឬនៅ ដារ៉ា?
+BUBBLE_MOTHER_CHORES,"Chores first, then play!",ធ្វើការងារសិន ចាំលេង!
+BUBBLE_FATHER,"Mind the buffalo, son.",ប្រយ័ត្នក្របី កូន។
+BUBBLE_TRADER,Fresh eggs? Good price!,ពងមាន់ស្រស់? ថ្លៃល្អ!
+BUBBLE_VANNAK,Dara! Over here!,ដារ៉ា! មកនេះ!
+BUBBLE_ELDER,"Walk slowly, child.",ដើរយឺតៗ កូន។
+BUBBLE_KIDS_1,Dara! Come play!,ដារ៉ា! មកលេង!
+BUBBLE_KIDS_2,Race you to the tree!,ប្រណាំងទៅដើមឈើ!
+BUBBLE_HELLO_1,"Hello, Dara!",ជំរាបសួរ ដារ៉ា!
+BUBBLE_HELLO_2,Eaten rice yet?,ញ៉ាំបាយហើយឬនៅ?
+BUBBLE_HELLO_3,Off to the market?,ទៅផ្សារឬ?
+BUBBLE_SHOO,"Shoo! Go home, dog!",ជូស! ទៅផ្ទះវិញ ឆ្កែ!
+PROMPT_CATCH_HEN,Catch the hen,ចាប់មេមាន់
+PROMPT_PICK_UP,Pick up %s,រើស %s
+PROMPT_FEED_BUFFALO,Give the buffalo some fibre,ឲ្យសរសៃដល់ក្របី
+PROMPT_SHOO_BUFFALO,Shoo the buffalo off the road,បណ្ដេញក្របីចេញពីផ្លូវ
+MSG_HENS_ESCAPED,Two hens slipped out of the coop in the night! No eggs until they're back.,មេមាន់ពីរក្បាលរត់ចេញពីទ្រុងកាលពីយប់! គ្មានពងទេ រហូតដល់វាត្រឡប់មកវិញ។
+MSG_HEN_CAUGHT,Got her! One more hen to catch.,ចាប់បានហើយ! នៅសល់មេមាន់មួយទៀត។
+MSG_HENS_ALL_BACK,All the hens are back in the coop.,មេមាន់ទាំងអស់ត្រឡប់ចូលទ្រុងវិញហើយ។
+MSG_MONKEY_STOLE,A monkey snatched your %s! Scare it quickly!,ស្វាឆក់យក %s របស់អ្នក! បណ្ដេញវាឲ្យលឿន!
+MSG_MONKEY_DROPPED,The monkey drops the %s and flees.,ស្វាទម្លាក់ %s ហើយរត់ចេញ។
+MSG_MONKEY_GONE,The monkey got away with your %s.,ស្វារត់បាត់ជាមួយ %s របស់អ្នក។
+MSG_BUFFALO_STUBBORN,The buffalo just chews and looks at you.,ក្របីគ្រាន់តែទំពារ ហើយសម្លឹងមើលអ្នក។
+MSG_BUFFALO_MOVES,"With a snort, the buffalo ambles home.",ក្របីដកដង្ហើមខ្លាំង ហើយដើរទៅផ្ទះវិញ។
+MSG_BUFFALO_FED,The buffalo munches the fibre and follows its nose home.,ក្របីទំពារសរសៃ ហើយដើរតាមក្លិនទៅផ្ទះវិញ។
+MSG_MUDDY,The rain has turned the roads to mud — slow going.,ភ្លៀងធ្វើឲ្យផ្លូវក្លាយជាភក់ — ដើរយឺត។
+MSG_LEECH,A leech! Dara pulls it off his leg.,ឈ្លើង! ដារ៉ាទាញវាចេញពីជើង។
+MSG_MIDDAY_HEAT,The midday sun is fierce — work tires you faster until 15:00.,ថ្ងៃត្រង់ក្ដៅខ្លាំង — ការងារធ្វើឲ្យអស់កម្លាំងលឿនរហូតដល់ម៉ោង ១៥។
+BUBBLE_THANKS,"Thank you, Dara!",អរគុណ ដារ៉ា!
+PROMPT_FIELD_OWNED,Your family's field,ស្រែរបស់គ្រួសារអ្នក
+PROMPT_FIELD_FOR_SALE,Field for sale: %d coins,ស្រែលក់៖ %d កាក់
+PROMPT_PROVINCE_ROAD,Road to Battambang,ផ្លូវទៅបាត់ដំបង
+DLG_FIELD_OWNED,This field is ours now. The commune chief wrote Father's name in the land book.,ស្រែនេះជារបស់យើងហើយ។ មេឃុំបានសរសេរឈ្មោះឪពុកក្នុងសៀវភៅដី។
+DLG_FIELD_CHILD,"A notice: ""Rice field for sale."" Dara is too young to buy land.",សេចក្ដីជូនដំណឹង៖ «លក់ស្រែ»។ ដារ៉ានៅក្មេងពេក មិនអាចទិញដីបានទេ។
+DLG_FIELD_FOR_SALE,"""Rice field for sale — %d coins. Ask the commune chief."" Good soil, close to the canal.",«លក់ស្រែ — %d កាក់។ សួរមេឃុំ»។ ដីល្អ នៅជិតប្រឡាយ។
+CHOICE_BUY_FIELD,Buy it (%d coins),ទិញ (%d កាក់)
+MSG_FIELD_NO_MONEY,Not enough savings — %d coins short.,សន្សំមិនទាន់គ្រប់ — ខ្វះ %d កាក់។
+MSG_FIELD_BOUGHT,The field is yours! Till it and plant rice in the wet season.,ស្រែនេះជារបស់អ្នកហើយ! ភ្ជួររាស់ ហើយស្ទូងស្រូវនៅរដូវវស្សា។
+DLG_PROVINCE_READY,"The provincial road to Battambang. The family is ready: land sold, savings counted. Moving costs %d coins for carts and new land. Go?",ផ្លូវខេត្តទៅបាត់ដំបង។ គ្រួសាររួចរាល់ហើយ៖ លក់ដី រាប់ប្រាក់សន្សំ។ ការផ្លាស់ទីលំនៅចំណាយ %d កាក់ សម្រាប់រទេះ និងដីថ្មី។ ទៅទេ?
+CHOICE_MOVE_PROVINCE,Move to Battambang,ផ្លាស់ទៅបាត់ដំបង
+DLG_PROVINCE_NOT_YET,"The road to Battambang, the rice bowl of Cambodia. One day, when the family has land, a good house, a good name and savings, they could start a better life there.",ផ្លូវទៅបាត់ដំបង ជាជង្រុកស្រូវនៃកម្ពុជា។ ថ្ងៃណាមួយ ពេលគ្រួសារមានដី ផ្ទះល្អ កេរ្តិ៍ឈ្មោះល្អ និងប្រាក់សន្សំ គេអាចចាប់ផ្ដើមជីវិតល្អជាងនៅទីនោះ។
+DLG_MOVE_1,"We worked this land for years, son. In Battambang the fields are wide and the mills pay well. Let's go.",យើងធ្វើស្រែនេះច្រើនឆ្នាំហើយ កូន។ នៅបាត់ដំបង ស្រែធំទូលាយ ហើយរោងម៉ាស៊ីនកិនស្រូវទិញថ្លៃ។ តោះទៅ។
+DLG_MOVE_2,I'll bring the spirit house offering and the rice seed from our granary. A new home needs both.,យាយនឹងយកគ្រឿងសែនរាហូ និងគ្រាប់ពូជពីជង្រុកយើង។ ផ្ទះថ្មីត្រូវការទាំងពីរ។
+CARD_MOVE_TITLE,The Road to Battambang,ផ្លូវទៅបាត់ដំបង
+CARD_MOVE_TEXT,"Three days by ox cart along the provincial road, past villages, rice plains and pagodas, the family reaches the banks of the Sangker river.",បីថ្ងៃដោយរទេះគោតាមផ្លូវខេត្ត កាត់ភូមិ វាលស្រែ និងវត្តអារាម គ្រួសារមកដល់មាត់ស្ទឹងសង្កែ។
+DLG_ARRIVE_1,"Here it is. Our new house, our own paddy, and the town just across the river.",នេះហើយ។ ផ្ទះថ្មីយើង ស្រែរបស់យើងផ្ទាល់ ហើយទីរួមខេត្តនៅម្ខាងទន្លេ។
+DLG_ARRIVE_2,Towkay Lim at the rice mill buys rice by the cartload. And the market has everything!,ថៅកែលីមនៅរោងម៉ាស៊ីនកិនស្រូវ ទិញស្រូវមួយរទេះៗ។ ហើយផ្សារមានគ្រប់យ៉ាង!
+DLG_ARRIVE_3,"Don't forget the old temple at Ek Phnom. Pay your respects there, grandson.",កុំភ្លេចប្រាសាទចាស់នៅឯកភ្នំ។ ទៅគោរពនៅទីនោះផង ចៅ។
+GOAL_DEBT,Owe no debts,គ្មានបំណុល
+GOAL_FIELDS,Buy rice fields on the plain (%d/%d),ទិញស្រែនៅវាលស្រែ (%d/%d)
+GOAL_HOUSE,Build the tiled-roof house,សាងសង់ផ្ទះប្រក់ក្បឿង
+GOAL_REPUTATION,Earn a good name in the village (%d/%d),កសាងកេរ្តិ៍ឈ្មោះល្អក្នុងភូមិ (%d/%d)
+GOAL_SAVINGS,Save coins for the move (%d/%d),សន្សំកាក់សម្រាប់ផ្លាស់ទីលំនៅ (%d/%d)
+GOAL_MOVE,Take the provincial road to Battambang,ធ្វើដំណើរតាមផ្លូវខេត្តទៅបាត់ដំបង
+PGOAL_HARVEST,Harvest rice from the new paddy,ច្រូតស្រូវពីស្រែថ្មី
+PGOAL_MILL,Sell rice to Towkay Lim at the mill,លក់ស្រូវឲ្យថៅកែលីមនៅរោងម៉ាស៊ីន
+PGOAL_EKPHNOM,Visit the temple at Ek Phnom,ទៅទស្សនាប្រាសាទឯកភ្នំ
+PGOAL_FIELDS,Buy more fields (%d/%d),ទិញស្រែបន្ថែម (%d/%d)
+PGOAL_SAVINGS,Build up the family's savings (%d/%d),បង្កើនប្រាក់សន្សំគ្រួសារ (%d/%d)
+UI_LAKE_MARKET,Lake market,ផ្សារមាត់បឹង
+UI_RICE_MILL,Rice mill,រោងម៉ាស៊ីនកិនស្រូវ
+DLG_MEALEA_HELLO,"Fresh from the lake! Prahok, grilled fish. And I pay well for rice — nobody grows it out here.",ស្រស់ពីបឹង! ប្រហុក ត្រីអាំង។ ហើយមីងទិញស្រូវថ្លៃ — នៅទីនេះគ្មានអ្នកដាំទេ។
+DLG_SOPHEA_HELLO,"Welcome to the Battambang market, newcomer! Seeds, tools, anything you need.",សូមស្វាគមន៍មកផ្សារបាត់ដំបង អ្នកមកថ្មី! គ្រាប់ពូជ ឧបករណ៍ អ្វីក៏មាន។
+DLG_LIM_HELLO,"Rice? I buy all you can bring, best price in the province. My mill runs every day.",ស្រូវ? ខ្ញុំទិញទាំងអស់ តម្លៃល្អបំផុតក្នុងខេត្ត។ ម៉ាស៊ីនខ្ញុំកិនរាល់ថ្ងៃ។
+NPC_CHEA,Grandpa Chea,តាជា
+NPC_NARY,Sister Nary,បងស្រីណារី
+NPC_RITH,Brother Rith,បងរិទ្ធ
+NPC_MEALEA,Aunt Mealea,មីងមាលា
+NPC_SAMNANG,Samnang,សំណាង
+NPC_KOSAL,Uncle Kosal,ពូកុសល
+NPC_SOPHEA,Aunt Sophea,មីងសោភា
+NPC_LIM,Towkay Lim,ថៅកែលីម
+DLG_V_CHEA_CHILD,"So far from home, little one? These fields go all the way to the forest. Go back before your mother worries.",មកឆ្ងាយម្ល៉េះ ក្មួយ? ស្រែទាំងនេះលាតសន្ធឹងដល់ព្រៃ។ ត្រឡប់ទៅវិញ មុនម្ដាយបារម្ភ។
+DLG_V_CHEA_YOUTH,"Some of these fields are for sale. The owners went to work in the town. Good land, if you have savings.",ស្រែខ្លះនៅទីនេះគេលក់។ ម្ចាស់ទៅធ្វើការនៅទីរួមខេត្ត។ ដីល្អ បើមានប្រាក់សន្សំ។
+DLG_V_NARY_CHILD,"You walked all the way to Phum Tbong? Have a piece of palm sugar, then hurry home.",ឯងដើរមកដល់ភូមិត្បូងម្ល៉េះ? យកស្ករត្នោតមួយដុំទៅ ហើយប្រញាប់ទៅផ្ទះ។
+DLG_V_NARY_YOUTH,My husband says the road east goes all the way to Battambang. People there grow rice for the whole country.,ប្ដីខ្ញុំថា ផ្លូវខាងកើតទៅដល់បាត់ដំបង។ អ្នកនៅទីនោះដាំស្រូវឲ្យពេញប្រទេស។
+DLG_V_RITH_CHILD,"Shh, you'll scare the fish! Sit quietly and watch the float.",ស៊ូ! ឯងធ្វើឲ្យត្រីភ័យ! អង្គុយស្ងៀម ហើយមើលបន្ទោល។
+DLG_V_RITH_YOUTH,"When the lake rises, our houses stand in the water. We fish, the farmers grow rice, and we trade.",ពេលបឹងឡើង ផ្ទះយើងឈរក្នុងទឹក។ យើងរកត្រី អ្នកស្រែដាំស្រូវ ហើយយើងដូរគ្នា។
+DLG_V_SAMNANG_CHILD,Want to see my fish trap? Father says I can catch the big one next year!,ចង់មើលលបរបស់ខ្ញុំទេ? ប៉ាថា ឆ្នាំក្រោយខ្ញុំអាចចាប់ត្រីធំបាន!
+DLG_V_SAMNANG_YOUTH,Mother sells prahok at the market. She says rice farmers trade the best!,ម៉ាក់លក់ប្រហុកនៅផ្សារ។ គាត់ថា អ្នកស្រែដូរល្អជាងគេ!
+DLG_V_KOSAL_CHILD,"Hello, little neighbour!",សួស្ដី អ្នកជិតខាងតូច!
+DLG_V_KOSAL_YOUTH,"Welcome, neighbours! The Sangker floods the fields just right. Your rice will grow tall here.",សូមស្វាគមន៍ អ្នកជិតខាង! ស្ទឹងសង្កែជន់ស្រែល្មមល្អ។ ស្រូវអ្នកនឹងដុះខ្ពស់នៅទីនេះ។
+MSG_DISCOVERED,Discovered: %s,បានរកឃើញ៖ %s
+AREA_VILLAGE,Trapeang Chhuk,ត្រពាំងឈូក
+AREA_TEMPLE,The old temple,ប្រាសាទចាស់
+AREA_PLAIN,Srae Thom rice plain,វាលស្រែធំ
+AREA_TBONG,Phum Tbong,ភូមិត្បូង
+AREA_LAKE,Kampong Prak,កំពង់ប្រាក់
+AREA_JUNGLE,The jungle,ព្រៃ
+AREA_ROAD,The provincial road,ផ្លូវខេត្ត
+AREA_FARM,The new farm,កសិដ្ឋានថ្មី
+AREA_TOWN,Battambang town,ទីរួមខេត្តបាត់ដំបង
+AREA_EKPHNOM,Ek Phnom temple,ប្រាសាទឯកភ្នំ
+ITEM_PRAHOK,Prahok,ប្រហុក
+ITEM_GRILLED_FISH,Grilled fish,ត្រីអាំង
+DLG_STELE_EKPHNOM,An old inscribed stone beside the temple. The carved letters are worn smooth by centuries of rain.,ថ្មសិលាចារឹកចាស់មួយក្បែរប្រាសាទ។ អក្សរឆ្លាក់រលោងដោយសារភ្លៀងរាប់សតវត្ស។
+NOTE_EKPHNOM_TITLE,Ek Phnom,ឯកភ្នំ
+NOTE_EKPHNOM_BODY,"Prasat Ek Phnom, near Battambang town, is an Angkorian temple built in the 11th century. Its sandstone towers stand inside a laterite enclosure surrounded by a moat. In the game its place on the map is simplified.",ប្រាសាទឯកភ្នំ នៅជិតទីរួមខេត្តបាត់ដំបង ជាប្រាសាទសម័យអង្គរ សាងសង់នៅសតវត្សទី ១១។ ប្រាង្គថ្មភក់ស្ថិតក្នុងកំពែងថ្មបាយក្រៀម ព័ទ្ធជុំវិញដោយគូទឹក។ ក្នុងហ្គេម ទីតាំងលើផែនទីត្រូវបានធ្វើឲ្យសាមញ្ញ។
+NOTE_BATTAMBANG_TITLE,Battambang,បាត់ដំបង
+NOTE_BATTAMBANG_BODY,"Battambang was ruled by Siam until a Franco-Siamese treaty of 1907 returned it to Cambodia, then a French protectorate. Its wide, well-watered plains made it the country's leading rice-growing province.",បាត់ដំបងស្ថិតក្រោមការគ្រប់គ្រងរបស់សៀម រហូតដល់សន្ធិសញ្ញាបារាំង-សៀមឆ្នាំ ១៩០៧ ប្រគល់មកកម្ពុជាវិញ ដែលពេលនោះជាប្រទេសក្រោមអាណាព្យាបាលបារាំង។ វាលទំនាបធំទូលាយ និងមានទឹកគ្រប់គ្រាន់ ធ្វើឲ្យខេត្តនេះក្លាយជាខេត្តដាំស្រូវឈានមុខគេ។
+MSG_NOT_SLEEPY,It's still daytime and Dara isn't tired. Sleep comes after 18:00.,នៅថ្ងៃនៅឡើយ ហើយដារ៉ាមិនទាន់អស់កម្លាំងទេ។ គេងបានក្រោយម៉ោង ១៨។
+UI_MAP,Map,ផែនទី
+UI_GOALS,Family goals,គោលដៅគ្រួសារ
+BUBBLE_WORK_FARM,Hot work in the field!,ការងារស្រែក្ដៅណាស់!
+BUBBLE_WORK_FISH,Shh — they're biting!,ស៊ូ — ត្រីកំពុងស៊ីនុយ!
+BUBBLE_WORK_SELL,Fresh goods today!,ទំនិញស្រស់ៗថ្ងៃនេះ!
+BUBBLE_WORK_STUDY,"Kor, khor, kor, khor…",ក ខ គ ឃ…
+BUBBLE_WORK_EAT,"Eaten rice yet, Dara?",ញ៉ាំបាយហើយឬនៅ ដារ៉ា?
+BUBBLE_WORK_WATER,These jars are heavy!,ក្អមទាំងនេះធ្ងន់ណាស់!
+BUBBLE_WORK_HERD,"Come on, buffalo, this way!",មក ក្របី មកតាមនេះ!
