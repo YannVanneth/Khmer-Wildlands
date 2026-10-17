@@ -44,6 +44,7 @@ var _inside := false
 var _work_t := 0.0
 var _base_wander := 14.0
 var _cheer_t := 1.0
+var _storm := false   # sheltering from a thunderstorm under the house
 
 
 func setup(id: StringName, at: Vector2, h := 26.0) -> void:
@@ -96,11 +97,15 @@ func _slot_at(m: int) -> int:
 
 func _update_routine() -> void:
 	var m := GameClock.minutes
-	if m == _last_min:
+	if m == _last_min and Weather.stormy() == _storm:
 		return
 	var jumped := _last_min < 0 or absi(m - _last_min) > 20   # slept, loaded, fainted…
 	_last_min = m
 	var s := _slot_at(m)
+	var storm := Weather.stormy()
+	if storm != _storm:   # a storm broke (or passed): think again where to be
+		_storm = storm
+		_slot = -2
 	if s == _slot:
 		if jumped and not _path.is_empty():   # time skipped while walking: already there
 			position = _path[-1]
@@ -113,6 +118,9 @@ func _update_routine() -> void:
 	var home_e: Array = routine[-1]
 	activity = StringName(e[3])
 	var goal := world.spot_for(e[1], e[2])
+	if _storm and s >= 0 and activity != &"home":   # everyone hurries home to shelter under the house
+		goal = world.spot_for(home_e[1], home_e[2]) + Vector2(0, 6)
+		activity = &"shelter"
 	if jumped and (s <= 0 or activity == &"home"):
 		# a new morning: start from the doorstep and walk out to work
 		position = world.spot_for(home_e[1], home_e[2])
@@ -144,7 +152,7 @@ func _arrive() -> void:
 		&"pray", &"study": facing = Vector2.UP
 		&"offer": facing = Game.current.world.L.FESTIVAL.get("sel_dir", Vector2.UP)   # towards the pagoda
 		&"fish": facing = Vector2.RIGHT
-		&"sell", &"eat", &"weave", &"mend", &"rest": facing = Vector2.DOWN
+		&"sell", &"eat", &"weave", &"mend", &"rest", &"shelter": facing = Vector2.DOWN
 
 
 func _walk_path(delta: float) -> void:

@@ -563,6 +563,20 @@ func _run() -> void:
 	GameClock.day = day_was
 	GameClock.minutes = min_was
 	Weather.refresh_today()
+	print("== Storm shelter")
+	var storm_min := GameClock.minutes
+	GameClock.minutes = 10 * 60
+	Weather.rain_today = true
+	Weather.storm_today = true
+	for i in 5:
+		await get_tree().process_frame
+	check(game.world.villagers.any(func(v: Npc) -> bool: return v.activity == &"shelter"), "a thunderstorm sends the neighbours home to shelter")
+	Weather.storm_today = false
+	Weather.rain_today = false
+	for i in 5:
+		await get_tree().process_frame
+	check(not game.world.villagers.any(func(v: Npc) -> bool: return v.activity == &"shelter"), "and they go back to work when it passes")
+	GameClock.minutes = storm_min
 	print("== The moon and the holy days")
 	check(Moon.lunar_day(14) == 15 and Moon.light(14) > 0.99 and Moon.light(28) < 0.01, "the Water Festival falls on the full moon")
 	check(Moon.is_sel(7) and Moon.is_sel(14) and Moon.is_sel(21) and Moon.is_sel(27) and not Moon.is_sel(10), "holy days on the 8th and 15th of the moon")
