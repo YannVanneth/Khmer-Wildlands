@@ -87,6 +87,8 @@ static func view_rect(ci: CanvasItem) -> Rect2:
 func _ready() -> void:
 	tint = CanvasModulate.new()
 	add_child(tint)
+	GameClock.hour_changed.connect(func(_h: int) -> void: _move_sun())
+	_move_sun()
 	var glow_layer := CanvasLayer.new()   # above the world, untouched by its night tint
 	glow_layer.layer = 1
 	glow_layer.follow_viewport_enabled = true
@@ -125,6 +127,18 @@ func _ready() -> void:
 	rain_layer.add_child(Rain.new())
 	add_child(rain_layer)
 	update_now()
+
+
+## The sun has moved: shadows fall west in the morning, east in the afternoon, and stretch
+## when it is low. Redraws the scenery once an hour (cheap).
+func _move_sun() -> void:
+	var h := clampf(DayLight.hours(), 6.0, 18.0)
+	var k := (h - 12.0) / 6.0
+	Px.sun = Vector2(roundf(k * 3.0), 1.0 + absf(k) * 0.6)
+	if world.entities:
+		for n in world.entities.get_children():
+			if n is CanvasItem:
+				n.queue_redraw()
 
 
 ## A quad that always covers the camera view, drawn with `shader` at depth `z`.
@@ -204,6 +218,7 @@ func update_now() -> void:
 	sway_material().set_shader_parameter("speed", 1.1 + wind * 0.6)
 	water_material().set_shader_parameter("glint", (1.0 - dark) * (0.3 if Weather.raining() else 1.0))
 	season_material().set_shader_parameter("dry", Weather.dryness())
+	season_material().set_shader_parameter("wet", 1.0 if Weather.raining() else 0.0)
 	var day := 1.0 - dark
 	_clouds.visible = rich and day > 0.05
 	if _clouds.visible:

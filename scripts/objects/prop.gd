@@ -164,5 +164,7 @@ func _draw() -> void:
 		&"cart_stop":   # an ox cart waiting for travellers, the ox yoked in front
 			Px.shadow(self, 40)
 			Px.sprite(self, "objects/ox_cart")
-			Px.shadow(self, 24, 4.0, 34)
+			draw_set_transform(Vector2(34, 0))
+			Px.shadow(self, 24)
+			draw_set_transform(Vector2.ZERO)
 			Px.sprite(self, "objects/buffalo", int(_time / 1.4) % 2, 2, false, Vector2(34, 0))

@@ -92,11 +92,19 @@ static func rect(ci: CanvasItem, x: float, y: float, w: float, h: float, c: Colo
 	ci.draw_rect(Rect2(x, y, w, h), c)
 
 
-## Soft ground shadow, w wide and h tall; dx shifts it (the sun is in the top-left,
-## so tall things cast their shadow a little to the right).
+## Where the sun throws shadows now: x shift per unit of `dx`, and how much longer they are
+## (set each hour by Atmosphere: west in the morning, short at noon, east in the evening).
+static var sun := Vector2(0.0, 1.0)
+
+
+## Soft ground shadow, w wide and h tall. dx (0–3) says how tall the thing is: tall things'
+## shadows fall to the side the sun pushes them and stretch when the sun is low.
 static func shadow(ci: CanvasItem, w: float, h := 4.0, dx := 0.0) -> void:
 	var t := tex("objects/shadow")
-	ci.draw_texture_rect(t, Rect2(dx - w / 2.0, -h / 2.0, w, h), false)
+	var tall := clampf(dx / 3.0, 0.0, 1.0)   # people and animals (dx 0) keep theirs underfoot
+	var shift := sun.x * tall * 1.5
+	var ww := w * (1.0 + (sun.y - 1.0) * tall)
+	ci.draw_texture_rect(t, Rect2(shift - ww / 2.0, -h / 2.0, ww, h), false)
 
 
 ## A villager. who = sheet name; facing picks the row; frame 0-3 walks.
