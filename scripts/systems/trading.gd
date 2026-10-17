@@ -30,7 +30,7 @@ static func price(id: StringName, buying := false) -> int:
 			m = 1.2 if Weather.is_wet() else 0.8
 			if Progress.has_flag(&"rice_crash") and id == &"rice":
 				m *= 0.5
-		&"water_spinach", &"corn":
+		&"water_spinach", &"corn", &"cucumber", &"chili", &"pumpkin":
 			m = 0.9 if Weather.is_wet() else 1.3
 	if market == &"lake" and not buying:
 		m *= LAKE_PAYS.get(id, 0.85 if it.kind == ItemData.Kind.FISH else 1.0)   # the fishing village has fish enough

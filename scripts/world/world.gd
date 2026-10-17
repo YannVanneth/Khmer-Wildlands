@@ -49,8 +49,7 @@ func _ready() -> void:
 				layer.tiles = tiles
 				layer.animated = animated
 				layer.area = Rect2i(cx, cy, mini(CHUNK, MapData.W - cx), mini(CHUNK, MapData.H - cy))
-				if animated:
-					layer.material = Atmosphere.water_material()   # glints on the water
+				layer.material = Atmosphere.water_material() if animated else Atmosphere.season_material()
 				ground.add_child(layer)
 	farm_layer = FarmLayer.new()
 	add_child(farm_layer)

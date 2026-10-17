@@ -230,7 +230,7 @@ func tile_action(cell: Vector2i) -> StringName:
 	var eq := Inventory.equipped
 	var item := Db.item(eq) if eq != &"" else null
 	if eq == &"bucket":
-		if world.tile_at(cell) == MapData.T.WATER and Inventory.water < Inventory.BUCKET_CAPACITY:
+		if world.tile_at(cell) == MapData.T.WATER and Inventory.water < Inventory.bucket_capacity():
 			return &"refill"
 		if Inventory.water > 0 and FarmState.needs_water(cell):
 			return &"water"
@@ -284,7 +284,7 @@ func _do_tile_action(act: StringName, cell: Vector2i) -> void:
 			sfx(&"harvest")
 			Fx.harvest(world.entities, _cell_ground(cell), c.ripe_color)
 		&"refill":
-			Inventory.water = Inventory.BUCKET_CAPACITY
+			Inventory.water = Inventory.bucket_capacity()
 			Inventory.changed.emit()
 			toast(tr("MSG_BUCKET_FILLED"))
 			sfx(&"water")
@@ -397,6 +397,8 @@ func craft(r: RecipeData) -> void:
 	if Crafting.craft(r):
 		toast(tr("MSG_MADE") % Db.item_name(r.result))
 		sfx(&"build")
+		if r.result == &"carrying_pole":
+			toast(tr("MSG_CARRYING_POLE") % Inventory.POLE_CAPACITY)
 
 
 func buy(id: StringName) -> void:

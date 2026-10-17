@@ -290,6 +290,52 @@ def machu():
     return c
 
 
+def carrying_pole():
+    c = _c()   # a bamboo pole across the shoulders, a bucket hanging from each end
+    c.line(1, 4, 14, 4, P["bamboo"]); c.line(1, 5, 14, 5, P["bamboo_dk"])
+    for x in (2, 10):
+        c.line(x + 1, 5, x + 1, 8, P["wood_xd"]); c.line(x + 3, 5, x + 3, 8, P["wood_xd"])
+        c.poly([(x, 8), (x + 5, 8), (x + 4, 14), (x + 1, 14)], P["wood"])
+        c.rect(x + 1, 8, 3, 1, P["w1"])
+    return done(c)
+
+
+def cucumber():
+    c = _c()
+    c.poly([(3, 11), (11, 3), (13, 5), (5, 13)], P["leaf_dk"])
+    c.line(4, 11, 11, 4, P["leaf"]); c.px(6, 10, P["leaf_xl"]); c.px(9, 7, P["leaf_xl"])
+    c.px(12, 3, P["yellow"])
+    return done(c)
+
+
+def chili():
+    c = _c()
+    for x0, y0, x1, y1 in ((4, 4, 9, 13), (8, 3, 12, 12)):
+        c.line(x0, y0, x1, y1, P["red"]); c.line(x0 + 1, y0, x1 + 1, y1, P["red"])
+        c.px(x0, y0 - 1, P["leaf"]); c.px(x0 + 1, y0 - 1, P["leaf_dk"])
+    c.px(6, 7, P["pink"])
+    return done(c)
+
+
+def pumpkin():
+    c = _c()
+    c.ellipse(8, 9.5, 6, 4.5, P["orange"])
+    for x in (5, 8, 11):
+        c.line(x, 6, x, 13, P["clay"])
+    c.ellipse(6, 8, 1.5, 1, lighter(P["orange"], 0.35))
+    c.rect(7, 3, 2, 3, P["leaf_dk"]); c.px(9, 3, P["leaf"])
+    return done(c)
+
+
+def sankya():
+    c = _c()   # sankya lapov: pumpkin filled with coconut-egg custard, steamed and sliced
+    c.poly([(2, 12), (8, 3), (14, 12)], P["orange"])
+    c.poly([(5, 11), (8, 6), (11, 11)], P["cream"])
+    c.rect(2, 12, 13, 1, P["clay"]); c.px(8, 7, P["gold_lt"])
+    c.ellipse(8, 13.5, 6, 1, P["leaf"])
+    return done(c)
+
+
 def ambok():
     c = _c()   # ambok: young rice, roasted and pounded flat, eaten at the Water Festival
     c.poly([(1, 9), (8, 4), (15, 9), (8, 14)], P["leaf"])                 # banana-leaf plate
@@ -345,6 +391,9 @@ ICONS = {
     "rat_trap": rat_trap, "clapper": clapper,
     "fishing_rod": rod, "fish_amok": amok, "samlor_machu": machu,
     "ambok": ambok, "num_ansom": ansom, "pratip": pratip,
+    "carrying_pole": carrying_pole, "cucumber": cucumber, "chili": chili, "pumpkin": pumpkin, "sankya_lapov": sankya,
+    "cucumber_seed": lambda: seed_bag("leaf"), "chili_seed": lambda: seed_bag("red"),
+    "pumpkin_seed": lambda: seed_bag("orange"),
     **FISH,
 }
 

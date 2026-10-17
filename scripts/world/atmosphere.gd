@@ -12,6 +12,7 @@ const Rain := preload("res://scripts/world/rain.gd")
 
 static var _sway: ShaderMaterial
 static var _water: ShaderMaterial
+static var _season: ShaderMaterial
 static var _light_tex: Texture2D
 
 var world: World
@@ -39,6 +40,14 @@ static func water_material() -> ShaderMaterial:
 		_water = ShaderMaterial.new()
 		_water.shader = preload("res://shaders/water.gdshader")
 	return _water
+
+
+## Grass yellowing in the dry season (set on the still ground layers).
+static func season_material() -> ShaderMaterial:
+	if _season == null:
+		_season = ShaderMaterial.new()
+		_season.shader = preload("res://shaders/season.gdshader")
+	return _season
 
 
 ## Soft round light for lamps and fires (PointLight2D texture).
@@ -185,6 +194,7 @@ func update_now() -> void:
 	sway_material().set_shader_parameter("strength", wind * 0.9 if rich else 0.0)
 	sway_material().set_shader_parameter("speed", 1.1 + wind * 0.6)
 	water_material().set_shader_parameter("glint", (1.0 - dark) * (0.3 if Weather.raining() else 1.0))
+	season_material().set_shader_parameter("dry", Weather.dryness())
 	var day := 1.0 - dark
 	_clouds.visible = rich and day > 0.05
 	if _clouds.visible:

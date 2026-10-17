@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="CropData" format=3]
+
+[ext_resource type="Script" path="res://scripts/types/crop_data.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+id = &"chili"
+name_key = "ITEM_CHILI"
+seed_item = &"chili_seed"
+harvest_item = &"chili"
+harvest_amount = 4
+seed_return = 0
+growth_days = 5
+needs_paddy = false
+regrow_days = 2
+leaf_color = Color(0.3, 0.55, 0.25, 1)
+ripe_color = Color(0.82, 0.35, 0.3, 1)

@@ -640,6 +640,35 @@ def crop(kind, stage):
         if stage == 3:
             c.rect(9, b - 11, 2, 5, P["corn"]); c.px(9, b - 11, lighter(P["corn"], 0.4)); c.px(10, b - 7, P["corn_dk"])
             c.px(7, b - h - 1, P["thatch_lt"]); c.px(9, b - h - 1, P["thatch_lt"]); c.px(8, b - h - 2, P["thatch_lt"])
+    elif kind == "cucumber":   # a vine climbing a little bamboo A-frame
+        if stage >= 2:
+            c.line(4, b, 8, b - 15, P["bamboo_dk"]); c.line(12, b, 8, b - 15, P["bamboo_dk"])
+            c.line(5, b - 8, 11, b - 8, P["bamboo"])
+        n = {1: 2, 2: 5, 3: 7}[stage]
+        for i in range(n):
+            x, y = (6, 9, 7, 10, 5, 11, 8)[i], b - 2 - i * 2
+            c.ellipse(x, y, 2, 1.5, P["leaf"] if i % 2 else P["leaf_lt"])
+        if stage == 3:
+            for x, y in ((6, b - 6), (10, b - 9)):
+                c.rect(x, y, 2, 4, P["leaf_dk"]); c.px(x, y, P["leaf_xl"])
+    elif kind == "chili":   # a small bushy plant; red pods when ripe
+        r = {1: 2, 2: 4, 3: 5}[stage]
+        c.line(8, b, 8, b - r - 1, P["leaf_dk"])
+        c.ellipse(8, b - r - 1, r, r * 0.8, P["leaf_dk"])
+        c.ellipse(7.5, b - r - 2, r - 1, r * 0.6, P["leaf"])
+        if stage == 3:
+            for x, y in ((5, b - 5), (10, b - 4), (7, b - 8), (11, b - 7), (8, b - 3)):
+                c.rect(x, y, 1, 2, P["red"])
+    elif kind == "pumpkin":   # a sprawling vine with big leaves; the pumpkin sits on the ground
+        n = {1: 1, 2: 3, 3: 4}[stage]
+        for i, (x, y) in enumerate(((8, b - 2), (4, b - 3), (12, b - 4), (6, b - 7))[:n]):
+            c.ellipse(x, y, 3, 2.2, P["leaf"] if i % 2 else P["leaf_lt"])
+            c.px(x, y, P["leaf_dk"])
+        if stage >= 2:
+            c.line(2, b, 14, b - 2, P["leaf_dk"])
+        if stage == 3:
+            c.ellipse(10, b - 2, 4, 3, P["orange"]); c.line(10, b - 5, 10, b, P["clay"])
+            c.px(8, b - 3, lighter(P["orange"], 0.35)); c.px(10, b - 6, P["leaf_dk"])
     else:   # water spinach
         if stage == 1:
             c.ellipse(6, b - 2, 2, 1.2, P["leaf"]); c.ellipse(10, b - 3, 2, 1.2, P["leaf_lt"])
@@ -1418,5 +1447,5 @@ def build_all(save, out):
 
 
 def build_crops(save, out):
-    for kind in ("rice", "corn", "water_spinach"):
+    for kind in ("rice", "corn", "water_spinach", "cucumber", "chili", "pumpkin"):
         save(f"{out}/{kind}.png", [crop(kind, s) for s in range(4)])

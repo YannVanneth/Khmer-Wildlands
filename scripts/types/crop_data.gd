@@ -12,6 +12,7 @@ const RIPE_STAGE := 3
 @export var seed_return: int = 0            # seeds given back on harvest
 @export var growth_days: int = 3            # watered days from planting to ripe
 @export var needs_paddy: bool = false       # rice only grows in the flooded paddy
+@export var regrow_days: int = 0            # > 0: keeps bearing — ripe again this many days after a harvest
 @export var leaf_color: Color = Color(0.3, 0.6, 0.25)
 @export var ripe_color: Color = Color(0.9, 0.8, 0.3)
 

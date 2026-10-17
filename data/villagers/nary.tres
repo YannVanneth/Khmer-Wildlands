@@ -10,4 +10,4 @@ likes = Array[StringName]([&"water_spinach", &"egg"])
 dislikes = Array[StringName]([&"stone"])
 present = &"spinach_seed"
 present_amount = 4
-asks = Array[StringName]([&"water_spinach", &"stone", &"trey_riel"])
+asks = Array[StringName]([&"water_spinach", &"stone", &"trey_riel", &"pumpkin"])

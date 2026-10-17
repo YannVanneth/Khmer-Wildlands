@@ -606,3 +606,13 @@ ITEM_AMBOK,Ambok (pounded rice),អំបុក
 ITEM_NUM_ANSOM,Num ansom,នំអន្សម
 ITEM_PRATIP,Lotus lantern,ប្រទីបផ្កាឈូក
 BUBBLE_WORK_CHEER,Row! Row!,អុំៗ!
+ITEM_CUCUMBER,Cucumber,ត្រសក់
+ITEM_CHILI,Chili,ម្ទេស
+ITEM_PUMPKIN,Pumpkin,ល្ពៅ
+ITEM_CUCUMBER_SEED,Cucumber seeds,គ្រាប់ពូជត្រសក់
+ITEM_CHILI_SEED,Chili seeds,គ្រាប់ពូជម្ទេស
+ITEM_PUMPKIN_SEED,Pumpkin seeds,គ្រាប់ពូជល្ពៅ
+ITEM_SANKYA_LAPOV,Pumpkin custard,សង់ខ្យាល្ពៅ
+ITEM_CARRYING_POLE,Carrying pole,ដងរែក
+MSG_STORM_BRANCHES,Last night's storm brought branches down all over the village.,ព្យុះកាលពីយប់មិញបានធ្វើឱ្យមែកឈើធ្លាក់ពេញភូមិ។
+MSG_CARRYING_POLE,With the carrying pole Dara carries two buckets: %d waterings.,ដោយមានដងរែក ដារ៉ាអាចរែកធុងពីរ៖ ស្រោចបាន %d ដង។

@@ -130,7 +130,7 @@ func _run() -> void:
 	check(Progress.has_flag(&"chickens_fed_once"), "fed the chickens")
 	Inventory.equip(&"bucket")
 	_act_on(Vector2i(23, 5))   # pond tile
-	check(Inventory.water == Inventory.BUCKET_CAPACITY, "filled the bucket at the pond")
+	check(Inventory.water == Inventory.bucket_capacity(), "filled the bucket at the pond")
 	game.use_prop(_find_prop(&"water_jar"))
 	check(Progress.has_flag(&"water_jar_filled"), "filled the water jar")
 	var branch := _find_node(&"branch")
@@ -527,6 +527,32 @@ func _run() -> void:
 	GameClock.day = fest_day_before
 	fest.setup()
 	check(fest.today == &"" and _find_prop(&"race_drum") == null, "an ordinary day again")
+
+	print("== New crops, the dry season, storms")
+	var garden_cell := Vector2i(15, 13)
+	FarmState.plots.erase(garden_cell)
+	FarmState.till(garden_cell)
+	Inventory.add(&"chili_seed")
+	FarmState.plant(garden_cell, &"chili_seed")
+	FarmState.plots[garden_cell].days = Db.crop(&"chili").growth_days
+	FarmState.harvest(garden_cell)
+	check(Inventory.has(&"chili", 4) and FarmState.crop_at(garden_cell) != null and not FarmState.is_ripe(garden_cell),
+		"chili keeps bearing after a harvest")
+	FarmState.plots[garden_cell].days += Db.crop(&"chili").regrow_days
+	check(FarmState.is_ripe(garden_cell), "ripe again %d days later" % Db.crop(&"chili").regrow_days)
+	var d0 := GameClock.day
+	GameClock.day = 14 + 6   # well into a dry season
+	check(Weather.dryness() > 0.9, "the grass dries out in the dry season")
+	GameClock.day = 28 + 3   # three days into the rains
+	check(Weather.dryness() == 0.0, "the rains turn it green again")
+	GameClock.day = d0
+	var storm_day := 1
+	while not Weather.roll(storm_day)[1]:
+		storm_day += 1
+	check(Weather.roll(storm_day)[0], "a storm is also a rainy day (first on day %d)" % storm_day)
+	Inventory.add(&"carrying_pole")
+	check(Inventory.bucket_capacity() == Inventory.POLE_CAPACITY, "the carrying pole holds two buckets")
+	Inventory.remove(&"carrying_pole")
 
 	print("== Cannot pay path")
 	Inventory.money = 0

@@ -112,8 +112,11 @@ func harvest(cell: Vector2i) -> CropData:
 	Inventory.add(c.harvest_item, c.harvest_amount)
 	if c.seed_return > 0:
 		Inventory.add(c.seed_item, c.seed_return)
-	plots[cell].crop = ""
-	plots[cell].days = 0
+	if c.regrow_days > 0:   # the plant stays and bears again
+		plots[cell].days = maxi(c.growth_days - c.regrow_days, 0)
+	else:
+		plots[cell].crop = ""
+		plots[cell].days = 0
 	tile_changed.emit(cell)
 	return c
 

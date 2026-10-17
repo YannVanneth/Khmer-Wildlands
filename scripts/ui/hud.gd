@@ -224,7 +224,7 @@ func _rebuild_hotbar() -> void:
 		b.pressed.connect(func() -> void: Inventory.equip(&"" if Inventory.equipped == id else id))
 		var count := ""
 		if id == &"bucket":
-			count = "%d/%d" % [Inventory.water, Inventory.BUCKET_CAPACITY] if Inventory.water > 0 else ""
+			count = "%d/%d" % [Inventory.water, Inventory.bucket_capacity()] if Inventory.water > 0 else ""
 		elif Inventory.count(id) > 1:
 			count = str(Inventory.count(id))
 		var n := _small_label(count, Color.WHITE, 7)

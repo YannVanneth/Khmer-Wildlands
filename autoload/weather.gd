@@ -61,6 +61,14 @@ func wind() -> float:
 	return 0.45 if is_wet() else 0.3
 
 
+## How parched the land looks (0 lush … 1 dry): it builds up through the dry season and
+## the first days of rain wash it green again.
+func dryness() -> float:
+	if is_wet():
+		return clampf(1.0 - (day_of_season() - 1) / 2.0, 0.0, 1.0) if GameClock.day > SEASON_DAYS else 0.0
+	return clampf(day_of_season() / 5.0, 0.0, 1.0)
+
+
 ## How much of the sky is cloud (0 clear … 1 overcast).
 func cloud_cover() -> float:
 	if rain_today:
@@ -77,11 +85,18 @@ func refresh_today() -> void:
 	_on_day_started(GameClock.day)
 
 
-func _on_day_started(day: int) -> void:
+## The weather `day` brings: [rain, storm] — the same every time it is asked.
+func roll(day: int) -> Array[bool]:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = day * 7919 + 17
-	rain_today = rng.randf() < RAIN_CHANCE[season()]
-	storm_today = rain_today and is_wet() and rng.randf() < STORM_CHANCE
+	var rain: bool = rng.randf() < RAIN_CHANCE[season(day)]
+	return [rain, rain and is_wet(day) and rng.randf() < STORM_CHANCE]
+
+
+func _on_day_started(day: int) -> void:
+	var w := roll(day)
+	rain_today = w[0]
+	storm_today = w[1]
 	if rain_today:
 		FarmState.rain()
 	changed.emit()
