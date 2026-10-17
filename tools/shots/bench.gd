@@ -3,7 +3,8 @@ extends Node
 ## festival), with rich and simple effects. Run:  godot --path . res://tools/shots/bench.tscn
 
 const SCENES := [["village day", 26, 20, 10 * 60, false, 2], ["village night", 28, 16, 20 * 60 + 30, false, 2],
-	["storm", 26, 20, 14 * 60, true, 2], ["lake festival night", 88, 15, 20 * 60 + 30, false, 14]]
+	["storm", 26, 20, 14 * 60, true, 2], ["lake festival night", 88, 15, 20 * 60 + 30, false, 14],
+	["jungle day", 60, 22, 11 * 60, false, 2]]
 
 var game: Game
 

@@ -1421,6 +1421,158 @@ def egret(f):
     return c
 
 
+# --- the jungle -------------------------------------------------------------------------
+
+def jungle_tree(v):
+    """A forest giant (a dipterocarp, chheuteal): a pale straight trunk standing on plank-like
+    buttress roots, a high layered crown, and lianas hanging out of it. v: crown shape."""
+    c = Canvas(64, 88)
+    r = random.Random(53 + v * 29)
+    top = 30
+    c.rect(28, top, 8, 58, P["bark"])
+    c.rect(28, top, 1, 58, P["bark_lt"]); c.rect(34, top, 2, 58, P["bark_dk"])
+    # buttress roots: thin plank fins running out from the trunk to the ground
+    for x0, x1, y0 in ((28, 15, 66), (36, 50, 64), (30, 23, 76), (34, 42, 75)):
+        left = x1 < 32
+        d = 1 if left else -1
+        c.poly([(x0, y0), (x1, 87), (x1 + 4 * d, 88), (x0 + d, y0 + 9)], P["bark"] if left else P["bark_dk"])
+        c.line(x0, y0, x1, 87, P["bark_lt"] if left else P["bark"])
+    for _ in range(14):   # flaking bark and lichen
+        x, y = r.randrange(29, 34), r.randrange(top + 6, 80)
+        c.px(x, y, P["bark_dk"] if r.random() < 0.6 else P["stone_lt"])
+    for y in range(top + 30, top + 40):
+        c.px(29 + (y % 3), y, P["moss"])
+    c.line(31, top + 8, 17, top - 2, P["trunk"]); c.line(32, top + 8, 18, top - 2, P["trunk_dk"])
+    c.line(33, top + 6, 47, top - 4, P["trunk"]); c.line(34, top + 6, 48, top - 4, P["trunk_dk"])
+    dk, md, lt = P["canopy_dk"], P["canopy"], P["canopy_lt"]
+    if v == 0:   # a rounded crown of big leafy clumps, hanging low around the trunk
+        for x, y, rx, ry in ((11, 25, 10, 9), (53, 24, 10, 9), (32, 20, 30, 15), (22, 33, 9, 5), (43, 32, 9, 5)):
+            c.ellipse(x, y, rx, ry, dk)
+        for x, y, rx, ry in ((13, 20, 11, 9), (50, 19, 12, 9), (31, 13, 15, 10), (22, 9, 9, 6), (42, 9, 9, 6),
+                             (24, 26, 8, 5), (40, 25, 8, 5)):
+            c.ellipse(x, y, rx, ry, md)
+        for x, y, rx, ry in ((22, 6, 7, 3.5), (40, 7, 6, 3), (10, 15, 5, 3), (47, 14, 6, 3), (31, 11, 5, 2.5),
+                             (21, 23, 4, 2)):
+            c.ellipse(x, y, rx, ry, lt)
+    else:        # a flat umbrella crown, spread wide above the others
+        c.ellipse(32, 17, 31, 11, dk)
+        for x, y, rx, ry in ((15, 16, 14, 8), (48, 15, 14, 8), (32, 11, 16, 8)):
+            c.ellipse(x, y, rx, ry, md)
+        for x, y, rx, ry in ((14, 12, 8, 3), (46, 11, 8, 3), (30, 7, 9, 3)):
+            c.ellipse(x, y, rx, ry, lt)
+    for _ in range(12):
+        c.px(r.randrange(6, 58), r.randrange(3, 14), P["leaf_xl"])
+    for _ in range(16):   # shadowed leaves under the crown
+        x = r.randrange(4, 60)
+        c.px(x, (35 if v == 0 else 26) - r.randrange(0, 4) - abs(x - 32) // 6, darker(dk, 0.25))
+    # lianas hanging from the crown
+    bottom = 31 if v == 0 else 25
+    for x, n in (((8, 12), (19, 16), (45, 10), (55, 14)) if v == 0 else ((9, 12), (24, 24), (41, 18), (56, 10))):
+        for y in range(bottom, bottom + n):
+            c.px(x + (1 if (y // 5) % 2 else 0), y, P["leaf_dk"])
+            if y % 4 == 0:
+                c.px(x + (2 if (y // 4) % 2 else -1), y, P["leaf"])
+    return finish(c)
+
+
+def fern(v):
+    """Jungle floor plants (walk-through): 0 a fern, 1 wild ginger with a red flower, 2 taro leaves."""
+    c = Canvas(22, 18)
+    if v == 0:
+        for tx, ty in ((1, 9), (4, 3), (11, 1), (18, 3), (21, 9), (7, 13), (15, 13)):
+            n = max(abs(tx - 11), abs(ty - 17))
+            for i in range(1, n + 1):
+                x = round(11 + (tx - 11) * i / n)
+                y = round(17 + (ty - 17) * i / n + math.sin(i / n * math.pi) * -1.5)
+                c.px(x, y, P["leaf_dk"])
+                if i % 2 == 0 and i < n:   # leaflets either side of the stem
+                    c.px(x - 1, y - 1, P["leaf"]); c.px(x + 1, y - 1, P["leaf_lt"] if ty < 6 else P["leaf"])
+    elif v == 1:
+        for x0, x1, y1 in ((9, 4, 2), (10, 9, 0), (12, 15, 1), (13, 19, 5), (8, 2, 7)):
+            c.line(x0, 17, x1, y1, P["leaf"]); c.line(x0 + 1, 17, x1 + 1, y1 + 1, P["leaf_dk"])
+            c.px(x1, y1, P["leaf_lt"])
+        c.ellipse(15, 12, 2, 3, P["red"]); c.px(14, 10, P["pink"]); c.px(15, 13, P["krama"])
+        c.line(15, 15, 15, 17, P["leaf_dk"])
+    else:
+        for cx, cy, s in ((6, 8, 5), (15, 6, 6), (12, 12, 4)):
+            c.line(11, 17, cx, cy + s - 2, P["leaf_dk"])
+            c.ellipse(cx, cy, s, s * 0.7, P["canopy"])
+            c.ellipse(cx - 1, cy - 1, s * 0.5, s * 0.35, P["canopy_lt"])
+            c.line(cx, cy - int(s * 0.6), cx, cy + int(s * 0.6), P["canopy_dk"])
+    return finish(c)
+
+
+def fallen_log():
+    """A mossy fallen trunk with bracket fungus and a fern growing on it."""
+    c = Canvas(36, 16)
+    c.rect(2, 7, 30, 7, P["trunk"]); c.rect(2, 7, 30, 1, lighter(P["trunk"], 0.15)); c.rect(2, 13, 30, 1, P["trunk_dk"])
+    for x in range(4, 30, 5):
+        c.px(x, 10, P["trunk_dk"]); c.px(x + 2, 11, P["trunk_dk"])
+    c.ellipse(32, 10.5, 3, 3.6, P["wood_lt"]); c.ellipse(32, 10.5, 1.6, 2, P["wood"]); c.px(32, 10, P["wood_dk"])
+    for x in range(3, 26):   # moss along the top
+        if (x * 7) % 5 < 3:
+            c.px(x, 6, P["moss"]); c.px(x, 7, P["leaf"])
+    for x in (9, 12, 21):   # bracket fungus
+        c.rect(x, 11, 3, 1, P["cream"]); c.px(x + 1, 12, P["sand_dk"])
+    for tx, ty in ((14, 0), (17, 1), (11, 2), (20, 3)):
+        c.line(16, 6, tx, ty, P["leaf"])
+    return finish(c)
+
+
+def jungle_floor(v):
+    """Flat clutter on the jungle floor, drawn under everything: 0 leaf litter, 1 mushrooms,
+    2 a mossy stone, 3 a fern sprig, 4 roots, 5 a twig and leaves."""
+    c = Canvas(16, 12)
+    r = random.Random(7 + v * 13)
+    if v in (0, 5):
+        for _ in range(5 if v == 0 else 3):
+            x, y = r.randrange(1, 14), r.randrange(2, 11)
+            col = r.choice([P["litter"], P["litter_dk"], P["thatch_xd"], P["palmleaf_dk"]])
+            c.rect(x, y, 2, 1, col); c.px(x + (1 if r.random() < 0.5 else 0), y - 1, col)
+        if v == 5:
+            c.line(2, 9, 13, 6, P["trunk_dk"]); c.px(6, 7, P["trunk_dk"]); c.px(5, 6, P["trunk_dk"])
+        return c
+    if v == 1:
+        for x, y, s in ((5, 9, 2), (9, 10, 1), (11, 8, 1)):
+            c.rect(x, y, 1, 3, P["cream"])
+            c.ellipse(x + 0.5, y - 0.5, s + 0.5, 1.2, P["clay"])
+            c.px(x, y - 1, P["cream"])
+        return finish(c)
+    if v == 2:
+        c.ellipse(8, 8, 5, 3, P["stone_dk"]); c.ellipse(7, 7, 4, 2, P["stone"])
+        c.ellipse(7, 6, 3.5, 1.2, P["moss"]); c.px(5, 6, P["leaf_lt"])
+        return finish(c)
+    if v == 3:
+        for tx, ty in ((3, 4), (8, 2), (13, 4)):
+            c.line(8, 11, tx, ty, P["leaf_dk"]); c.px(tx, ty, P["leaf"])
+            c.px((8 + tx) // 2 - 1, (11 + ty) // 2, P["leaf"]); c.px((8 + tx) // 2 + 1, (11 + ty) // 2, P["leaf_lt"])
+        return c
+    for x0, y0, x1, y1 in ((0, 5, 7, 7), (7, 7, 15, 4), (7, 7, 10, 11)):
+        c.line(x0, y0, x1, y1, P["trunk"]); c.line(x0, y0 + 1, x1, y1 + 1, P["trunk_dk"])
+    return c
+
+
+def hornbill(f):
+    """Great hornbill flying right, seen from above: broad black wings with a white bar, a
+    white tail with a black band, and the big yellow casque on its bill.
+    0 wings spread wide, 1 wings pulled in on the downstroke."""
+    c = Canvas(30, 20)
+    B, W = P["hair"], P["white"]
+    span = 8 if f == 0 else 4
+    for sgn in (-1, 1):
+        c.poly([(10, 10), (17, 10), (18, 10 + sgn * (span + 1)), (11, 10 + sgn * span)], B)
+        c.line(12, 10 + sgn * (span - 1), 17, 10 + sgn * span, W)   # the white wing bar
+    c.ellipse(13, 10, 6, 2.5, B)                              # body
+    c.poly([(7, 9), (1, 7), (1, 12), (7, 11)], W)             # long white tail
+    c.rect(3, 8, 1, 4, B)                                     #   with its black band
+    c.ellipse(20, 10, 2.5, 2, W)                              # pale neck
+    c.ellipse(22, 10, 2, 1.8, B)
+    c.poly([(23, 9), (29, 11), (23, 12)], P["yellow"])        # the bill
+    c.rect(23, 8, 4, 1, P["gold"]); c.px(26, 9, P["gold"])    #   and casque
+    c.px(22, 9, P["red"])                                     # red eye
+    return finish(c, ink=True)
+
+
 # --- night: lit windows ------------------------------------------------------------------
 # Window and door openings of each building sprite: name -> (w, h, frames, [(x, y, w, h, kind)]),
 # kind "w" = window, "d" = doorway. At night the game draws <name>_lit.png over the building,
@@ -1531,6 +1683,11 @@ def build_all(save, out):
     save(f"{out}/race_boat_a.png", [race_boat(0, 0), race_boat(1, 0)])
     save(f"{out}/race_boat_b.png", [race_boat(0, 1), race_boat(1, 1)])
     save(f"{out}/sand_stupa.png", [sand_stupa(False), sand_stupa(True)])
+    save(f"{out}/jungle_tree.png", [jungle_tree(v) for v in range(2)])
+    save(f"{out}/fern.png", [fern(v) for v in range(3)])
+    save(f"{out}/fallen_log.png", fallen_log())
+    save(f"{out}/jungle_floor.png", [jungle_floor(v) for v in range(6)])
+    save(f"{out}/hornbill.png", [hornbill(f) for f in range(2)])
 
 
 def build_crops(save, out):

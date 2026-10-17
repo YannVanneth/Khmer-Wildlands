@@ -30,6 +30,7 @@ var atmosphere: Atmosphere
 var wildlife: Wildlife
 var fishing: Fishing
 var festival: Festival
+var jungle: Jungle
 var chol_chhoung: CholChhoung
 var peddler_goods: Node2D
 var _barriers: Array[StaticBody2D] = []
@@ -62,6 +63,9 @@ func _ready() -> void:
 	entities.y_sort_enabled = true
 	add_child(entities)
 	_place_objects()
+	jungle = Jungle.new()   # its plants join the entities placed above
+	jungle.world = self
+	add_child(jungle)
 	_build_nav()
 	festival = Festival.new()   # flags above the villagers (z), lanterns in the glow layer
 	festival.world = self
@@ -455,6 +459,7 @@ func _process(delta: float) -> void:
 	_hint_cooldown -= delta
 	_snake_cooldown -= delta
 	var cell := Vector2i(player.global_position / MapData.TILE)
+	Music.set_wild(jungle.area.has_point(cell))
 	if tile_at(cell) == T.JUNGLE and not Progress.has_flag(&"entered_jungle"):
 		Progress.set_flag(&"entered_jungle")
 		Game.current.toast(tr("MSG_ENTERED_JUNGLE"))

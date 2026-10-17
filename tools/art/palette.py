@@ -41,6 +41,8 @@ P = {
     "laterite": hexc("c2805c"), "laterite_dk": hexc("9e6447"), "moss": hexc("7aa45a"),
     "bamboo": hexc("a9c55e"), "bamboo_dk": hexc("82a046"), "bamboo_lt": hexc("cfe28a"),
     "trunk": hexc("8f6a50"), "trunk_dk": hexc("6f5040"),
+    "bark": hexc("b7a58c"), "bark_dk": hexc("8f7f6a"), "bark_lt": hexc("d2c4ab"),   # pale dipterocarp bark
+    "litter": hexc("b98a4e"), "litter_dk": hexc("8e6740"),                          # fallen leaves
     # accents
     "pink": hexc("ee9ab0"), "yellow": hexc("f4d265"), "white": hexc("f7f1e3"), "purple": hexc("b08ad1"),
     "orange": hexc("ee9a52"), "red": hexc("d0584f"), "fire": hexc("f7a943"), "fire_lt": hexc("ffe28a"),

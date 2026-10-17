@@ -22,7 +22,9 @@ func _process(delta: float) -> void:
 	if not visible or chasing or world == null or world.player == null:
 		return
 	var player := world.player
-	var spot := player.global_position - player.facing.normalized() * 14.0 + Vector2(6, 2)
+	var f := player.facing.normalized()
+	# trots a little behind and to one side, never right on top of him
+	var spot := player.global_position - f * 12.0 + (Vector2(13, 0) if absf(f.y) > 0.5 else Vector2(0, 5))
 	var d := position.distance_to(spot)
 	if d > LOST or not player.visible:
 		if player.visible:   # came running: appear just behind him

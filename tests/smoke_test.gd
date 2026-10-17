@@ -120,6 +120,29 @@ func _run() -> void:
 	for i in 5:
 		await get_tree().process_frame
 	check(not game.world.villagers[0].visible, "villagers go home after dark")
+	print("== The jungle")
+	var jungle: Jungle = game.world.jungle
+	var giants := game.world.entities.get_children().filter(func(n: Node) -> bool: return n.get(&"kind") == &"jungle_tree")
+	print("    %d forest giants, %d sun shafts" % [giants.size(), jungle.shafts.size()])
+	check(giants.size() >= 12 and not jungle.shafts.is_empty(), "forest giants stand in the jungle, sunlight falls through the gaps")
+	var giant: Node2D = giants[0]
+	game.world.player.position = giant.position + Vector2(0, -30)
+	for i in 30:
+		await get_tree().process_frame
+	check(giant._fade > 0.5, "a forest giant turns see-through while Dara is behind it")
+	game.world.player.position = giant.position + Vector2(0, 30)
+	for i in 30:
+		await get_tree().process_frame
+	check(giant._fade < 0.5, "and solid again when he comes out in front")
+	GameClock.minutes = 10 * 60
+	Music.update_ambience()   # (the clock was set by hand: no hour_changed)
+	for i in 3:
+		await get_tree().process_frame
+	check(Music._amb_kind == (&"rain" if Weather.raining() else &"jungle"), "cicadas and gibbons in the jungle by day")
+	game.world.player.position = game.world.home_position()
+	for i in 3:
+		await get_tree().process_frame
+	check(Music._amb_kind == (&"rain" if Weather.raining() else &"day"), "village birds back at home")
 	GameClock.minutes = 9 * 60
 	await _settle()
 	game.talk(&"grandma")

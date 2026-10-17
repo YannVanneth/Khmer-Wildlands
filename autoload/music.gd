@@ -20,6 +20,7 @@ var _sfx_bus := 0
 var _amb_bus := 0
 var _ambience: AudioStreamPlayer
 var _amb_kind := &""
+var wild := false   # Dara is in the jungle: cicadas and gibbons instead of village birds
 
 
 func _ready() -> void:
@@ -67,13 +68,21 @@ func apply_volume() -> void:
 		AudioServer.set_bus_volume_db(pair[0], linear_to_db(maxf(pair[1], 0.0001)))
 
 
-## Background sounds of the place: birds and wind by day, crickets and frogs at
-## night, rain on rainy days. Silent outside the game.
+func set_wild(on: bool) -> void:
+	if on != wild:
+		wild = on
+		update_ambience()
+
+
+## Background sounds of the place: birds and wind by day (cicadas and gibbons in the
+## jungle), crickets and frogs at night, rain on rainy days. Silent outside the game.
 func update_ambience() -> void:
 	var kind := &""
 	if SaveManager.in_game:
 		var h := GameClock.hour()
 		kind = &"day" if h >= 5 and h < 19 else &"night"
+		if kind == &"day" and wild:
+			kind = &"jungle"
 		if Weather.raining():
 			kind = &"rain"
 	if kind == _amb_kind:

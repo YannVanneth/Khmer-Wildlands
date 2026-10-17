@@ -47,17 +47,30 @@ const KINDS := {
 	&"shophouse": ["objects/shophouse", Vector2(50, 8), 0, 3],
 	&"rice_mill": ["objects/rice_mill", Vector2(64, 10)],
 	&"peddler_goods": ["objects/peddler_goods", Vector2.ZERO],
+	&"jungle_tree": ["objects/jungle_tree", Vector2(10, 6)],
+	&"fern": ["objects/fern", Vector2.ZERO],
+	&"fallen_log": ["objects/fallen_log", Vector2(30, 6)],
 }
+## Kinds whose sheet holds variants, picked by where they stand: kind -> frames.
+const VARIANTS := {&"flowers": 3, &"shophouse": 3, &"jungle_tree": 2, &"fern": 3}
+## Tall things that turn see-through while Dara walks behind them.
+const SEE_THROUGH: Array[StringName] = [&"jungle_tree", &"pagoda", &"temple", &"root_tree", &"mango_tree",
+	&"house", &"house_gable", &"house_hipped", &"house_keung", &"house_tiled", &"house_stilt", &"shophouse",
+	&"rice_mill", &"sala", &"palm", &"palm_ladder"]
+const FADED := 0.45
 ## Plants that sway in the wind.
-const PLANTS: Array[StringName] = [&"palm", &"palm_ladder", &"banana", &"mango_tree", &"flowers"]
+const PLANTS: Array[StringName] = [&"palm", &"palm_ladder", &"banana", &"mango_tree", &"flowers", &"jungle_tree", &"fern"]
 ## Ground shadows for things the sprite has none for: kind -> [width, x offset].
 const SHADES := {&"palm": [12, 2], &"palm_ladder": [12, 2], &"banana": [14, 2], &"mango_tree": [26, 3],
-	&"haystack": [22, 2], &"root_tree": [34, 3], &"well": [18, 1], &"spirit_house": [8, 1]}
+	&"haystack": [22, 2], &"root_tree": [34, 3], &"well": [18, 1], &"spirit_house": [8, 1],
+	&"jungle_tree": [44, 3], &"fallen_log": [32, 0], &"fern": [14, 0]}
 const Smoke := preload("res://scripts/world/smoke.gd")
 
 var kind: StringName
 var variant := 0
 var _lit := ""   # the night overlay ("objects/house_lit"), if the building has lit windows
+var _fade := 0.0   # 1 = see-through (Dara is behind it)
+var _behind := Rect2()   # where Dara counts as behind it, relative to the ground point
 
 
 func setup(k: StringName, at: Vector2) -> void:
@@ -73,11 +86,14 @@ func setup(k: StringName, at: Vector2) -> void:
 		stack.chimney = true
 		stack.position = Vector2(23, -54)
 		add_child(stack)
-	if k == &"buffalo_tied":
-		set_process(true)
+	if k in SEE_THROUGH:
+		var t := Px.tex(KINDS[k][0])
+		var w := float(t.get_width()) / float(_frame()[1])
+		var foot: float = KINDS[k][1].y
+		_behind = Rect2(-w / 2.0 + 4.0, -t.get_height() + 6.0, w - 8.0, t.get_height() - 6.0 - foot)
 	if k in PLANTS:
 		material = Atmosphere.sway_material()
-	if k in [&"mango_tree", &"root_tree"]:
+	if k in [&"mango_tree", &"root_tree", &"jungle_tree"]:
 		add_to_group(&"leafy")
 	if Px.has(String(KINDS[k][0]) + "_lit"):
 		_lit = String(KINDS[k][0]) + "_lit"
@@ -108,17 +124,35 @@ func setup(k: StringName, at: Vector2) -> void:
 var _t := 0.0
 
 
+func _ready() -> void:
+	set_process(kind == &"buffalo_tied" or _behind.size != Vector2.ZERO)   # most scenery just stands there
+
+
 func _process(delta: float) -> void:
 	if kind == &"buffalo_tied":   # slowly chewing and shifting its weight
 		_t += delta
 		queue_redraw()
+	if _behind.size != Vector2.ZERO:
+		_see_through(delta)
 
+
+## Fades the picture while Dara is behind it, so he is never lost from sight.
+func _see_through(delta: float) -> void:
+	var w: World = Game.current.world if Game.current else null
+	if w == null or w.player == null:
+		return
+	var p := w.player.global_position - global_position
+	var behind := _behind.has_point(p) or _behind.has_point(p + Vector2(0, -20))
+	var to := 1.0 if behind else 0.0
+	if to != _fade:
+		_fade = move_toward(_fade, to, delta * 4.0)
+		queue_redraw()
 
 ## [frame, frames] of the sprite sheet this decoration shows.
 func _frame() -> Array:
 	var cfg: Array = KINDS[kind]
-	if kind == &"flowers" or kind == &"shophouse":
-		return [variant, 3]
+	if VARIANTS.has(kind):
+		return [variant % int(VARIANTS[kind]), VARIANTS[kind]]
 	if cfg.size() > 2:
 		return [cfg[2], cfg[3]]
 	return [0, 1]
@@ -133,7 +167,7 @@ func _draw() -> void:
 		Px.sprite(self, cfg[0], int(_t / 1.6) % 2, 2, variant == 1)
 		return
 	var f := _frame()
-	Px.sprite(self, cfg[0], f[0], f[1])
+	Px.sprite(self, cfg[0], f[0], f[1], false, Vector2.ZERO, 1.0, Color(1, 1, 1, 1.0 - (1.0 - FADED) * _fade))
 
 
 ## Lit windows at night (called by NightGlow, above the darkness).

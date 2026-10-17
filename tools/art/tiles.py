@@ -34,6 +34,20 @@ def grass(v, base="g1", dk="g2", lt="g3", deep="g4", flowers=True):
     return c
 
 
+def jungle(v):
+    """Jungle floor: darker grass with fallen leaves and the odd seedling."""
+    c = grass(v, "j1", "j2", "j3", "j4", False)
+    r = _rng("jungle_litter", v)
+    for _ in range(2 + v % 2):
+        x, y = r.randrange(T), r.randrange(T)
+        col = r.choice([P["litter"], P["litter_dk"], P["j4"]])
+        c.px(x, y, col); c.px(x + 1, y, col)
+    if v == 3:
+        x, y = r.randrange(2, 13), r.randrange(4, 14)
+        c.px(x, y, P["j4"]); c.px(x - 1, y - 1, P["j3"]); c.px(x + 1, y - 1, P["j3"])
+    return c
+
+
 def speckled(name, base, dk, lt, v, pebbles=True):
     r = _rng(name, v)
     c = Canvas(T, T, wrap=True)
@@ -271,7 +285,7 @@ def soil(kind):
 
 
 def build_all(save, out):
-    for name, fn in [("grass", lambda v: grass(v)), ("jungle", lambda v: grass(v, "j1", "j2", "j3", "j4", False)),
+    for name, fn in [("grass", lambda v: grass(v)), ("jungle", jungle),
                      ("path", lambda v: speckled("path", "path", "path_dk", "path_lt", v)),
                      ("sand", lambda v: speckled("sand", "sand", "sand_dk", "sand_lt", v)),
                      ("garden", garden), ("tall_grass", tall_grass), ("forest", forest),

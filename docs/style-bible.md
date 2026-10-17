@@ -115,6 +115,10 @@ Once a PNG is hand-drawn, stop regenerating that file: remove its line from `bui
 - **Light and weather:** lamp-lit windows are yellow-orange like oil lamps (no electric light in a
   1920s village). Monsoon storms come only in the wet season. The dry season yellows the grass.
 - **Wildlife:** great egrets wading in rice fields; dragonflies and butterflies; fish jumping.
+- **The jungle:** lowland evergreen forest with tall dipterocarps (*chheuteal*, pale straight trunks
+  on buttress roots, lianas hanging from the crowns), ferns, wild ginger and taro on the floor.
+  Great hornbills fly over (their heavy wingbeats are loud); the sound bed has cicadas and the
+  great call of gibbons (pileated and yellow-cheeked gibbons live in Cambodia's forests).
 - **Fish:** the journal has twelve real species of the Tonle Sap and the Mekong: trey riel
   (*Henicorhynchus*, much prahok is made from it; Cambodia's currency was later named after it),
   climbing perch (trey kranh), silver barb (trey chpin), striped snakehead (trey ros, used for
@@ -146,4 +150,7 @@ Sources: [Bon Om Touk](https://en.wikipedia.org/wiki/Bon_Om_Touk) ·
 [Cambodian riel](https://en.wikipedia.org/wiki/Cambodian_riel) ·
 [Giant barb](https://en.wikipedia.org/wiki/Giant_barb) ·
 [Mekong giant catfish](https://en.wikipedia.org/wiki/Mekong_giant_catfish) ·
-[Great egret](https://en.wikipedia.org/wiki/Great_egret)
+[Great egret](https://en.wikipedia.org/wiki/Great_egret) ·
+[Dipterocarpus alatus](https://en.wikipedia.org/wiki/Dipterocarpus_alatus) ·
+[Great hornbill](https://en.wikipedia.org/wiki/Great_hornbill) ·
+[Pileated gibbon](https://en.wikipedia.org/wiki/Pileated_gibbon)
