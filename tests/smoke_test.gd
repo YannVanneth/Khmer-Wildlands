@@ -554,6 +554,17 @@ func _run() -> void:
 	check(Inventory.bucket_capacity() == Inventory.POLE_CAPACITY, "the carrying pole holds two buckets")
 	Inventory.remove(&"carrying_pole")
 
+	print("== A good meal")
+	Inventory.add(&"fish_amok")
+	Survival.hunger = 50.0
+	game.eat(&"fish_amok")
+	var e0 := Survival.energy
+	Survival.spend_energy(10.0)
+	check(Survival.active_buff() == &"strong" and is_equal_approx(e0 - Survival.energy, 10.0 * Survival.STRONG_ENERGY),
+		"fish amok: well fed, work tires Dara less")
+	Survival.buff_until = 0
+	check(Survival.active_buff() == &"", "the meal wears off")
+
 	print("== Ox cart rides")
 	var cart: Prop = null
 	for n in game.world.entities.get_children():

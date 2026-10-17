@@ -31,6 +31,7 @@ DYNAMIC = (
     + [f"FISH_{f[:-5].upper()}_DESC" for f in sorted(os.listdir(os.path.join(ROOT, "data", "fish"))) if f.endswith(".tres")]
     + [f"WATER_{w}" for w in ("POND", "RIVER", "LAKE", "PADDY")]
     + [f"GIFT_{r}_{i}" for r in ("LOVE", "LIKE", "NICE", "DISLIKE") for i in (1, 2)]
+    + [f"{k}_BUFF_{b}" for k in ("MSG", "UI") for b in ("STRONG", "SWIFT")]
     + [f"{k}_{f}{s}" for f in ("WATER_FESTIVAL", "NEW_YEAR") for k, s in (("CARD", "_TITLE"), ("CARD", "_TEXT"),
        ("NOTE", "_TITLE"), ("NOTE", "_BODY"), ("FESTIVAL", ""))]
 )

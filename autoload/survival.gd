@@ -12,6 +12,12 @@ var hunger := 100.0
 var energy := 60.0
 var health := 100.0
 var max_energy := 60.0                 # set by Story from Dara's age
+var buff: StringName = &""             # from a good meal (ItemData.buff)
+var buff_food: StringName = &""        # the dish that gave it (shown in the HUD)
+var buff_until := 0                    # absolute game minute it wears off
+
+const STRONG_ENERGY := 0.6             # "well fed": work tires Dara less
+const SWIFT_SPEED := 1.15              # "light on his feet": walks faster
 
 
 func _ready() -> void:
@@ -22,7 +28,23 @@ func reset() -> void:
 	hunger = 100.0
 	health = 100.0
 	energy = max_energy
+	buff = &""
+	buff_food = &""
+	buff_until = 0
 	stats_changed.emit()
+
+
+static func now() -> int:
+	return GameClock.day * 1440 + GameClock.minutes
+
+
+## The meal's effect still going, or &"".
+func active_buff() -> StringName:
+	return buff if buff != &"" and now() < buff_until else &""
+
+
+func buff_minutes_left() -> int:
+	return maxi(buff_until - now(), 0) if active_buff() != &"" else 0
 
 
 func _tick() -> void:
@@ -37,6 +59,8 @@ func _tick() -> void:
 
 
 func spend_energy(cost: float) -> void:
+	if active_buff() == &"strong":
+		cost *= STRONG_ENERGY
 	energy = maxf(energy - cost, -20.0)
 	stats_changed.emit()
 
@@ -57,6 +81,10 @@ func eat(id: StringName) -> bool:
 	hunger = minf(hunger + it.food_hunger, 100.0)
 	energy = minf(energy + it.food_energy, max_energy)
 	health = minf(health + it.food_health, 100.0)
+	if it.buff != &"":
+		buff = it.buff
+		buff_food = id
+		buff_until = now() + it.buff_minutes
 	stats_changed.emit()
 	return true
 
@@ -79,11 +107,15 @@ func faint() -> void:
 
 
 func to_save() -> Dictionary:
-	return {"hunger": hunger, "energy": energy, "health": health}
+	return {"hunger": hunger, "energy": energy, "health": health, "buff": buff, "buff_food": buff_food,
+		"buff_until": buff_until}
 
 
 func from_save(d: Dictionary) -> void:
 	hunger = float(d.get("hunger", 100.0))
 	energy = float(d.get("energy", max_energy))
 	health = float(d.get("health", 100.0))
+	buff = StringName(d.get("buff", ""))
+	buff_food = StringName(d.get("buff_food", ""))
+	buff_until = int(d.get("buff_until", 0))
 	stats_changed.emit()

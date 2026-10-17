@@ -14,3 +14,5 @@ food_hunger = 30.0
 food_energy = 25.0
 food_health = 0.0
 plants_crop = &""
+buff = &"swift"
+buff_minutes = 90
