@@ -25,6 +25,8 @@ const PAINT := [
 	[T.TALL_GRASS, 40, 30, 6, 5],
 	[T.TALL_GRASS, 44, 52, 7, 5],
 	# east bank: Battambang town
+	[T.SAND, 58, 15, 30, 5],              # packed earth in front of the shophouses
+	[T.SAND, 58, 22, 30, 7],
 	[T.PATH, 58, 20, 50, 2],              # the main street
 	[T.SAND, 60, 2, 14, 7],               # pagoda courtyard
 	[T.PATH, 66, 9, 2, 11],               # pagoda lane
@@ -64,9 +66,8 @@ const NODES := [
 
 const DECOR := [
 	# the farm: palms on the dikes, banana plants, jars
-	["palm", 3, 25], ["palm", 3, 31], ["palm", 34, 25], ["palm", 34, 35], ["palm", 19, 41], ["palm", 34, 48],
+	["palm", 3, 25], ["palm", 19, 41], ["palm", 34, 48],
 	["banana", 7, 9], ["banana", 21, 9], ["flowers", 16, 9], ["clay_jars", 20, 13], ["haystack", 38, 26],
-	["palm_ladder", 2, 16],
 	# west-bank neighbours
 	["house_tiled", 30, 17], ["house_gable", 38, 17], ["house_hipped", 46, 17], ["buffalo_tied", 46, 12],
 	["house_keung", 44, 30], ["granary_small", 48, 33], ["spirit_house", 25, 19], ["laundry", 41, 13],
@@ -77,9 +78,14 @@ const DECOR := [
 	["shophouse", 77, 19], ["shophouse", 80.5, 19], ["shophouse", 84, 19],
 	["shophouse", 61, 26], ["shophouse", 70.5, 26], ["shophouse", 89, 30], ["shophouse", 92.5, 30],
 	["stall", 79, 25], ["fish_stall", 83, 29], ["pottery_mat", 76, 29], ["well", 80, 30],
-	["rice_mill", 95, 19], ["ox_cart", 103, 25], ["haystack", 91, 25], ["mango_tree", 86, 24],
+	["rice_mill", 95, 19], ["haystack", 91, 25], ["mango_tree", 86, 24],
 	["palm", 58, 15], ["palm", 99, 15], ["palm", 106, 24],
 	["boat", 55, 8], ["boat", 56, 36], ["net_rack", 59, 32],
+	# shade trees and kerosene lamps along the main street, an ox cart in from the farms
+	["mango_tree", 64.6, 24.5], ["mango_tree", 59.2, 23.6],
+	["street_lamp", 62, 22.2], ["street_lamp", 68.6, 22.2], ["street_lamp", 75, 22.2], ["street_lamp", 81, 22.2],
+	["street_lamp", 87.2, 22.2], ["street_lamp", 93, 22.2], ["street_lamp", 99, 22.2], ["street_lamp", 104.4, 22.2],
+	["ox_cart", 87.5, 27.5],
 	# Wat Ek Phnom
 	["temple", 100.5, 57], ["naga_head", 98, 45], ["naga_head", 103, 45], ["root_tree", 95, 50],
 	["root_tree", 106, 50], ["ruins_stone", 94, 60], ["ruins_stone", 107, 59], ["lotus", 93, 64],
@@ -90,6 +96,9 @@ const VILLAGERS := [
 	["kosal", 34, 21, 18.0],    # the neighbour on the west-bank road
 	["sophea", 77, 25, 6.0],    # market woman in town
 	["lim", 92, 24, 5.0],       # the rice merchant at the mill
+	["chanthy", 73.5, 22, 6.0], # the seamstress at her shophouse
+	["kid_boy", 63, 12, 26.0],  # town children, at the pagoda school and at play
+	["kid_girl", 72, 12, 26.0],
 ]
 
 ## Daily routines (see MapData.ROUTINES).
@@ -98,6 +107,10 @@ const ROUTINES := {
 		[17.0, 46, 13, "herd"], [18.0, 38, 18, "home"]],
 	&"sophea": [[6.0, 77, 25, "sell"], [11.0, 77, 25, "eat"], [12.0, 77, 25, "sell"], [17.5, 61, 27, "home"]],
 	&"lim": [[6.5, 92, 24, "sell"], [11.0, 92, 24, "eat"], [12.0, 92, 24, "sell"], [17.0, 95, 20, "home"]],
+	&"chanthy": [[6.5, 73.5, 22, "weave"], [11.0, 73.5, 22, "eat"], [12.0, 73.5, 22, "weave"], [18.0, 70.5, 27, "home"]],
+	&"kid_boy": [[7.0, 66, 10, "study"], [10.0, 63, 12, "play"], [11.5, 61, 27, "eat"], [13.0, 63, 12, "play"],
+		[17.5, 61, 27, "home"]],
+	&"kid_girl": [[7.0, 72, 12, "play"], [11.5, 70.5, 27, "eat"], [13.0, 72, 12, "play"], [17.5, 70.5, 27, "home"]],
 }
 
 const DOGS := [["black", 30, 18], ["tan", 71, 28]]
@@ -114,6 +127,24 @@ const AREAS := [
 	[&"ekphnom", 90, 43, 21, 22],
 ]
 
+const WATERS := [[&"pond", 26, 9, 5, 4], [&"pond", 92, 46, 17, 17]]
+## Festivals (see MapData.FESTIVAL): the boat race runs up the Sangker river between the bridges.
+const FESTIVAL := {
+	"flags": [[58, 19.5, 107, 19.5], [1, 19.5, 53, 19.5], [66.5, 9, 66.5, 19]],
+	"race": [Vector2(55, 47), Vector2(55, 24), Vector2(57, 47), Vector2(57, 24)],
+	"race_spot": Vector2(59.5, 46),
+	"crowd": Vector2(60, 36),
+	"lanterns": Rect2(54, 22, 4, 27),
+	"float_spot": Vector2(59.5, 49.5),
+	"stupas": [Vector2(61, 4), Vector2(62.5, 6.5), Vector2(72.5, 4), Vector2(71.5, 6.5), Vector2(61.5, 8.5)],
+	"gather": Vector2(68, 11),
+	"sel": Vector2(64.5, 8.6),   # where neighbours bring offerings on the holy days,
+	"sel_dir": Vector2.UP,   #   facing the pagoda
+}   # the farm pond, Ek Phnom's moat
+const CART_STOPS := [[&"farm", 8, 23], [&"town", 103, 25]]
+const PAGES := [[7, 102, 51], [8, 63, 46]]
+const YARD := [Vector2(7.8, 10.8), Vector2(15.6, 12.5), Vector2(10.6, 17.1), Vector2(6.9, 14.7), Vector2(16.7, 10.0),
+	Vector2(17.1, 17.7)]
 const HOME := Vector2(14, 15)
 const BARRIERS := []
 const POND_MAX_X := 40
@@ -134,9 +165,11 @@ const SPOTS := [
 	[&"fence_4", [&"fence"], 26, 37, Vector2(46, 12), Vector2.ZERO],
 	[&"fence_5", [&"fence"], 30, 37, Vector2(46, 12), Vector2.ZERO],
 ]
-const PROPS := [["coop", 8, 17], ["water_jar", 8.5, 13], ["stele_ekphnom", 97.5, 48]]
+const PROPS := [["coop", 8, 17], ["water_jar", 8.5, 13], ["stele_ekphnom", 97.5, 48], ["notice_board", 83.5, 24], ["family_buffalo", 2.5, 24],
+	["sugar_palm", 3, 31], ["sugar_palm", 34, 25], ["sugar_palm", 34, 35], ["sugar_palm", 2, 16], ["sugar_stove", 39, 23.5]]
 const NPC_SPOTS := {
 	&"grandma": Vector2(9, 14), &"mother": Vector2(19, 15), &"father": Vector2(13, 15),
+	&"heng": Vector2(75, 25.5),
 }
 const ALMS_ROUTE := [
 	[67, 9], [67, 20], [56, 20], [40, 20, 5.0], [30, 20, 5.0], [15, 20, 7.0], [30, 20], [56, 20],

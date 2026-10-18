@@ -4,6 +4,7 @@ extends Node
 signal changed
 
 const BUCKET_CAPACITY := 5
+const POLE_CAPACITY := 10   # two buckets on a carrying pole
 
 var items: Dictionary[StringName, int] = {}
 var storage: Dictionary[StringName, int] = {}   # the family granary
@@ -26,6 +27,11 @@ func reset() -> void:
 	changed.emit()
 
 
+## How many waterings a full bucket gives (two buckets once Dara has a carrying pole).
+func bucket_capacity() -> int:
+	return POLE_CAPACITY if has(&"carrying_pole") else BUCKET_CAPACITY
+
+
 func add(id: StringName, n := 1) -> void:
 	if n <= 0:
 		return
@@ -42,6 +48,8 @@ func has(id: StringName, n := 1) -> bool:
 
 
 func remove(id: StringName, n := 1) -> bool:
+	if n <= 0:
+		return true
 	if count(id) < n:
 		return false
 	items[id] -= n

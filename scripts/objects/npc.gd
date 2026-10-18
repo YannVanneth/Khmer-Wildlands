@@ -9,15 +9,16 @@ extends Interactable
 
 const SPEED := 12.0
 const WALK_SPEED := 20.0      # on the way somewhere
+const SET_OFF := 90   # minutes after the day's first routine slot starts that a villager is still on the way
 ## Activities that move about a little while working, and how far.
 const ROAM := {&"farm": 10.0, &"play": -1.0, &"herd": 14.0, &"water": 4.0}
 ## Activities with a greeting of their own (BUBBLE_WORK_<ACT>).
-const WORK_BUBBLES: Array[StringName] = [&"farm", &"fish", &"sell", &"study", &"eat", &"water", &"herd"]
+const WORK_BUBBLES: Array[StringName] = [&"farm", &"fish", &"sell", &"study", &"eat", &"water", &"herd", &"cheer"]
 const NOTICE := 34.0          # turns to look at Dara
 const GREET_RADIUS := 56.0    # notices him and calls out a greeting
 const GREET_EVERY := 180      # game minutes between greetings from the same person
 
-const CHILDREN: Array[StringName] = [&"pich", &"bora", &"samnang"]
+const CHILDREN: Array[StringName] = [&"pich", &"bora", &"samnang", &"kid_boy", &"kid_girl"]
 
 var npc_id: StringName
 var ambient := false          # a villager going about the day (not part of the story)
@@ -43,6 +44,8 @@ var _path := PackedVector2Array()
 var _inside := false
 var _work_t := 0.0
 var _base_wander := 14.0
+var _cheer_t := 1.0
+var _storm := false   # sheltering from a thunderstorm under the house
 
 
 func setup(id: StringName, at: Vector2, h := 26.0) -> void:
@@ -57,6 +60,12 @@ func setup(id: StringName, at: Vector2, h := 26.0) -> void:
 	add_hitbox(Vector2(16, h))
 	add_solid(Vector2(10, 5))
 	_wait = randf_range(1.0, 4.0)
+
+
+## Starts the routine afresh (a new routine was set, e.g. for a festival day).
+func restart_routine() -> void:
+	_slot = -2
+	_last_min = -1
 
 
 ## Moves the villager (for story scenes / chapter changes) and resets their wander.
@@ -89,11 +98,15 @@ func _slot_at(m: int) -> int:
 
 func _update_routine() -> void:
 	var m := GameClock.minutes
-	if m == _last_min:
+	if m == _last_min and Weather.stormy() == _storm:
 		return
 	var jumped := _last_min < 0 or absi(m - _last_min) > 20   # slept, loaded, fainted…
 	_last_min = m
 	var s := _slot_at(m)
+	var storm := Weather.stormy()
+	if storm != _storm:   # a storm broke (or passed): think again where to be
+		_storm = storm
+		_slot = -2
 	if s == _slot:
 		if jumped and not _path.is_empty():   # time skipped while walking: already there
 			position = _path[-1]
@@ -106,7 +119,11 @@ func _update_routine() -> void:
 	var home_e: Array = routine[-1]
 	activity = StringName(e[3])
 	var goal := world.spot_for(e[1], e[2])
-	if jumped and (s <= 0 or activity == &"home"):
+	if _storm and s >= 0 and activity != &"home":   # everyone hurries home to shelter under the house
+		goal = world.spot_for(home_e[1], home_e[2]) + Vector2(0, 6)
+		activity = &"shelter"
+	var set_off := s == 0 and m - roundi(float(e[0]) * 60.0) < SET_OFF   # (later on, already at work)
+	if jumped and (s < 0 or set_off or activity == &"home"):
 		# a new morning: start from the doorstep and walk out to work
 		position = world.spot_for(home_e[1], home_e[2])
 		_set_out(s >= 0 and activity != &"home")
@@ -135,8 +152,9 @@ func _arrive() -> void:
 	wanders = roam != 0.0
 	match activity:
 		&"pray", &"study": facing = Vector2.UP
+		&"offer": facing = Game.current.world.L.FESTIVAL.get("sel_dir", Vector2.UP)   # towards the pagoda
 		&"fish": facing = Vector2.RIGHT
-		&"sell", &"eat", &"weave", &"mend", &"rest": facing = Vector2.DOWN
+		&"sell", &"eat", &"weave", &"mend", &"rest", &"shelter": facing = Vector2.DOWN
 
 
 func _walk_path(delta: float) -> void:
@@ -159,6 +177,11 @@ func _process(delta: float) -> void:
 	elif ambient:   # no routine: out in daylight, home after dark
 		_set_out(GameClock.minutes >= 6 * 60 and GameClock.minutes < 19 * 60)
 	_work_t += delta
+	if activity == &"cheer" and _path.is_empty() and visible:   # watching the race: little jumps of joy
+		_cheer_t -= delta
+		if _cheer_t <= 0.0:
+			_cheer_t = randf_range(0.7, 2.2)
+			_hop = 0.25
 	var player: Node2D = Game.current.world.player if Game.current and Game.current.world else null
 	_bubble_t -= delta
 	_hop = maxf(_hop - delta, 0.0)
@@ -201,11 +224,18 @@ func bubble(text: String, secs := 2.6) -> void:
 	queue_redraw()
 
 
+## One greeting at a time: neighbours standing together take turns calling out.
+static var _last_bubble_ms := -100000
+
+
 func _maybe_greet() -> void:
 	var now := GameClock.day * 1440 + GameClock.minutes
 	if now - _last_greet < GREET_EVERY or (Game.current and Game.current.is_busy()):
 		return
+	if Time.get_ticks_msec() - _last_bubble_ms < 1800:
+		return
 	_last_greet = now
+	_last_bubble_ms = Time.get_ticks_msec()
 	bubble(tr(greeting_key()))
 
 
@@ -247,12 +277,18 @@ func _draw() -> void:
 	if _path.is_empty() and activity in [&"farm", &"mend", &"weave"]:
 		bob = -absf(sin(_work_t * 3.0)) * 1.0   # bending to the work
 	draw_set_transform(Vector2(0, hop + bob))
-	Px.person(self, npc_id, facing, _frame, height)
+	var blink := _frame == 0 and Px.blink(float(posmod(hash(String(npc_id)), 997)) / 97.0)
+	Px.person(self, npc_id, facing, 4 if blink else _frame, height)
+	if Weather.raining() and npc_id != &"monk":   # straw hats against the rain
+		Px.rain_hat(self, is_child or height < 22.0)
 	draw_set_transform(Vector2.ZERO)
 	if ambient and _path.is_empty():
 		_draw_work()
 	if _bubble_t > 0.0:
 		Bubble.draw(self, _bubble, -height, clampf(_bubble_t * 2.0, 0.0, 1.0))
+	elif ambient and visible and not Story.is_child() and not Village.heart_event(npc_id).is_empty():
+		var lift := roundf(sin(_work_t * 3.0))   # a little heart: they have something to tell Dara
+		draw_texture_rect(Px.tex("ui/icon_heart"), Rect2(-4, -height - 11 + lift, 8, 8), false)
 
 
 ## Sets how far this villager ambles from their spot.
@@ -274,6 +310,10 @@ func _draw_work() -> void:
 			Px.item_icon(self, &"bucket", hand + Vector2(0, 3), 0.55)
 		&"eat":
 			Px.item_icon(self, &"bowl_of_rice", Vector2(0, -height * 0.4), 0.55)
+		&"offer":   # rice and flowers for the monks, and an incense stick
+			Px.item_icon(self, &"bowl_of_rice", hand + Vector2(0, 2), 0.5)
+			draw_line(hand + Vector2(-2 * side, -1), hand + Vector2(-2 * side, -7), Color("c9a25b"), 1.0)
+			draw_rect(Rect2(hand + Vector2(-2 * side - 0.5, -8), Vector2(1, 1)), Color("f7a943"))
 		&"weave":
 			Px.item_icon(self, &"krama", Vector2(0, -4), 0.7)
 		&"mend":

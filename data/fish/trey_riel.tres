@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="FishData" format=3]
+
+[ext_resource type="Script" path="res://scripts/types/fish_data.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+id = &"trey_riel"
+waters = Array[StringName]([&"lake", &"river"])
+season = -1
+from_hour = 5.0
+to_hour = 19.0
+weight = 30.0
+difficulty = 0.15
+min_cm = 8
+max_cm = 14
+legendary = false

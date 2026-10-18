@@ -5,6 +5,8 @@ extends Node2D
 
 const T := MapData.T
 const GroundLayer := preload("res://scripts/world/ground_layer.gd")
+const GroundDetail := preload("res://scripts/world/ground_detail.gd")
+const WetGround := preload("res://scripts/world/wet_ground.gd")
 const FarmLayer := preload("res://scripts/world/farm_layer.gd")
 const Pests := preload("res://scripts/world/pests.gd")
 const Decor := preload("res://scripts/objects/decor.gd")
@@ -25,11 +27,20 @@ var spots: Dictionary[StringName, BuildSpot] = {}
 var npcs: Dictionary[StringName, Npc] = {}
 var villagers: Array[Npc] = []          # ambient villagers going about their day
 var dogs: Array[VillageDog] = []
-var dog: Node2D
-var night_tint: CanvasModulate
+var dog: FamilyDog
+var atmosphere: Atmosphere
+var wildlife: Wildlife
+var fishing: Fishing
+var festival: Festival
+var jungle: Jungle
+var wet_ground: Node2D
+var chol_chhoung: CholChhoung
+var peddler_goods: Node2D
 var _barriers: Array[StaticBody2D] = []
+var _terrain: StaticBody2D   # the solid tiles (rebuilt when the lake rises or falls)
 var nav := AStarGrid2D.new()   # walking grid for villagers (they keep to the roads)
 var _hint_cooldown := 0.0
+var _cull_t := 0.0
 var _snake_cooldown := 0.0
 
 
@@ -45,18 +56,46 @@ func _ready() -> void:
 				layer.tiles = tiles
 				layer.animated = animated
 				layer.area = Rect2i(cx, cy, mini(CHUNK, MapData.W - cx), mini(CHUNK, MapData.H - cy))
+				layer.material = Atmosphere.water_material() if animated else Atmosphere.season_material()
 				ground.add_child(layer)
+	for cy in range(0, MapData.H, CHUNK):   # grass clumps, flowers and pebbles over the tiles
+		for cx in range(0, MapData.W, CHUNK):
+			var detail := GroundDetail.new()
+			detail.tiles = tiles
+			detail.area = Rect2i(cx, cy, mini(CHUNK, MapData.W - cx), mini(CHUNK, MapData.H - cy))
+			ground.add_child(detail)
+	wet_ground = WetGround.new()   # puddles and footprints after rain, on the ground
+	wet_ground.world = self
+	ground.add_child(wet_ground)
 	farm_layer = FarmLayer.new()
 	add_child(farm_layer)
+	wildlife = Wildlife.new()   # under the villagers in draw order (its flying things draw above)
+	wildlife.world = self
+	add_child(wildlife)
 	_build_collision()
 	entities = Node2D.new()
 	entities.y_sort_enabled = true
 	add_child(entities)
 	_place_objects()
+	jungle = Jungle.new()   # its plants join the entities placed above
+	jungle.world = self
+	add_child(jungle)
 	_build_nav()
+	festival = Festival.new()   # flags above the villagers (z), lanterns in the glow layer
+	festival.world = self
+	festival.z_index = 5
+	add_child(festival)
+	chol_chhoung = CholChhoung.new()
+	chol_chhoung.world = self
+	chol_chhoung.z_index = 6
+	add_child(chol_chhoung)
 	player = Player.new()
 	player.position = Progress.player_pos if Progress.player_pos != Vector2.ZERO else home_position()
 	entities.add_child(player)
+	fishing = Fishing.new()
+	fishing.world = self
+	fishing.z_index = 5
+	add_child(fishing)
 	pests = Pests.new()
 	pests.world = self
 	add_child(pests)
@@ -70,17 +109,55 @@ func _ready() -> void:
 	hint.world = self
 	hint.z_index = 20
 	add_child(hint)
-	night_tint = CanvasModulate.new()
-	add_child(night_tint)
 	for at in L.BARRIERS:
 		_build_barrier(at)
-	var rain_layer := CanvasLayer.new()
-	rain_layer.layer = 5
-	rain_layer.add_child(preload("res://scripts/world/rain.gd").new())
-	add_child(rain_layer)
+	atmosphere = Atmosphere.new()
+	atmosphere.world = self
+	add_child(atmosphere)
 	Story.objectives_changed.connect(refresh_cast)
+	Weather.changed.connect(_reflood)
+	GameClock.hour_changed.connect(func(_h: int) -> void: refresh_cast())   # the peddler comes and goes
+	GameClock.day_started.connect(func(_d: int) -> void: refresh_cast())
 	refresh_cast()
-	_update_tint()
+
+
+## The season turned: the lake rises over its banks, or draws back to the dry-season shore.
+## Rebuilds what depends on where the water is.
+func _reflood() -> void:
+	var now := MapData.paint()
+	if now == tiles:
+		return
+	tiles = now
+	for layer in ground.get_children():
+		if layer is GroundLayer:
+			layer.tiles = tiles
+			layer._rebuild()
+	_build_collision()
+	_build_nav()
+	atmosphere.refresh_masks()
+	for t in Progress.traps.duplicate():   # traps left high and dry on the mud: taken back up
+		if tile_at(Vector2i(t.x, t.y)) != T.WATER:
+			Progress.traps.erase(t)
+			Inventory.add(&"fish_trap")
+			for n in entities.get_children():
+				if n is Prop and n.kind == &"fish_trap" and n.index == t.x + t.y * 1000:
+					n.queue_free()
+	var cell := Vector2i((player.global_position / MapData.TILE).floor())
+	if tile_at(cell) in MapData.SOLID:   # never left standing in the water
+		player.position = find_land(player.position)
+		player.reset_physics_interpolation()
+
+
+## The nearest walkable spot to `at` (searching outwards ring by ring).
+func find_land(at: Vector2) -> Vector2:
+	var c := Vector2i((at / MapData.TILE).floor())
+	for r in range(1, 12):
+		for dy in range(-r, r + 1):
+			for dx in range(-r, r + 1):
+				var q := c + Vector2i(dx, dy)
+				if maxi(absi(dx), absi(dy)) == r and not tile_at(q) in MapData.SOLID:
+					return MapData.cell_bottom(q.x, q.y)
+	return home_position()
 
 
 func home_position() -> Vector2:
@@ -91,6 +168,19 @@ func tile_at(cell: Vector2i) -> int:
 	if cell.x < 0 or cell.y < 0 or cell.x >= MapData.W or cell.y >= MapData.H:
 		return T.FOREST
 	return tiles[cell.y * MapData.W + cell.x]
+
+
+## The kind of water at `cell` for fishing (&"pond", &"river", &"lake", &"paddy"), or &"".
+func water_kind(cell: Vector2i) -> StringName:
+	match tile_at(cell):
+		T.WATER:
+			for w in L.WATERS:
+				if Rect2i(w[1], w[2], w[3], w[4]).has_point(cell):
+					return w[0]
+			return &"river"
+		T.PADDY:
+			return &"paddy" if Weather.is_wet() else &""
+	return &""
 
 
 ## Farmable soil: the garden, the family paddy and any fields they have bought.
@@ -109,9 +199,12 @@ func register_soil() -> void:
 
 ## One static body; solid tiles merged into horizontal runs to keep shape count low.
 func _build_collision() -> void:
+	if _terrain:
+		_terrain.queue_free()
 	var body := StaticBody2D.new()
 	body.collision_layer = Interactable.LAYER_SOLID
 	add_child(body)
+	_terrain = body
 	var s := MapData.TILE
 	for y in MapData.H:
 		var x := 0
@@ -173,8 +266,30 @@ func _place_objects() -> void:
 		npc.setup(id, MapData.cell_bottom(L.NPC_SPOTS[id].x, L.NPC_SPOTS[id].y), 26.0)
 		npcs[id] = npc
 		entities.add_child(npc)
+	if L.NPC_SPOTS.has(&"heng"):   # the peddler's baskets beside him
+		peddler_goods = Decor.new()
+		peddler_goods.setup(&"peddler_goods", MapData.cell_bottom(L.NPC_SPOTS[&"heng"].x + 1.6, L.NPC_SPOTS[&"heng"].y))
+		entities.add_child(peddler_goods)
 	for p in L.PROPS:
 		_add_prop(StringName(p[0]), MapData.cell_bottom(p[1], p[2]))
+	for t in Progress.traps:
+		add_trap(Vector2i(t.x, t.y))
+	for pg in L.PAGES:
+		if not Progress.has_flag(StringName("page_%d" % pg[0])):
+			var page := Prop.new()
+			page.index = pg[0]
+			page.setup(&"lost_page", MapData.cell_bottom(pg[1], pg[2]))
+			entities.add_child(page)
+	for i in L.YARD.size():
+		var spot := Prop.new()
+		spot.index = i
+		spot.setup(&"yard_spot", MapData.cell_bottom(L.YARD[i].x, L.YARD[i].y))
+		entities.add_child(spot)
+	for c in L.CART_STOPS:
+		var cart := Prop.new()
+		cart.field = [c[0]]
+		cart.setup(&"cart_stop", MapData.cell_bottom(c[1], c[2]))
+		entities.add_child(cart)
 	for f in L.FIELDS:
 		var sign := Prop.new()
 		sign.field = f
@@ -198,9 +313,9 @@ func _place_objects() -> void:
 		var ch := preload("res://scripts/objects/chicken.gd").new()
 		ch.setup(MapData.cell_bottom(c[0], c[1]), i % 3 != 0)
 		entities.add_child(ch)
-	dog = Node2D.new()
+	dog = FamilyDog.new()
+	dog.world = self
 	dog.position = MapData.cell_bottom(L.HOME.x + 2, L.HOME.y + 2)
-	dog.draw.connect(func() -> void: Px.dog(dog, 0))
 	entities.add_child(dog)
 
 
@@ -270,6 +385,15 @@ func spot_for(x: float, y: float) -> Vector2:
 	return MapData.cell_center(c) + Vector2(0, 4)
 
 
+## A fish trap (lop) in the water at `cell` (its entry lives in Progress.traps).
+func add_trap(cell: Vector2i) -> Prop:
+	var p := Prop.new()
+	p.index = cell.x + cell.y * 1000
+	p.setup(&"fish_trap", MapData.cell_bottom(cell.x, cell.y))
+	entities.add_child(p)
+	return p
+
+
 func _add_decor(kind: StringName, at: Vector2) -> void:
 	var o := Decor.new()
 	o.setup(kind, at)
@@ -289,12 +413,29 @@ func _add_prop(kind: StringName, at: Vector2) -> void:
 	entities.add_child(p)
 
 
+## Today's routines for the villagers: their usual day, or the festival's.
+func apply_routines() -> void:
+	for i in villagers.size():
+		var v := villagers[i]
+		var normal: Array = L.ROUTINES.get(v.npc_id, [])
+		var fest: Array = festival.routine_for(i, normal) if festival else []
+		v.routine = fest if not fest.is_empty() else normal
+		v.restart_routine()
+
+
 ## Who is in the village depends on the chapter.
 func refresh_cast() -> void:
 	var c := Story.chapter
 	_set_present(&"father", c != Story.Chapter.LONG_ROAD)
 	_set_present(&"mekhum", Story.is_tax_day() or Progress.has_flag(&"mekhum_here"))
 	_set_present(&"vannak", c >= Story.Chapter.LONG_ROAD and not Progress.has_flag(&"vannak_left"))
+	_set_present(&"heng", Village.peddler_here())
+	for n in entities.get_children():
+		if n is Prop and n.kind == &"family_buffalo":
+			n.visible = n.buffalo_home()
+			n.set_deferred("monitorable", n.visible)
+	if peddler_goods:
+		peddler_goods.visible = Village.peddler_here()
 	if c == Story.Chapter.PROLOGUE and not MapData.in_province():
 		_move_npc(&"father", MapData.cell_bottom(12, 20))
 	else:
@@ -363,17 +504,23 @@ func wear_fences() -> void:
 
 func dog_chase(to: Vector2) -> void:
 	var home := dog.position
+	dog.chasing = true
 	var t := create_tween()
 	t.tween_property(dog, "position", to, 0.6)
 	t.tween_property(dog, "position", home, 1.2)
+	t.tween_callback(func() -> void: dog.chasing = false)
 
 
 func _process(delta: float) -> void:
-	_update_tint()
+	_cull_t -= delta
+	if _cull_t <= 0.0:
+		_cull_t = 0.25
+		_cull_processing()
 	_update_cursor()
 	_hint_cooldown -= delta
 	_snake_cooldown -= delta
 	var cell := Vector2i(player.global_position / MapData.TILE)
+	Music.set_wild(jungle.area.has_point(cell))
 	if tile_at(cell) == T.JUNGLE and not Progress.has_flag(&"entered_jungle"):
 		Progress.set_flag(&"entered_jungle")
 		Game.current.toast(tr("MSG_ENTERED_JUNGLE"))
@@ -392,6 +539,17 @@ func _process(delta: float) -> void:
 			Game.current.sfx(&"hurt")
 
 
+## Scenery that only animates or fades processes while it is near the camera: hundreds of
+## trees, ferns and props would otherwise each run every frame (it adds up on a phone).
+func _cull_processing() -> void:
+	var view := Atmosphere.view_rect(self).grow(64)
+	for n in entities.get_children():
+		if n.has_method(&"wants_process"):
+			var on: bool = n.wants_process() and view.has_point(n.position)
+			if n.is_processing() != on:
+				n.set_process(on)
+
+
 ## The first visit to a named place shows its name.
 func _discover(cell: Vector2i) -> void:
 	for a in L.AREAS:
@@ -408,20 +566,3 @@ func _update_cursor() -> void:
 	var cell := player.target_cell()
 	var show := FarmState.soil_at(cell) != FarmState.Soil.NONE and player.closest_interactable() == null
 	farm_layer.set_cursor(cell if show else Vector2i(-1, -1), show and Game.current.tile_action_key(cell) != "")
-
-
-## Day/night colour: dawn → day → dusk → night.
-func _update_tint() -> void:
-	var h := GameClock.minutes / 60.0
-	var keys := [[5.0, Color(0.55, 0.5, 0.7)], [7.0, Color(1, 0.95, 0.9)], [9.0, Color.WHITE],
-		[16.5, Color.WHITE], [18.5, Color(1, 0.8, 0.65)], [20.0, Color(0.38, 0.42, 0.62)], [26.0, Color(0.3, 0.33, 0.52)]]
-	var c: Color = keys[0][1]
-	for i in keys.size() - 1:
-		if h >= keys[i][0] and h < keys[i + 1][0]:
-			c = keys[i][1].lerp(keys[i + 1][1], (h - keys[i][0]) / (keys[i + 1][0] - keys[i][0]))
-	if h >= 26.0:
-		c = keys[-1][1]
-	if Weather.raining():
-		c *= Color(0.78, 0.82, 0.92)
-	night_tint.color = c
-	player.lantern.energy = clampf((h - 18.5) / 1.5, 0.0, 1.0) * 0.9

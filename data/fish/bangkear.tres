@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="FishData" format=3]
+
+[ext_resource type="Script" path="res://scripts/types/fish_data.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+id = &"bangkear"
+waters = Array[StringName]([&"river"])
+season = 1
+from_hour = 18.0
+to_hour = 6.0
+weight = 10.0
+difficulty = 0.5
+min_cm = 15
+max_cm = 28
+legendary = false

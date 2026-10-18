@@ -15,6 +15,8 @@ const MOVE_SAVINGS := 500
 const MOVE_REPUTATION := 10
 const MOVE_COST := 300           # hiring the ox carts and a deposit on the new land
 const NEW_LIFE_SAVINGS := 1000
+const LIFE_REQUESTS := 20   # requests helped with, one of the life goals after the epilogue
+const LIFE_SUGAR := 20      # palm sugar made, another
 const ProvinceData := preload("res://scripts/world/province_data.gd")
 const CORVEE_FEE := 40          # buys out 5 corvée days
 const CORVEE_DAYS := 5
@@ -24,7 +26,10 @@ const START_YEAR := {Chapter.PROLOGUE: 1922, Chapter.LONG_ROAD: 1922, Chapter.BU
 const NOTES: Array[StringName] = [&"NOTE_VILLAGE", &"NOTE_TAX", &"NOTE_1916", &"NOTE_RICE"]
 ## Notes about documented history (the rest describe the game's fiction or daily life).
 ## Every fact must be checked against reliable sources before release.
-const NOTE_FACTS: Array[StringName] = [&"NOTE_TAX", &"NOTE_1916", &"NOTE_ANGKOR", &"NOTE_EKPHNOM", &"NOTE_BATTAMBANG"]
+## Village tales on the lost palm-leaf pages (TALE_1 … TALE_8): the game's own folk-style stories.
+const TALES := 8
+const NOTE_FACTS: Array[StringName] = [&"NOTE_TAX", &"NOTE_1916", &"NOTE_ANGKOR", &"NOTE_EKPHNOM", &"NOTE_BATTAMBANG",
+	&"NOTE_WATER_FESTIVAL", &"NOTE_NEW_YEAR"]
 
 
 ## Grandmother's next untold story, or &"" when she has told them all.
@@ -88,6 +93,7 @@ func start_chapter(c: int) -> void:
 			Inventory.add(&"spinach_seed", 4)
 		Chapter.BUFFALO_NIGHT:
 			Inventory.add(&"hoe")
+			Inventory.add(&"fishing_rod")   # Father's old bamboo rod
 			Inventory.add(&"rice_seed", 6)
 			Inventory.add_money(20)
 			Survival.energy = Survival.max_energy
@@ -124,7 +130,38 @@ func objectives() -> Array[Dictionary]:
 				o.append(_obj("OBJ_HELP_VANNAK", Progress.has_flag(&"helped_vannak")))
 			o.append({"id": "OBJ_PAY_TAX", "text": tr("OBJ_PAY_TAX") % [tax_total(), tax_day], "done": Progress.has_flag(&"tax_resolved")})
 		Chapter.FREE_PLAY:
-			o.append_array(new_life_goals() if MapData.in_province() else province_goals())
+			if MapData.in_province() and Progress.has_flag(&"epilogue_seen"):
+				o.append_array(life_goals())
+			else:
+				o.append_array(new_life_goals() if MapData.in_province() else province_goals())
+	return o
+
+
+## After the epilogue: the things a good life in the village is made of.
+func life_goals() -> Array[Dictionary]:
+	var o: Array[Dictionary] = []
+	var kinds := 0
+	for id in Db.fish:
+		if Progress.count(StringName("fish_" + String(id))) > 0:
+			kinds += 1
+	o.append({"id": "LIFE_FISH", "text": tr("LIFE_FISH") % [kinds, Db.fish.size()], "done": kinds >= Db.fish.size()})
+	o.append(_obj("LIFE_FRIEND", Village.friendship.values().any(func(p: int) -> bool: return p >= Village.HEART * Village.MAX_HEARTS)))
+	o.append(_obj("LIFE_RACE", Progress.count(&"races_won") > 0))
+	o.append({"id": "LIFE_REQUESTS", "text": tr("LIFE_REQUESTS") % [mini(Village.requests_done, LIFE_REQUESTS), LIFE_REQUESTS],
+		"done": Village.requests_done >= LIFE_REQUESTS})
+	o.append(_obj("LIFE_STUPAS", Progress.has_flag(&"stupas_done")))
+	o.append({"id": "LIFE_HOME", "text": tr("LIFE_HOME") % [Progress.yard.size(), ProvinceData.YARD.size()],
+		"done": Progress.yard.size() >= ProvinceData.YARD.size()})
+	var stories := 0
+	var all_stories := 0
+	for id: StringName in Village.HEART_EVENTS:
+		for e: Array in Village.HEART_EVENTS[id]:
+			all_stories += 1
+			if Progress.has_flag(StringName("heart_%s_%d" % [id, e[0]])):
+				stories += 1
+	o.append({"id": "LIFE_STORIES", "text": tr("LIFE_STORIES") % [stories, all_stories], "done": stories >= all_stories})
+	var sugar := Progress.count(&"made_palm_sugar")
+	o.append({"id": "LIFE_SUGAR", "text": tr("LIFE_SUGAR") % [mini(sugar, LIFE_SUGAR), LIFE_SUGAR], "done": sugar >= LIFE_SUGAR})
 	return o
 
 
@@ -216,6 +253,10 @@ func check() -> void:
 				_request_session(&"ending")   # also replays if the app closed during the ending
 			elif tax_day > 0 and GameClock.day > tax_day:
 				_request_session(&"tax_missed")
+		Chapter.FREE_PLAY:
+			if MapData.in_province() and not Progress.has_flag(&"epilogue_seen") \
+					and new_life_goals().all(func(g: Dictionary) -> bool: return g.done):
+				_request_session(&"epilogue")
 	_checking = false
 
 

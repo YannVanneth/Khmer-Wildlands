@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://scripts/types/recipe_data.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+id = &"num_plae_ai"
+result = &"num_plae_ai"
+result_amount = 1
+inputs = Dictionary[StringName, int]({
+&"rice": 1,
+&"palm_sugar": 1
+})
+station = &"campfire"
+unlocked_by_flag = &""

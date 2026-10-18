@@ -166,6 +166,32 @@ def ic_coin():
     c.outline(P["ink"]); return c
 
 
+def ic_heart(full=True):
+    c = _i()   # friendship hearts
+    col = P["red"] if full else P["lacquer_lt"]
+    c.stamp([".XX...XX.", "XXXX.XXXX", "XXXXXXXXX", "XXXXXXXXX", ".XXXXXXX.", "..XXXXX..", "...XXX...", "....X...."],
+            {"X": col}, 1, 2)
+    c.px(2, 3, P["pink"] if full else P["lacquer"]); c.px(3, 3, P["pink"] if full else P["lacquer"])
+    c.outline(P["ink"]); return c
+
+
+def ic_gift():
+    c = _i()   # a gift wrapped in a krama, tied on top
+    c.rect(2, 5, 8, 6, P["krama_blue"]); c.rect(2, 5, 8, 1, P["krama_lt"])
+    for x in (4, 7):
+        c.rect(x, 5, 1, 6, P["krama_lt"])
+    c.ellipse(4.5, 3.5, 1.6, 1.4, P["krama_blue"]); c.ellipse(7.5, 3.5, 1.6, 1.4, P["krama_blue"])
+    c.outline(P["ink"]); return c
+
+
+def ic_board():
+    c = _i()   # the sala board with palm-leaf notes
+    c.rect(1, 2, 10, 7, P["wood"]); c.rect(1, 2, 10, 1, P["wood_lt"])
+    c.rect(2, 3, 3, 4, P["palmleaf"]); c.rect(6, 4, 4, 3, P["palmleaf"]); c.px(3, 4, P["wood_dk"]); c.px(8, 5, P["wood_dk"])
+    c.rect(2, 9, 1, 3, P["wood_dk"]); c.rect(9, 9, 1, 3, P["wood_dk"])
+    c.outline(P["ink"]); return c
+
+
 def ic_moon():
     c = _i()
     c.ellipse(6, 6, 4.5, 4.5, P["cream"])
@@ -173,6 +199,69 @@ def ic_moon():
         for x in range(12):
             if (x + 0.5 - 8.5) ** 2 + (y + 0.5 - 4.5) ** 2 < 11:
                 c.p[y][x] = None
+    c.outline(P["ink"]); return c
+
+
+def moon_phase(k):
+    """The moon in 8 phases (0 new, 4 full); waxing lit on the right, waning on the left."""
+    c = _i()
+    lit_frac = (1 - __import__("math").cos(__import__("math").tau * k / 8)) / 2
+    for y in range(12):
+        for x in range(12):
+            dx, dy = (x + 0.5 - 6) / 4.6, (y + 0.5 - 6) / 4.6
+            if dx * dx + dy * dy > 1:
+                continue
+            half = (1 - dy * dy) ** 0.5            # the disc's half-width on this row
+            edge = half * (1 - 2 * lit_frac)          # the terminator
+            lit = dx > edge if k <= 4 else -dx > edge
+            c.px(x, y, P["cream"] if lit else P["lacquer_lt"])
+    c.outline(P["ink"]); return c
+
+
+def ic_map():
+    c = _i()   # a folded paper map with a red mark
+    c.poly([(1, 2), (4, 1), (8, 2), (11, 1), (11, 10), (8, 11), (4, 10), (1, 11)], P["cream"])
+    c.line(4, 1, 4, 10, P["sand_dk"]); c.line(8, 2, 8, 11, P["sand_dk"])
+    c.line(2, 7, 6, 5, P["w2"]); c.px(9, 5, P["red"]); c.px(10, 5, P["red"]); c.px(9, 6, P["red"])
+    c.outline(P["ink"]); return c
+
+
+def ic_calendar():
+    c = _i()   # a page with rings and a marked day
+    c.rect(1, 2, 10, 9, P["cream"]); c.rect(1, 2, 10, 3, P["red"])
+    c.px(3, 1, P["ink"]); c.px(8, 1, P["ink"])
+    for y in (6, 8):
+        for x in (3, 5, 7, 9):
+            c.px(x, y, P["sand_dk"])
+    c.px(7, 8, P["red"])
+    c.outline(P["ink"]); return c
+
+
+def ic_book():
+    c = _i()   # a palm-leaf guide book, bound with cord
+    c.rect(1, 3, 10, 7, P["palmleaf"]); c.rect(1, 3, 10, 1, P["palmleaf_dk"]); c.rect(1, 9, 10, 1, P["palmleaf_dk"])
+    for y in (5, 7):
+        c.line(3, y, 9, y, P["wood_dk"])
+    c.px(6, 2, P["red"]); c.px(6, 10, P["red"])
+    c.outline(P["ink"]); return c
+
+
+def ic_camera():
+    c = _i()   # a box camera
+    c.rect(1, 3, 10, 7, P["lacquer_lt"]); c.rect(2, 2, 3, 1, P["lacquer_lt"])
+    c.ellipse(6, 6.5, 2.6, 2.6, P["stone_dk"]); c.ellipse(6, 6.5, 1.4, 1.4, P["w4"]); c.px(5, 6, P["white"])
+    c.px(9, 4, P["gold"])
+    c.outline(P["ink"]); return c
+
+
+def ic_gear():
+    c = _i()   # a cog wheel
+    import math as _m
+    for k in range(8):
+        a = _m.tau * k / 8
+        c.rect(int(round(6 + _m.cos(a) * 4.5)) - 1, int(round(6 + _m.sin(a) * 4.5)) - 1, 2, 2, P["stone"])
+    c.ellipse(6, 6, 3.6, 3.6, P["stone"]); c.ellipse(6, 6, 1.4, 1.4, P["lacquer"])
+    c.px(4, 4, P["stone_lt"])
     c.outline(P["ink"]); return c
 
 
@@ -241,6 +330,7 @@ PORTRAIT = {   # hair style, extra, hair colour key
     "chea": ("short", "beard"), "nary": ("bun", None), "rith": ("short", "wrap"), "mealea": ("bun", "earrings"),
     "samnang": ("short", None),
     "kosal": ("short", "wrap"), "sophea": ("bun", "earrings"), "lim": ("short", "cap"),
+    "heng": ("short", "wrap"),
 }
 GREY = {"grandma", "ta_mao", "chea"}
 KRAMA_NECK = {"dara": "krama_blue", "father": "krama_brown", "ta_mao": "krama_blue", "dara_child": "krama_blue",
@@ -248,7 +338,8 @@ KRAMA_NECK = {"dara": "krama_blue", "father": "krama_brown", "ta_mao": "krama_bl
               "samnang": "krama_blue"}
 
 
-def portrait(who):
+def portrait(who, happy=False):
+    """A villager's head and shoulders for the dialogue box; `happy`: smiling eyes and a grin."""
     c = Canvas(40, 40)
     cl = CLOTHES["dara" if who == "dara_child" else who]
     shirt, shirt_sh = hexc(cl[0]), hexc(cl[1])
@@ -281,11 +372,19 @@ def portrait(who):
     # eyes, brows, nose, mouth, blush
     ey = hy + 1
     for ex in (hx - 4, hx + 3):
-        c.rect(ex, ey, 2, 2, P["eye"]); c.px(ex, ey, P["white"])
-        c.rect(ex - 1, ey - 2, 3, 1, hair if who not in GREY else P["grey_hl"])
+        if happy:   # eyes creased shut in a smile
+            c.px(ex - 1, ey + 1, P["eye"]); c.px(ex, ey, P["eye"]); c.px(ex + 1, ey, P["eye"]); c.px(ex + 2, ey + 1, P["eye"])
+        else:
+            c.rect(ex, ey, 2, 2, P["eye"]); c.px(ex, ey, P["white"])
+        c.rect(ex - 1, ey - 2 - (1 if happy else 0), 3, 1, hair if who not in GREY else P["grey_hl"])
     c.px(hx, ey + 3, P["skin_sh"])
-    c.rect(hx - 1, ey + 5, 3, 1, darker(P["blush"], 0.2))
-    c.rect(hx - 7, ey + 3, 2, 1, P["blush"]); c.rect(hx + 5, ey + 3, 2, 1, P["blush"])
+    if happy:   # a wide grin, rosier cheeks
+        c.rect(hx - 2, ey + 5, 5, 1, darker(P["blush"], 0.35)); c.px(hx - 3, ey + 4, darker(P["blush"], 0.35))
+        c.px(hx + 3, ey + 4, darker(P["blush"], 0.35)); c.rect(hx - 1, ey + 6, 3, 1, P["blush"])
+        c.rect(hx - 7, ey + 3, 3, 1, P["blush"]); c.rect(hx + 5, ey + 3, 3, 1, P["blush"])
+    else:
+        c.rect(hx - 1, ey + 5, 3, 1, darker(P["blush"], 0.2))
+        c.rect(hx - 7, ey + 3, 2, 1, P["blush"]); c.rect(hx + 5, ey + 3, 2, 1, P["blush"])
     # hair on top (a monk's head is shaved: just a faint shadow)
     top = hy - ry
     if style == "shaved":
@@ -382,7 +481,13 @@ def build_all(save, out):
     save(f"{out}/icon_close.png", ic_close())
     for name, fn in [("hunger", ic_hunger), ("energy", ic_energy), ("health", ic_health), ("coin", ic_coin),
                      ("moon", ic_moon), ("rain", ic_rain), ("wet", ic_wet), ("dry", ic_dry), ("bag", ic_bag),
-                     ("craft", ic_craft), ("menu", ic_menu), ("scroll", ic_scroll)]:
+                     ("craft", ic_craft), ("menu", ic_menu), ("scroll", ic_scroll), ("heart", ic_heart),
+                     ("heart_empty", lambda: ic_heart(False)), ("gift", ic_gift), ("board", ic_board),
+                     ("map", ic_map), ("calendar", ic_calendar), ("book", ic_book), ("camera", ic_camera),
+                     ("gear", ic_gear)]:
         save(f"{out}/icon_{name}.png", fn())
+    for k in range(8):
+        save(f"{out}/moon_{k}.png", moon_phase(k))
     for who in PORTRAIT:
         save(f"{out}/portrait_{who}.png", portrait(who))
+        save(f"{out}/portrait_{who}_happy.png", portrait(who, happy=True))

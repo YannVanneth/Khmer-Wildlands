@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://scripts/types/item_data.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+id = &"samlor_korko"
+name_key = "ITEM_SAMLOR_KORKO"
+kind = 1
+color = Color(0.35, 0.6, 0.3, 1)
+buy_price = 0
+sell_price = 30
+food_hunger = 75.0
+food_energy = 30.0
+food_health = 10.0
+plants_crop = &""
+buff = &"strong"
+buff_minutes = 240

@@ -640,6 +640,35 @@ def crop(kind, stage):
         if stage == 3:
             c.rect(9, b - 11, 2, 5, P["corn"]); c.px(9, b - 11, lighter(P["corn"], 0.4)); c.px(10, b - 7, P["corn_dk"])
             c.px(7, b - h - 1, P["thatch_lt"]); c.px(9, b - h - 1, P["thatch_lt"]); c.px(8, b - h - 2, P["thatch_lt"])
+    elif kind == "cucumber":   # a vine climbing a little bamboo A-frame
+        if stage >= 2:
+            c.line(4, b, 8, b - 15, P["bamboo_dk"]); c.line(12, b, 8, b - 15, P["bamboo_dk"])
+            c.line(5, b - 8, 11, b - 8, P["bamboo"])
+        n = {1: 2, 2: 5, 3: 7}[stage]
+        for i in range(n):
+            x, y = (6, 9, 7, 10, 5, 11, 8)[i], b - 2 - i * 2
+            c.ellipse(x, y, 2, 1.5, P["leaf"] if i % 2 else P["leaf_lt"])
+        if stage == 3:
+            for x, y in ((6, b - 6), (10, b - 9)):
+                c.rect(x, y, 2, 4, P["leaf_dk"]); c.px(x, y, P["leaf_xl"])
+    elif kind == "chili":   # a small bushy plant; red pods when ripe
+        r = {1: 2, 2: 4, 3: 5}[stage]
+        c.line(8, b, 8, b - r - 1, P["leaf_dk"])
+        c.ellipse(8, b - r - 1, r, r * 0.8, P["leaf_dk"])
+        c.ellipse(7.5, b - r - 2, r - 1, r * 0.6, P["leaf"])
+        if stage == 3:
+            for x, y in ((5, b - 5), (10, b - 4), (7, b - 8), (11, b - 7), (8, b - 3)):
+                c.rect(x, y, 1, 2, P["red"])
+    elif kind == "pumpkin":   # a sprawling vine with big leaves; the pumpkin sits on the ground
+        n = {1: 1, 2: 3, 3: 4}[stage]
+        for i, (x, y) in enumerate(((8, b - 2), (4, b - 3), (12, b - 4), (6, b - 7))[:n]):
+            c.ellipse(x, y, 3, 2.2, P["leaf"] if i % 2 else P["leaf_lt"])
+            c.px(x, y, P["leaf_dk"])
+        if stage >= 2:
+            c.line(2, b, 14, b - 2, P["leaf_dk"])
+        if stage == 3:
+            c.ellipse(10, b - 2, 4, 3, P["orange"]); c.line(10, b - 5, 10, b, P["clay"])
+            c.px(8, b - 3, lighter(P["orange"], 0.35)); c.px(10, b - 6, P["leaf_dk"])
     else:   # water spinach
         if stage == 1:
             c.ellipse(6, b - 2, 2, 1.2, P["leaf"]); c.ellipse(10, b - 3, 2, 1.2, P["leaf_lt"])
@@ -1014,8 +1043,9 @@ def naga_head():
         c.px(hx, hy, P["sandstone_xd"])
     c.ellipse(13, 18, 5, 5, P["sandstone"])
     c.px(12, 18, P["sandstone_xd"]); c.px(15, 18, P["sandstone_xd"])
+    rnd = random.Random(4)
     for _ in range(6):
-        c.px(random.randrange(5, 21), random.randrange(10, 28), P["moss"])
+        c.px(rnd.randrange(5, 21), rnd.randrange(10, 28), P["moss"])
     return finish(c)
 
 
@@ -1209,8 +1239,493 @@ def rice_mill():
     return finish(c)
 
 
+def notice_board():
+    """The sala board: palm-leaf notes tied to a plank under a little thatch roof,
+    where neighbours leave word of what they need."""
+    c = Canvas(30, 34)
+    c.rect(4, 31, 22, 3, P["shadow"])
+    c.rect(5, 12, 2, 21, P["wood_dk"]); c.rect(23, 12, 2, 21, P["wood_dk"])          # posts
+    c.rect(5, 12, 1, 21, P["wood"]); c.rect(23, 12, 1, 21, P["wood"])
+    c.rect(3, 12, 24, 13, P["wood"]); c.rect(3, 12, 24, 1, P["wood_lt"]); c.rect(3, 24, 24, 1, P["wood_dk"])
+    for x in range(3, 27, 5):
+        c.rect(x, 13, 1, 11, P["wood_dk"])
+    for x, y, w, h in ((5, 14, 5, 7), (11, 15, 6, 5), (18, 14, 6, 8)):              # palm-leaf notes
+        c.rect(x, y, w, h, P["palmleaf"]); c.rect(x, y, w, 1, lighter(P["palmleaf"], 0.3))
+        for yy in range(y + 2, y + h - 1, 2):
+            c.rect(x + 1, yy, w - 2, 1, P["palmleaf_dk"])
+        c.px(x + w // 2, y, P["red"])                                              # a pin of red thread
+    c.poly([(0, 13), (6, 4), (24, 4), (30, 13)], P["thatch"])
+    _thatch_rows(c, 4, 13, P["thatch"], P["thatch_dk"], P["thatch_lt"])
+    c.rect(0, 12, 30, 1, P["thatch_xd"])
+    return finish(c)
+
+
+def race_boat(f, team):
+    """A festival racing boat seen from above, bow up: a long narrow hull with a painted
+    naga-head prow and a double row of paddlers; frame 0/1 = paddles forward/back."""
+    c = Canvas(18, 64)
+    hull, trim, cloth = (("wood_dk", "gold", "krama_blue") if team == 0 else ("wood_xd", "tile_green", "krama"))
+    c.poly([(9, 2), (13, 10), (13, 56), (9, 63), (5, 56), (5, 10)], P[hull])
+    c.poly([(9, 4), (12, 11), (12, 55), (9, 61), (6, 55), (6, 11)], P["wood"])
+    c.line(5, 10, 5, 56, P[trim]); c.line(13, 10, 13, 56, P[trim])
+    c.ellipse(9, 4, 2, 3, P[trim]); c.px(9, 2, P["red"])                    # naga head at the prow
+    c.rect(8, 58, 3, 4, P[trim])                                               # curled tail
+    for i, y in enumerate(range(15, 54, 7)):
+        for side in (-1, 1):
+            c.rect(9 - 2 if side < 0 else 9 + 1, y, 2, 2, P["hair"])               # paddlers' heads
+            c.px(9 - 2 if side < 0 else 10, y + 2, P[cloth])                        # krama on the shoulders
+            dy = -3 if f == 0 else 3                                                 # paddles dipping forward / pulling back
+            c.line(9 + side * 4, y + 1, 9 + side * 6, y + 1 + dy, P["wood_lt"])
+            c.rect(9 + side * 6 - (1 if side < 0 else 0), y + 1 + dy, 2, 1, P["palmleaf"])   # paddle blade
+    c.rect(8, 9, 2, 2, P["red"])                                               # the drummer at the front
+    return finish(c)
+
+
+def sand_stupa(built):
+    """A sand mound heaped in the pagoda grounds at Khmer New Year; when finished it is
+    shaped into a little stupa with a flag, flowers and incense."""
+    c = Canvas(18, 22)
+    c.ellipse(9, 19, 8, 3, P["sand_dk"])
+    if not built:
+        c.ellipse(9, 17, 6, 3.5, P["sand"]); c.ellipse(8, 16, 3, 1.5, P["sand_lt"])
+        return finish(c)
+    c.poly([(2, 19), (9, 7), (16, 19)], P["sand"])
+    for y in (11, 15):
+        for x in range(18):
+            if c.get(x, y) == P["sand"]:
+                c.px(x, y, P["sand_dk"])
+    c.poly([(3, 19), (9, 8), (8, 19)], P["sand_lt"])
+    c.line(9, 1, 9, 7, P["wood_dk"])                                           # flag pole
+    for i, col in enumerate(("krama_blue", "yellow", "red", "white", "orange")):   # Buddhist flag
+        c.rect(10, 1 + i, 4, 1, P[col])
+    for x in (4, 14):
+        c.px(x, 18, P["pink"]); c.px(x + 1, 18, P["yellow"])                   # flowers at the foot
+    c.line(12, 14, 12, 17, P["clay"]); c.px(12, 13, P["fire"])                 # an incense stick
+    return finish(c)
+
+
+def peddler_goods():
+    """The peddler's two baskets and carrying pole set down on a mat: cloth, pots, lamps."""
+    c = Canvas(40, 18)
+    c.rect(1, 14, 38, 3, P["palmleaf"]); c.rect(1, 14, 38, 1, P["palmleaf_dk"])
+    for x in (9, 30):
+        c.ellipse(x, 11, 7, 4, P["bamboo_dk"]); c.ellipse(x, 10, 6, 3, P["bamboo"])
+        for k in range(-5, 6, 2):
+            c.px(x + k, 12, P["bamboo_dk"])
+    c.rect(5, 6, 4, 3, P["purple"]); c.rect(9, 6, 4, 3, P["krama_blue"]); c.px(6, 6, P["gold_lt"])       # cloth
+    c.ellipse(27, 7, 2.5, 2.5, P["clay"]); c.ellipse(33, 7, 2, 2, P["gold_dk"])                            # a pot, a lamp
+    c.px(33, 6, P["fire_lt"])
+    c.line(2, 3, 38, 3, P["bamboo_dk"]); c.line(9, 3, 9, 6, P["wood_xd"]); c.line(30, 3, 30, 5, P["wood_xd"])
+    return finish(c)
+
+
+def lost_page():
+    """A bundle of palm-leaf pages (sleuk rith) tied with red thread, lost in the grass."""
+    c = Canvas(14, 9)
+    for i, y in enumerate((2, 4, 6)):
+        c.rect(1 + i, y, 11, 2, P["palmleaf"] if i % 2 == 0 else lighter(P["palmleaf"], 0.2))
+        c.rect(1 + i, y + 1, 11, 1, P["palmleaf_dk"])
+        for x in range(3 + i, 11 + i, 2):
+            c.px(x, y, P["wood_dk"])                     # lines of writing
+    c.rect(6, 2, 1, 6, P["red"])
+    return finish(c)
+
+
+# --- yard decorations (placed by the player on the yard spots) ---------------------------
+
+def flower_pots():
+    c = Canvas(20, 16)
+    for x, col in ((5, "pink"), (14, "yellow")):
+        c.poly([(x - 4, 9), (x + 4, 9), (x + 3, 15), (x - 3, 15)], P["clay"])
+        c.rect(x - 4, 9, 9, 1, P["clay_dk"])
+        c.ellipse(x, 6, 4, 3, P["leaf"]); c.ellipse(x - 1, 5, 2, 1.5, P["leaf_lt"])
+        for dx, dy in ((-2, 5), (1, 4), (2, 7), (-1, 7)):
+            c.px(x + dx, dy, P[col])
+    return finish(c)
+
+
+def hanging_lantern():
+    c = Canvas(14, 30)
+    c.rect(6, 4, 2, 26, P["bamboo_dk"]); c.rect(6, 4, 1, 26, P["bamboo"])        # bamboo post
+    c.rect(6, 3, 6, 1, P["bamboo_dk"]); c.px(11, 4, P["wood_xd"])                 # arm
+    c.ellipse(11, 9, 2.5, 3.5, P["red"]); c.ellipse(10.5, 8.5, 1.2, 2, P["orange"])   # paper lantern
+    c.rect(10, 5, 3, 1, P["gold_dk"]); c.rect(10, 12, 3, 1, P["gold_dk"]); c.px(11, 13, P["yellow"])
+    return finish(c)
+
+
+def bench():
+    c = Canvas(26, 14)
+    c.rect(1, 6, 24, 3, P["bamboo"]); c.rect(1, 6, 24, 1, P["bamboo_lt"]); c.rect(1, 8, 24, 1, P["bamboo_dk"])
+    for x in (3, 21):
+        c.rect(x, 9, 2, 5, P["bamboo_dk"])
+    c.rect(1, 2, 24, 2, P["bamboo"]); c.rect(1, 2, 24, 1, P["bamboo_lt"])          # backrest
+    for x in (3, 21):
+        c.rect(x, 2, 1, 5, P["bamboo_dk"])
+    return finish(c)
+
+
+def lotus_jar():
+    c = Canvas(20, 20)
+    c.ellipse(10, 13, 8, 6, P["clay"]); c.ellipse(8, 11, 3, 3, lighter(P["clay"], 0.25))
+    c.ellipse(10, 8, 7, 2, P["clay_dk"]); c.ellipse(10, 8, 6, 1.5, P["w2"])         # water in the mouth
+    c.ellipse(7, 8, 2, 1, P["leaf"]); c.ellipse(13, 8, 2, 1, P["leaf_lt"])          # pads
+    c.line(10, 8, 10, 3, P["leaf_dk"]); c.ellipse(10, 2.5, 2, 2, P["lotus"]); c.px(10, 1, P["white"])
+    return finish(c)
+
+
+def bougainvillea():
+    c = Canvas(24, 26)
+    c.line(12, 25, 12, 14, P["trunk_dk"]); c.line(12, 14, 7, 9, P["trunk_dk"]); c.line(12, 14, 17, 8, P["trunk_dk"])
+    c.ellipse(12, 10, 10, 8, P["leaf_dk"])
+    for x, y in ((6, 7), (10, 4), (15, 5), (18, 9), (8, 12), (14, 12), (11, 8), (5, 11), (17, 13)):
+        c.ellipse(x, y, 2, 1.6, P["pink"] if (x + y) % 3 else P["lotus"])
+    c.px(10, 4, P["white"]); c.px(15, 5, P["white"])
+    c.ellipse(12, 24, 5, 2, P["clay"])
+    return finish(c)
+
+
+def egret(f):
+    """Great egret, the white heron of Cambodian rice fields, facing right:
+    0 standing, 1 pecking at the water, 2-3 flying (wings up / down)."""
+    c = Canvas(20, 20)
+    W, Wd = P["white"], P["grey"]
+    if f < 2:
+        c.ellipse(9, 13, 4.5, 2.5, W)                        # body
+        c.poly([(5, 12), (1, 15), (6, 14)], W)               # tail plumes
+        c.px(8, 12, P["grey_hl"]); c.rect(7, 14, 4, 1, Wd)
+        if f == 0:                                           # S-curved neck up
+            for x, y in ((12, 11), (13, 10), (13, 9), (12, 8), (12, 7), (13, 6)):
+                c.px(x, y, W)
+            c.ellipse(14, 5, 1.5, 1.2, W)
+        else:                                                # neck stretched down
+            for x, y in ((13, 12), (14, 13), (15, 14), (16, 15)):
+                c.px(x, y, W)
+            c.ellipse(17, 16, 1.4, 1.2, W)
+        finish(c, ink=True)
+        if f == 0:
+            c.line(16, 5, 19, 6, P["beak"]); c.px(14, 4, P["eye"])
+        else:
+            c.line(18, 17, 19, 19, P["beak"]); c.px(17, 16, P["eye"])
+        c.line(8, 16, 8, 19, P["hair"]); c.line(10, 16, 11, 19, P["hair"])   # long dark legs
+        return c
+    c.ellipse(10, 11, 5, 2, W)                               # body in flight
+    c.ellipse(15, 10, 1.6, 1.3, W)                           # head, neck tucked in
+    if f == 2:
+        c.poly([(8, 10), (12, 10), (15, 1), (10, 3)], W)     # wings up
+        c.line(11, 4, 14, 2, Wd)
+    else:
+        c.poly([(7, 12), (12, 12), (12, 19), (6, 17)], Wd)   # wings down
+    finish(c, ink=True)
+    c.line(17, 10, 19, 11, P["beak"]); c.px(15, 10, P["eye"])
+    c.line(4, 11, 1, 12, P["hair"])                          # legs trailing behind
+    return c
+
+
+# --- the jungle -------------------------------------------------------------------------
+
+def jungle_tree(v):
+    """A forest giant (a dipterocarp, chheuteal): a pale straight trunk standing on plank-like
+    buttress roots, a high layered crown, and lianas hanging out of it. v: crown shape."""
+    c = Canvas(64, 88)
+    r = random.Random(53 + v * 29)
+    top = 30
+    c.rect(28, top, 8, 58, P["bark"])
+    c.rect(28, top, 1, 58, P["bark_lt"]); c.rect(34, top, 2, 58, P["bark_dk"])
+    # buttress roots: thin plank fins running out from the trunk to the ground
+    for x0, x1, y0 in ((28, 15, 66), (36, 50, 64), (30, 23, 76), (34, 42, 75)):
+        left = x1 < 32
+        d = 1 if left else -1
+        c.poly([(x0, y0), (x1, 87), (x1 + 4 * d, 88), (x0 + d, y0 + 9)], P["bark"] if left else P["bark_dk"])
+        c.line(x0, y0, x1, 87, P["bark_lt"] if left else P["bark"])
+    for _ in range(14):   # flaking bark and lichen
+        x, y = r.randrange(29, 34), r.randrange(top + 6, 80)
+        c.px(x, y, P["bark_dk"] if r.random() < 0.6 else P["stone_lt"])
+    for y in range(top + 30, top + 40):
+        c.px(29 + (y % 3), y, P["moss"])
+    c.line(31, top + 8, 17, top - 2, P["trunk"]); c.line(32, top + 8, 18, top - 2, P["trunk_dk"])
+    c.line(33, top + 6, 47, top - 4, P["trunk"]); c.line(34, top + 6, 48, top - 4, P["trunk_dk"])
+    dk, md, lt = P["canopy_dk"], P["canopy"], P["canopy_lt"]
+    if v == 0:   # a rounded crown of big leafy clumps, hanging low around the trunk
+        for x, y, rx, ry in ((11, 25, 10, 9), (53, 24, 10, 9), (32, 20, 30, 15), (22, 33, 9, 5), (43, 32, 9, 5)):
+            c.ellipse(x, y, rx, ry, dk)
+        for x, y, rx, ry in ((13, 20, 11, 9), (50, 19, 12, 9), (31, 13, 15, 10), (22, 9, 9, 6), (42, 9, 9, 6),
+                             (24, 26, 8, 5), (40, 25, 8, 5)):
+            c.ellipse(x, y, rx, ry, md)
+        for x, y, rx, ry in ((22, 6, 7, 3.5), (40, 7, 6, 3), (10, 15, 5, 3), (47, 14, 6, 3), (31, 11, 5, 2.5),
+                             (21, 23, 4, 2)):
+            c.ellipse(x, y, rx, ry, lt)
+    else:        # a flat umbrella crown, spread wide above the others
+        c.ellipse(32, 17, 31, 11, dk)
+        for x, y, rx, ry in ((15, 16, 14, 8), (48, 15, 14, 8), (32, 11, 16, 8)):
+            c.ellipse(x, y, rx, ry, md)
+        for x, y, rx, ry in ((14, 12, 8, 3), (46, 11, 8, 3), (30, 7, 9, 3)):
+            c.ellipse(x, y, rx, ry, lt)
+    for _ in range(12):
+        c.px(r.randrange(6, 58), r.randrange(3, 14), P["leaf_xl"])
+    for _ in range(16):   # shadowed leaves under the crown
+        x = r.randrange(4, 60)
+        c.px(x, (35 if v == 0 else 26) - r.randrange(0, 4) - abs(x - 32) // 6, darker(dk, 0.25))
+    # lianas hanging from the crown
+    bottom = 31 if v == 0 else 25
+    for x, n in (((8, 12), (19, 16), (45, 10), (55, 14)) if v == 0 else ((9, 12), (24, 24), (41, 18), (56, 10))):
+        for y in range(bottom, bottom + n):
+            c.px(x + (1 if (y // 5) % 2 else 0), y, P["leaf_dk"])
+            if y % 4 == 0:
+                c.px(x + (2 if (y // 4) % 2 else -1), y, P["leaf"])
+    return finish(c)
+
+
+def fern(v):
+    """Jungle floor plants (walk-through): 0 a fern, 1 wild ginger with a red flower, 2 taro leaves."""
+    c = Canvas(22, 18)
+    if v == 0:
+        for tx, ty in ((1, 9), (4, 3), (11, 1), (18, 3), (21, 9), (7, 13), (15, 13)):
+            n = max(abs(tx - 11), abs(ty - 17))
+            for i in range(1, n + 1):
+                x = round(11 + (tx - 11) * i / n)
+                y = round(17 + (ty - 17) * i / n + math.sin(i / n * math.pi) * -1.5)
+                c.px(x, y, P["leaf_dk"])
+                if i % 2 == 0 and i < n:   # leaflets either side of the stem
+                    c.px(x - 1, y - 1, P["leaf"]); c.px(x + 1, y - 1, P["leaf_lt"] if ty < 6 else P["leaf"])
+    elif v == 1:
+        for x0, x1, y1 in ((9, 4, 2), (10, 9, 0), (12, 15, 1), (13, 19, 5), (8, 2, 7)):
+            c.line(x0, 17, x1, y1, P["leaf"]); c.line(x0 + 1, 17, x1 + 1, y1 + 1, P["leaf_dk"])
+            c.px(x1, y1, P["leaf_lt"])
+        c.ellipse(15, 12, 2, 3, P["red"]); c.px(14, 10, P["pink"]); c.px(15, 13, P["krama"])
+        c.line(15, 15, 15, 17, P["leaf_dk"])
+    else:
+        for cx, cy, s in ((6, 8, 5), (15, 6, 6), (12, 12, 4)):
+            c.line(11, 17, cx, cy + s - 2, P["leaf_dk"])
+            c.ellipse(cx, cy, s, s * 0.7, P["canopy"])
+            c.ellipse(cx - 1, cy - 1, s * 0.5, s * 0.35, P["canopy_lt"])
+            c.line(cx, cy - int(s * 0.6), cx, cy + int(s * 0.6), P["canopy_dk"])
+    return finish(c)
+
+
+def fallen_log():
+    """A mossy fallen trunk with bracket fungus and a fern growing on it."""
+    c = Canvas(36, 16)
+    c.rect(2, 7, 30, 7, P["trunk"]); c.rect(2, 7, 30, 1, lighter(P["trunk"], 0.15)); c.rect(2, 13, 30, 1, P["trunk_dk"])
+    for x in range(4, 30, 5):
+        c.px(x, 10, P["trunk_dk"]); c.px(x + 2, 11, P["trunk_dk"])
+    c.ellipse(32, 10.5, 3, 3.6, P["wood_lt"]); c.ellipse(32, 10.5, 1.6, 2, P["wood"]); c.px(32, 10, P["wood_dk"])
+    for x in range(3, 26):   # moss along the top
+        if (x * 7) % 5 < 3:
+            c.px(x, 6, P["moss"]); c.px(x, 7, P["leaf"])
+    for x in (9, 12, 21):   # bracket fungus
+        c.rect(x, 11, 3, 1, P["cream"]); c.px(x + 1, 12, P["sand_dk"])
+    for tx, ty in ((14, 0), (17, 1), (11, 2), (20, 3)):
+        c.line(16, 6, tx, ty, P["leaf"])
+    return finish(c)
+
+
+def jungle_floor(v):
+    """Flat clutter on the jungle floor, drawn under everything: 0 leaf litter, 1 mushrooms,
+    2 a mossy stone, 3 a fern sprig, 4 roots, 5 a twig and leaves."""
+    c = Canvas(16, 12)
+    r = random.Random(7 + v * 13)
+    if v in (0, 5):
+        for _ in range(5 if v == 0 else 3):
+            x, y = r.randrange(1, 14), r.randrange(2, 11)
+            col = r.choice([P["litter"], P["litter_dk"], P["thatch_xd"], P["palmleaf_dk"]])
+            c.rect(x, y, 2, 1, col); c.px(x + (1 if r.random() < 0.5 else 0), y - 1, col)
+        if v == 5:
+            c.line(2, 9, 13, 6, P["trunk_dk"]); c.px(6, 7, P["trunk_dk"]); c.px(5, 6, P["trunk_dk"])
+        return c
+    if v == 1:
+        for x, y, s in ((5, 9, 2), (9, 10, 1), (11, 8, 1)):
+            c.rect(x, y, 1, 3, P["cream"])
+            c.ellipse(x + 0.5, y - 0.5, s + 0.5, 1.2, P["clay"])
+            c.px(x, y - 1, P["cream"])
+        return finish(c)
+    if v == 2:
+        c.ellipse(8, 8, 5, 3, P["stone_dk"]); c.ellipse(7, 7, 4, 2, P["stone"])
+        c.ellipse(7, 6, 3.5, 1.2, P["moss"]); c.px(5, 6, P["leaf_lt"])
+        return finish(c)
+    if v == 3:
+        for tx, ty in ((3, 4), (8, 2), (13, 4)):
+            c.line(8, 11, tx, ty, P["leaf_dk"]); c.px(tx, ty, P["leaf"])
+            c.px((8 + tx) // 2 - 1, (11 + ty) // 2, P["leaf"]); c.px((8 + tx) // 2 + 1, (11 + ty) // 2, P["leaf_lt"])
+        return c
+    for x0, y0, x1, y1 in ((0, 5, 7, 7), (7, 7, 15, 4), (7, 7, 10, 11)):
+        c.line(x0, y0, x1, y1, P["trunk"]); c.line(x0, y0 + 1, x1, y1 + 1, P["trunk_dk"])
+    return c
+
+
+def ground_detail(v):
+    """Flat detail scattered over open ground so the tiles never look repeated, drawn under
+    everything: 0 a clump of grass, 1 tiny white and yellow flowers, 2 pink mimosa puffs
+    (the touch-me-not that closes its leaves), 3 pebbles in the grass, 4 clover, 5 a dry
+    tuft; on paths 6 pebbles, 7 a fallen leaf and a twig."""
+    c = Canvas(16, 12)
+    r = random.Random(91 + v * 7)
+    if v == 0:
+        for x in range(4, 13, 2):
+            h = r.randrange(3, 7)
+            c.line(x, 11, x + r.choice((-1, 0, 1)), 11 - h, P["g4"] if x % 4 else P["g2"])
+            c.px(x, 11 - h, P["g3"])
+    elif v == 1:
+        for _ in range(5):
+            x, y = r.randrange(2, 14), r.randrange(3, 11)
+            c.px(x, y, P["white"] if r.random() < 0.6 else P["yellow"])
+            c.px(x, y + 1, P["g4"])
+    elif v == 2:
+        for x0, y0 in ((4, 7), (10, 5), (12, 9)):
+            for dx, dy in ((0, -1), (-1, 0), (1, 0), (0, 1), (0, 0)):
+                c.px(x0 + dx, y0 + dy, P["pink"] if (dx, dy) != (0, 0) else P["lotus"])
+        for x0, y0, x1, y1 in ((2, 10, 7, 9), (8, 10, 13, 11)):   # the little fern-like leaves
+            c.line(x0, y0, x1, y1, P["g4"])
+            for x in range(x0, x1, 2):
+                c.px(x, y0 - 1, P["g2"])
+    elif v == 3:
+        for x, y in ((5, 8), (8, 9), (10, 7)):
+            c.rect(x, y, 2, 1, P["stone_dk"]); c.px(x, y - 1, P["stone_lt"])
+    elif v == 4:
+        for x0, y0 in ((4, 7), (9, 8), (7, 4), (12, 5)):
+            for dx, dy in ((0, 0), (1, 0), (0, 1), (-1, 0)):
+                c.px(x0 + dx, y0 + dy, P["g4"] if dx else P["leaf_lt"])
+    elif v == 5:
+        for x in range(5, 12):
+            c.line(8, 11, x + r.choice((-1, 0)), 11 - r.randrange(3, 6), P["thatch_dk"] if x % 2 else P["palmleaf_dk"])
+    elif v == 6:
+        for x, y in ((4, 6), (7, 8), (11, 5), (12, 9)):
+            c.px(x, y, P["path_dk"]); c.px(x + 1, y, P["stone"]); c.px(x, y - 1, P["path_lt"])
+    else:
+        c.rect(5, 6, 3, 2, P["litter"]); c.px(8, 6, P["litter_dk"]); c.px(6, 5, P["litter"])
+        c.line(9, 9, 13, 8, P["trunk_dk"])
+    return c
+
+
+def street_lamp():
+    """A kerosene lamp in a glass box on a wooden post, lit at dusk along the town's main street."""
+    c = Canvas(12, 34)
+    c.rect(5, 9, 2, 24, P["wood_dk"]); c.rect(5, 9, 1, 24, P["wood"])
+    c.rect(4, 31, 4, 3, P["wood_xd"]); c.rect(4, 31, 1, 3, P["wood_dk"])                # foot
+    c.rect(3, 8, 6, 1, P["wood_xd"])                                                    # bracket
+    c.rect(3, 2, 6, 6, P["lacquer"])                                                    # the lamp box
+    c.rect(4, 3, 4, 4, P["cream"]); c.px(4, 3, P["white"]); c.px(6, 5, P["fire"])       # glass, wick
+    c.rect(2, 1, 8, 1, P["lacquer_lt"]); c.rect(4, 0, 4, 1, P["lacquer"])               # little roof
+    return finish(c)
+
+
+def bee_nest():
+    """A wild bees' comb hanging under a branch of a forest giant (giant honey bees build
+    single open combs high in the tallest trees)."""
+    c = Canvas(20, 24)
+    c.line(0, 2, 19, 0, P["trunk_dk"]); c.line(0, 3, 19, 1, P["trunk"])          # the branch
+    c.poly([(5, 3), (15, 2), (13, 16), (10, 22), (7, 16)], P["gold_dk"])          # the comb
+    c.poly([(6, 4), (14, 3), (12, 15), (10, 20), (8, 15)], P["gold"])
+    for y in range(5, 18, 3):   # wax cells
+        for x in range(7 + (y // 3) % 2, 13, 2):
+            c.px(x, y, P["thatch_xd"])
+    c.px(8, 5, P["gold_lt"]); c.px(9, 8, P["gold_lt"])
+    c.px(10, 21, P["fire"]); c.px(10, 22, P["fire"])                              # a drip of honey
+    return finish(c)
+
+
+def mushrooms():
+    """Wild mushrooms come up on the jungle floor after rain."""
+    c = Canvas(18, 12)
+    for x, y, w in ((5, 6, 3), (11, 5, 4), (14, 8, 2), (8, 9, 2)):
+        c.rect(x - 1, y, 2, 11 - y, P["cream"]); c.px(x - 1, y, P["sand_dk"])
+        c.ellipse(x - 0.5, y - 0.5, w, 1.8, P["litter"])
+        c.ellipse(x - 1, y - 1, w * 0.5, 0.9, P["thatch"])
+    c.rect(2, 10, 14, 1, P["litter_dk"])
+    return finish(c)
+
+
+def duck(f):
+    """A village duck facing right: 0/1 waddling, 2 swimming (only the body above water),
+    3 flapping off in a fluster."""
+    c = Canvas(12, 10)
+    W, Wd = P["white"], P["grey"]
+    y = 1 if f == 1 else 0
+    if f == 2:
+        c.ellipse(5.5, 7, 4.5, 2, W); c.rect(2, 8, 7, 1, Wd)
+    else:
+        c.ellipse(5.5, 6 - y, 4.5, 2.5, W); c.rect(2, 7 - y, 7, 1, Wd)
+    hy = 3 if f != 2 else 4
+    c.ellipse(9, hy - y, 1.8, 1.8, W)                               # head
+    c.rect(10, hy - y, 2, 1, P["beak"]); c.px(9, hy - 1 - y, P["eye"])
+    c.px(1, 5 - y if f != 2 else 6, W)                               # tail tip
+    if f in (0, 1):   # orange feet stepping
+        c.px(5 - y, 9, P["beak"]); c.px(7 + y, 9, P["beak"])
+    if f == 3:        # wings up
+        c.poly([(4, 5), (7, 5), (6, 1), (3, 2)], W); c.line(4, 2, 6, 2, Wd)
+    return finish(c, ink=True)
+
+
+def frog(f):
+    """A paddy frog: 0 sitting (eyes catching the lantern light), 1 mid-hop."""
+    c = Canvas(12, 10)
+    G, Gd, Gl = P["leaf"], P["leaf_dk"], P["leaf_lt"]
+    if f == 0:
+        c.ellipse(6, 7, 4, 2.5, G); c.ellipse(5, 6, 2, 1.2, Gl)
+        c.px(3, 5, Gd); c.px(8, 5, Gd)                                  # eye bumps
+        c.px(3, 4, P["yellow"]); c.px(8, 4, P["yellow"])                # bright eyes
+        c.rect(1, 8, 2, 1, Gd); c.rect(9, 8, 2, 1, Gd)                  # folded legs
+    else:
+        c.ellipse(6, 4, 3.5, 2, G); c.px(5, 3, Gl)
+        c.px(3, 3, P["yellow"]); c.px(8, 3, P["yellow"])
+        c.line(3, 6, 1, 9, Gd); c.line(9, 6, 11, 9, Gd)                 # legs kicking out
+    return finish(c, ink=True)
+
+
+def hornbill(f):
+    """Great hornbill flying right, seen from above: broad black wings with a white bar, a
+    white tail with a black band, and the big yellow casque on its bill.
+    0 wings spread wide, 1 wings pulled in on the downstroke."""
+    c = Canvas(30, 20)
+    B, W = P["hair"], P["white"]
+    span = 8 if f == 0 else 4
+    for sgn in (-1, 1):
+        c.poly([(10, 10), (17, 10), (18, 10 + sgn * (span + 1)), (11, 10 + sgn * span)], B)
+        c.line(12, 10 + sgn * (span - 1), 17, 10 + sgn * span, W)   # the white wing bar
+    c.ellipse(13, 10, 6, 2.5, B)                              # body
+    c.poly([(7, 9), (1, 7), (1, 12), (7, 11)], W)             # long white tail
+    c.rect(3, 8, 1, 4, B)                                     #   with its black band
+    c.ellipse(20, 10, 2.5, 2, W)                              # pale neck
+    c.ellipse(22, 10, 2, 1.8, B)
+    c.poly([(23, 9), (29, 11), (23, 12)], P["yellow"])        # the bill
+    c.rect(23, 8, 4, 1, P["gold"]); c.px(26, 9, P["gold"])    #   and casque
+    c.px(22, 9, P["red"])                                     # red eye
+    return finish(c, ink=True)
+
+
+# --- night: lit windows ------------------------------------------------------------------
+# Window and door openings of each building sprite: name -> (w, h, frames, [(x, y, w, h, kind)]),
+# kind "w" = window, "d" = doorway. At night the game draws <name>_lit.png over the building,
+# outside the darkness, so the openings glow like oil lamps are burning inside.
+LIT = {
+    "house": (64, 64, 4, [(14, 28, 8, 5, "w"), (42, 28, 8, 5, "w"), (37, 28, 2, 3, "w")]),
+    "house_gable": (64, 62, 1, [(16, 27, 7, 5, "w"), (41, 27, 7, 5, "w")]),
+    "house_hipped": (64, 58, 1, [(15, 23, 7, 5, "w"), (42, 23, 7, 5, "w")]),
+    "house_tiled": (64, 58, 1, [(15, 23, 7, 5, "w"), (42, 23, 7, 5, "w")]),
+    "house_hut": (48, 44, 1, [(21, 18, 5, 8, "d")]),
+    "house_stilt": (52, 60, 1, [(12, 19, 6, 4, "w"), (35, 19, 6, 4, "w"), (23, 19, 6, 9, "d")]),
+    "shophouse": (56, 56, 3, [(9, 19, 4, 7, "w"), (14, 19, 4, 7, "w"), (23, 19, 4, 7, "w"), (37, 19, 4, 7, "w"),
+                              (42, 19, 4, 7, "w"), (8, 38, 40, 5, "d")]),
+    "pagoda": (96, 86, 1, [(21, 56, 6, 9, "w"), (69, 56, 6, 9, "w"), (43, 55, 10, 17, "d")]),
+    "street_lamp": (12, 34, 1, [(4, 3, 4, 4, "w")]),
+}
+
+
+def lit(w, h, rects):
+    c = Canvas(w, h)
+    for x, y, rw, rh, kind in rects:
+        if kind == "d":   # a doorway left ajar: dimmer, oranger light
+            c.rect(x, y, rw, rh, P["fire"]); c.rect(x, y, rw, 1, P["yellow"])
+            continue
+        c.rect(x, y, rw, rh, P["yellow"]); c.rect(x, y, rw, 1, P["fire_lt"])
+        if rw >= 6:
+            c.rect(x + rw // 2, y, 1, rh, P["fire"])   # window bar
+    return c
+
+
 def build_all(save, out):
     save(f"{out}/shadow.png", shadow())
+    for name, (w, h, n, rects) in LIT.items():
+        save(f"{out}/{name}_lit.png", [lit(w, h, rects) for _ in range(n)])
     save(f"{out}/buffalo.png", [buffalo(0), buffalo(1)])
     save(f"{out}/elephant.png", [elephant(0), elephant(1)])
     save(f"{out}/fish_trap.png", [fish_trap(False), fish_trap(True)])
@@ -1276,8 +1791,31 @@ def build_all(save, out):
     save(f"{out}/shophouse.png", [shophouse(v) for v in range(3)])
     save(f"{out}/rice_mill.png", rice_mill())
     save(f"{out}/monkey.png", [monkey(0), monkey(1), monkey(0, True), monkey(1, True)])
+    save(f"{out}/egret.png", [egret(f) for f in range(4)])
+    save(f"{out}/notice_board.png", notice_board())
+    save(f"{out}/peddler_goods.png", peddler_goods())
+    save(f"{out}/flower_pots.png", flower_pots())
+    save(f"{out}/lost_page.png", lost_page())
+    save(f"{out}/hanging_lantern.png", hanging_lantern())
+    save(f"{out}/bench.png", bench())
+    save(f"{out}/lotus_jar.png", lotus_jar())
+    save(f"{out}/bougainvillea.png", bougainvillea())
+    save(f"{out}/race_boat_a.png", [race_boat(0, 0), race_boat(1, 0)])
+    save(f"{out}/race_boat_b.png", [race_boat(0, 1), race_boat(1, 1)])
+    save(f"{out}/sand_stupa.png", [sand_stupa(False), sand_stupa(True)])
+    save(f"{out}/jungle_tree.png", [jungle_tree(v) for v in range(2)])
+    save(f"{out}/fern.png", [fern(v) for v in range(3)])
+    save(f"{out}/fallen_log.png", fallen_log())
+    save(f"{out}/jungle_floor.png", [jungle_floor(v) for v in range(6)])
+    save(f"{out}/hornbill.png", [hornbill(f) for f in range(2)])
+    save(f"{out}/duck.png", [duck(f) for f in range(4)])
+    save(f"{out}/frog.png", [frog(f) for f in range(2)])
+    save(f"{out}/ground_detail.png", [ground_detail(v) for v in range(8)])
+    save(f"{out}/street_lamp.png", street_lamp())
+    save(f"{out}/bee_nest.png", bee_nest())
+    save(f"{out}/mushrooms.png", mushrooms())
 
 
 def build_crops(save, out):
-    for kind in ("rice", "corn", "water_spinach"):
+    for kind in ("rice", "corn", "water_spinach", "cucumber", "chili", "pumpkin"):
         save(f"{out}/{kind}.png", [crop(kind, s) for s in range(4)])

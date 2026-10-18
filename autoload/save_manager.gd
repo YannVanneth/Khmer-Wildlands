@@ -80,14 +80,15 @@ func new_game() -> void:
 	Survival.reset()
 	FarmState.reset()
 	Weather.reset()
+	Village.reset()
 	Progress.set_level(&"granary", 1)   # the family granary already stands
 
 
 func save() -> bool:
 	if not in_game:
 		return false
-	var player := get_tree().get_first_node_in_group(&"player") as Node2D
-	if player:
+	var player := get_tree().get_first_node_in_group(&"player") as Player
+	if player and not player.locked:   # not mid-race out on the water
 		Progress.player_pos = player.global_position
 	var data := {
 		"version": VERSION,
@@ -100,6 +101,7 @@ func save() -> bool:
 		"progress": Progress.to_save(),
 		"story": Story.to_save(),
 		"weather": Weather.to_save(),
+		"village": Village.to_save(),
 	}
 	# Write-then-rename: a crash mid-write never leaves a half-written save.
 	var tmp := path + ".tmp"
@@ -134,6 +136,7 @@ func load_game() -> bool:
 	Survival.from_save(data.get("survival", {}))
 	FarmState.from_save(data.get("farm", {}))
 	Weather.from_save(data.get("weather", {}))
+	Village.from_save(data.get("village", {}))
 	return true
 
 

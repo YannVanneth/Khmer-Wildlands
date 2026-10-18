@@ -285,8 +285,139 @@ def wind_paddy():
     write("day_wind_over_the_paddy", mix)
 
 
+def boats_on_the_river():
+    """'Boats on the River' - for festival days: a quick roneat tune over a driving skor
+    beat, chhing on the off-beats and khloy joining in. D pentatonic, 120 bpm."""
+    spb = 60 / 120
+    a = ("D5:.5 E5:.5 F#5:.5 A5:.5 F#5:1 E5:1 | D5:.5 E5:.5 D5:.5 B4:.5 A4:2 | B4:.5 D5:.5 E5:.5 F#5:.5 A5:1 F#5:1 | E5:2 D5:2 |"
+         "A5:1 B5:.5 A5:.5 F#5:1 E5:1 | D5:.5 E5:.5 F#5:1 E5:2 | D5:.5 B4:.5 A4:.5 B4:.5 D5:1 E5:1 | D5:4")
+    b = ("F#5:1 A5:1 B5:2 | A5:.5 F#5:.5 E5:1 D5:2 | E5:1 F#5:.5 E5:.5 D5:1 B4:1 | A4:4 |"
+         "B4:.5 D5:.5 E5:1 F#5:.5 E5:.5 D5:1 | E5:1 F#5:1 A5:2 | F#5:.5 E5:.5 D5:.5 B4:.5 D5:1 E5:1 | D5:4")
+    roots_a = ["D2", "D2", "G2", "A2", "D2", "G2", "A2", "D2"]
+    roots_b = ["D2", "G2", "A2", "A2", "G2", "D2", "A2", "D2"]
+    intro = 2
+    mix = Mix((intro + 32) * 4 * spb + 3)
+    start = intro * 4 * spb
+    play_percussion(mix, 2, spb, 0, skor_beats=(0, 1, 2, 3), chhing_beats=(), gain=0.9)   # the drum calls the boats
+    for k, sec in enumerate((a, b, a, b)):
+        mel, _ = parse(sec)
+        play_roneat(mix, mel, spb, start + k * 32 * spb, 0.3)
+        if sec is b:
+            for beat, name, d in mel:
+                mix.add(start + k * 32 * spb + beat * spb, khloy(freq(name) / 2, d * spb * 0.9), 0.16)
+    play_khim_pattern(mix, (roots_a + roots_b) * 2, spb, start, 0.12)
+    play_percussion(mix, 32, spb, start, skor_beats=(0, 1, 2, 3), chhing_beats=(1, 3), gain=0.85)
+    write("festival_boats_on_the_river", mix)
+
+
+def fireflies():
+    """'Fireflies over the Paddy' - slow khim ripples and a khloy melody. A minor pentatonic, 60 bpm."""
+    spb = 60 / 60
+    mel = ("A4:2 C5:1 D5:1 | E5:3 D5:1 | C5:1 D5:.5 C5:.5 A4:2 | G4:2 A4:2 |"
+           "C5:1.5 D5:.5 E5:1 G5:1 | A5:2 G5:1 E5:1 | D5:1 E5:.5 D5:.5 C5:1 D5:1 | E5:4 |"
+           "G5:2 A5:1 G5:1 | E5:1.5 D5:.5 C5:2 | D5:1 C5:1 A4:1 C5:1 | D5:4 |"
+           "E5:1 D5:1 C5:1 A4:1 | G4:2 A4:2 | C5:1 D5:.5 C5:.5 A4:1 G4:1 | A4:4")
+    notes, beats = parse(mel)
+    intro = 2
+    mix = Mix((intro * 4 + beats) * spb + 4)
+    start = intro * 4 * spb
+    roots = ["A2", "A2", "A2", "G2", "C3", "A2", "G2", "A2", "C3", "A2", "G2", "G2", "A2", "G2", "G2", "A2"]
+    play_khim_pattern(mix, ["A2", "A2"] + roots, spb, 0, 0.13, (0, 7, 12, 15, 19, 15, 12, 7))
+    for beat, name, d in notes:
+        mix.add(start + beat * spb, khloy(freq(name), d * spb * 0.92), 0.22)
+    for bar in range(0, 16, 2):
+        mix.add(start + bar * 4 * spb, chhing(True), 0.04)
+    write("night_fireflies_over_the_paddy", mix, 0.11)
+
+
+def monsoon_rain():
+    """'Monsoon Afternoon' - for rain: soft khim ripples, a tro fiddle singing over them and
+    high roneat drops falling like rain on the leaves. D minor pentatonic, 72 bpm."""
+    spb = 60 / 72
+    mel = ("A4:2 C5:1 A4:1 | G4:3 F4:1 | D4:1 F4:1 G4:1 A4:1 | G4:4 |"
+           "A4:1.5 C5:.5 D5:2 | C5:1 A4:1 G4:2 | F4:1 G4:.5 F4:.5 D4:1 F4:1 | G4:4 |"
+           "D5:2 C5:1 A4:1 | C5:1.5 A4:.5 G4:2 | A4:1 G4:1 F4:1 G4:1 | A4:4 |"
+           "G4:1 F4:1 D4:1 F4:1 | G4:2 A4:2 | C5:1 A4:.5 G4:.5 F4:1 G4:1 | D4:4")
+    notes, beats = parse(mel)
+    intro = 2
+    mix = Mix((intro * 4 + beats) * spb + 4)
+    start = intro * 4 * spb
+    roots = ["D2", "G2", "D2", "G2", "D2", "F2", "C3", "G2", "D2", "F2", "G2", "A2", "G2", "D2", "F2", "D2"]
+    pattern = (0, 7, 12, 19, 24, 19, 12, 7)
+    play_khim_pattern(mix, ["D2", "D2"] + roots, spb, 0, 0.12, pattern)
+    prev = None
+    for beat, name, d in notes:
+        f = freq(name)
+        mix.add(start + beat * spb, tro(f, d * spb * 0.95, prev), 0.24)
+        prev = f
+    drops = random.Random(31)
+    t = 0.5
+    while t < (intro * 4 + beats) * spb:   # raindrops: high, quiet, here and there
+        mix.add(t, roneat(freq(drops.choice(("D6", "F6", "G6", "A6", "C6"))), 0.6), 0.05)
+        t += drops.uniform(0.4, 1.6)
+    write("rain_monsoon_afternoon", mix, 0.11)
+
+
+def market_morning():
+    """'Market Morning' - a bright day tune: roneat calling, khloy answering, skor and chhing.
+    C pentatonic, 100 bpm."""
+    spb = 60 / 100
+    a = ("C5:.5 D5:.5 E5:1 G5:1 E5:1 | D5:.5 C5:.5 A4:1 G4:2 | A4:.5 C5:.5 D5:1 E5:.5 G5:.5 E5:1 | D5:4 |"
+         "E5:1 G5:.5 A5:.5 G5:1 E5:1 | D5:.5 E5:.5 C5:1 A4:2 | G4:.5 A4:.5 C5:1 D5:1 E5:1 | C5:4")
+    b = ("G5:1 A5:1 G5:.5 E5:.5 D5:1 | E5:1.5 D5:.5 C5:2 | A4:1 C5:.5 D5:.5 E5:1 D5:1 | C5:2 A4:2 |"
+         "G4:1 A4:1 C5:1 D5:1 | E5:.5 G5:.5 E5:.5 D5:.5 C5:2 | D5:1 E5:.5 D5:.5 C5:1 A4:1 | C5:4")
+    roots_a = ["C2", "A2", "C2", "G2", "C2", "A2", "G2", "C2"]
+    roots_b = ["G2", "C2", "A2", "A2", "G2", "C2", "G2", "C2"]
+    intro = 2
+    mix = Mix((intro + 24) * 4 * spb + 3)
+    start = intro * 4 * spb
+    play_khim_pattern(mix, ["C2", "G2"], spb, 0, 0.13)
+    for k, sec in enumerate((a, b, a)):
+        mel, _ = parse(sec)
+        play_roneat(mix, mel, spb, start + k * 32 * spb, 0.28)
+        if sec is b:   # the flute answers an octave below
+            for beat, name, d in mel:
+                mix.add(start + k * 32 * spb + beat * spb + 0.5 * spb, khloy(freq(name) / 2, d * spb * 0.85), 0.14)
+    play_khim_pattern(mix, roots_a + roots_b + roots_a, spb, start, 0.12)
+    play_percussion(mix, 24, spb, start, skor_beats=(0, 2), chhing_beats=(1, 3), gain=0.8)
+    write("day_market_morning", mix)
+
+
+def moon_over_the_lake():
+    """'Moon over the Lake' - a quiet night: khloy, then the tro, over slow khim.
+    G minor pentatonic, 58 bpm."""
+    spb = 60 / 58
+    mel = ("G4:2 A#4:1 C5:1 | D5:3 C5:1 | A#4:1 C5:.5 A#4:.5 G4:2 | F4:2 G4:2 |"
+           "A#4:1.5 C5:.5 D5:1 F5:1 | G5:2 F5:1 D5:1 | C5:1 D5:.5 C5:.5 A#4:1 C5:1 | D5:4 |"
+           "F5:2 G5:1 F5:1 | D5:1.5 C5:.5 A#4:2 | C5:1 A#4:1 G4:1 A#4:1 | C5:4 |"
+           "D5:1 C5:1 A#4:1 G4:1 | F4:2 G4:2 | A#4:1 C5:.5 A#4:.5 G4:1 F4:1 | G4:4")
+    notes, beats = parse(mel)
+    intro = 2
+    mix = Mix((intro * 4 + beats) * spb + 4)
+    start = intro * 4 * spb
+    roots = ["G2", "G2", "G2", "F2", "A#2", "G2", "F2", "G2", "A#2", "G2", "F2", "F2", "G2", "F2", "F2", "G2"]
+    play_khim_pattern(mix, ["G2", "G2"] + roots, spb, 0, 0.12, (0, 7, 12, 15, 19, 15, 12, 7))
+    prev = None
+    for beat, name, d in notes:
+        f = freq(name)
+        if beat < 32:
+            mix.add(start + beat * spb, khloy(f, d * spb * 0.92), 0.22)
+        else:
+            mix.add(start + beat * spb, tro(f, d * spb * 0.95, prev), 0.22)
+        prev = f
+    for bar in range(0, 16, 2):
+        mix.add(start + bar * 4 * spb, chhing(True), 0.04)
+    write("night_moon_over_the_lake", mix, 0.11)
+
+
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
     morning()
     lotus_evening()
     wind_paddy()
+    # added later; kept last so the pieces above come out the same
+    boats_on_the_river()
+    fireflies()
+    monsoon_rain()
+    market_morning()
+    moon_over_the_lake()

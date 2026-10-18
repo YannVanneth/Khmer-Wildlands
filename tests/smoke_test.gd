@@ -120,6 +120,50 @@ func _run() -> void:
 	for i in 5:
 		await get_tree().process_frame
 	check(not game.world.villagers[0].visible, "villagers go home after dark")
+	print("== The jungle")
+	var jungle: Jungle = game.world.jungle
+	var giants := game.world.entities.get_children().filter(func(n: Node) -> bool: return n.get(&"kind") == &"jungle_tree")
+	print("    %d forest giants, %d sun shafts" % [giants.size(), jungle.shafts.size()])
+	check(giants.size() >= 12 and not jungle.shafts.is_empty(), "forest giants stand in the jungle, sunlight falls through the gaps")
+	var giant: Node2D = giants[0]
+	game.world.player.position = giant.position + Vector2(0, -30)
+	await get_tree().create_timer(0.8).timeout   # (the camera arrives; nearby scenery wakes up every quarter second)
+	check(giant._fade > 0.5, "a forest giant turns see-through while Dara is behind it")
+	game.world.player.position = giant.position + Vector2(0, 30)
+	await get_tree().create_timer(0.8).timeout
+	check(giant._fade < 0.5, "and solid again when he comes out in front")
+	GameClock.minutes = 10 * 60
+	Music.update_ambience()   # (the clock was set by hand: no hour_changed)
+	for i in 3:
+		await get_tree().process_frame
+	check(Music._amb_kind == (&"rain" if Weather.raining() else &"jungle"), "cicadas and gibbons in the jungle by day")
+	game.world.player.position = game.world.home_position()
+	for i in 3:
+		await get_tree().process_frame
+	check(Music._amb_kind == (&"rain" if Weather.raining() else &"day"), "village birds back at home")
+	print("== Jungle foraging")
+	var comb := _find_node(&"honey")
+	check(comb != null, "wild bees' combs hang in some forest giants")
+	Inventory.remove(&"fibre", Inventory.count(&"fibre"))
+	var hp := Survival.health
+	comb.interact(game.world.player)
+	check(Survival.health < hp and not comb.is_depleted(), "without smoke the bees sting")
+	Inventory.add(&"fibre")
+	comb.interact(game.world.player)
+	check(Inventory.has(&"wild_honey", 2) and comb.is_depleted() and not Inventory.has(&"fibre"), "a smoky fibre torch: the comb gives wild honey")
+	var shroom: ResourceNode = null
+	for n in game.world.entities.get_children():
+		if n is ResourceNode and n.kind == &"mushroom":
+			shroom = n
+			break
+	var was_raining := Weather.rain_today
+	Weather.rain_today = true
+	shroom.refresh()
+	check(shroom.visible and shroom.prompt() != "", "mushrooms come up in the jungle when it rains")
+	shroom.interact(game.world.player)
+	check(Inventory.has(&"mushroom", 2) and Db.recipes.any(func(r: RecipeData) -> bool: return r.id == &"samlor_phsit"), "picked wild mushrooms, for mushroom soup")
+	Weather.rain_today = was_raining
+	game.world.player.position = game.world.home_position()
 	GameClock.minutes = 9 * 60
 	await _settle()
 	game.talk(&"grandma")
@@ -130,7 +174,7 @@ func _run() -> void:
 	check(Progress.has_flag(&"chickens_fed_once"), "fed the chickens")
 	Inventory.equip(&"bucket")
 	_act_on(Vector2i(23, 5))   # pond tile
-	check(Inventory.water == Inventory.BUCKET_CAPACITY, "filled the bucket at the pond")
+	check(Inventory.water == Inventory.bucket_capacity(), "filled the bucket at the pond")
 	game.use_prop(_find_prop(&"water_jar"))
 	check(Progress.has_flag(&"water_jar_filled"), "filled the water jar")
 	var branch := _find_node(&"branch")
@@ -340,13 +384,20 @@ func _run() -> void:
 		if v.npc_id == &"sok":
 			sok = v
 	var day_now2 := GameClock.minutes
-	GameClock.minutes = 8 * 60
+	GameClock.minutes = 7 * 60
 	sok._last_min = -1
 	sok._slot = -2
 	for i in 3:
 		await get_tree().process_frame
 	check(sok.visible and sok.activity == &"farm", "Sok heads out to farm in the morning")
 	check(not sok._path.is_empty(), "he walks there along the roads")
+	GameClock.minutes = 10 * 60
+	sok._last_min = -1
+	sok._slot = -2
+	for i in 3:
+		await get_tree().process_frame
+	check(sok.visible and sok._path.is_empty() and sok.position.distance_to(game.world.spot_for(21, 25)) < 24.0,
+		"a game loaded later in the morning finds him already at work")
 	GameClock.minutes = 20 * 60
 	for i in 3:
 		await get_tree().process_frame
@@ -393,6 +444,415 @@ func _run() -> void:
 	check(buffalo._leaving and Progress.reputation == rep_b + 1, "shooed the stray buffalo home")
 	Challenges.enabled = false
 
+	print("== Fishing")
+	var fishing: Fishing = game.world.fishing
+	check(Inventory.has(&"fishing_rod"), "Father gave Dara his fishing rod")
+	check(game.world.water_kind(Vector2i(24, 6)) == &"pond" and game.world.water_kind(Vector2i(95, 10)) == &"lake" \
+		and game.world.water_kind(Vector2i(41, 30)) == &"river", "ponds, the lake and the river are told apart")
+	for w in [&"pond", &"river", &"lake"]:
+		check(Fishing.pick(w) != null, "something bites in the %s at %s" % [w, GameClock.time_text()])
+	Inventory.equip(&"fishing_rod")
+	game.world.player.position = MapData.cell_bottom(24, 8) + Vector2(0, -8)
+	game.world.player.facing = Vector2.UP
+	var pond_cell := game.world.player.target_cell()
+	check(game.tile_action(pond_cell) == &"fish", "holding the rod at the pond: cast the line")
+	game._do_tile_action(&"fish", pond_cell)
+	check(fishing.active() and game.world.player.fishing, "the line is out")
+	fishing.fish = Db.fish[&"trey_ros"]
+	fishing.state = Fishing.State.BITE
+	fishing.press()
+	check(fishing.state == Fishing.State.REEL, "struck at the bite: reeling")
+	fishing.progress = 0.995
+	fishing.fish_pos = fishing.zone
+	fishing._reel(0.1)
+	check(not fishing.active() and Inventory.has(&"trey_ros") and Progress.count(&"fish_trey_ros") == 1, "landed a snakehead")
+	check(Progress.count(&"fish_cm_trey_ros") >= 25, "its size is in the fish journal")
+	game.world.player.position = game.world.spots[&"campfire"].global_position + Vector2(0, 12)
+	Inventory.add(&"herb")
+	Inventory.add(&"egg")
+	for r in Db.recipes:
+		if r.id == &"fish_amok":
+			game.craft(r)
+	check(Inventory.has(&"fish_amok"), "cooked fish amok at the fire")
+	check(Trading.price(&"trey_kranh") > 0, "fish can be sold at the market")
+	Inventory.equip(&"")
+
+	print("== Neighbours: friendship, gifts, the sala board")
+	var sok_hearts := Village.hearts(&"sok")
+	Village.chatted.erase(&"sok")
+	Village.chat(&"sok")
+	Village.chat(&"sok")
+	check(Village.friendship.get(&"sok", 0) >= Village.TALK_POINTS and Village.friendship[&"sok"] < Village.TALK_POINTS * 2 + sok_hearts * 100,
+		"a chat warms the friendship once a day")
+	Inventory.add(&"grilled_fish")
+	var rep_g := Progress.reputation
+	check(Village.give(&"sok", &"grilled_fish") == &"love" and not Village.can_gift(&"sok"), "Sok loves grilled fish (one gift a day)")
+	check(&"grilled_fish" in Village.known.get(&"sok", []), "Dara now knows what Sok loves")
+	Village.friendship[&"sok"] = 295
+	Village.add_friendship(&"sok", 10)
+	check(Village.hearts(&"sok") == 3 and Progress.has_flag(&"present_sok") and Inventory.has(&"rice_seed", 5), "three hearts: Sok gives a present")
+	check(Progress.reputation > rep_g, "new hearts raise the family's reputation")
+	Village.requests.clear()
+	for k in 6:   # some mornings nobody needs anything
+		Village._on_day_started(GameClock.day + k)
+		if not Village.requests.is_empty():
+			break
+	check(not Village.requests.is_empty() and MapData.VILLAGERS.any(func(v: Array) -> bool: return v[0] == String(Village.requests[0].who)),
+		"neighbours leave requests on the sala board")
+	Village.requests = [{"who": &"ta_mao", "item": &"wood", "n": 3, "reward": 14, "due": GameClock.day}]
+	Inventory.add(&"wood", 3)
+	var coins_r := Inventory.money
+	game.deliver_request(0)
+	check(Village.requests.is_empty() and Inventory.money == coins_r + 14 and Village.requests_done >= 1, "delivered wood to Grandpa Mao for 14 coins")
+	var village_save := JSON.stringify(Village.to_save())
+	Village.from_save(JSON.parse_string(village_save))
+	check(JSON.stringify(Village.to_save()) == village_save, "friendships and requests survive saving")
+
+	print("== Heart events")
+	Village.friendship[&"rith"] = Village.HEART * 2
+	check(Village.heart_event(&"rith") == [2, &"fish_trap", 1], "at two hearts Rith has something to tell Dara")
+	var traps_before := Inventory.count(&"fish_trap")
+	game._talked_today.erase(&"rith")
+	game.talk(&"rith")
+	await _settle()
+	check(Progress.has_flag(&"heart_rith_2") and Inventory.count(&"fish_trap") == traps_before + 1 \
+		and Village.heart_event(&"rith").is_empty(), "Rith shares his fishing secret and a trap")
+	Village.friendship[&"mealea"] = Village.HEART * 2
+	var prahok_before := Inventory.count(&"prahok")
+	game._talked_today.erase(&"mealea")
+	game.talk(&"mealea")
+	await _settle()
+	check(Progress.has_flag(&"heart_mealea_2") and Inventory.count(&"prahok") == prahok_before + 2,
+		"stall-keepers have stories too: Aunt Mealea's prahok, before her stall opens")
+	for id: StringName in Village.HEART_EVENTS:
+		for e: Array in Village.HEART_EVENTS[id]:
+			check(e[1] == &"reputation" or Db.item(e[1]) != null, "%s's keepsake %s exists" % [id, e[1]])
+	print("== Palm sugar")
+	var palm := _find_prop(&"sugar_palm")
+	check(palm != null and not Story.is_child(), "the family's sugar palms stand round the paddy")
+	Inventory.add(&"bamboo")
+	game.use_prop(palm)
+	check(palm.sap_day() == GameClock.day and not palm.sap_ready(), "bamboo tubes hung under the crown")
+	var sap_day_was := GameClock.day
+	GameClock.day += 1
+	check(palm.sap_ready(), "next morning the tubes are full of sap")
+	var sap_before := Inventory.count(&"palm_sap")
+	game.use_prop(palm)
+	check(Inventory.count(&"palm_sap") > sap_before and not palm.sap_ready(), "climbed up and emptied the tubes")
+	Inventory.add(&"palm_sap", 3)
+	var sugar_before := Inventory.count(&"palm_sugar")
+	game.use_prop(_find_prop(&"sugar_stove"))
+	check(Inventory.count(&"palm_sugar") > sugar_before and Inventory.count(&"palm_sap") < 3, "the sap boiled down into palm sugar")
+	GameClock.day = sap_day_was
+	print("== The lake's flood pulse")
+	var lake_day := GameClock.day
+	var stilt := Vector2i(89, 6)   # under a stilt house on the flood plain
+	GameClock.day = 2
+	Weather.changed.emit()
+	var wet_water := game.world.tile_at(stilt) == MapData.T.WATER
+	GameClock.day = 20
+	Weather.changed.emit()
+	check(wet_water and game.world.tile_at(stilt) == MapData.T.SAND and game.world.nav.is_point_solid(Vector2i(97, 15)),
+		"the lake floods the stilt houses in the wet season and draws back in the dry")
+	GameClock.day = lake_day
+	Weather.changed.emit()
+	print("== Showers")
+	var shower_day := -1
+	for d in range(GameClock.day + 1, GameClock.day + 400):
+		var win := Weather.window(d)
+		if win.x >= 12.0 and win.y <= 16.0 and not Weather.roll(d)[1]:
+			shower_day = d
+			break
+	var day_was := GameClock.day
+	var min_was := GameClock.minutes
+	GameClock.day = shower_day
+	Weather.refresh_today()
+	var win := Weather.window(shower_day)
+	GameClock.minutes = int(win.x - 1.0) * 60
+	var before := Weather.cloud_cover()
+	check(Weather.rain_today and not Weather.raining() and before > 0.5, "an afternoon shower: clouds gather in the morning, still dry")
+	GameClock.minutes = int(win.x) * 60 + 30
+	check(Weather.raining() and Weather.wetness() == 1.0, "then the rain comes down")
+	GameClock.minutes = int(win.y) * 60 + 30
+	check(not Weather.raining() and Weather.wetness() > 0.0 and Weather.rainbow() > 0.0, "after the shower: wet ground and a rainbow")
+	GameClock.day = day_was
+	GameClock.minutes = min_was
+	Weather.refresh_today()
+	print("== The family dog")
+	var dog_pat := game.world.dog
+	Survival.energy = Survival.max_energy - 20.0
+	var e_before := Survival.energy
+	dog_pat.petted()
+	check(Survival.energy > e_before and Progress.count(&"dog_pet_day") == GameClock.day, "petting the dog cheers Dara up")
+	var e_after := Survival.energy
+	dog_pat.petted()
+	check(Survival.energy == e_after, "once a day")
+	print("== Frogs")
+	var frog := Frog.new()
+	frog.setup(game.world.player.position + Vector2(12, 0))
+	game.world.entities.add_child(frog)
+	var frogs_before := Inventory.count(&"frog")
+	frog.interact(game.world.player)
+	check(Inventory.count(&"frog") == frogs_before + 1 and Db.recipes.any(func(r: RecipeData) -> bool: return r.id == &"kang_kep_ang"),
+		"caught a paddy frog, for kang kep ang")
+	print("== Storm shelter")
+	var storm_min := GameClock.minutes
+	GameClock.minutes = 10 * 60
+	Weather.rain_today = true
+	Weather.storm_today = true
+	for i in 5:
+		await get_tree().process_frame
+	check(game.world.villagers.any(func(v: Npc) -> bool: return v.activity == &"shelter"), "a thunderstorm sends the neighbours home to shelter")
+	Weather.storm_today = false
+	Weather.rain_today = false
+	for i in 5:
+		await get_tree().process_frame
+	check(not game.world.villagers.any(func(v: Npc) -> bool: return v.activity == &"shelter"), "and they go back to work when it passes")
+	GameClock.minutes = storm_min
+	print("== The moon and the holy days")
+	check(Moon.lunar_day(14) == 15 and Moon.light(14) > 0.99 and Moon.light(28) < 0.01, "the Water Festival falls on the full moon")
+	check(Moon.is_sel(7) and Moon.is_sel(14) and Moon.is_sel(21) and Moon.is_sel(27) and not Moon.is_sel(10), "holy days on the 8th and 15th of the moon")
+	var moon_day := GameClock.day
+	var moon_rain := Weather.rain_today
+	Weather.rain_today = false
+	GameClock.day = 14
+	var full := DayLight.tint(22.0)
+	GameClock.day = 28
+	var new_moon := DayLight.tint(22.0)
+	check(full.get_luminance() > new_moon.get_luminance() + 0.05, "a full-moon night is brighter than a night with no moon")
+	GameClock.day = 7 + 28 * (moon_day / 28 + 1)
+	game.world.festival.setup()
+	check(game.world.villagers.any(func(v: Npc) -> bool: return not v.routine.is_empty() and v.routine[0][3] == "offer"),
+		"on a holy day neighbours go to the pagoda first")
+	GameClock.day = moon_day
+	Weather.rain_today = moon_rain
+	game.world.festival.setup()
+	print("== Festivals")
+	check(Village.festival(14) == &"water_festival" and Village.festival(28) == &"new_year" and Village.festival(20) == &"",
+		"the Water Festival ends the wet season, New Year the dry season")
+	var fest_day_before := GameClock.day
+	var fest: Festival = game.world.festival
+	GameClock.day = 14 + 28 * (GameClock.day / 28 + 1)
+	fest.setup()
+	check(fest.today == &"water_festival" and _find_prop(&"race_drum") != null, "Water Festival: the race drum is on the shore")
+	check(game.world.villagers.any(func(v: Npc) -> bool: return v.routine.any(func(e: Array) -> bool: return e[3] == "cheer")),
+		"villagers go to watch the boat race")
+	GameClock.minutes = 15 * 60
+	choice = 0
+	game.use_prop(_find_prop(&"race_drum"))
+	await _frames(3)
+	var race := fest.race
+	check(race.active() and game.world.player.locked, "Dara joins the village boat as its drummer")
+	race.count = 0.0
+	await _frames(2)
+	race.beat_t = BoatRace.BEAT * 3.0
+	race._judged = 2
+	race.press()
+	check(race.judgement == &"perfect", "a hit right on the beat is perfect")
+	var coins_race := Inventory.money
+	race.a = race._lanes[1] - Vector2(1, 0)
+	var until := Time.get_ticks_msec() + 4000   # the boats cross the line, then everyone comes ashore
+	while race.active() and Time.get_ticks_msec() < until:
+		_skip_ui()
+		await get_tree().process_frame
+	check(not race.active() and not game.world.player.locked and game.world.player.visible, "the race ends and Dara is back on the shore")
+	check(Inventory.money > coins_race, "rowing in the race pays (won: %s)" % race.won)
+	GameClock.minutes = 20 * 60
+	Inventory.add(&"pratip")
+	var rep_l := Progress.reputation
+	game.use_prop(_find_prop(&"float_spot"))
+	await _settle()
+	check(Progress.count(&"lantern_day") == GameClock.day and Progress.reputation == rep_l + 1, "floated a lotus lantern with a wish")
+	GameClock.minutes = 19 * 60 + 30
+	game.talk(&"grandma")
+	await _settle()
+	check(Inventory.has(&"ambok", 3), "Grandmother shares ak ambok under the full moon")
+	GameClock.day += 14
+	GameClock.minutes = 9 * 60
+	fest.setup()
+	check(fest.today == &"new_year" and Inventory.has(&"num_ansom", 2), "New Year: Mother's num ansom")
+	var rep_s := Progress.reputation
+	for n in game.world.entities.get_children():
+		if n is Prop and n.kind == &"sand_stupa":
+			game.use_prop(n)
+	check(Progress.reputation == rep_s + 2, "all the sand stupas shaped: the monks bless the village")
+	Inventory.water = 2
+	var gm: int = Village.friendship.get(&"grandma", 0)
+	game.talk(&"grandma")
+	await _settle()
+	check(Progress.count(&"blessed_grandma") == GameClock.day and Village.friendship[&"grandma"] > gm, "poured water over Grandmother's hands for her blessing")
+	var pich: Npc = game._npc_node(&"pich")
+	var ansom := Inventory.count(&"num_ansom")
+	var cc := game.world.chol_chhoung
+	cc.start(pich)
+	for t in CholChhoung.THROWS:
+		cc.state = CholChhoung.State.FLY
+		cc._t = cc._air
+		cc.press()
+		cc._t = 1.0
+		cc._process(0.0)
+	await _settle()
+	check(cc.caught == CholChhoung.THROWS and Inventory.count(&"num_ansom") == ansom + 2 and not game.world.player.locked,
+		"played chol chhoung: caught every throw")
+	GameClock.day = fest_day_before
+	fest.setup()
+	check(fest.today == &"" and _find_prop(&"race_drum") == null, "an ordinary day again")
+
+	print("== New crops, the dry season, storms")
+	var garden_cell := Vector2i(15, 13)
+	FarmState.plots.erase(garden_cell)
+	FarmState.till(garden_cell)
+	Inventory.add(&"chili_seed")
+	FarmState.plant(garden_cell, &"chili_seed")
+	FarmState.plots[garden_cell].days = Db.crop(&"chili").growth_days
+	FarmState.harvest(garden_cell)
+	check(Inventory.has(&"chili", 4) and FarmState.crop_at(garden_cell) != null and not FarmState.is_ripe(garden_cell),
+		"chili keeps bearing after a harvest")
+	FarmState.plots[garden_cell].days += Db.crop(&"chili").regrow_days
+	check(FarmState.is_ripe(garden_cell), "ripe again %d days later" % Db.crop(&"chili").regrow_days)
+	var d0 := GameClock.day
+	GameClock.day = 14 + 6   # well into a dry season
+	check(Weather.dryness() > 0.9, "the grass dries out in the dry season")
+	GameClock.day = 28 + 3   # three days into the rains
+	check(Weather.dryness() == 0.0, "the rains turn it green again")
+	GameClock.day = d0
+	var storm_day := 1
+	while not Weather.roll(storm_day)[1]:
+		storm_day += 1
+	check(Weather.roll(storm_day)[0], "a storm is also a rainy day (first on day %d)" % storm_day)
+	Inventory.add(&"carrying_pole")
+	check(Inventory.bucket_capacity() == Inventory.POLE_CAPACITY, "the carrying pole holds two buckets")
+	Inventory.remove(&"carrying_pole")
+
+	print("== A good meal")
+	Inventory.add(&"fish_amok")
+	Survival.hunger = 50.0
+	game.eat(&"fish_amok")
+	var e0 := Survival.energy
+	Survival.spend_energy(10.0)
+	check(Survival.active_buff() == &"strong" and is_equal_approx(e0 - Survival.energy, 10.0 * Survival.STRONG_ENERGY),
+		"fish amok: well fed, work tires Dara less")
+	Survival.buff_until = 0
+	check(Survival.active_buff() == &"", "the meal wears off")
+
+	print("== The peddler")
+	var pday := GameClock.day
+	var peddler_day := ((pday / 7) + 1) * 7
+	while not Village.peddler_day(peddler_day):
+		peddler_day += 7
+	GameClock.day = peddler_day
+	GameClock.minutes = 10 * 60
+	game.world.refresh_cast()
+	check(game.world.npcs[&"heng"].visible and game.world.peddler_goods.visible, "Uncle Heng sets out his baskets on day %d" % peddler_day)
+	Inventory.money = 200
+	Trading.market = &"peddler"
+	check(Trading.sells_here(&"iron_hoe") and not Trading.sells_here(&"rice_seed"), "he sells his own goods")
+	game.buy(&"iron_hoe")
+	check(Inventory.has(&"iron_hoe") and not Inventory.has(&"hoe") and Inventory.equipped == &"iron_hoe", "the iron hoe replaces the old hoe")
+	var bed := Vector2i(16, 13)
+	for c in [bed + Vector2i.LEFT, bed, bed + Vector2i.RIGHT]:
+		FarmState.plots.erase(c)
+	game.world.player.facing = Vector2.UP
+	game._do_tile_action(&"till", bed)
+	check(FarmState.plot(bed + Vector2i.LEFT).get("tilled", false) and FarmState.plot(bed + Vector2i.RIGHT).get("tilled", false),
+		"the iron hoe turns three beds at once")
+	Trading.market = &"village"
+	GameClock.day = pday
+	game.world.refresh_cast()
+	check(not game.world.npcs[&"heng"].visible, "the peddler has moved on")
+	Inventory.equip(&"")
+
+	print("== The buffalo plough")
+	var buffalo_prop := _find_prop(&"family_buffalo")
+	game.world.refresh_cast()
+	check(buffalo_prop != null and buffalo_prop.visible, "the family buffalo waits by the paddy")
+	var untilled := 0
+	for cell in FarmState.soil:
+		if FarmState.soil[cell] == FarmState.Soil.PADDY and FarmState.can_till(cell):
+			untilled += 1
+	Survival.energy = Survival.max_energy
+	Progress.counters[&"plough_day"] = 0
+	choice = 0
+	game.use_prop(buffalo_prop)
+	await _settle()
+	await get_tree().create_timer(1.5).timeout
+	var still := 0
+	for cell in FarmState.soil:
+		if FarmState.soil[cell] == FarmState.Soil.PADDY and FarmState.can_till(cell):
+			still += 1
+	check(untilled > 0 and still == 0, "the buffalo ploughed all %d untilled paddy beds" % untilled)
+
+	print("== Rows and traps")
+	var row := [Vector2i(9, 26), Vector2i(10, 26), Vector2i(11, 26)]
+	for c in row:
+		FarmState.force_plant(c, &"rice", Db.crop(&"rice").growth_days)
+	Inventory.add(&"sickle")
+	Inventory.equip(&"sickle")
+	game.world.player.facing = Vector2.UP
+	game._do_tile_action(&"harvest", row[1])
+	check(not FarmState.is_ripe(row[0]) and not FarmState.is_ripe(row[2]), "the sickle cuts a row of three")
+	Inventory.add(&"fish_trap")
+	Inventory.equip(&"fish_trap")
+	var trap_cell := Vector2i(24, 6)
+	check(game.tile_action(trap_cell) == &"set_trap", "a fish trap can go in the pond")
+	game._do_tile_action(&"set_trap", trap_cell)
+	var trap_prop: Prop = null
+	for n in game.world.entities.get_children():
+		if n is Prop and n.kind == &"fish_trap":
+			trap_prop = n
+	check(trap_prop != null and Progress.traps.size() == 1 and not trap_prop.trap_ready(), "the trap is set")
+	Progress.traps[0].day -= 1   # a night passes
+	game.use_prop(trap_prop)
+	await _settle()
+	check(not trap_prop.trap_ready() and Progress.traps[0].day == GameClock.day, "emptied the trap in the morning")
+	Inventory.equip(&"")
+
+	print("== The yard")
+	var yard_spot: Prop = null
+	for n in game.world.entities.get_children():
+		if n is Prop and n.kind == &"yard_spot" and n.index == 0:
+			yard_spot = n
+	Inventory.add(&"hanging_lantern")
+	choice = 0
+	game.use_prop(yard_spot)
+	await _settle()
+	check(Progress.yard.get(0, &"") == &"hanging_lantern" and not Inventory.has(&"hanging_lantern"), "hung a paper lantern in the yard")
+	choice = 1
+	game.use_prop(yard_spot)
+	await _settle()
+	check(not Progress.yard.has(0) and Inventory.has(&"hanging_lantern"), "took the lantern back in")
+	choice = 0
+
+	print("== Lost pages")
+	check(_pages_reachable(), "every lost page in the district lies where Dara can walk")
+	var page: Prop = null
+	for n in game.world.entities.get_children():
+		if n is Prop and n.kind == &"lost_page":
+			page = n
+	var tale := StringName("TALE_%d" % page.index)
+	game.use_prop(page)
+	await _settle()
+	check(tale in Progress.notes, "found a lost page: a tale in the notes")
+
+	print("== Ox cart rides")
+	var cart: Prop = null
+	for n in game.world.entities.get_children():
+		if n is Prop and n.kind == &"cart_stop" and n.field[0] == &"village":
+			cart = n
+	Progress.set_flag(&"seen_tbong")
+	Progress.set_flag(&"seen_lake", false)
+	Progress.set_flag(&"seen_road", false)
+	var fare_before := Inventory.money
+	choice = 0
+	game.use_prop(cart)
+	await _settle()
+	await get_tree().create_timer(1.3).timeout
+	await _settle()
+	var tbong_stop := MapData.cell_bottom(36, 55)
+	check(game.world.player.global_position.distance_to(tbong_stop) < 48.0 and Inventory.money == fare_before - Game.CART_FARE,
+		"rode the ox cart to Phum Tbong for %d coins" % Game.CART_FARE)
+	game.world.player.position = game.world.home_position()
+
 	print("== Cannot pay path")
 	Inventory.money = 0
 	Inventory.items.clear()
@@ -438,6 +898,7 @@ func _run() -> void:
 	check(not Progress.has_flag(&"arrive_pending") and &"NOTE_BATTAMBANG" in Progress.notes, "arrival scene played")
 	check(FarmState.soil_at(Vector2i(4, 25)) == FarmState.Soil.PADDY, "the family's new paddy is farmable")
 	check(game.world.villagers.any(func(v: Npc) -> bool: return v.npc_id == &"lim"), "Towkay Lim is at the rice mill")
+	check(_pages_reachable(), "the lost pages in Battambang can be reached")
 	Trading.market = &"mill"
 	var village_rice := Inventory.money
 	Inventory.add(&"rice", 1)
@@ -449,6 +910,25 @@ func _run() -> void:
 	Progress.set_flag(&"moved_province", false)
 	SaveManager.load_game()
 	check(MapData.in_province(), "the province survives save and load")
+	print("== A better life: the epilogue")
+	Progress.counters[&"harvested_rice"] = Progress.count(&"rice_before_move") + 1
+	Progress.set_flag(&"seen_ekphnom")
+	Progress.set_flag(&"pfield_1")
+	Progress.set_flag(&"pfield_2")
+	Inventory.money = Story.NEW_LIFE_SAVINGS
+	Story.check()
+	await _settle()
+	check(Progress.has_flag(&"epilogue_seen"), "all the new-life goals met: the epilogue plays")
+	check(Story.objectives()[0].id == "LIFE_FISH", "life goals follow the epilogue")
+
+
+func _pages_reachable() -> bool:
+	for pg in game.world.L.PAGES:
+		var cell := Vector2i(floori(pg[1] + 0.5), floori(pg[2]))
+		if game.world.nav.is_point_solid(cell) or game.world.tile_at(cell) == MapData.T.WATER:
+			print("    page %d at %s is blocked" % [pg[0], cell])
+			return false
+	return true
 
 
 func _find_prop(kind: StringName) -> Prop:

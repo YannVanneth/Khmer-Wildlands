@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://scripts/types/item_data.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+id = &"num_ansom"
+name_key = "ITEM_NUM_ANSOM"
+kind = 1
+color = Color(0.37, 0.6, 0.31, 1)
+buy_price = 0
+sell_price = 10
+food_hunger = 45.0
+food_energy = 25.0
+food_health = 5.0
+plants_crop = &""
+buff = &"strong"
+buff_minutes = 120

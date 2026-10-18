@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="CropData" format=3]
+
+[ext_resource type="Script" path="res://scripts/types/crop_data.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+id = &"cucumber"
+name_key = "ITEM_CUCUMBER"
+seed_item = &"cucumber_seed"
+harvest_item = &"cucumber"
+harvest_amount = 3
+seed_return = 0
+growth_days = 3
+needs_paddy = false
+regrow_days = 0
+leaf_color = Color(0.35, 0.62, 0.3, 1)
+ripe_color = Color(0.3, 0.55, 0.25, 1)

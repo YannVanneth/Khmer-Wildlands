@@ -13,7 +13,7 @@ func _ready() -> void:
 
 
 func rebuild() -> void:
-	title_label.text = tr({&"lake": "UI_LAKE_MARKET", &"mill": "UI_RICE_MILL"}.get(Trading.market, "UI_MARKET"))
+	title_label.text = tr({&"lake": "UI_LAKE_MARKET", &"mill": "UI_RICE_MILL", &"peddler": "UI_PEDDLER"}.get(Trading.market, "UI_MARKET"))
 	UI.clear(body)
 	var top := UI.hbox(4)
 	top.add_child(UI.picture("ui/icon_coin", Vector2(10, 10)))
@@ -34,7 +34,7 @@ func rebuild() -> void:
 		var slot := UI.item_slot(id, 0, _select.bind(id, false), _selected == id and not _selling, "%d" % Trading.price(id, true))
 		slot.get_child(1).add_theme_color_override("font_color", _deal_color(Trading.trend(id, true), true))
 		bg.add_child(slot)
-	buy.add_child(bg)
+	buy.add_child(UI.scroll(bg, 140))
 	cols.add_child(buy)
 	var sell := UI.vbox(2)
 	sell.add_child(UI.label(tr("UI_SELL"), UI.GOLD, 9))
@@ -50,7 +50,7 @@ func rebuild() -> void:
 		sg.add_child(slot)
 	if not any:
 		sell.add_child(UI.label(tr("UI_NOTHING_TO_SELL"), UI.MUTED, 8))
-	sell.add_child(sg)
+	sell.add_child(UI.scroll(sg, 140))
 	cols.add_child(sell)
 	body.add_child(_details())
 

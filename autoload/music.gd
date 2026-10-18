@@ -1,7 +1,8 @@
 extends Node
 ## Background music. Plays the tracks in res://audio/music by time of day:
 ## files named day_* from 06:00 to 18:00, night_* in the evening and on the
-## title screen; any other file can play at any time. Drop licensed recordings
+## title screen, festival_* on festival days, rain_* while a shower falls; any other
+## file can play at any time. Drop licensed recordings
 ## (.ogg/.wav/.mp3) in that folder with the same prefixes and they join the playlist.
 
 const DIR := "res://audio/music"
@@ -9,7 +10,7 @@ const FADE := 2.5
 const GAP_MIN := 6.0      # quiet seconds between songs, like a cozy farm game
 const GAP_MAX := 16.0
 
-var _tracks := {&"day": [], &"night": [], &"any": []}
+var _tracks := {&"day": [], &"night": [], &"festival": [], &"rain": [], &"any": []}
 var _players: Array[AudioStreamPlayer] = []
 var _active := 0
 var _mood := &""
@@ -20,6 +21,7 @@ var _sfx_bus := 0
 var _amb_bus := 0
 var _ambience: AudioStreamPlayer
 var _amb_kind := &""
+var wild := false   # Dara is in the jungle: cicadas and gibbons instead of village birds
 
 
 func _ready() -> void:
@@ -47,7 +49,10 @@ func _ready() -> void:
 	for file in ResourceLoader.list_directory(DIR):
 		if not (file.ends_with(".wav") or file.ends_with(".ogg") or file.ends_with(".mp3")):
 			continue
-		var kind := &"day" if file.begins_with("day_") else (&"night" if file.begins_with("night_") else &"any")
+		var kind := &"any"
+		for k in [&"day", &"night", &"festival", &"rain"]:
+			if file.begins_with(String(k) + "_"):
+				kind = k
 		_tracks[kind].append(DIR.path_join(file))
 	apply_volume()
 	GameClock.hour_changed.connect(func(_h: int) -> void:
@@ -56,6 +61,9 @@ func _ready() -> void:
 	_check_mood.call_deferred()
 	GameClock.day_started.connect(func(_d: int) -> void: refresh())
 	Weather.changed.connect(refresh)
+	Weather.rain_changed.connect(func() -> void:
+		update_ambience()
+		_check_mood())
 
 
 func apply_volume() -> void:
@@ -64,13 +72,21 @@ func apply_volume() -> void:
 		AudioServer.set_bus_volume_db(pair[0], linear_to_db(maxf(pair[1], 0.0001)))
 
 
-## Background sounds of the place: birds and wind by day, crickets and frogs at
-## night, rain on rainy days. Silent outside the game.
+func set_wild(on: bool) -> void:
+	if on != wild:
+		wild = on
+		update_ambience()
+
+
+## Background sounds of the place: birds and wind by day (cicadas and gibbons in the
+## jungle), crickets and frogs at night, rain on rainy days. Silent outside the game.
 func update_ambience() -> void:
 	var kind := &""
 	if SaveManager.in_game:
 		var h := GameClock.hour()
 		kind = &"day" if h >= 5 and h < 19 else &"night"
+		if kind == &"day" and wild:
+			kind = &"jungle"
 		if Weather.raining():
 			kind = &"rain"
 	if kind == _amb_kind:
@@ -91,10 +107,15 @@ func update_ambience() -> void:
 	t.tween_property(_ambience, "volume_db", -6.0, 2.0)
 
 
-## Day music in daylight hours of a running game; calm evening music otherwise.
+## Day music in daylight hours of a running game, festival music on a festival day,
+## calm evening music otherwise.
 func mood() -> StringName:
 	var playing_game := SaveManager.in_game
 	var h := GameClock.hour()
+	if playing_game and Village.festival() != &"" and h >= 7 and h < 22 and not _tracks[&"festival"].is_empty():
+		return &"festival"
+	if playing_game and Weather.raining() and not _tracks[&"rain"].is_empty():
+		return &"rain"
 	return &"day" if playing_game and h >= 6 and h < 18 else &"night"
 
 

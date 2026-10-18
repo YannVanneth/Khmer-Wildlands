@@ -124,7 +124,7 @@ func offer() -> void:
 		return
 	Inventory.remove(gift)
 	Progress.counters[&"alms_day"] = GameClock.day
-	Progress.reputation += 1
+	Progress.add_reputation(2 if Moon.is_sel() else 1)   # more merit on a holy day
 	Progress.add_count(&"alms_given")
 	_pause = maxf(_pause, 3.0)
 	g.sfx(&"harvest", -6.0)

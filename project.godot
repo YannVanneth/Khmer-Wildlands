@@ -12,10 +12,10 @@ config_version=5
 
 config/name="Khmer Wildlands"
 config/description="Under the Protectorate — a survival farming game set in 1920s Cambodia."
-config/version="0.2.0"
-config/icon="res://icon.png"
+config/version="0.3.0"
 run/main_scene="res://scenes/splash.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
+config/icon="res://icon.png"
 
 [autoload]
 
@@ -27,6 +27,7 @@ FarmState="*res://autoload/farm_state.gd"
 Weather="*res://autoload/weather.gd"
 Progress="*res://autoload/progress.gd"
 Story="*res://autoload/story.gd"
+Village="*res://autoload/village.gd"
 Settings="*res://autoload/settings.gd"
 SaveManager="*res://autoload/save_manager.gd"
 Music="*res://autoload/music.gd"

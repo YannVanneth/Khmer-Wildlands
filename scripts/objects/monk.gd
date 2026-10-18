@@ -38,4 +38,4 @@ func interact(_player: Node) -> void:
 
 
 func _draw() -> void:
-	Px.person(self, &"monk", facing, _frame, 26.0)
+	Px.person(self, &"monk", facing, 4 if _frame == 0 and Px.blink(position.x * 0.013) else _frame, 26.0)

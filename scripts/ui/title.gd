@@ -2,9 +2,14 @@ extends Control
 ## Title screen: continue the latest save, pick a save slot, change language.
 
 var _menu: VBoxContainer
+var _menu_box: CenterContainer
+var _backing: PanelContainer
+var _logo: VBoxContainer
+var _footer: Label
 var _page := &"main"          # main | slots
 var _confirm_delete := 0      # slot waiting for a second tap to delete
 var _t := 0.0
+var _flies: Array[Vector3] = []   # fireflies over the paddy: x, y, phase
 
 
 func _ready() -> void:
@@ -12,34 +17,67 @@ func _ready() -> void:
 	Music.refresh()
 	theme = UI.theme()
 	set_anchors_preset(Control.PRESET_FULL_RECT)
-	var center := CenterContainer.new()
-	center.set_anchors_preset(Control.PRESET_FULL_RECT)
-	add_child(center)
-	var backing := PanelContainer.new()
-	backing.self_modulate = Color(1, 1, 1, 0.94)
-	center.add_child(backing)
-	_menu = UI.vbox(4)
-	_menu.custom_minimum_size = Vector2(220, 0)
-	backing.add_child(_menu)
+	# the name of the game in the evening sky
+	_logo = UI.vbox(0)
+	_logo.set_anchors_and_offsets_preset(Control.PRESET_CENTER_TOP)
+	_logo.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	_logo.offset_top = 10
+	_logo.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(_logo)
+	# the menu over the paddy fields
+	_menu_box = CenterContainer.new()
+	_menu_box.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_menu_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(_menu_box)
+	_backing = PanelContainer.new()
+	_menu_box.add_child(_backing)
+	_menu = UI.vbox(3)
+	_menu.custom_minimum_size = Vector2(150, 0)
+	_backing.add_child(_menu)
+	_footer = UI.label("", UI.MUTED, 7)
+	_footer.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
+	_footer.offset_top = -12
+	_footer.offset_bottom = -2
+	_footer.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_footer.add_theme_color_override("font_outline_color", Color("1b1510"))
+	_footer.add_theme_constant_override("outline_size", 3)
+	add_child(_footer)
+	for i in 18:
+		_flies.append(Vector3(randf(), randf_range(0.66, 0.95), randf() * TAU))
 	_build()
+
+
+## The title in both scripts, the Khmer one large, with a dark outline over the sky.
+func _build_logo() -> void:
+	UI.clear(_logo)
+	var km := TranslationServer.get_locale().begins_with("km")
+	var big := UI.label("ព្រៃខ្មែរ" if km else tr("UI_GAME_TITLE"), UI.GOLD, 30)
+	var small := UI.label("Khmer Wildlands" if km else "ព្រៃខ្មែរ", UI.CREAM, 12)
+	var sub := UI.label(tr("UI_GAME_SUBTITLE"), Color("f4e8cc"), 8)
+	for l: Label in [big, small, sub]:
+		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		l.add_theme_color_override("font_outline_color", Color("2a1816"))
+		l.add_theme_constant_override("outline_size", 6 if l == big else 4)
+		l.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.35))
+		l.add_theme_constant_override("shadow_offset_y", 2)
+		_logo.add_child(l)
 
 
 func _build() -> void:
 	UI.clear(_menu)
+	_build_logo()
+	_footer.text = UI.num(tr("UI_VERSION") % ProjectSettings.get_setting("application/config/version", "0.1.0")) \
+		+ "  ·  " + tr("UI_FICTION_NOTE")
+	_logo.visible = _page != &"slots"
+	# the main menu: a slim column over the paddy, leaving the sunset in view; the save
+	# slots get a panel of their own
+	_menu_box.offset_top = 150 if _page == &"main" else 0
+	_menu_box.offset_bottom = -14 if _page == &"main" else 0
+	_backing.self_modulate = Color(1, 1, 1, 0.0 if _page == &"main" else 0.94)
+	_menu.custom_minimum_size = Vector2(128 if _page == &"main" else 150, 0)
 	if _page == &"slots":
 		_build_slots()
 		return
-	var title := UI.label(tr("UI_GAME_TITLE"), UI.GOLD, 22)
-	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_menu.add_child(title)
-	var khmer := UI.label("ព្រៃខ្មែរ", UI.CREAM, 14)
-	khmer.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_menu.add_child(khmer)
-	_menu.add_child(UI.divider(180))
-	var sub := UI.label(tr("UI_GAME_SUBTITLE"), UI.MUTED)
-	sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_menu.add_child(sub)
-	_menu.add_child(Control.new())
 	var latest := SaveManager.latest_slot()
 	if latest > 0:
 		_menu.add_child(UI.button(tr("UI_CONTINUE"), _play.bind(latest)))
@@ -51,13 +89,6 @@ func _build() -> void:
 		_build()))
 	if not OS.has_feature("mobile") and not OS.has_feature("web"):
 		_menu.add_child(UI.button(tr("UI_QUIT"), func() -> void: get_tree().quit()))
-	var version := UI.label(tr("UI_VERSION") % ProjectSettings.get_setting("application/config/version", "0.1.0"), UI.MUTED, 7)
-	version.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_menu.add_child(version)
-	var note := UI.label(tr("UI_FICTION_NOTE"), UI.MUTED, 7)
-	note.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_menu.add_child(note)
 
 
 func _build_slots() -> void:
@@ -132,6 +163,11 @@ func _draw() -> void:
 	for i in bands.size():
 		draw_rect(Rect2(0, i * bh, w, bh + 1), bands[i])
 	var horizon := h * 0.58
+	for i in 40:   # the first stars
+		var sx := fmod(i * 131.7, w)
+		var sy := fmod(i * 47.3, h * 0.22)
+		var tw := 0.4 + 0.6 * absf(sin(_t * 0.8 + i))
+		draw_rect(Rect2(sx, sy, 1, 1), Color(1, 0.95, 0.85, tw * (1.0 - sy / (h * 0.22))))
 	# setting sun, slowly sinking
 	var sun := Vector2(w * 0.66, horizon - 18 + sin(_t * 0.2) * 2)
 	draw_circle(sun, 26, Color(1, 0.85, 0.55, 0.25))
@@ -159,7 +195,16 @@ func _draw() -> void:
 		draw_rect(Rect2(ref.x - ww / 2, ref.y + k * 6, ww, 2), Color(1, 0.85, 0.55, 0.5 - k * 0.08))
 	draw_set_transform(Vector2(w * 0.86, horizon + 30))
 	Px.stilt_house(self, 3, 64)
+	Px.sprite(self, "objects/house_lit", 3, 4)   # the lamps are lit at home
 	draw_set_transform(Vector2.ZERO)
+	var home := Vector2(w * 0.86, horizon + 30)
+	for p in Px.lit_spots("objects/house_lit", 4):
+		draw_circle(home + p, 7, Color(1, 0.7, 0.35, 0.18))
+	for f in _flies:   # fireflies over the paddy
+		var fp := Vector2(f.x * w + sin(_t * 0.4 + f.z) * 12.0, f.y * h + cos(_t * 0.6 + f.z) * 5.0)
+		var a := clampf(sin(_t * 1.7 + f.z * 3.0) * 1.5, 0.0, 1.0)
+		draw_circle(fp, 2.5, Color(0.7, 0.9, 0.3, 0.2 * a))
+		draw_rect(Rect2(fp.round(), Vector2.ONE), Color(0.95, 1.0, 0.55, a))
 	# lotuses in the foreground
 	for i in 7:
 		var lx := fmod(i * 97.0 + 20.0, w)
