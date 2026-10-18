@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://scripts/types/item_data.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+id = &"samlor_machu"
+name_key = "ITEM_SAMLOR_MACHU"
+kind = 1
+color = Color(0.65, 0.86, 0.94, 1)
+buy_price = 0
+sell_price = 24
+food_hunger = 55.0
+food_energy = 25.0
+food_health = 10.0
+plants_crop = &""
+buff = &"strong"
+buff_minutes = 120

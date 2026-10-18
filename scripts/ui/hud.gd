@@ -21,6 +21,10 @@ var _prompt: Label
 var _toasts: VBoxContainer
 var _round_buttons: HBoxContainer
 var _saved: Label
+var _reel: Control
+var _last_seed: StringName = &""
+var _buff: TextureRect
+var _catch: PanelContainer
 
 
 func _init() -> void:
@@ -69,6 +73,9 @@ func _build_status() -> void:
 	row.add_child(bars)
 	for stat in [&"hunger", &"energy", &"health"]:
 		bars.add_child(_make_bar(stat))
+	_buff = UI.picture("icons/fish_amok", Vector2(10, 10))   # the good meal still keeping Dara going
+	_buff.visible = false
+	row.add_child(_buff)
 	# task tracker: the next unfinished task; tap to see all of them
 	var scroll := PanelContainer.new()
 	scroll.add_theme_stylebox_override("panel", UI.art_box("ui/leaf_panel", 7, 4))
@@ -172,6 +179,14 @@ func _build_bottom() -> void:
 	_prompt = UI.label("", Color.WHITE, 8)
 	_prompt.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_prompt_chip.add_child(_prompt)
+	_reel = preload("res://scripts/ui/reel_bar.gd").new()
+	_reel.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	bottom.add_child(_reel)
+	bottom.move_child(_reel, 0)
+	var drum := preload("res://scripts/ui/drum_bar.gd").new()
+	drum.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	bottom.add_child(drum)
+	bottom.move_child(drum, 0)
 	_hotbar = UI.hbox(2)
 	_hotbar.alignment = BoxContainer.ALIGNMENT_CENTER
 	bottom.add_child(_hotbar)
@@ -195,32 +210,56 @@ func _rebuild_buttons() -> void:
 	_round_buttons.add_child(UI.round_button("ui/icon_menu", 22, func() -> void: if not g.is_busy(): g.pause_menu.open(), tr("UI_MENU")))
 
 
-## One slot per tool or seed; tap to hold it, tap again to put it away.
+## One slot per tool; tap to hold it, tap again to put it away. All the seeds share one
+## slot (so the bar stays short on a phone): tap it to hold seeds, again for the next kind.
 func _rebuild_hotbar() -> void:
 	if _hotbar == null:
 		return
 	UI.clear(_hotbar)
+	var seeds: Array[StringName] = []
 	for id in Inventory.equippable_ids():
-		var b := Button.new()
-		b.custom_minimum_size = Vector2(22, 22)
-		b.focus_mode = Control.FOCUS_NONE
-		var selected := Inventory.equipped == id
-		var st := UI.art_box("ui/slot_selected" if selected else "ui/slot", 4, 2)
-		for s in ["normal", "hover", "pressed"]:
-			b.add_theme_stylebox_override(s, st)
-		b.icon = Px.tex("icons/" + String(id))
-		b.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		b.tooltip_text = Db.item_name(id)
-		b.pressed.connect(func() -> void: Inventory.equip(&"" if Inventory.equipped == id else id))
-		var count := ""
-		if id == &"bucket":
-			count = "%d/%d" % [Inventory.water, Inventory.BUCKET_CAPACITY] if Inventory.water > 0 else ""
-		elif Inventory.count(id) > 1:
-			count = str(Inventory.count(id))
-		var n := _small_label(count, Color.WHITE, 7)
-		n.position = Vector2(12 if count.length() < 3 else 6, 12)
-		b.add_child(n)
-		_hotbar.add_child(b)
+		if Db.item(id).kind == ItemData.Kind.SEED:
+			seeds.append(id)
+		else:
+			_hotbar.add_child(_slot(id, func() -> void: Inventory.equip(&"" if Inventory.equipped == id else id)))
+	if seeds.is_empty():
+		return
+	var shown: StringName = Inventory.equipped if Inventory.equipped in seeds else (_last_seed if _last_seed in seeds else seeds[0])
+	_hotbar.add_child(_slot(shown, func() -> void:
+		if Inventory.equipped in seeds:
+			var i := seeds.find(Inventory.equipped)
+			Inventory.equip(seeds[i + 1] if i + 1 < seeds.size() else &"")   # the next kind, then hands free
+		else:
+			Inventory.equip(shown), seeds.size() > 1))
+	if Inventory.equipped in seeds:
+		_last_seed = Inventory.equipped
+
+
+func _slot(id: StringName, on_press: Callable, more := false) -> Button:
+	var b := Button.new()
+	b.custom_minimum_size = Vector2(22, 22)
+	b.focus_mode = Control.FOCUS_NONE
+	var selected := Inventory.equipped == id
+	var st := UI.art_box("ui/slot_selected" if selected else "ui/slot", 4, 2)
+	for s in ["normal", "hover", "pressed"]:
+		b.add_theme_stylebox_override(s, st)
+	b.icon = Px.tex("icons/" + String(id))
+	b.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	b.tooltip_text = Db.item_name(id)
+	b.pressed.connect(on_press)
+	var count := ""
+	if id == &"bucket":
+		count = "%d/%d" % [Inventory.water, Inventory.bucket_capacity()] if Inventory.water > 0 else ""
+	elif Inventory.count(id) > 1:
+		count = str(Inventory.count(id))
+	var n := _small_label(count, Color.WHITE, 7)
+	n.position = Vector2(12 if count.length() < 3 else 6, 12)
+	b.add_child(n)
+	if more:   # a small mark: more kinds of seed behind this slot
+		var dots := _small_label("•••", UI.GOLD, 6)
+		dots.position = Vector2(4, -4)
+		b.add_child(dots)
+	return b
 
 
 func _notification(what: int) -> void:
@@ -234,13 +273,22 @@ func _process(_delta: float) -> void:
 	_set_bar(&"energy", Survival.energy, Survival.max_energy)
 	_set_bar(&"health", Survival.health, 100.0)
 	_portrait.texture = Px.tex("ui/portrait_dara_child" if Story.is_child() else "ui/portrait_dara")
+	var b := Survival.active_buff()
+	_buff.visible = b != &""
+	if _buff.visible:
+		_buff.texture = Px.tex("icons/" + String(Survival.buff_food))
+		_buff.tooltip_text = tr("UI_BUFF_%s" % String(b).to_upper()) + UI.num(" (%d:%02d)" % [Survival.buff_minutes_left() / 60, Survival.buff_minutes_left() % 60])
+		_buff.modulate.a = 0.6 + 0.4 * absf(sin(Time.get_ticks_msec() / 400.0)) if Survival.buff_minutes_left() < 20 else 1.0
 	_clock.text = UI.num(tr("UI_DAY_TIME") % [GameClock.day, GameClock.time_text()])
-	_clock_icon.texture = Px.tex("ui/icon_moon" if GameClock.is_night() else ("ui/icon_rain" if Weather.raining() else "ui/icon_energy"))
+	_clock_icon.texture = Px.tex(("ui/moon_%d" % Moon.phase()) if GameClock.is_night() and not Weather.raining() \
+		else ("ui/icon_rain" if Weather.raining() else "ui/icon_energy"))
 	_season_icon.texture = Px.tex("ui/icon_wet" if Weather.is_wet() else "ui/icon_dry")
 	_money.text = UI.num(str(Inventory.money) + ("  (-%d)" % Inventory.debt if Inventory.debt > 0 else ""))
 	var p: String = Game.current.current_prompt()
 	_prompt.text = UI.num(p)
 	_prompt_chip.visible = p != ""
+	var w: World = Game.current.world
+	_hotbar.visible = not (w and w.festival and w.festival.race and w.festival.race.active())   # oars, not tools: keeps the boats in view
 
 
 func _set_bar(stat: StringName, value: float, max_value: float) -> void:
@@ -275,6 +323,34 @@ func _flash_saved() -> void:
 	t.tween_property(_saved, "modulate:a", 1.0, 0.3)
 	t.tween_interval(1.5)
 	t.tween_property(_saved, "modulate:a", 0.0, 0.6)
+
+
+## The catch, shown big at the top of the screen: the fish, its size, "New!" for the journal.
+func show_catch(id: StringName, cm: int, first: bool, legendary: bool) -> void:
+	if is_instance_valid(_catch):
+		_catch.queue_free()
+	_catch = PanelContainer.new()
+	_catch.add_theme_stylebox_override("panel", UI.art_box("ui/panel", 11, 6))
+	_catch.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var row := UI.hbox(UI.GAP)
+	_catch.add_child(row)
+	row.add_child(UI.picture("icons/" + String(id), Vector2(32, 32)))
+	var v := UI.vbox(0)
+	v.alignment = BoxContainer.ALIGNMENT_CENTER
+	row.add_child(v)
+	var head := tr("UI_LEGENDARY_CATCH") if legendary else (tr("UI_NEW_FISH") if first else tr("UI_CAUGHT"))
+	v.add_child(UI.label(head, UI.GOLD if first or legendary else UI.MUTED, 8))
+	v.add_child(UI.label(Db.item_name(id), UI.CREAM, 10))
+	v.add_child(UI.label(tr("UI_FISH_SIZE") % cm, UI.GOOD, 8))
+	add_child(_catch)
+	_catch.reset_size()
+	_catch.position = Vector2((size.x - _catch.size.x) / 2.0, -_catch.size.y)
+	var card := _catch
+	var t := card.create_tween()
+	t.tween_property(card, "position:y", 30.0, 0.35).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	t.tween_interval(2.4 if not legendary else 4.0)
+	t.tween_property(card, "modulate:a", 0.0, 0.5)
+	t.tween_callback(card.queue_free)
 
 
 ## A message chip sliding in on the right, with an optional item icon.

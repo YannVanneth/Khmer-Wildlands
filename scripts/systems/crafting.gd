@@ -24,4 +24,5 @@ static func craft(r: RecipeData) -> bool:
 	Inventory.remove_all(r.inputs)
 	Inventory.add(r.result, r.result_amount)
 	Progress.set_flag(StringName("crafted_" + String(r.result)))
+	Progress.add_count(StringName("made_" + String(r.result)), r.result_amount)
 	return true

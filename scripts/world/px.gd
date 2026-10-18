@@ -32,7 +32,8 @@ static func tex_flipped(path: String) -> Texture2D:
 
 
 ## Draws frame `frame` of a horizontal sheet with `frames` frames, bottom-centred.
-static func sprite(ci: CanvasItem, path: String, frame := 0, frames := 1, flip := false, offset := Vector2.ZERO, scale := 1.0) -> void:
+static func sprite(ci: CanvasItem, path: String, frame := 0, frames := 1, flip := false, offset := Vector2.ZERO,
+		scale := 1.0, modulate := Color.WHITE) -> void:
 	var t := tex_flipped(path) if flip else tex(path)
 	if t == null:
 		return
@@ -41,16 +42,69 @@ static func sprite(ci: CanvasItem, path: String, frame := 0, frames := 1, flip :
 	var size := Vector2(w, h) * scale
 	var dest := Rect2(offset + Vector2(-size.x / 2.0, -size.y), size)
 	var f := frames - 1 - frame if flip else frame   # mirrored sheets list frames right-to-left
-	ci.draw_texture_rect_region(t, dest, Rect2(f * w, 0, w, h))
+	ci.draw_texture_rect_region(t, dest, Rect2(f * w, 0, w, h), modulate)
+
+
+static var _spots: Dictionary[String, PackedVector2Array] = {}
+
+
+## Whether res://art/<path>.png exists (e.g. a building's night-time "_lit" overlay).
+static func has(path: String) -> bool:
+	return _cache.has(path) or ResourceLoader.exists("res://art/" + path + ".png")
+
+
+## Centres of the lit openings in frame 0 of an overlay sheet, relative to the sprite's
+## ground point (found once from the picture: each separate patch of pixels is one window).
+static func lit_spots(path: String, frames := 1, scale := 1.0) -> PackedVector2Array:
+	var key := "%s|%d|%.2f" % [path, frames, scale]
+	if _spots.has(key):
+		return _spots[key]
+	var out := PackedVector2Array()
+	var t := tex(path)
+	if t:
+		var img := t.get_image()
+		var w := img.get_width() / frames
+		var h := img.get_height()
+		var seen := {}
+		for y in h:
+			for x in w:
+				if seen.has(Vector2i(x, y)) or img.get_pixel(x, y).a < 0.5:
+					continue
+				var sum := Vector2.ZERO
+				var n := 0
+				var stack: Array[Vector2i] = [Vector2i(x, y)]
+				seen[Vector2i(x, y)] = true
+				while not stack.is_empty():
+					var c: Vector2i = stack.pop_back()
+					sum += Vector2(c)
+					n += 1
+					for d in [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN]:
+						var q: Vector2i = c + d
+						if q.x >= 0 and q.y >= 0 and q.x < w and q.y < h and not seen.has(q) and img.get_pixel(q.x, q.y).a >= 0.5:
+							seen[q] = true
+							stack.append(q)
+				out.append((sum / n + Vector2(0.5, 0.5) - Vector2(w / 2.0, h)) * scale)
+	_spots[key] = out
+	return out
 
 
 static func rect(ci: CanvasItem, x: float, y: float, w: float, h: float, c: Color) -> void:
 	ci.draw_rect(Rect2(x, y, w, h), c)
 
 
-static func shadow(ci: CanvasItem, w: float) -> void:
+## Where the sun throws shadows now: x shift per unit of `dx`, and how much longer they are
+## (set each hour by Atmosphere: west in the morning, short at noon, east in the evening).
+static var sun := Vector2(0.0, 1.0)
+
+
+## Soft ground shadow, w wide and h tall. dx (0–3) says how tall the thing is: tall things'
+## shadows fall to the side the sun pushes them and stretch when the sun is low.
+static func shadow(ci: CanvasItem, w: float, h := 4.0, dx := 0.0) -> void:
 	var t := tex("objects/shadow")
-	ci.draw_texture_rect(t, Rect2(-w / 2.0, -2, w, 4), false)
+	var tall := clampf(dx / 3.0, 0.0, 1.0)   # people and animals (dx 0) keep theirs underfoot
+	var shift := sun.x * tall * 1.5
+	var ww := w * (1.0 + (sun.y - 1.0) * tall)
+	ci.draw_texture_rect(t, Rect2(shift - ww / 2.0, -h / 2.0, ww, h), false)
 
 
 ## A villager. who = sheet name; facing picks the row; frame 0-3 walks.
@@ -69,9 +123,28 @@ static func person(ci: CanvasItem, who: StringName, facing: Vector2, frame: int,
 	if t == null:
 		return
 	shadow(ci, 12)
-	var col := 3 - frame % 4 if flip else frame % 4   # mirrored sheet: columns are reversed
+	var cols := t.get_width() / CHAR_W   # 4 walk frames and a blink
+	var f := frame if frame < cols else frame % 4
+	var col := cols - 1 - f if flip else f   # mirrored sheet: columns are reversed
 	var dest := Rect2(-CHAR_W / 2.0, -CHAR_H + 1, CHAR_W, CHAR_H)
 	ci.draw_texture_rect_region(t, dest, Rect2(col * CHAR_W, row * CHAR_H, CHAR_W, CHAR_H))
+
+
+## Whether someone is blinking right now (frame 4 of their sheet): a quick blink every few
+## seconds, out of step with everyone else (`phase` differs per person).
+static func blink(phase: float) -> bool:
+	return fmod(Time.get_ticks_msec() / 1000.0 + phase, 3.9 + fmod(phase, 1.3)) < 0.13
+
+
+## A conical straw hat for the rain, on the head of a person sprite (children are shorter).
+static func rain_hat(ci: CanvasItem, child: bool) -> void:
+	var y := -25.0 if not child else -21.0   # the brim sits on the hair (tools/art/characters.py)
+	ci.draw_rect(Rect2(-1, y, 2, 1), Color("c99a4b"))
+	ci.draw_rect(Rect2(-3, y + 1, 6, 1), Color("e6bd6a"))
+	ci.draw_rect(Rect2(-5, y + 2, 10, 1), Color("e6bd6a"))
+	ci.draw_rect(Rect2(-7, y + 3, 14, 1), Color("c99a4b"))
+	ci.draw_rect(Rect2(-2, y + 1, 1, 1), Color("f5d993"))
+	ci.draw_rect(Rect2(-4, y + 2, 2, 1), Color("f5d993"))
 
 
 static func tree(ci: CanvasItem, _big: bool) -> void:

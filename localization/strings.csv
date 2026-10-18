@@ -100,8 +100,15 @@ BUILD_FENCE_DESC,Slows boars coming from the forest. Wears out after a few raids
 BUILD_SCARECROW,Scarecrow,តុក្កតាបំភ័យសត្វស្លាប
 BUILD_SCARECROW_DESC,Fewer birds land on the crops.,សត្វស្លាបចុះមកលើដំណាំតិចជាងមុន។
 PROMPT_TALK,Talk to %s,និយាយជាមួយ %s
+PROMPT_PET_DOG,Pet the dog,អង្អែលឆ្កែ
+PROMPT_CATCH_FROG,Catch the frog,ចាប់កង្កែប
 PROMPT_CHOP,Chop (%s),កាប់ (%s)
 PROMPT_GATHER,Gather %s,ប្រមូល %s
+PROMPT_HONEY,Smoke out the bees for %s (1 fibre),ប្រើផ្សែងបណ្ដេញឃ្មុំ ដើម្បីយក%s (សរសៃ ១)
+PROMPT_TAP_PALM,Hang bamboo tubes for the sap (1 bamboo),ព្យួរបំពង់ឫស្សីដើម្បីយកទឹកត្នោត (ឫស្សី ១)
+PROMPT_SAP_READY,Climb up for the palm sap,ឡើងយកទឹកត្នោត
+PROMPT_SAP_WAIT,The sap is dripping into the tubes,ទឹកត្នោតកំពុងស្រក់ចូលបំពង់
+PROMPT_BOIL_SAP,Boil palm sap into sugar (3 sap = 1 sugar),រំងាស់ទឹកត្នោតធ្វើស្ករ (ទឹកត្នោត ៣ = ស្ករ ១)
 PROMPT_BUILD,Build: %s,សង់៖ %s
 PROMPT_HOUSE,House: sleep / repair,ផ្ទះ៖ គេង / ជួសជុល
 PROMPT_GRANARY,Open the granary,បើកជង្រុក
@@ -141,6 +148,15 @@ MSG_FENCE_BROKEN,A fence has broken. Rebuild it with bamboo.,របងមួយ�
 MSG_ENTERED_JUNGLE,The jungle. Watch out for snakes in the tall grass.,ព្រៃ។ ប្រយ័ត្នពស់ក្នុងស្មៅខ្ពស់។
 MSG_JUNGLE_TOO_YOUNG,Mother said the jungle is no place for a child.,ម្ដាយថា ព្រៃមិនមែនជាកន្លែងសម្រាប់ក្មេងទេ។
 MSG_SNAKE,A snake bit you! Medicinal herbs help.,ពស់ចឹកអ្នក! ឱសថព្រៃអាចជួយបាន។
+MSG_RAIN_STARTS,The rain comes down.,ភ្លៀងចាប់ផ្ដើមធ្លាក់។
+MSG_STORM_STARTS,"Thunder, and the storm breaks!",ផ្គររន្ទះ ហើយព្យុះមកដល់ហើយ!
+MSG_HONEY_STUNG,Ouch! The bees sting. Bring fibre to make a smoky torch first.,អូយ! ឃ្មុំទិច។ យកសរសៃមកធ្វើចន្លុះផ្សែងសិន។
+MSG_TOO_YOUNG_CLIMB,Too high for a child! Wait until you are older.,ខ្ពស់ពេកសម្រាប់ក្មេង! ចាំធំសិនទៅ។
+MSG_TAP_NEEDS_BAMBOO,You need bamboo to make the sap tubes.,ត្រូវការឫស្សីដើម្បីធ្វើបំពង់ទឹកត្នោត។
+MSG_TUBES_HUNG,Tubes hung. The sap drips into them overnight.,បានព្យួរបំពង់ហើយ។ ទឹកត្នោតនឹងស្រក់ចូលពេញមួយយប់។
+MSG_SAP_TOMORROW,Come back tomorrow: the sap drips overnight.,ត្រឡប់មកវិញថ្ងៃស្អែក៖ ទឹកត្នោតស្រក់ពេញមួយយប់។
+MSG_SAP_TIP,Boil palm sap at the sugar stove (or over the fire) to make palm sugar. It runs best in the dry season.,រំងាស់ទឹកត្នោតនៅចង្ក្រានស្ករ (ឬលើភ្លើង) ដើម្បីធ្វើស្ករត្នោត។ រដូវប្រាំងបានទឹកច្រើនជាង។
+MSG_STOVE_NEEDS_SAP,It takes 3 palm sap to boil down one cake of sugar.,ត្រូវការទឹកត្នោត ៣ ដើម្បីរំងាស់បានស្ករមួយដុំ។
 MSG_TOO_YOUNG_AXE,Dara is too young for the axe.,ដារ៉ានៅក្មេងពេក មិនទាន់កាន់ពូថៅបានទេ។
 MSG_NEEDS_TOOL,You need: %s,អ្នកត្រូវការ៖ %s
 MSG_BUCKET_FILLED,Bucket filled.,ដងទឹកពេញធុងហើយ។
@@ -157,6 +173,7 @@ MSG_NOTE_UNLOCKED,New history note (Menu → History notes),កំណត់ត�
 MSG_TALK_TO_MOTHER,Talk to Mother about today's chores.,និយាយជាមួយម្ដាយអំពីការងារថ្ងៃនេះ។
 MSG_VANNAK_LEFT,Vannak has left for the rubber plantations.,វណ្ណៈបានចាកចេញទៅចម្ការកៅស៊ូហើយ។
 MSG_SAVED,Game saved.,បានរក្សាទុក។
+MSG_PHOTO,Photo saved in %s,បានរក្សាទុករូបថតក្នុង %s
 OBJ_TALK_GRANDMA,Talk to Grandmother,និយាយជាមួយយាយ
 OBJ_FEED_CHICKENS,Feed the chickens,ឲ្យចំណីមាន់
 OBJ_FETCH_WATER,Fill the water jar from the pond,ដងទឹកពីស្រះ ចាក់ពាងឲ្យពេញ
@@ -289,6 +306,9 @@ MORNING_HARVESTS,Harvested %d times.,បានច្រូតកាត់ %d ដ
 MORNING_SCARED,Scared away %d pests.,បានបណ្ដេញសត្វចង្រៃ %d។
 MORNING_SEASON,%s season — %d days left.,រដូវ%s — នៅសល់ %d ថ្ងៃ។
 MORNING_RAIN,Rain today: the garden waters itself.,ថ្ងៃនេះភ្លៀង៖ សួនបន្លែមិនបាច់ស្រោចទឹកទេ។
+MORNING_RAIN_MORNING,A wet morning: rain until about %s.,ព្រឹកនេះភ្លៀង៖ ភ្លៀងរហូតដល់ប្រហែលម៉ោង %s។
+MORNING_RAIN_LATER,"Rain this afternoon, from about %s: the garden will be watered.",រសៀលនេះនឹងភ្លៀងចាប់ពីប្រហែលម៉ោង %s៖ សួនបន្លែនឹងបានទឹក។
+MORNING_STORM_LATER,"A storm will come this afternoon, from about %s. Get the work done early!",ព្យុះនឹងមកនៅរសៀលនេះ ចាប់ពីប្រហែលម៉ោង %s។ ធ្វើការឲ្យរួចមុនផង!
 MORNING_RIPE,%d crops are ready to harvest.,មានដំណាំ %d ទុំល្មមច្រូត។
 MORNING_EGGS,Eggs are waiting in the coop.,មានពងមាន់រង់ចាំនៅក្នុងទ្រុង។
 MORNING_TAX,Tax in %d days: %d coins.,នៅ %d ថ្ងៃទៀតបង់ពន្ធ៖ %d កាក់។
@@ -333,6 +353,7 @@ NPC_PICH,Pich,ពេជ្រ
 NPC_BORA,Bora,បូរ៉ា
 PROMPT_PAT_DOG,Pat the dog,អង្អែលឆ្កែ
 MSG_DOG_WAGS,The dog wags its tail. It knows you now.,ឆ្កែគ្រវីកន្ទុយ។ វាស្គាល់អ្នកហើយ។
+MSG_PET_DOG,The dog leans into your hand. You feel a little brighter.,ឆ្កែផ្អៀងចូលដៃអ្នក។ អ្នករីករាយឡើងបន្តិច។
 MSG_DOG_BARKS,A neighbour's dog barks at you — it doesn't know you yet. Little ones shouldn't wander far alone!,ឆ្កែអ្នកជិតខាងព្រុសដាក់អ្នក — វាមិនទាន់ស្គាល់អ្នកទេ។ ក្មេងតូចមិនគួរដើរឆ្ងាយតែម្នាក់ឯងទេ!
 DLG_V_PHALLA_CHILD,"Dara! Does your mother know you are out here? Come, watch the shuttle fly — this krama is for my daughter's wedding.",ដារ៉ា! ម្ដាយឯងដឹងទេថាឯងមកដល់ទីនេះ? មកមើលត្របាញ់ — ក្រមានេះសម្រាប់ពិធីការកូនស្រីមីង។
 DLG_V_PHALLA_YOUTH,You've grown into a fine young man. Bring me some fibre one day and I'll weave you a new krama.,ឯងធំធាត់ជាយុវជនល្អហើយ។ ថ្ងៃណាយកសរសៃមកឲ្យមីង មីងនឹងត្បាញក្រមាថ្មីឲ្យ។
@@ -474,3 +495,396 @@ BUBBLE_WORK_STUDY,"Kor, khor, kor, khor…",ក ខ គ ឃ…
 BUBBLE_WORK_EAT,"Eaten rice yet, Dara?",ញ៉ាំបាយហើយឬនៅ ដារ៉ា?
 BUBBLE_WORK_WATER,These jars are heavy!,ក្អមទាំងនេះធ្ងន់ណាស់!
 BUBBLE_WORK_HERD,"Come on, buffalo, this way!",មក ក្របី មកតាមនេះ!
+UI_EFFECTS,Effects: %s,បែបផែន៖ %s
+UI_EFFECTS_RICH,Rich,ពេញលេញ
+UI_EFFECTS_SIMPLE,Simple,សាមញ្ញ
+ITEM_TREY_RIEL,Riel fish,ត្រីរៀល
+ITEM_TREY_KRANH,Climbing perch,ត្រីក្រាញ់
+ITEM_TREY_CHPIN,Silver barb,ត្រីឆ្ពិន
+ITEM_TREY_ROS,Snakehead,ត្រីរ៉ស់
+ITEM_TREY_ANDAENG,Walking catfish,ត្រីអណ្ដែង
+ITEM_TREY_KANCHOS,Striped catfish,ត្រីកញ្ចុះ
+ITEM_ANTONG,Swamp eel,អន្ទង់
+ITEM_BANGKEAR,River prawn,បង្គា
+ITEM_TREY_CHHDAU,Giant snakehead,ត្រីឆ្ដោ
+ITEM_TREY_PRA,Shark catfish,ត្រីប្រា
+ITEM_TREY_KOL_RAING,Giant barb,ត្រីគល់រាំង
+ITEM_TREY_REACH,Giant catfish,ត្រីរាជ
+ITEM_FISHING_ROD,Fishing rod,ដងសន្ទូច
+ITEM_FISH_AMOK,Fish amok,អាម៉ុកត្រី
+ITEM_SAMLOR_MACHU,Sour fish soup,សម្លម្ជូរត្រី
+ITEM_SAMLOR_KORKO,Samlor korko,សម្លកកូរ
+ITEM_NUM_BANH_CHOK,Num banh chok,នំបញ្ចុក
+FISH_TREY_RIEL_DESC,Little silver fish that swim in huge shoals in the great lake. Much of the prahok is made from them.,ត្រីតូចៗពណ៌ប្រាក់ ហែលជាហ្វូងធំៗក្នុងបឹង។ ប្រហុកភាគច្រើនធ្វើពីត្រីនេះ។
+FISH_TREY_KRANH_DESC,The climbing perch lives in muddy ponds and can even wriggle across wet ground.,ត្រីក្រាញ់រស់នៅក្នុងត្រពាំងភក់ ហើយអាចវារលើដីសើមបានទៀតផង។
+FISH_TREY_CHPIN_DESC,"A silvery barb of rivers and flooded fields, good grilled.",ត្រីពណ៌ប្រាក់នៃទន្លេ និងវាលស្រែលិចទឹក ឆ្ងាញ់ពេលអាំង។
+FISH_TREY_ROS_DESC,The snakehead breathes air at the surface and hides in ponds and paddies. A favourite for amok.,ត្រីរ៉ស់ដកដង្ហើមលើផ្ទៃទឹក ហើយលាក់ខ្លួនក្នុងត្រពាំង និងស្រែ។ គេចូលចិត្តយកធ្វើអាម៉ុក។
+FISH_TREY_ANDAENG_DESC,This catfish comes out at night in the wet season and can cross the ground between ponds.,ត្រីអណ្ដែងចេញរកចំណីពេលយប់នៅរដូវវស្សា ហើយអាចវារលើដីពីត្រពាំងមួយទៅមួយ។
+FISH_TREY_KANCHOS_DESC,"A small striped catfish with long whiskers, cooked in sour soups.",ត្រីតូចមានឆ្នូត និងពុកមាត់វែង គេយកធ្វើសម្លម្ជូរ។
+FISH_ANTONG_DESC,The swamp eel hides in the mud of the paddy and comes out after dark.,អន្ទង់លាក់ខ្លួនក្នុងភក់ស្រែ ហើយចេញមកពេលងងឹត។
+FISH_BANGKEAR_DESC,"The giant river prawn, with long blue claws. Look for it on dry-season nights.",បង្គាទន្លេមានដង្កៀបវែងពណ៌ខៀវ។ រកវាបាននៅយប់រដូវប្រាំង។
+FISH_TREY_CHHDAU_DESC,The giant snakehead guards its young fiercely and fights hard on the line.,ត្រីឆ្ដោការពារកូនរបស់វាយ៉ាងសាហាវ ហើយតស៊ូខ្លាំងពេលជាប់សន្ទូច។
+FISH_TREY_PRA_DESC,"A shark catfish of the big rivers and the lake, fast and strong.",ត្រីប្រានៃទន្លេធំ និងបឹង វាលឿន ហើយខ្លាំង។
+FISH_TREY_KOL_RAING_DESC,"The giant barb, one of the biggest carp in the world. Today it is Cambodia's national fish.",ត្រីគល់រាំង ជាត្រីប្រភេទកាបធំបំផុតមួយក្នុងពិភពលោក។ សព្វថ្ងៃវាជាត្រីជាតិរបស់កម្ពុជា។
+FISH_TREY_REACH_DESC,"The Mekong giant catfish, the ""royal fish"", can grow longer than a man. Very rare.",ត្រីរាជនៃទន្លេមេគង្គ អាចធំវែងជាងមនុស្សម្នាក់។ កម្រណាស់។
+WATER_POND,Pond,ត្រពាំង
+WATER_RIVER,River,ទន្លេ
+WATER_LAKE,Lake,បឹង
+WATER_PADDY,Flooded paddy,ស្រែលិចទឹក
+PROMPT_FISH,Cast the line,បោះសន្ទូច
+PROMPT_FISH_WAIT,Waiting for a bite…,រង់ចាំត្រីស៊ីនុយ…
+PROMPT_FISH_BITE,A bite! Pull now!,ត្រីស៊ីហើយ! ទាញឥឡូវ!
+PROMPT_FISH_REEL,Hold to keep the fish in the gold zone,ចុចជាប់ ដើម្បីទុកត្រីក្នុងតំបន់មាស
+MSG_FISH_TOO_SOON,You pulled the line in too soon.,អ្នកទាញខ្សែលឿនពេក។
+MSG_FISH_NOTHING,Nothing is biting here right now.,ពេលនេះគ្មានត្រីស៊ីនុយនៅទីនេះទេ។
+MSG_FISH_MISSED,Too slow — the fish took the bait and left.,យឺតពេក — ត្រីស៊ីនុយហើយរត់បាត់។
+MSG_FISH_GOT_AWAY,The %s got away!,%s រត់រួចបាត់ហើយ!
+UI_LEGENDARY_CATCH,A legendary catch!,ចាប់បានត្រីដ៏កម្រ!
+UI_NEW_FISH,New fish for the journal!,ត្រីថ្មីសម្រាប់សៀវភៅត្រី!
+UI_CAUGHT,Caught,ចាប់បាន
+UI_FISH_SIZE,%d cm,%d សង់ទីម៉ែត្រ
+UI_FISH_JOURNAL,Fish journal,សៀវភៅត្រី
+UI_FISH_BEST,Biggest %d cm · caught %d,ធំបំផុត %d ស.ម · ចាប់បាន %d
+UI_ANY_TIME,any time,គ្រប់ពេល
+ITEM_KRAMA,Woven krama,ក្រមាត្បាញ
+CHOICE_GIVE_GIFT,Give a gift,ជូនអំណោយ
+CHOICE_GOODBYE,Goodbye,លាហើយ
+UI_GIFT_FOR,A gift for %s,អំណោយជូន %s
+UI_GIFT_HINT,Pick something from your bag.,ជ្រើសរើសរបស់មួយពីកាបូប។
+UI_GIVE_TO,Give to %s,ជូន %s
+GIFT_LOVE_1,Oh! This is my favourite. Thank you so much!,អូ! នេះជារបស់ដែលខ្ញុំចូលចិត្តបំផុត។ អរគុណច្រើនណាស់!
+GIFT_LOVE_2,You remembered what I love! Thank you!,ចាំបានថាខ្ញុំចូលចិត្តអ្វី! អរគុណណាស់!
+GIFT_LIKE_1,How kind of you. Thank you.,ចិត្តល្អណាស់។ អរគុណ។
+GIFT_LIKE_2,"Ah, this will be useful. Thank you!",អា នេះមានប្រយោជន៍ណាស់។ អរគុណ!
+GIFT_NICE_1,For me? Thank you.,ឱ្យខ្ញុំឬ? អរគុណ។
+GIFT_NICE_2,That's thoughtful of you.,គិតគូរល្អណាស់។
+GIFT_DISLIKE_1,"Oh… thank you, I suppose.",អូ… អរគុណហើយ។
+GIFT_DISLIKE_2,Hmm. I don't really need this.,ហឹម។ ខ្ញុំមិនសូវត្រូវការរបស់នេះទេ។
+MSG_FRIENDSHIP_UP,Friendship with %s grew: %d hearts,មិត្តភាពជាមួយ %s កើនឡើង៖ %d បេះដូង
+MSG_PRESENT,%s gave you a present: %d %s,%s ជូនអំណោយអ្នក៖ %d %s
+MSG_REQUEST_EXPIRED,%s found someone else to help.,%s រកអ្នកផ្សេងជួយបានហើយ។
+MSG_NEW_REQUESTS,Neighbours left new requests on the sala board.,អ្នកជិតខាងបានទុកសំណើថ្មីនៅលើក្ដារសាលា។
+MSG_REQUEST_MERIT,People speak well of you (+1 reputation).,អ្នកភូមិនិយាយល្អពីអ្នក (+១ កិត្តិយស)។
+MSG_REQUEST_DONE,%s thanks you: +%d coins,%s អរគុណអ្នក៖ +%d កាក់
+UI_REQUESTS,Sala board,ក្ដារសាលា
+UI_REQ_NEEDS,%s needs %d %s,%s ត្រូវការ %d %s
+UI_REQ_REWARD,%d coins,%d កាក់
+UI_REQ_DUE_TODAY,by tonight,ត្រឹមយប់នេះ
+UI_REQ_DUE_TOMORROW,by tomorrow,ត្រឹមថ្ងៃស្អែក
+UI_DELIVER,Give,ប្រគល់
+UI_REQ_NONE,No requests today. Neighbours leave new ones in the morning.,ថ្ងៃនេះគ្មានសំណើទេ។ អ្នកជិតខាងទុកសំណើថ្មីនៅពេលព្រឹក។
+DLG_BOARD_CHILD,"Palm-leaf notes from the neighbours, asking the grown-ups for help. Dara is still too young.",ស្លឹករឹតពីអ្នកជិតខាង សុំជំនួយពីមនុស្សធំ។ ដារ៉ានៅក្មេងពេកនៅឡើយ។
+PROMPT_BOARD,Read the sala board,អានក្ដារសាលា
+UI_FRIENDS,Neighbours,អ្នកជិតខាង
+UI_FRIENDS_HINT,"Chat every day and bring gifts. To give one, talk to a neighbour, or open your bag next to them.",និយាយលេងរាល់ថ្ងៃ ហើយយកអំណោយទៅជូន។ ដើម្បីជូនអំណោយ ចូរនិយាយជាមួយអ្នកជិតខាង ឬបើកកាបូបពេលនៅក្បែរគេ។
+UI_FRIENDS_LOVES,Loves:,ចូលចិត្ត៖
+UI_FRIENDS_STORIES,Stories heard: %d/%d,រឿងដែលបានស្ដាប់៖ %d/%d
+UI_FRIENDS_NONE,You haven't talked with anyone yet.,អ្នកមិនទាន់បាននិយាយជាមួយនរណាម្នាក់នៅឡើយទេ។
+FESTIVAL_WATER_FESTIVAL,the Water Festival,បុណ្យអុំទូក
+FESTIVAL_NEW_YEAR,Khmer New Year,បុណ្យចូលឆ្នាំខ្មែរ
+MORNING_FESTIVAL_TOMORROW,Tomorrow is %s!,ថ្ងៃស្អែកជា%s!
+MORNING_REQUESTS,Requests on the sala board: %d,សំណើនៅលើក្ដារសាលា៖ %d
+CARD_WATER_FESTIVAL_TITLE,Bon Om Touk — the Water Festival,បុណ្យអុំទូក
+CARD_WATER_FESTIVAL_TEXT,"The rains are over and the waters begin to fall. In the afternoon the village races its long boat — go to the race drum on the shore and keep the rowers' rhythm. After dark, lotus lanterns float on the water: set your own, with a wish.",រដូវភ្លៀងបានចប់ ហើយទឹកចាប់ផ្ដើមស្រក។ នៅពេលរសៀល ភូមិប្រណាំងទូកង — ចូរទៅស្គរប្រណាំងនៅមាត់ទឹក ហើយវាយស្គរឱ្យអ្នកអុំអុំស្របចង្វាក់។ ពេលងងឹត ប្រទីបផ្កាឈូកអណ្ដែតលើទឹក៖ ចូរបណ្ដែតប្រទីបរបស់អ្នក ហើយបន់ស្រន់។
+CARD_NEW_YEAR_TITLE,Choul Chnam Thmey — Khmer New Year,បុណ្យចូលឆ្នាំខ្មែរ
+CARD_NEW_YEAR_TEXT,"The harvest is in and the new year begins. At the pagoda, shape the sand mounds into little stupas. Bring water in your bucket to pour over the elders' hands for their blessing, and play chol chhoung with the children.",ការប្រមូលផលចប់ហើយ ឆ្នាំថ្មីចូលមកដល់។ នៅវត្ត ចូរពូនភ្នំខ្សាច់ឱ្យទៅជាចេតិយតូចៗ។ យកទឹកក្នុងធុងទៅស្រង់ដៃចាស់ទុំ ដើម្បីទទួលពរ ហើយលេងចោលឈូងជាមួយក្មេងៗ។
+NOTE_WATER_FESTIVAL_TITLE,"Bon Om Touk, the Water Festival",បុណ្យអុំទូក
+NOTE_WATER_FESTIVAL_BODY,"The Water Festival is held at the full moon of the month of Kadeuk (around November), when the rainy season ends and the Tonle Sap river turns back to flow from the great lake into the Mekong. Villages race long, narrow boats, the paddlers pulling in time with a drum. At night people float illuminated boats and small lanterns on the water to give thanks to the river, salute the moon, and eat ak ambok — young rice roasted and pounded flat.",បុណ្យអុំទូកប្រារព្ធនៅថ្ងៃពេញបូណ៌មីខែកត្តិក (ប្រហែលខែវិច្ឆិកា) ពេលរដូវវស្សាចប់ ហើយទន្លេសាបបញ្ច្រាសទិសហូរពីបឹងទន្លេសាបចូលទន្លេមេគង្គវិញ។ ភូមិនានាប្រណាំងទូកងវែងៗ ដែលអ្នកអុំអុំតាមចង្វាក់ស្គរ។ ពេលយប់ គេបណ្ដែតប្រទីប និងចង្កៀងតូចៗលើទឹក ដើម្បីអរគុណទន្លេ សំពះព្រះខែ និងអកអំបុក — ស្រូវខ្ចីលីងហើយបុកឱ្យសំប៉ែត។
+NOTE_NEW_YEAR_TITLE,"Choul Chnam Thmey, Khmer New Year",បុណ្យចូលឆ្នាំខ្មែរ
+NOTE_NEW_YEAR_BODY,"Khmer New Year falls in mid-April, in the hottest weeks of the dry season after the harvest, and lasts three days. Families clean their homes and bring food to the monks. In the pagoda grounds people heap up mounds of sand shaped like stupas, pour scented water over the hands of their elders and over Buddha statues for blessings, and play traditional games such as chol chhoung and teanh prot (tug-of-war).",បុណ្យចូលឆ្នាំខ្មែរធ្លាក់នៅពាក់កណ្ដាលខែមេសា ក្នុងរដូវប្រាំងក្ដៅបំផុតបន្ទាប់ពីការប្រមូលផល ហើយមានរយៈពេលបីថ្ងៃ។ គ្រួសារនានាសម្អាតផ្ទះ ហើយយកម្ហូបទៅប្រគេនព្រះសង្ឃ។ នៅទីធ្លាវត្ត គេពូនភ្នំខ្សាច់ជារាងចេតិយ ស្រង់ទឹកអប់ដល់ចាស់ទុំ និងព្រះពុទ្ធរូប ដើម្បីទទួលពរ ហើយលេងល្បែងប្រជាប្រិយដូចជា ចោលឈូង និងទាញព្រ័ត្រ។
+PROMPT_RACE_DRUM,The race drum,ស្គរប្រណាំងទូក
+PROMPT_FLOAT_LANTERN,Float a lantern,បណ្ដែតប្រទីប
+PROMPT_STUPA,Shape the sand stupa,ពូនភ្នំខ្សាច់
+PROMPT_RACE,Press on each drum beat!,ចុចតាមចង្វាក់ស្គរ!
+PROMPT_CHHOUNG,Catch it as the ring closes! %d/%d,ចាប់ពេលរង្វង់បិទ! %d/%d
+DLG_RACE_ASK,The village boat needs a drummer! Sit at the bow and beat the skor — the paddlers pull on every beat. Keep the rhythm and we'll beat the boat from the next village!,ទូកភូមិយើងត្រូវការអ្នកវាយស្គរ! អង្គុយនៅក្បាលទូក ហើយវាយស្គរ — អ្នកអុំទាញចែវតាមរាល់ចង្វាក់។ រក្សាចង្វាក់ឱ្យល្អ យើងនឹងឈ្នះទូកភូមិជិតខាង!
+CHOICE_RACE_YES,I'll beat the drum!,ខ្ញុំនឹងវាយស្គរ!
+DLG_RACE_LATER,"The boats race in the afternoon, from two o'clock. Come back then!",ទូកប្រណាំងនៅពេលរសៀល ចាប់ពីម៉ោងពីរ។ ចាំត្រឡប់មកវិញពេលនោះ!
+DLG_RACE_OVER,The race is over for this year. What a day!,ការប្រណាំងឆ្នាំនេះចប់ហើយ។ ជាថ្ងៃដ៏សប្បាយ!
+DLG_RACE_CHILD,The rowers are grown men. Watch from the shore and cheer!,អ្នកអុំសុទ្ធតែមនុស្សពេញវ័យ។ មើលពីមាត់ទឹក ហើយស្រែកលើកទឹកចិត្តពួកគេ!
+MSG_RACE_WON,Our boat won the race! +30 coins,ទូកយើងឈ្នះការប្រណាំង! +៣០ កាក់
+MSG_RACE_LOST,The other village won this year. +5 coins for rowing,ភូមិម្ខាងទៀតឈ្នះឆ្នាំនេះ។ +៥ កាក់សម្រាប់ការអុំ
+UI_RACE_PERFECT,Perfect!,ល្អណាស់!
+UI_RACE_GOOD,Good,ល្អ
+UI_RACE_MISS,Miss,ខុសចង្វាក់
+UI_RACE_GO,Row!,អុំ!
+UI_RACE_WON,We win!,យើងឈ្នះ!
+UI_RACE_LOST,They win!,គេឈ្នះ!
+DLG_FLOAT_LATER,The lanterns are set on the water after dark.,គេបណ្ដែតប្រទីបលើទឹកពេលងងឹត។
+DLG_FLOAT_DONE,Your lantern is already drifting out with the others.,ប្រទីបរបស់អ្នកកំពុងអណ្ដែតទៅជាមួយប្រទីបផ្សេងៗហើយ។
+DLG_FLOAT_NEED,"You need a lotus lantern: make one from bamboo and fibre, or buy one at the market.",អ្នកត្រូវការប្រទីបផ្កាឈូក៖ ធ្វើពីឫស្សី និងសរសៃ ឬទិញនៅផ្សារ។
+DLG_FLOAT_WISH,Dara sets the little lantern on the water and makes a wish for the family. It drifts out to join the others.,ដារ៉ាដាក់ប្រទីបតូចលើទឹក ហើយបន់ស្រន់សុំសេចក្ដីសុខដល់គ្រួសារ។ វាអណ្ដែតទៅជាមួយប្រទីបផ្សេងៗ។
+DLG_AMBOK,"The moon is full — time for ak ambok! Here, some for you, still warm from the mortar.",ព្រះខែពេញវង់ហើយ — ដល់ពេលអកអំបុក! នេះ យកខ្លះទៅ ទើបបុកពីត្បាល់ក្ដៅៗ។
+DLG_CHHOUNG_ASK,"Play chol chhoung with us! I throw the chhoung, you catch it!",មកលេងចោលឈូងជាមួយយើង! ខ្ញុំបោះឈូង អ្នកចាប់!
+CHOICE_CHHOUNG_YES,Let's play!,តោះលេង!
+DLG_CHHOUNG_WON,You caught %d! You're good at this!,អ្នកចាប់បាន %d! ពូកែណាស់!
+DLG_CHHOUNG_LOST,Only %d… Let's play again next year!,បានតែ %d… ឆ្នាំក្រោយលេងម្ដងទៀត!
+DLG_BLESSING,"Dara pours scented water over the elder's hands. ""May you have long life, good health and happiness in the new year.""",ដារ៉ាស្រង់ទឹកអប់លើដៃចាស់ទុំ។ «សូមឱ្យមានអាយុវែង សុខភាពល្អ និងសុភមង្គលក្នុងឆ្នាំថ្មី។»
+MSG_BLESS_HINT,Bring water in your bucket to pour over the elders' hands.,យកទឹកក្នុងធុងមកស្រង់ដៃចាស់ទុំ។
+MSG_STUPA_BUILT,Sand stupa shaped: %d/%d,ពូនភ្នំខ្សាច់បាន៖ %d/%d
+MSG_STUPAS_DONE,All the sand stupas are made. The monks bless the village (+2 reputation).,ភ្នំខ្សាច់ពូនរួចរាល់ទាំងអស់។ ព្រះសង្ឃប្រទានពរដល់ភូមិ (+២ កិត្តិយស)។
+MSG_NUM_ANSOM,Mother wrapped num ansom for the New Year: +2,ម្ដាយវេចនំអន្សមសម្រាប់ចូលឆ្នាំ៖ +២
+ITEM_AMBOK,Ambok (pounded rice),អំបុក
+ITEM_NUM_ANSOM,Num ansom,នំអន្សម
+ITEM_PRATIP,Lotus lantern,ប្រទីបផ្កាឈូក
+BUBBLE_WORK_CHEER,Row! Row!,អុំៗ!
+ITEM_CUCUMBER,Cucumber,ត្រសក់
+ITEM_CHILI,Chili,ម្ទេស
+ITEM_PUMPKIN,Pumpkin,ល្ពៅ
+ITEM_CUCUMBER_SEED,Cucumber seeds,គ្រាប់ពូជត្រសក់
+ITEM_CHILI_SEED,Chili seeds,គ្រាប់ពូជម្ទេស
+ITEM_PUMPKIN_SEED,Pumpkin seeds,គ្រាប់ពូជល្ពៅ
+ITEM_SANKYA_LAPOV,Pumpkin custard,សង់ខ្យាល្ពៅ
+ITEM_WILD_HONEY,Wild honey,ទឹកឃ្មុំព្រៃ
+ITEM_MUSHROOM,Wild mushrooms,ផ្សិតព្រៃ
+ITEM_SAMLOR_PHSIT,Mushroom soup,សម្លផ្សិត
+ITEM_PALM_SAP,Palm sap,ទឹកត្នោត
+ITEM_PALM_SUGAR,Palm sugar,ស្ករត្នោត
+ITEM_NUM_PLAE_AI,Num plae ai,នំផ្លែអាយ
+ITEM_FROG,Paddy frog,កង្កែបស្រែ
+ITEM_KANG_KEP_ANG,Kang kep ang (grilled frog),កង្កែបអាំង
+ITEM_CARRYING_POLE,Carrying pole,ដងរែក
+MSG_STORM_BRANCHES,Last night's storm brought branches down all over the village.,ព្យុះកាលពីយប់មិញបានធ្វើឱ្យមែកឈើធ្លាក់ពេញភូមិ។
+MSG_CARRYING_POLE,With the carrying pole Dara carries two buckets: %d waterings.,ដោយមានដងរែក ដារ៉ាអាចរែកធុងពីរ៖ ស្រោចបាន %d ដង។
+PROMPT_CART,Ride the ox cart,ជិះរទេះគោ
+DLG_CART_ASK,"The carter tips his hat. ""Where to? %d coins for the ride.""",អ្នកបររទេះលើកមួក។ «ទៅណា? ជិះម្ដង %d កាក់។»
+DLG_CART_CHILD,"""Too young to travel alone, little one. Come back with your father.""",«ក្មួយនៅតូចពេក មិនអាចធ្វើដំណើរម្នាក់ឯងបានទេ។ មកជាមួយឪពុកក្មួយចុះ។»
+DLG_CART_NOWHERE,"""Where to? I only go to places you know the way to — explore a little first.""",«ទៅណា? ខ្ញុំទៅតែកន្លែងដែលក្មួយធ្លាប់ស្គាល់ — ទៅដើរមើលបន្តិចសិន។»
+MSG_CART_NO_MONEY,The ride costs %d coins.,ការជិះត្រូវចំណាយ %d កាក់។
+MSG_CART_ARRIVED,The cart creaks to a stop: %s.,រទេះឈប់ហើយ៖ %s។
+LIFE_FISH,Catch every kind of fish (%d/%d),ចាប់ត្រីគ្រប់ប្រភេទ (%d/%d)
+LIFE_FRIEND,Become best friends with a neighbour (5 hearts),ក្លាយជាមិត្តជិតស្និទ្ធជាមួយអ្នកជិតខាង (៥ បេះដូង)
+LIFE_RACE,Win the Water Festival boat race,ឈ្នះការប្រណាំងទូកបុណ្យអុំទូក
+LIFE_REQUESTS,Help the neighbours with their requests (%d/%d),ជួយសំណើរបស់អ្នកជិតខាង (%d/%d)
+LIFE_STUPAS,Shape all the New Year sand stupas,ពូនភ្នំខ្សាច់ចូលឆ្នាំឱ្យគ្រប់
+DLG_EPILOGUE_1,"Look at this, Dara. Our own fields, a good house, rice in the granary and coins put by. Your grandfather never dreamed of it.",មើលចុះ ដារ៉ា។ ស្រែរបស់យើងផ្ទាល់ ផ្ទះល្អ ស្រូវពេញជង្រុក និងប្រាក់សន្សំ។ ជីតាកូនមិនដែលស្រមៃដល់ទេ។
+DLG_EPILOGUE_2,We came with nothing but an ox cart and our hands. The land was kind to us because we were kind to it.,យើងមកដល់ដោយគ្មានអ្វីក្រៅពីរទេះគោ និងដៃរបស់យើង។ ដីស្រែល្អចំពោះយើង ព្រោះយើងល្អចំពោះវា។
+DLG_EPILOGUE_3,"Whatever the years bring, we have each other — and neighbours who know our name.",ទោះឆ្នាំខាងមុខយ៉ាងណា យើងនៅមានគ្នា — និងអ្នកជិតខាងដែលស្គាល់ឈ្មោះយើង។
+CARD_EPILOGUE_TITLE,A Better Life,ជីវិតដែលប្រសើរជាងមុន
+CARD_EPILOGUE_TEXT,"The family has made a new home in Battambang. Dara's story ends here, but the rains will come again, the rice will ripen and boats will race at the Water Festival. Stay as long as you like.",គ្រួសារបានកសាងផ្ទះថ្មីនៅបាត់ដំបង។ រឿងរបស់ដារ៉ាបញ្ចប់ត្រឹមនេះ ប៉ុន្តែភ្លៀងនឹងធ្លាក់ម្ដងទៀត ស្រូវនឹងទុំ ហើយទូកនឹងប្រណាំងនៅបុណ្យអុំទូក។ ស្នាក់នៅយូរប៉ុណ្ណាក៏បាន។
+MSG_BUFF_STRONG,Well fed: work tires you less for %d hours.,ឆ្អែតល្អ៖ ការងារមិនសូវហត់ក្នុងរយៈពេល %d ម៉ោង។
+MSG_BUFF_SWIFT,Light on your feet: you walk faster for %d hours.,ជើងស្រាល៖ អ្នកដើរលឿនជាងមុនក្នុងរយៈពេល %d ម៉ោង។
+UI_BUFF_STRONG,Well fed,ឆ្អែតល្អ
+UI_BUFF_SWIFT,Light-footed,ជើងស្រាល
+NPC_HENG,"Uncle Heng, the peddler",ពូហេង អ្នកលក់ដូរ
+DLG_HENG_HELLO,"Iron from Phnom Penh, silk from Takeo, lamp oil from the city! Have a look — I'm only here until the afternoon.",ដែកពីភ្នំពេញ សូត្រពីតាកែវ ប្រេងចង្កៀងពីទីក្រុង! មកមើលសិន — ខ្ញុំនៅទីនេះត្រឹមតែពេលរសៀលទេ។
+UI_PEDDLER,Uncle Heng's baskets,កញ្ជើរបស់ពូហេង
+MORNING_PEDDLER,"Uncle Heng the peddler is at the market today, until the afternoon.",ថ្ងៃនេះពូហេងអ្នកលក់ដូរមកផ្សារ រហូតដល់ពេលរសៀល។
+MORNING_SAP,Palm sap is waiting in the tubes.,ទឹកត្នោតកំពុងរង់ចាំក្នុងបំពង់។
+MORNING_SEL,"A holy day (thngai sel): neighbours take food to the pagoda, and alms bring more merit today.",ថ្ងៃនេះជាថ្ងៃសីល៖ អ្នកភូមិយកម្ហូបទៅវត្ត ហើយការដាក់បាត្រថ្ងៃនេះបានបុណ្យច្រើនជាងធម្មតា។
+MORNING_MUSHROOMS,"After the rain, wild mushrooms have come up in the jungle.",ក្រោយភ្លៀង ផ្សិតព្រៃដុះឡើងក្នុងព្រៃ។
+ITEM_IRON_HOE,Iron hoe,ចបដែក
+ITEM_FINE_ROD,Rattan rod,ដងសន្ទូចផ្ដៅ
+ITEM_KEROSENE_LANTERN,Kerosene lantern,ចង្កៀងប្រេងកាត
+ITEM_SILK_KRAMA,Silk krama,ក្រមាសូត្រ
+MSG_BOUGHT_IRON_HOE,The iron hoe turns three beds in one stroke.,ចបដែកជីកបានរងបីក្នុងមួយដង។
+MSG_BOUGHT_FINE_ROD,The springy rattan rod makes it easier to keep a fish on the line.,ដងសន្ទូចផ្ដៅយឺតៗ ធ្វើឱ្យងាយរក្សាត្រីឱ្យជាប់សន្ទូច។
+MSG_BOUGHT_KEROSENE_LANTERN,The kerosene lantern lights a wider circle at night.,ចង្កៀងប្រេងកាតបំភ្លឺបានទូលាយជាងមុននៅពេលយប់។
+UI_CALENDAR,Calendar,ប្រតិទិន
+UI_GUIDE,Field guide,សៀវភៅណែនាំ
+UI_PHOTO,Take a photo,ថតរូប
+GUIDE_RICE,Rice,ស្រូវ
+GUIDE_RICE_DESC,Plant rice in the flooded paddy in the wet season and cut it with the sickle. Rain waters the garden; in the dry season carry water in the bucket.,ដាំស្រូវក្នុងស្រែទឹកលិចនៅរដូវវស្សា ហើយច្រូតដោយកណ្ដៀវ។ ភ្លៀងស្រោចសួនបន្លែឲ្យ ចំណែករដូវប្រាំងត្រូវដងទឹកដោយធុង។
+GUIDE_FISHING,Fishing,ស្ទូចត្រី
+GUIDE_FISHING_DESC,"Cast where bubbles rise, strike when the float plunges, then hold to keep the gold zone on the fish. Fish feed at dawn and dusk.",បោះសន្ទូចត្រង់កន្លែងមានពពុះ ទាញពេលកម្សោលលិច រួចចុចជាប់ដើម្បីរក្សាតំបន់មាសលើត្រី។ ត្រីស៊ីចំណីពេលព្រលឹម និងពេលល្ងាច។
+GUIDE_TRAPS,Fish traps,លប
+GUIDE_TRAPS_DESC,Set a bamboo trap in shallow water and come back the next day for whatever swam in.,ដាក់លបឫស្សីក្នុងទឹករាក់ ហើយត្រឡប់មកវិញថ្ងៃស្អែក ដើម្បីយកត្រីដែលហែលចូល។
+GUIDE_SUGAR,Palm sugar,ស្ករត្នោត
+GUIDE_SUGAR_DESC,"Hang bamboo tubes on the family's sugar palms, climb up each morning for the sap and boil it at the sugar stove. The sap runs best in the dry season.",ព្យួរបំពង់ឫស្សីលើដើមត្នោតរបស់គ្រួសារ ឡើងយកទឹកត្នោតរៀងរាល់ព្រឹក ហើយរំងាស់នៅចង្ក្រានស្ករ។ រដូវប្រាំងបានទឹកច្រើនជាង។
+GUIDE_HONEY,Wild honey,ទឹកឃ្មុំព្រៃ
+GUIDE_HONEY_DESC,"Wild bees build combs in the jungle's giant trees. Bring fibre for a smoky torch, or get stung.",ឃ្មុំព្រៃធ្វើសំបុកលើដើមឈើធំៗក្នុងព្រៃ។ យកសរសៃមកធ្វើចន្លុះផ្សែង បើមិនដូច្នោះទេ នឹងត្រូវឃ្មុំទិច។
+GUIDE_MUSHROOMS,Mushrooms,ផ្សិត
+GUIDE_MUSHROOMS_DESC,Wild mushrooms come up on the jungle floor on rainy days and the day after. Cook them with herbs into soup.,ផ្សិតព្រៃដុះលើដីក្នុងព្រៃនៅថ្ងៃភ្លៀង និងថ្ងៃបន្ទាប់។ យកមកស្លជាមួយឱសថព្រៃធ្វើជាសម្ល។
+GUIDE_FRIENDS,Neighbours,អ្នកជិតខាង
+GUIDE_FRIENDS_DESC,Talk to neighbours and give one gift a day. Find out what each person loves: at three hearts they give you something in return.,និយាយជាមួយអ្នកជិតខាង ហើយជូនកាដូមួយក្នុងមួយថ្ងៃ។ ស្វែងរកអ្វីដែលម្នាក់ៗចូលចិត្ត៖ ពេលបានបីបេះដូង ពួកគេនឹងជូនរបស់អ្នកវិញ។
+GUIDE_REQUESTS,The sala board,ក្ដារសាលា
+GUIDE_REQUESTS_DESC,Neighbours pin requests on the board. Bring what they ask before it is due for coins and friendship.,អ្នកជិតខាងបិទសំណើលើក្ដារ។ យករបស់ដែលគេសុំមកឲ្យទាន់ពេល ដើម្បីបានប្រាក់ និងមិត្តភាព។
+GUIDE_SEL,Holy days,ថ្ងៃសីល
+GUIDE_SEL_DESC,"On the 8th and 15th of the waxing and the waning moon, neighbours take food to the pagoda. Alms to the monks bring more merit that day.",នៅថ្ងៃ ៨ កើត ១៥ កើត ៨ រោច និង ១៥ រោច អ្នកភូមិយកម្ហូបទៅវត្ត។ ការដាក់បាត្រព្រះសង្ឃនៅថ្ងៃនោះបានបុណ្យច្រើនជាងធម្មតា។
+GUIDE_FESTIVALS,Festivals,ពិធីបុណ្យ
+GUIDE_FESTIVALS_DESC,The Water Festival ends the wet season with a boat race and floating lanterns; Khmer New Year ends the dry season. See the calendar.,បុណ្យអុំទូកបិទរដូវវស្សា មានប្រណាំងទូក និងបណ្ដែតប្រទីប។ ចូលឆ្នាំខ្មែរបិទរដូវប្រាំង។ មើលប្រតិទិន។
+GUIDE_PEDDLER,The peddler,អ្នកលក់ដូរ
+GUIDE_PEDDLER_DESC,"Every seventh day Uncle Heng comes to the market with rare goods: a better rod, a kerosene lantern, silk.",រៀងរាល់ថ្ងៃទីប្រាំពីរ ពូហេងមកផ្សារជាមួយទំនិញកម្រ៖ សន្ទូចល្អជាងមុន ចង្កៀងប្រេងកាត និងសូត្រ។
+GUIDE_CARTS,Ox carts,រទេះគោ
+GUIDE_CARTS_DESC,"Wait at a cart stop and ride between the village, the hamlet, the lake and the road for a couple of coins.",ចាំនៅចំណតរទេះ ហើយជិះទៅភូមិ ភូមិតូច បឹង និងផ្លូវធំ ដោយបង់ប្រាក់បន្តិច។
+GUIDE_FROGS,Frogs,កង្កែប
+GUIDE_FROGS_DESC,"On wet-season nights frogs sit along the flooded paddy. Walk up quietly to catch them; grill them with herbs.",នៅយប់រដូវវស្សា កង្កែបអង្គុយតាមស្រែទឹកលិច។ ដើរចូលទៅស្ងាត់ៗដើម្បីចាប់វា ហើយអាំងជាមួយឱសថព្រៃ។
+UI_CAL_PEDDLER,Peddler,អ្នកលក់ដូរ
+UI_CAL_TAX,Tax day,ថ្ងៃបង់ពន្ធ
+UI_CAL_SEL,Holy day (thngai sel),ថ្ងៃសីល
+UI_CAL_SEASONS,Blue: the wet season · brown: the dry season,ពណ៌ខៀវ៖ រដូវវស្សា · ពណ៌ត្នោត៖ រដូវប្រាំង
+MORNING_RAIN_TOMORROW,Grandmother looks at the sky: rain tomorrow.,យាយមើលមេឃ៖ ថ្ងៃស្អែកភ្លៀង។
+MORNING_STORM_TOMORROW,Grandmother looks at the sky: a storm is coming tomorrow.,យាយមើលមេឃ៖ ថ្ងៃស្អែកនឹងមានព្យុះ។
+DLG_V_PHALLA_FRIEND,When I weave a pattern I count the threads like prayers. This one is for your mother — don't tell her yet!,ពេលខ្ញុំត្បាញ ខ្ញុំរាប់សរសៃអំបោះដូចសូត្រធម៌។ ក្បាច់នេះសម្រាប់ម្ដាយក្មួយ — កុំទាន់ប្រាប់គាត់អី!
+DLG_V_SOK_FRIEND,My buffalo is older than you. She knows the paddy better than I do — I just walk behind her.,ក្របីខ្ញុំចាស់ជាងក្មួយទៅទៀត។ វាស្គាល់ស្រែច្បាស់ជាងខ្ញុំ — ខ្ញុំគ្រាន់តែដើរតាមក្រោយវា។
+DLG_V_TA_MAO_FRIEND,"When I was young the river rose to the pagoda steps and we paddled to the market. Times change, but the river remembers.",កាលខ្ញុំនៅក្មេង ទឹកទន្លេឡើងដល់ជណ្ដើរវត្ត ហើយយើងចែវទូកទៅផ្សារ។ ពេលវេលាប្រែប្រួល ប៉ុន្តែទន្លេនៅចាំ។
+DLG_V_SREYMOM_FRIEND,"One day I want to see Phnom Penh, the palace roofs shining like gold. Will you come with me?",ថ្ងៃណាមួយ ខ្ញុំចង់ទៅមើលភ្នំពេញ ដំបូលវាំងភ្លឺដូចមាស។ ទៅជាមួយខ្ញុំទេ?
+DLG_V_PICH_FRIEND,"I found a nest of baby egrets by the paddy! Shh, it's our secret.",ខ្ញុំឃើញសំបុកកូនកុកនៅក្បែរស្រែ! ស្ងាត់ៗ វាជាអាថ៌កំបាំងរបស់យើង។
+DLG_V_BORA_FRIEND,The monks say I read well. Maybe one day I'll teach the little ones at the pagoda school!,ព្រះសង្ឃថាខ្ញុំអានពូកែ។ ប្រហែលថ្ងៃណាមួយ ខ្ញុំនឹងបង្រៀនក្មេងៗនៅសាលាវត្ត!
+DLG_V_CHEA_FRIEND,"When the frogs sing loudly at dusk, the rain comes before morning. Fifty years they have never lied to me.",ពេលកង្កែបយំខ្លាំងពេលល្ងាច ភ្លៀងនឹងធ្លាក់មុនព្រឹក។ ហាសិបឆ្នាំហើយ វាមិនដែលកុហកខ្ញុំទេ។
+DLG_V_NARY_FRIEND,My little sister is getting married after the harvest. The whole of Phum Tbong will dance!,ប្អូនស្រីខ្ញុំនឹងរៀបការក្រោយច្រូតកាត់។ ភូមិត្បូងទាំងមូលនឹងរាំលេង!
+DLG_V_RITH_FRIEND,"My grandfather once saw a trey reach in the lake at dawn, in the rainy season — longer than his boat. I'm still waiting for mine.",ជីតាខ្ញុំធ្លាប់ឃើញត្រីរាជក្នុងបឹងពេលព្រលឹម នៅរដូវវស្សា — វែងជាងទូករបស់គាត់។ ខ្ញុំនៅរង់ចាំត្រីរាជរបស់ខ្ញុំនៅឡើយ។
+HEART_SOK_2_1,"Dara, come and look at my old buffalo's eyes. She's tired. Thirty seasons in the mud.",ដារ៉ា មកមើលភ្នែកក្របីចាស់របស់ពូមើល៍។ វាហត់ហើយ។ សាមសិបរដូវក្នុងភក់។
+HEART_SOK_2_2,"When she can't pull the plough any more, she'll still live here with us. She has earned her rest.",ពេលវាអូសនង្គ័លលែងរួច វានៅតែរស់ជាមួយយើងនៅទីនេះ។ វាសមនឹងបានសម្រាក។
+HEART_SOK_2_3,"Here, seed from my best rice. Plant it; good seed remembers good hands.",យកចុះ គ្រាប់ពូជពីស្រូវល្អបំផុតរបស់ពូ។ យកទៅដាំ គ្រាប់ពូជល្អចាំដៃល្អ។
+HEART_SOK_4_1,My son wants to go to Battambang and work at the rice mill. He says the land here is too small.,កូនប្រុសពូចង់ទៅបាត់ដំបង ធ្វើការនៅរោងម៉ាស៊ីនកិនស្រូវ។ វាថាដីនៅទីនេះតូចពេក។
+HEART_SOK_4_2,"I told him: the land is not small, only the price of rice is small. …But maybe he is right.",ពូប្រាប់វាថា ដីមិនតូចទេ មានតែតម្លៃស្រូវទេដែលតូច។ …ប៉ុន្តែប្រហែលជាវានិយាយត្រូវ។
+HEART_SOK_4_3,Take some corn seed for your garden. And don't tell my wife what I said about the land!,យកគ្រាប់ពោតខ្លះទៅដាំក្នុងសួន។ ហើយកុំប្រាប់ប្រពន្ធពូ ពីអ្វីដែលពូនិយាយពីដីអី!
+HEART_PHALLA_2_1,My daughter's wedding krama is finished! Forty nights at the loom.,ក្រមាសម្រាប់ពិធីការកូនស្រីមីងត្បាញរួចហើយ! សែសិបយប់នៅកី។
+HEART_PHALLA_2_2,In my grandmother's time a girl wove the krama for her husband herself. Now they buy them in town!,នៅសម័យយាយមីង ស្រីៗត្បាញក្រមាឲ្យប្ដីដោយខ្លួនឯង។ ឥឡូវគេទិញនៅផ្សារក្នុងក្រុង!
+HEART_PHALLA_2_3,Take this one. The checks are a little crooked: it was my first try at a new pattern.,យកមួយនេះទៅ។ ក្រឡាវាវៀចបន្តិច ព្រោះជាលើកដំបូងដែលមីងសាកក្បាច់ថ្មី។
+HEART_PHALLA_4_1,"Do you know why a krama has checks? My mother said each square is a field, and the threads are the dikes between them.",ក្មួយដឹងទេ ហេតុអ្វីក្រមាមានក្រឡា? ម្ដាយមីងថា ក្រឡានីមួយៗជាស្រែមួយកន្លែង ហើយអំបោះជាភ្លឺស្រែនៅចន្លោះ។
+HEART_PHALLA_4_2,"So whenever you wear it, you carry the whole village on your shoulders.",ដូច្នេះរាល់ពេលក្មួយបង់វា ក្មួយលីភូមិទាំងមូលនៅលើស្មា។
+HEART_PHALLA_4_3,"…That's heavy for a young man. Here, silk is lighter.",…ធ្ងន់ណាស់សម្រាប់យុវជនម្នាក់។ យកសូត្រនេះទៅ ស្រាលជាង។
+HEART_SREYMOM_2_1,Every morning the whole village comes to this well. I hear the news before the monks do!,រៀងរាល់ព្រឹក អ្នកភូមិទាំងអស់មកអណ្ដូងនេះ។ ខ្ញុំឮដំណឹងមុនព្រះសង្ឃទៅទៀត!
+HEART_SREYMOM_2_2,Yesterday Ta Mao's cow wandered into the pagoda yard. And Neang Kim raised her rice price again.,ម្សិលមិញ គោតាម៉ៅដើរចូលទីធ្លាវត្ត។ ហើយនាងគីមដំឡើងថ្លៃស្រូវទៀតហើយ។
+HEART_SREYMOM_2_3,Take these two eggs. Come back one day and I'll tell you who is getting married next!,យកពងទាំងពីរនេះទៅ។ ថ្ងៃក្រោយមកវិញ ខ្ញុំប្រាប់ថាអ្នកណានឹងរៀបការបន្ទាប់!
+HEART_SREYMOM_4_1,I wrote to my cousin in Phnom Penh. She says the river there is as wide as the sky.,ខ្ញុំសរសេរសំបុត្រទៅបងជីដូនមួយនៅភ្នំពេញ។ គាត់ថាទន្លេនៅទីនោះធំទូលាយដូចមេឃ។
+HEART_SREYMOM_4_2,She works for a family near the palace. She has seen the king's boats at the Water Festival!,គាត់ធ្វើការឲ្យគ្រួសារមួយក្បែរវាំង។ គាត់បានឃើញទូកស្ដេចនៅបុណ្យអុំទូកផង!
+HEART_SREYMOM_4_3,I'm not leaving yet. Who would tell the village its news? …At least I'll tell everyone how kind you are.,ខ្ញុំមិនទាន់ទៅទេ។ អ្នកណានឹងប្រាប់ដំណឹងឲ្យភូមិ? …យ៉ាងហោចណាស់ ខ្ញុំនឹងប្រាប់គ្រប់គ្នាថា ដារ៉ាចិត្តល្អប៉ុណ្ណា។
+HEART_TA_MAO_2_1,"Sit down, young Dara. Your grandfather and I cut the first path into that jungle, sixty years ago.",អង្គុយសិន ដារ៉ា។ ជីតាឯង និងតា កាប់ផ្លូវដំបូងចូលព្រៃនោះ កាលពីហុកសិបឆ្នាំមុន។
+HEART_TA_MAO_2_2,"There was a stone face among the trees, smiling at us. We ran all the way home!",មានមុខថ្មមួយនៅក្នុងព្រៃ កំពុងញញឹមដាក់យើង។ យើងរត់មកផ្ទះវិញមិនឈប់សោះ!
+HEART_TA_MAO_2_3,"Your grandmother laughed at us for a week. Take these herbs, for your knees when you're old like me.",យាយឯងសើចចំអកយើងមួយសប្ដាហ៍។ យកឱសថនេះទៅ សម្រាប់ជង្គង់ ពេលឯងចាស់ដូចតា។
+HEART_TA_MAO_4_1,"When I die, don't let them quarrel over my field. Tell them old Mao said: share the water, share the work.",ពេលតាស្លាប់ កុំឲ្យគេឈ្លោះគ្នាពីស្រែតា។ ប្រាប់គេថា តាម៉ៅថា៖ ចែកទឹកគ្នា ចែកការងារគ្នា។
+HEART_TA_MAO_4_2,"A village is like a rice field: one stalk falls, but the field still stands.",ភូមិមួយដូចស្រែស្រូវ៖ ដើមមួយដួល ប៉ុន្តែស្រែទាំងមូលនៅតែឈរ។
+HEART_TA_MAO_4_3,"Go on now, and take this palm sugar. Come again tomorrow; an old man likes company.",ទៅចុះ ហើយយកស្ករត្នោតនេះទៅផង។ ស្អែកមកលេងទៀត ចាស់ៗចូលចិត្តមានគេនៅជាមួយ។
+HEART_RITH_2_1,"Want to know a secret? Bubbles on the water mean fish are feeding. Cast there, and wait.",ចង់ដឹងអាថ៌កំបាំងទេ? ពពុះលើទឹកមានន័យថាត្រីកំពុងស៊ីចំណី។ បោះសន្ទូចត្រង់នោះ ហើយរង់ចាំ។
+HEART_RITH_2_2,They bite best at dawn and at dusk. In the rain too: they like the drumming on the water.,ពេលព្រលឹម និងពេលល្ងាច ត្រីស៊ីនុយខ្លាំងជាងគេ។ ពេលភ្លៀងក៏អ៊ីចឹង វាចូលចិត្តសំឡេងភ្លៀងលើទឹក។
+HEART_RITH_2_3,"Here, take a fish trap. Set it in shallow water and come back tomorrow.",យកលបនេះទៅ។ ដាក់ក្នុងទឹករាក់ ហើយត្រឡប់មកវិញថ្ងៃស្អែក។
+HEART_RITH_4_1,Last night I dreamed of my grandfather's giant fish. It swam under the pier and looked up at me.,យប់មិញ ខ្ញុំយល់សប្តិឃើញត្រីយក្សរបស់ជីតាខ្ញុំ។ វាហែលក្រោមផែ ហើយសម្លឹងមកខ្ញុំ។
+HEART_RITH_4_2,"If you ever catch a trey reach, Dara, let it go. Some fish are older than the village.",បើឯងចាប់បានត្រីរាជ ដារ៉ា ដោះលែងវាទៅ។ ត្រីខ្លះចាស់ជាងភូមិទៅទៀត។
+HEART_RITH_4_3,…Or at least show it to me first! Take some prahok; my wife made it.,…ឬយ៉ាងហោចណាស់ យកមកឲ្យខ្ញុំមើលសិន! យកប្រហុកនេះទៅ ប្រពន្ធខ្ញុំធ្វើ។
+HEART_PICH_2_1,Big brother! The baby egrets have feathers now! They squeak when their mother comes.,បង! កូនកុកដុះរោមហើយ! វាយំចិញ្ចៀៗពេលម្ដាយវាមកដល់។
+HEART_PICH_2_2,Bora wanted to take one home. I told him egrets belong to the sky.,បូរ៉ាចង់យកមួយទៅផ្ទះ។ ខ្ញុំប្រាប់វាថា កុកជារបស់មេឃ។
+HEART_PICH_2_3,I planted flowers in pots for your yard. Don't let the dog eat them!,ខ្ញុំដាំផ្កាក្នុងផើងឲ្យបង សម្រាប់ទីធ្លាផ្ទះ។ កុំឲ្យឆ្កែស៊ីអីណា!
+HEART_PICH_4_1,"The baby egrets flew away today, all of them, over the paddy like paper boats.",ថ្ងៃនេះកូនកុកហើរទៅបាត់ហើយ ទាំងអស់ ហើរកាត់ស្រែដូចទូកក្រដាស។
+HEART_PICH_4_2,I cried a little. Then I laughed. Is that strange?,ខ្ញុំយំបន្តិច។ រួចខ្ញុំសើច។ ចម្លែកទេ?
+HEART_PICH_4_3,Mother says that's what growing up feels like. Take this pumpkin custard; she made too much.,ម៉ាក់ថា នោះហើយជាអារម្មណ៍ពេលយើងធំឡើង។ យកសង់ខ្យាល្ពៅនេះទៅ ម៉ាក់ធ្វើច្រើនពេក។
+HEART_BORA_2_1,"Big brother, guess what! The monks let me beat the pagoda drum this morning. BOOM! Even the dogs ran off.",បង ទាយមើល! ព្រឹកនេះ ព្រះសង្ឃឲ្យខ្ញុំវាយស្គរវត្ត។ ទូង! សូម្បីតែឆ្កែក៏រត់បាត់ដែរ។
+HEART_BORA_2_2,"Pich says I hit it too hard. But a drum has to be loud, or how would the whole village hear it?",ពេជ្រថា ខ្ញុំវាយខ្លាំងពេក។ ប៉ុន្តែស្គរត្រូវតែលាន់ខ្លាំង បើមិនអ៊ីចឹងទេ អ្នកភូមិទាំងមូលឮម៉េចកើត?
+HEART_BORA_2_3,I climbed the tree by the canal for these. Don't tell my mother how high I went!,ខ្ញុំឡើងដើមឈើក្បែរប្រឡាយ ដើម្បីបេះផ្លែទាំងនេះ។ កុំប្រាប់ម៉ាក់ខ្ញុំថា ខ្ញុំឡើងខ្ពស់ប៉ុណ្ណាអីណា!
+HEART_BORA_4_1,"I can write every letter now, big brother, even the little ones that hang underneath the others!",ឥឡូវខ្ញុំសរសេរអក្សរបានគ្រប់តួហើយ បង សូម្បីតែជើងអក្សរតូចៗដែលព្យួរនៅខាងក្រោមក៏ចេះដែរ!
+HEART_BORA_4_2,The old monk says someone who can read carries a lamp wherever they go. So now I have a lamp too.,លោកតាថា អ្នកចេះអក្សរ ដូចកាន់ចង្កៀងទៅគ្រប់ទីកន្លែង។ ដូច្នេះឥឡូវ ខ្ញុំក៏មានចង្កៀងដែរ។
+HEART_BORA_4_3,"When I'm big I'll teach the little ones, and you can come and listen. Here, roasted corn, still warm!",ពេលខ្ញុំធំ ខ្ញុំនឹងបង្រៀនក្មេងៗ ហើយបងអាចមកស្ដាប់បាន។ នេះ ពោតដុត នៅក្ដៅៗ!
+HEART_CHEA_2_1,Fifty years I've watched this plain. In the dry season it cracks like an old pot; in the rains it drinks and drinks.,តាមើលវាលនេះហាសិបឆ្នាំហើយ។ រដូវប្រាំង វាប្រេះដូចឆ្នាំងចាស់ ដល់រដូវវស្សា វាផឹកទឹកមិនចេះឆ្អែត។
+HEART_CHEA_2_2,"My wife used to bring me rice out here at noon, wrapped in a lotus leaf. Rice always tastes better in a leaf.",ប្រពន្ធតាធ្លាប់យកបាយមកឲ្យតានៅទីនេះពេលថ្ងៃត្រង់ ខ្ចប់ក្នុងស្លឹកឈូក។ បាយខ្ចប់ស្លឹក តែងតែឆ្ងាញ់ជាង។
+HEART_CHEA_2_3,She's been gone ten years now. Take these seeds from her pumpkin vine; it still comes up every rainy season.,គាត់ចែកឋានទៅដប់ឆ្នាំហើយ។ យកគ្រាប់ពូជពីដើមល្ពៅរបស់គាត់នេះទៅ។ វានៅតែដុះរាល់រដូវវស្សា។
+HEART_CHEA_4_1,"My sons sold their fields and went to work in the town. They send money, but they never send news.",កូនប្រុសតាលក់ស្រែ ហើយទៅធ្វើការនៅទីរួមខេត្ត។ វាផ្ញើលុយមក ប៉ុន្តែមិនដែលផ្ញើដំណឹងទេ។
+HEART_CHEA_4_2,"Land is not money, young one. Money you spend; land you hand on. Remember that when you're old.",ដីមិនមែនជាលុយទេ ក្មួយ។ លុយ យើងចាយអស់ ដី យើងទុកឲ្យកូនចៅ។ ចាំពាក្យនេះ ពេលក្មួយចាស់ទៅ។
+HEART_CHEA_4_3,"Here, the best of my seed rice. Plant it in good land, and think of an old man when it comes up.",នេះ គ្រាប់ពូជស្រូវល្អបំផុតរបស់តា។ យកទៅដាំលើដីល្អ ហើយនឹកដល់តាចាស់ម្នាក់នេះ ពេលវាដុះ។
+HEART_NARY_2_1,My sister's wedding is almost here! I've been wrapping banana-leaf cakes since dawn. My fingers smell of coconut.,ពិធីការប្អូនស្រីខ្ញុំជិតមកដល់ហើយ! ខ្ញុំខ្ចប់នំស្លឹកចេកតាំងពីព្រលឹម។ ម្រាមដៃខ្ញុំធុំក្លិនដូងទាំងអស់។
+HEART_NARY_2_2,Mother wants everything just as it was at her own wedding. My sister wants a band from town! I keep the peace.,ម៉ាក់ចង់ឲ្យអ្វីៗដូចកាលពិធីការរបស់គាត់។ ប្អូនស្រីចង់បានក្រុមភ្លេងពីក្រុង! ខ្ញុំនៅកណ្ដាលសម្រុះសម្រួល។
+HEART_NARY_2_3,Take these eggs; the hens are laying well. Everyone is eating cake this week anyway!,យកពងមាន់ទាំងនេះទៅ មេមាន់ពងល្អណាស់។ សប្ដាហ៍នេះ អ្នកណាក៏ញ៉ាំតែនំដែរ!
+HEART_NARY_4_1,"The wedding was beautiful. Music until the moon went down, and my sister laughed the whole night.",ពិធីការស្អាតណាស់។ ភ្លេងលេងរហូតដល់ព្រះចន្ទលិច ហើយប្អូនស្រីខ្ញុំសើចពេញមួយយប់។
+HEART_NARY_4_2,"Now she lives by the road to town. The house is so quiet, I've started talking to the water spinach.",ឥឡូវនាងទៅរស់នៅក្បែរផ្លូវទៅក្រុង។ ផ្ទះស្ងាត់ណាស់ ខ្ញុំចាប់ផ្ដើមនិយាយលេងជាមួយត្រកួនហើយ។
+HEART_NARY_4_3,"Here, I made too much amok for the guests. Take some: it's even better the second day.",នេះ ខ្ញុំធ្វើអាម៉ុកច្រើនពេកសម្រាប់ភ្ញៀវ។ យកខ្លះទៅ ទុកដល់ថ្ងៃទីពីរ វាកាន់តែឆ្ងាញ់។
+HEART_MEALEA_2_1,"When I was a girl, the lake gave so many fish that we fed them to the pigs. Can you imagine?",កាលមីងនៅក្មេង បឹងឲ្យត្រីច្រើនណាស់ រហូតយើងយកទៅឲ្យជ្រូកស៊ី។ ក្មួយស្រមៃមើល!
+HEART_MEALEA_2_2,"Now the boats go a little farther every year to fill their baskets. The lake is tired, like us.",ឥឡូវ ទូកចេញទៅឆ្ងាយជាងមុនបន្តិចរៀងរាល់ឆ្នាំ ទើបបានត្រីពេញកញ្ជើ។ បឹងក៏ហត់ដូចយើងដែរ។
+HEART_MEALEA_2_3,"But she's generous to the patient. Take some prahok: my mother's recipe, the whole lake in a jar.",ប៉ុន្តែបឹងចិត្តល្អចំពោះអ្នកអត់ធ្មត់។ យកប្រហុកនេះទៅ រូបមន្តម្ដាយមីង គឺបឹងទាំងមូលក្នុងពាង។
+HEART_MEALEA_4_1,"Did you know, Dara? In the rains the river runs backwards and fills the lake. My grandmother called it the lake breathing in.",ក្មួយដឹងទេ ដារ៉ា? រដូវវស្សា ទន្លេហូរបញ្ច្រាសមកបំពេញបឹង។ យាយមីងហៅវាថា បឹងស្រូបដង្ហើមចូល។
+HEART_MEALEA_4_2,"And when the dry season comes, it breathes out again, and the fish ride the water down to the river.",ហើយដល់រដូវប្រាំង វាដកដង្ហើមចេញវិញ ហើយត្រីហែលតាមទឹកចុះទៅទន្លេ។
+HEART_MEALEA_4_3,"So every fish is a gift from the whole country. Here, two of the best from this morning's boats.",ដូច្នេះត្រីគ្រប់ក្បាលជាអំណោយពីប្រទេសទាំងមូល។ នេះ ត្រីល្អបំផុតពីរក្បាល ពីទូកព្រឹកមិញ។
+HEART_SAMNANG_2_1,"I made a fish trap all by myself! Father split the bamboo, but I tied every single knot.",ខ្ញុំធ្វើលបដោយខ្លួនឯង! ប៉ាពុះឫស្សី ប៉ុន្តែខ្ញុំចងគ្រប់ចំណងទាំងអស់។
+HEART_SAMNANG_2_2,"It caught one tiny fish and a very angry crab. The crab got away, and took my trap with it!",វាចាប់បានត្រីតូចមួយ និងក្ដាមមួយដែលខឹងខ្លាំង។ ក្ដាមរត់បាត់ ហើយយកលបខ្ញុំទៅជាមួយផង!
+HEART_SAMNANG_2_3,Mother grilled these for you. She says you're as thin as a heron and should eat more!,ម៉ាក់អាំងត្រីទាំងនេះឲ្យបង។ គាត់ថា បងស្គមដូចកុក ត្រូវញ៉ាំឲ្យច្រើន!
+HEART_SAMNANG_4_1,"Big brother, I saw it! The giant barb, at dawn, rolling in the deep water like a buffalo!",បង ខ្ញុំឃើញវាហើយ! ត្រីគល់រាំងយក្ស ពេលព្រលឹម វាត្រឡប់ខ្លួនក្នុងទឹកជ្រៅដូចក្របី!
+HEART_SAMNANG_4_2,"I didn't tell Father. Some things you keep, like a secret between you and the lake.",ខ្ញុំមិនបានប្រាប់ប៉ាទេ។ រឿងខ្លះយើងទុកក្នុងចិត្ត ដូចជាអាថ៌កំបាំងរវាងយើង និងបឹង។
+HEART_SAMNANG_4_3,"But I'm telling you. And here's my new trap, my best one. No crab has escaped it yet!",ប៉ុន្តែខ្ញុំប្រាប់បង។ ហើយនេះលបថ្មីរបស់ខ្ញុំ ល្អជាងគេ។ មិនទាន់មានក្ដាមណាគេចផុតទេ!
+HEART_KOSAL_2_1,"Every morning I take the buffaloes down to the Sangker to bathe. If I'm late, they sulk!",រៀងរាល់ព្រឹក ពូដឹកក្របីចុះទៅងូតទឹកស្ទឹងសង្កែ។ បើពូយឺត វាអន់ចិត្តនឹងពូ!
+HEART_KOSAL_2_2,The big black one won't cross the road while an ox cart is coming. She's smarter than my nephew.,មេក្របីខ្មៅធំ មិនព្រមឆ្លងផ្លូវទេ ពេលរទេះគោកំពុងមក។ វាឆ្លាតជាងក្មួយប្រុសពូទៅទៀត។
+HEART_KOSAL_2_3,"Here, chili seeds from my wife's garden. Plant them, and mind your eyes when you pick them!",នេះ គ្រាប់ពូជម្ទេសពីសួនប្រពន្ធពូ។ យកទៅដាំ ហើយប្រយ័ត្នភ្នែកពេលបេះណា!
+HEART_KOSAL_4_1,"When my father came to this bank, there was nothing but reeds. He cleared it with one buffalo and a knife.",កាលឪពុកពូមកដល់មាត់ស្ទឹងនេះ មានតែដើមត្រែង។ គាត់កាប់ឆ្ការ ដោយមានតែក្របីមួយ និងកាំបិតមួយ។
+HEART_KOSAL_4_2,Now the town grows toward us every year. One day there'll be shophouses where my paddy is.,ឥឡូវ ទីក្រុងរីកមកជិតយើងរៀងរាល់ឆ្នាំ។ ថ្ងៃណាមួយ នឹងមានផ្ទះល្វែងនៅកន្លែងស្រែពូ។
+HEART_KOSAL_4_3,"Until then, we plant. Here, noodles from the num banh chok lady: eat them while they're fresh!",មុនពេលនោះ យើងនៅតែដាំ។ នេះ នំបញ្ចុកពីយាយលក់នំបញ្ចុក ញ៉ាំពេលវានៅស្រស់ៗ!
+HEART_SOPHEA_2_1,"My son passed his exams, first in his class! I've told every customer twice.",កូនប្រុសមីងប្រឡងជាប់ លេខមួយក្នុងថ្នាក់! មីងប្រាប់អតិថិជនគ្រប់គ្នាពីរដងហើយ។
+HEART_SOPHEA_2_2,"His father wanted him to sell beside me. I said: the stall can wait, school cannot.",ឪពុកវាចង់ឲ្យវាលក់ដូរជាមួយមីង។ មីងថា តូបអាចរង់ចាំបាន តែការរៀនរង់ចាំមិនបានទេ។
+HEART_SOPHEA_2_3,"Here, cucumber seeds, on the house. A good day should be shared.",នេះ គ្រាប់ពូជត្រសក់ មីងជូនទទេ។ ថ្ងៃល្អ ត្រូវចែករំលែកគ្នា។
+HEART_SOPHEA_4_1,"My son wants to go on to school in Phnom Penh. The city is so far away, and everything costs so much.",កូនប្រុសមីងចង់ទៅរៀនបន្តនៅភ្នំពេញ។ ទីក្រុងនោះឆ្ងាយណាស់ ហើយអ្វីៗក៏ថ្លៃដែរ។
+HEART_SOPHEA_4_2,My mother sold greens on this same corner so that I could learn to read. Now it's my turn.,ម្ដាយមីងលក់បន្លែនៅជ្រុងនេះដដែល ដើម្បីឲ្យមីងចេះអក្សរ។ ឥឡូវដល់វេនមីងហើយ។
+HEART_SOPHEA_4_3,Don't worry about me! Take this sour soup: sour enough to wake a sleeping buffalo.,កុំបារម្ភពីមីងអី! យកសម្លម្ជូរនេះទៅ ជូរល្មមដាស់ក្របីដែលកំពុងដេកឲ្យភ្ញាក់។
+HEART_LIM_2_1,"Listen to the mill, Dara. Half the rice in the province passes through here, singing.",ស្ដាប់សំឡេងរោងម៉ាស៊ីនមើល ដារ៉ា។ ស្រូវពាក់កណ្ដាលខេត្ត ឆ្លងកាត់ទីនេះទាំងច្រៀង។
+HEART_LIM_2_2,My father could tell good rice from bad by the sound it made in his palm. I'm still learning.,ឪពុកខ្ញុំអាចដឹងថាស្រូវល្អឬអន់ ដោយគ្រាន់តែស្ដាប់សំឡេងវាក្នុងបាតដៃ។ ខ្ញុំនៅតែកំពុងរៀន។
+HEART_LIM_2_3,"Here, taste rice from my mill, cooked by my wife. Good rice needs nothing else.",នេះ ភ្លក់បាយពីអង្ករម៉ាស៊ីនខ្ញុំ ប្រពន្ធខ្ញុំដាំ។ បាយល្អ មិនត្រូវការអ្វីផ្សេងទៀតទេ។
+HEART_LIM_4_1,My father's first shop was a mat and a scale under a tamarind tree. He slept beside the rice.,ហាងដំបូងរបស់ឪពុកខ្ញុំ គឺកន្ទេលមួយ និងជញ្ជីងមួយ នៅក្រោមដើមអម្ពិល។ គាត់ដេកក្បែរស្រូវ។
+HEART_LIM_4_2,"He used to say: a merchant's only real wealth is that people believe him. Lose that, and you're poor forever.",គាត់តែងនិយាយថា ទ្រព្យពិតរបស់ឈ្មួញ គឺការដែលគេជឿទុកចិត្ត។ បាត់វាទៅ ក្រពេញមួយជីវិត។
+HEART_LIM_4_3,"This town believes you, Dara. I'll make sure everyone knows it.",អ្នកក្រុងនេះជឿទុកចិត្តឯង ដារ៉ា។ ខ្ញុំនឹងប្រាប់ឲ្យគ្រប់គ្នាដឹង។
+HEART_CHANTHY_2_1,"Look at this sampot! The bride wants it by the full moon, and I've only just started the hem.",មើលសំពត់នេះ! កូនក្រមុំចង់បានវាមុនថ្ងៃពេញបូណ៌មី ហើយខ្ញុំទើបតែចាប់ផ្ដើមដេរជាយ។
+HEART_CHANTHY_2_2,My grandmother would have woven the silk herself. I buy mine from Takeo and sew until the lamp runs dry.,បើយាយខ្ញុំ គាត់ត្បាញសូត្រដោយខ្លួនឯង។ ខ្ញុំទិញសូត្រពីតាកែវ ហើយដេររហូតដល់ចង្កៀងអស់ប្រេង។
+HEART_CHANTHY_2_3,"Here, a cutting of my mother's bougainvillea. It grows anywhere, like gossip!",នេះ មែកផ្កាក្រដាសរបស់ម្ដាយខ្ញុំ។ វាដុះគ្រប់កន្លែង ដូចពាក្យចចាមអារ៉ាម!
+HEART_CHANTHY_4_1,"Some nights, after the machine stops, I hear my grandmother's loom: clack, clack, under the house.",ពេលខ្លះនៅពេលយប់ ក្រោយម៉ាស៊ីនឈប់ ខ្ញុំឮសំឡេងកីរបស់យាយខ្ញុំ ក្រាក់ ក្រាក់ នៅក្រោមផ្ទះ។
+HEART_CHANTHY_4_2,"A machine is quick, but a loom remembers. Every thread stays where a hand put it.",ម៉ាស៊ីនលឿនមែន ប៉ុន្តែកីចេះចងចាំ។ អំបោះគ្រប់សរសៃ នៅកន្លែងដែលដៃមនុស្សដាក់វា។
+HEART_CHANTHY_4_3,"So I made you this the old way, every stitch by hand. Wear it on festival days.",ដូច្នេះ ខ្ញុំធ្វើនេះឲ្យប្អូនតាមរបៀបចាស់ ដេរដោយដៃគ្រប់ថ្នេរ។ បង់វានៅថ្ងៃបុណ្យណា។
+MSG_HEART_STORY,You and %s have grown closer.,អ្នក និង %s កាន់តែស្និទ្ធស្នាលនឹងគ្នា។
+MSG_HEART_MERIT,Word of your kindness spreads (+1 reputation).,ដំណឹងពីចិត្តល្អរបស់អ្នកសាយភាយ (+១ កិត្តិយស)។
+DLG_V_MEALEA_FRIEND,"The fish come back with the floods every year. As long as the lake breathes, we eat.",ត្រីត្រឡប់មកវិញជាមួយទឹកជំនន់រៀងរាល់ឆ្នាំ។ ដរាបណាបឹងនៅដកដង្ហើម យើងមានបាយហូប។
+DLG_V_SAMNANG_FRIEND,"Dad says the giant barb hides in the deep lake in the dry season, early in the morning. Let's catch one!",ប៉ាថាត្រីគល់រាំងលាក់ខ្លួនក្នុងបឹងជ្រៅនៅរដូវប្រាំង ពេលព្រឹកព្រលឹម។ តោះចាប់មួយ!
+DLG_V_KOSAL_FRIEND,The Sangker floods every year and leaves the fields rich. That's why they call Battambang the rice bowl of the country.,ស្ទឹងសង្កែលិចរៀងរាល់ឆ្នាំ ហើយធ្វើឱ្យដីស្រែមានជីជាតិ។ ហេតុនេះហើយបានជាគេហៅបាត់ដំបងថាជាជង្រុកស្រូវរបស់ប្រទេស។
+DLG_V_SOPHEA_FRIEND,My stall has been here since my mother's time. Every coin I earn goes to my son's schooling.,តូបខ្ញុំនៅទីនេះតាំងពីជំនាន់ម្ដាយខ្ញុំ។ កាក់ដែលខ្ញុំរកបាន ខ្ញុំទុកឱ្យកូនប្រុសរៀនសូត្រ។
+DLG_V_LIM_FRIEND,"My father came from far away with nothing but a sack of rice. Work hard and honestly, and the rice will grow for you too.",ឪពុកខ្ញុំមកពីឆ្ងាយដោយគ្មានអ្វីក្រៅពីស្រូវមួយបាវ។ ខំធ្វើការដោយស្មោះត្រង់ ស្រូវនឹងដុះសម្រាប់ក្មួយដែរ។
+MSG_EFFECTS_SIMPLE,Simple effects are on to keep the game smooth (Menu → Settings).,បានប្ដូរទៅបែបផែនសាមញ្ញ ដើម្បីឱ្យហ្គេមដើររលូន (ម៉ឺនុយ → ការកំណត់)។
+PROMPT_BUFFALO,Plough with the buffalo,ភ្ជួរស្រែជាមួយក្របី
+DLG_BUFFALO_ASK,The buffalo is rested. Plough the paddies? %d beds to turn — about an hour of work.,ក្របីសម្រាកល្អហើយ។ ភ្ជួរស្រែទេ? មានរង %d ត្រូវភ្ជួរ — ប្រហែលមួយម៉ោង។
+CHOICE_PLOUGH,Plough,ភ្ជួរ
+DLG_BUFFALO_TIRED,The buffalo has worked enough today. Let her graze.,ក្របីធ្វើការគ្រប់គ្រាន់ហើយថ្ងៃនេះ។ ទុកឱ្យវាស៊ីស្មៅចុះ។
+DLG_BUFFALO_NOTHING,Every bed in the paddy is already turned.,រងស្រែទាំងអស់ភ្ជួររួចហើយ។
+MSG_PLOUGHED,Ploughed %d beds with the buffalo.,បានភ្ជួរ %d រងជាមួយក្របី។
+MSG_TOO_TIRED,Dara is too tired to work the plough.,ដារ៉ាហត់ពេក មិនអាចភ្ជួរបានទេ។
+ITEM_SICKLE,Sickle,កណ្ដៀវ
+ITEM_FISH_TRAP,Fish trap (lop),លប
+PROMPT_SET_TRAP,Set the fish trap in the water,ដាក់លបក្នុងទឹក
+PROMPT_TRAP_READY,Empty the fish trap,លើកលប
+PROMPT_TRAP_SET,The fish trap,លប
+MSG_TRAP_IN_WATER,The trap is set. Come back tomorrow morning. (%d/%d traps),ដាក់លបហើយ។ ត្រឡប់មកវិញព្រឹកស្អែក។ (លប %d/%d)
+MSG_TRAP_CATCH,The trap held: %s,ក្នុងលបមាន៖ %s
+MSG_TRAP_EMPTY,The trap is empty today.,ថ្ងៃនេះលបទទេ។
+DLG_TRAP_SET,The trap sits quietly in the water. Fish swim in overnight.,លបនៅស្ងៀមក្នុងទឹក។ ត្រីហែលចូលពេលយប់។
+CHOICE_LEAVE_TRAP,Leave it,ទុកវាចុះ
+CHOICE_TAKE_TRAP,Take it up,លើកវាមកវិញ
+MORNING_TRAPS,Your fish traps have been in the water all night.,លបរបស់អ្នកនៅក្នុងទឹកពេញមួយយប់ហើយ។
+MSG_TIP_FISHING,"Face open water and use the rod (E, Space or the hand button) to cast. Cast where bubbles rise — fish are feeding there.","បែរមុខទៅរកទឹក ហើយប្រើដងសន្ទូច (E, Space ឬប៊ូតុងដៃ) ដើម្បីបោះ។ បោះត្រង់កន្លែងដែលមានពពុះ — ត្រីកំពុងស៊ីចំណីនៅទីនោះ។"
+ITEM_FLOWER_POTS,Flower pots,ផើងផ្កា
+ITEM_HANGING_LANTERN,Paper lantern,គោមក្រដាស
+ITEM_BENCH,Bamboo bench,កៅអីឫស្សី
+ITEM_LOTUS_JAR,Lotus jar,ពាងផ្កាឈូក
+ITEM_BOUGAINVILLEA,Bougainvillea,ផ្កាក្រដាស
+PROMPT_YARD_EMPTY,Decorate the yard here,តុបតែងទីធ្លានៅទីនេះ
+DLG_YARD_CHOOSE,What shall go here?,ដាក់អ្វីនៅទីនេះ?
+DLG_YARD_SET,The %s looks lovely here.,%s មើលទៅស្អាតណាស់នៅទីនេះ។
+CHOICE_KEEP_IT,Leave it,ទុកវាចុះ
+CHOICE_TAKE_IN,Take it in,យកវាចូលវិញ
+MSG_YARD_DONE,The yard looks cosy now. Neighbours stop to admire it.,ទីធ្លាមើលទៅកក់ក្ដៅណាស់។ អ្នកជិតខាងឈប់មើលសរសើរ។
+LIFE_HOME,Make the yard of the new home cosy (%d/%d),តុបតែងទីធ្លាផ្ទះថ្មីឱ្យកក់ក្ដៅ (%d/%d)
+LIFE_STORIES,Hear your neighbours' stories (%d/%d),ស្ដាប់រឿងរ៉ាវរបស់អ្នកជិតខាង (%d/%d)
+LIFE_SUGAR,Boil down palm sugar (%d/%d),រំងាស់ស្ករត្នោត (%d/%d)
+PROMPT_PAGE,Pick up the palm-leaf pages,រើសស្លឹករឹត
+DLG_PAGE_FOUND,"Palm-leaf pages, tied with red thread! Someone wrote down a village tale: ""%s"". It is in your notes now.",ស្លឹករឹតចងដោយអំបោះក្រហម! មាននរណាម្នាក់សរសេររឿងភូមិមួយ៖ «%s»។ វានៅក្នុងកំណត់ត្រារបស់អ្នកហើយ។
+MSG_PAGES,Lost pages found: %d/%d,ស្លឹករឹតដែលរកឃើញ៖ %d/%d
+NOTE_KIND_TALE,A village tale (written for the game),រឿងនិទានភូមិ (និពន្ធសម្រាប់ហ្គេម)
+TALE_1_TITLE,The Rabbit and the Snail,ទន្សាយ និងខ្យង
+TALE_1_BODY,"Long ago a proud rabbit laughed at a snail and challenged it to a race to the river. The snail said yes, and its cousins hid all along the bank. Each time the rabbit called ""Where are you, slowcoach?"", a snail ahead of him answered ""Here!"" The rabbit ran until he dropped, and learned that friends who help each other beat any pair of fast legs.",កាលពីព្រេងនាយ មានទន្សាយមួយក្បាលអួតខ្លួន សើចចំអកខ្យង ហើយប្រកួតរត់ប្រណាំងទៅដល់មាត់ទន្លេ។ ខ្យងយល់ព្រម ហើយបងប្អូនខ្យងទាំងឡាយលាក់ខ្លួនតាមមាត់ច្រាំង។ រាល់ពេលទន្សាយស្រែកថា «ខ្យងយឺតអើយ ឯងនៅឯណា?» ខ្យងមួយនៅខាងមុខឆ្លើយថា «នៅទីនេះ!» ទន្សាយរត់រហូតហត់ដួល ហើយទើបដឹងថា មិត្តភក្តិដែលជួយគ្នា ខ្លាំងជាងជើងលឿនណាៗទាំងអស់។
+TALE_2_TITLE,Why the Egret Stands on One Leg,ហេតុអ្វីកុកឈរជើងម្ខាង
+TALE_2_BODY,"The first egret was so proud of her white feathers that she never wanted them muddy. When the rains flooded the fields she stood on one leg to keep the other clean. Her children copied her, and their children too — and that is why egrets still wade on one leg, though they have long forgotten why.",កុកដំបូងគេអួតរោមពណ៌សរបស់ខ្លួនណាស់ មិនចង់ឱ្យប្រឡាក់ភក់ឡើយ។ ពេលភ្លៀងលិចវាលស្រែ វាឈរជើងម្ខាង ដើម្បីរក្សាជើងម្ខាងទៀតឱ្យស្អាត។ កូនៗរបស់វាធ្វើតាម ហើយចៅៗក៏ធ្វើតាមដែរ — ហេតុនេះហើយបានជាកុកនៅតែឈរជើងម្ខាងក្នុងទឹក ទោះបីវាភ្លេចមូលហេតុយូរហើយក៏ដោយ។
+TALE_3_TITLE,The River That Runs Backwards,ទន្លេដែលហូរត្រឡប់
+TALE_3_BODY,"The old people say the great river once fell in love with the lake. Each year in the rains it rushes to her, and when the rains end she sends it home with gifts of fish. That is why the river turns back every year, and why people race their boats and float their lanterns to say thank you.",ចាស់ៗនិយាយថា ទន្លេធំធ្លាប់ស្រឡាញ់បឹង។ រៀងរាល់ឆ្នាំនៅរដូវភ្លៀង វាហូរយ៉ាងលឿនទៅរកនាង ហើយពេលភ្លៀងចប់ នាងបញ្ជូនវាត្រឡប់ទៅវិញជាមួយអំណោយជាត្រី។ ហេតុនេះហើយបានជាទន្លេហូរត្រឡប់រៀងរាល់ឆ្នាំ ហើយមនុស្សប្រណាំងទូក និងបណ្ដែតប្រទីប ដើម្បីអរគុណ។
+TALE_4_TITLE,The Giant Catfish's Promise,ពាក្យសន្យារបស់ត្រីរាជ
+TALE_4_BODY,"A fisherman once caught a catfish longer than his boat. ""Let me go,"" it said, ""and your village will never go hungry."" He opened his net, and from that year the nets came up full. To this day fishermen at the lake thank the river before they set out, in case the old fish is listening.",មានអ្នកនេសាទម្នាក់ចាប់បានត្រីរាជមួយធំវែងជាងទូករបស់គាត់។ ត្រីនោះនិយាយថា «សូមដោះលែងខ្ញុំទៅ នោះភូមិអ្នកនឹងមិនដែលឃ្លានឡើយ»។ គាត់បើកសំណាញ់ ហើយតាំងពីឆ្នាំនោះមក សំណាញ់ពេញដោយត្រីជានិច្ច។ រហូតមកដល់សព្វថ្ងៃ អ្នកនេសាទនៅបឹងតែងអរគុណទន្លេមុនចេញទៅ ក្រែងលោត្រីចាស់នោះកំពុងស្ដាប់។
+TALE_5_TITLE,The Sugar Palm and the Lazy Son,ដើមត្នោត និងកូនប្រុសខ្ជិល
+TALE_5_BODY,"A lazy son wanted sugar without climbing the palm. He sat beneath it with his mouth open, waiting for the sweet sap to fall. It never did, but the ants found him first. His mother laughed: ""Sweetness comes to those who climb.""",កូនប្រុសខ្ជិលម្នាក់ចង់បានស្ករ ដោយមិនចង់ឡើងដើមត្នោត។ គាត់អង្គុយនៅក្រោមដើមត្នោត ហាមាត់រង់ចាំទឹកត្នោតផ្អែមស្រក់ចុះមក។ ទឹកត្នោតមិនដែលស្រក់ទេ ប៉ុន្តែស្រមោចរកឃើញគាត់មុន។ ម្ដាយសើចហើយនិយាយថា «ភាពផ្អែមមកដល់អ្នកដែលព្រមឡើង»។
+TALE_6_TITLE,The Kite That Sang,ខ្លែងដែលចេះច្រៀង
+TALE_6_BODY,"A boy tied a bow of rattan to his kite so that it would sing in the wind. That night the spirits of the fields heard it and danced, and the rice grew tall and heavy. Ever since, children fly singing kites in the dry season, so the fields will remember the song.",ក្មេងប្រុសម្នាក់ចងធ្នូផ្ដៅលើខ្លែងរបស់គាត់ ដើម្បីឱ្យវាច្រៀងតាមខ្យល់។ យប់នោះ អ្នកតាវាលស្រែបានឮ ហើយរាំលេង ធ្វើឱ្យស្រូវដុះខ្ពស់ ហើយធ្ងន់គ្រាប់។ តាំងពីពេលនោះមក ក្មេងៗបង្ហោះខ្លែងដែលច្រៀងនៅរដូវប្រាំង ដើម្បីឱ្យវាលស្រែចងចាំបទចម្រៀងនោះ។
+TALE_7_TITLE,The Lotus Lantern,ប្រទីបផ្កាឈូក
+TALE_7_BODY,"A girl lost in the dark found her way home by following a lotus that glowed on the pond. When she reached her door it closed its petals and was gone. Her family floated a lantern on the water to thank it, and every year since, families do the same.",ក្មេងស្រីម្នាក់វង្វេងផ្លូវក្នុងទីងងឹត ហើយរកផ្លូវទៅផ្ទះវិញបាន ដោយដើរតាមផ្កាឈូកមួយដែលភ្លឺលើត្រពាំង។ ពេលនាងទៅដល់មាត់ទ្វារ ផ្កាឈូកនោះបិទត្របក ហើយបាត់ទៅ។ គ្រួសារនាងបណ្ដែតប្រទីបលើទឹក ដើម្បីអរគុណវា ហើយរៀងរាល់ឆ្នាំមក គ្រួសារនានាក៏ធ្វើដូច្នោះដែរ។
+TALE_8_TITLE,The Buffalo Who Counted Stars,ក្របីដែលរាប់ផ្កាយ
+TALE_8_BODY,"A young buffalo tried to count the stars, to know how many nights were left until the rains. He counted until morning and fell asleep in the paddy. The farmer laughed and let him sleep — for a buffalo who dreams of rain works hardest when it comes.",ក្របីក្មេងមួយក្បាលព្យាយាមរាប់ផ្កាយ ដើម្បីដឹងថាប៉ុន្មានយប់ទៀតភ្លៀងនឹងមក។ វារាប់រហូតដល់ព្រឹក ហើយដេកលង់លក់ក្នុងស្រែ។ ម្ចាស់ស្រែសើច ហើយទុកឱ្យវាដេក — ព្រោះក្របីដែលសុបិនឃើញភ្លៀង ធ្វើការខ្លាំងជាងគេពេលភ្លៀងមកដល់។
+NPC_CHANTHY,Sister Chanthy,បងស្រីចន្ធី
+NPC_KID_BOY,Little Vibol,អាវិបុល
+NPC_KID_GIRL,Little Sreyleak,នាងស្រីលក្ខណ៍
+DLG_V_CHANTHY_CHILD,"Careful by the street, little one — the ox carts don't stop for anyone!",ប្រយ័ត្នផ្លូវណា ក្មួយ — រទេះគោមិនឈប់ឱ្យនរណាទេ!
+DLG_V_CHANTHY_YOUTH,New in town? I sew shirts and sampots for half of Battambang. Come back when you need something fine.,ទើបមកដល់ទីក្រុងឬ? ខ្ញុំដេរអាវ និងសំពត់ឱ្យអ្នកបាត់ដំបងពាក់កណ្ដាលទីក្រុង។ ត្រឡប់មកវិញពេលត្រូវការអ្វីស្អាតៗ។
+DLG_V_CHANTHY_FRIEND,My grandmother taught me to weave on a loom under the house. In town I sew on a machine from France — but I still dream in silk.,យាយខ្ញុំបង្រៀនខ្ញុំត្បាញនៅលើកីក្រោមផ្ទះ។ នៅទីក្រុង ខ្ញុំដេរនឹងម៉ាស៊ីនពីបារាំង — ប៉ុន្តែខ្ញុំនៅតែសុបិនឃើញសូត្រ។
+DLG_V_KID_BOY_CHILD,Want to play? We're racing to the pagoda!,ចង់លេងទេ? យើងប្រណាំងរត់ទៅវត្ត!
+DLG_V_KID_BOY_YOUTH,Are you from the countryside? Is it true your buffalo is as big as a house?,បងមកពីជនបទឬ? ពិតទេដែលថាក្របីបងធំស្មើផ្ទះ?
+DLG_V_KID_BOY_FRIEND,The monks say if I learn my letters I can read the stone at Ek Phnom one day. I already know ten!,ព្រះសង្ឃថា បើខ្ញុំរៀនអក្សរចេះ ថ្ងៃណាមួយខ្ញុំអាចអានសិលាចារឹកនៅឯកភ្នំបាន។ ខ្ញុំចេះដប់តួហើយ!
+DLG_V_KID_GIRL_CHILD,Do you like my flower? I picked it by the river!,ចូលចិត្តផ្កាខ្ញុំទេ? ខ្ញុំបេះវានៅមាត់ទន្លេ!
+DLG_V_KID_GIRL_YOUTH,Mama says the new family has a dog that follows them everywhere. Can I pat it?,ម៉ាក់ថា គ្រួសារថ្មីមានឆ្កែមួយដើរតាមគ្រប់ទីកន្លែង។ ខ្ញុំអង្អែលវាបានទេ?
+DLG_V_KID_GIRL_FRIEND,When I grow up I'll sell the best fruit in the whole market. You'll be my first customer!,ពេលខ្ញុំធំឡើង ខ្ញុំនឹងលក់ផ្លែឈើល្អបំផុតក្នុងផ្សារទាំងមូល។ បងនឹងក្លាយជាអតិថិជនដំបូងរបស់ខ្ញុំ!

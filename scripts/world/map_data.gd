@@ -46,9 +46,7 @@ const PAINT := [
 	# --- the east: jungle trail, the lake and the fishing village Kampong Prak
 	[T.PATH, 43, 18, 2, 8],               # from the bridge into the jungle
 	[T.PATH, 43, 24, 37, 2],              # jungle trail to the lake
-	[T.SAND, 80, 2, 30, 30],              # lake shore
-	[T.WATER, 85, 3, 25, 26],             # the lake
-	[T.BRIDGE, 85, 14, 7, 2],             # fishing pier
+	# (the lake and its shore are painted from LAKE)
 	[T.PATH, 76, 26, 2, 30],              # lake road south to the provincial road
 	# --- the south-east plain and the provincial road
 	[T.PATH, 43, 56, 68, 2],              # the provincial road, east to Battambang
@@ -108,9 +106,9 @@ const NODES := [
 
 ## Decorations: [kind, tile x, tile y]
 const DECOR := [
-	# sugar palms: along the paddy dikes (the classic Cambodian skyline) and the roads
-	["palm", 3, 22], ["palm", 3, 26], ["palm", 17, 22], ["palm", 17, 28], ["palm", 7, 30], ["palm", 15, 30],
-	["palm", 21, 3], ["palm", 34, 20], ["palm", 30, 33], ["palm", 39, 29], ["palm_ladder", 1, 12],
+	# sugar palms: along the paddy dikes (the classic Cambodian skyline; the family taps
+	# those, see PROPS) and the roads
+	["palm", 21, 3], ["palm", 34, 20], ["palm", 30, 33], ["palm", 39, 29],
 	["palm", 24, 19], ["palm", 6, 19], ["palm", 38, 4],
 	# Dara's yard: banana plants, flowers, jars
 	["banana", 3, 8], ["banana", 18, 9], ["banana", 3, 15], ["flowers", 6, 12], ["flowers", 15, 10],
@@ -123,7 +121,7 @@ const DECOR := [
 	# paddy edge
 	["haystack", 19, 27], ["haystack", 20, 21], ["haystack", 1, 29],
 	# market
-	["fish_stall", 35, 23], ["pottery_mat", 35, 27], ["well", 28, 27], ["ox_cart", 32, 28],
+	["fish_stall", 35, 23], ["pottery_mat", 35, 27], ["well", 28, 27],
 	["mango_tree", 37, 20], ["flowers", 27, 21],
 	# more village families: each house with its own yard
 	["house_keung", 6, 5], ["laundry", 9, 2],                                    # north of Dara's yard
@@ -135,7 +133,6 @@ const DECOR := [
 	["house_gable", 25, 29],
 	# village life of the 1920s
 	["spirit_house", 23, 12],      # neak ta shrine near the big tree
-	["sugar_stove", 16, 31],       # boiling palm sap under the sugar palms
 	["net_rack", 39, 21],          # fishing nets drying by the river
 	# the temple ruin across the river (fictional, inspired by Angkor Wat)
 	["temple", 54.5, 11], ["naga_head", 53, 16], ["naga_head", 56, 16],
@@ -144,19 +141,20 @@ const DECOR := [
 	# the rice plain: sugar palms on the dikes, haystacks, a grazing buffalo
 	["palm", 9, 42], ["palm", 9, 47], ["palm", 21, 42], ["palm", 26, 42], ["palm", 38, 41], ["palm", 38, 47],
 	["palm", 2, 60], ["palm", 2, 66], ["palm", 21, 66], ["palm", 15, 58], ["palm", 30, 53], ["palm", 12, 55],
-	["haystack", 8, 49], ["haystack", 26, 49], ["buffalo_tied", 14, 54], ["ox_cart", 36, 55],
+	["haystack", 8, 49], ["haystack", 26, 49], ["buffalo_tied", 14, 54],
 	# Phum Tbong
 	["house_keung", 27.5, 62], ["house_gable", 33, 62], ["house_hut", 37.5, 62],
 	["house_hipped", 29, 69], ["house_hut", 36, 69], ["well", 32.5, 67], ["spirit_house", 26, 60],
 	["clay_jars", 25.5, 66], ["banana", 39, 66], ["flowers", 31, 65], ["laundry", 34, 66],
 	# Kampong Prak, the fishing village on stilts
-	["house_stilt", 83, 6], ["house_stilt", 83, 11], ["house_stilt", 83, 23], ["house_stilt", 91, 31],
-	["house_stilt", 98, 31], ["fish_stall", 82, 17], ["fish_rack", 81, 20], ["net_rack", 81, 9],
+	# (the houses stand on the flood plain: on the sand in the dry season, in the water in the wet)
+	["house_stilt", 89, 6], ["house_stilt", 85.5, 10], ["house_stilt", 87.5, 22], ["house_stilt", 99, 28],
+	["house_stilt", 104, 24], ["fish_stall", 82, 17], ["fish_rack", 81, 20], ["net_rack", 81, 9],
 	["spirit_house", 79, 13], ["boat", 90, 10], ["boat", 98, 18], ["boat", 94, 23], ["boat", 87, 17],
-	["lotus", 86, 27], ["lotus", 102, 27], ["lotus", 107, 6], ["clay_jars", 86, 31], ["laundry", 104, 31],
+	["lotus", 98, 26], ["lotus", 105, 9], ["clay_jars", 86, 31], ["laundry", 104, 31],
 	["palm", 79, 4], ["palm", 79, 21], ["palm", 108, 33],
 	# along the provincial road
-	["sala", 60, 55], ["signpost", 78, 55], ["ox_cart", 103, 54], ["mango_tree", 48, 55],
+	["sala", 60, 55], ["signpost", 78, 55], ["mango_tree", 48, 55],
 	["palm", 55, 59], ["palm", 66, 55], ["palm", 72, 59], ["palm", 84, 55], ["palm", 92, 59], ["palm", 99, 59],
 	["lotus", 51, 46], ["lotus", 55, 45],
 ]
@@ -230,6 +228,43 @@ const AREAS := [
 	[&"lake", 78, 2, 33, 32],
 	[&"road", 43, 52, 68, 8],
 ]
+## The lake: a natural shoreline that swells over its banks in the wet season (the flood
+## pulse of the Tonle Sap) and draws back in the dry season, leaving sand flats where the
+## stilt houses stand. A cell is water while its distance in the (wobbly) ellipse is under
+## `wet` (wet season) or `dry`; a sandy shore rings it out to `shore`. The pier crosses it.
+const LAKE := {"center": Vector2(97.0, 15.5), "radii": Vector2(13.6, 14.2), "dry": 0.8, "wet": 1.0, "shore": 1.22,
+	"bounds": Rect2i(78, 1, 33, 33), "pier": Rect2i(82, 14, 10, 2)}
+## What kind of water each pool is, for fishing: [kind, x, y, w, h]. Water tiles outside
+## these rectangles are the river; the flooded paddy is "paddy" in the wet season.
+const WATERS := [
+	[&"pond", 22, 4, 5, 4],      # the lotus pond by the pagoda
+	[&"pond", 48, 2, 14, 13],    # the temple moat
+	[&"pond", 50, 44, 7, 4],     # the lotus marsh by the road
+	[&"lake", 78, 1, 33, 33],
+]
+## The festivals (see Festival), in tiles: Buddhist flags strung along the roads [x0, y0, x1, y1];
+## the Water Festival boat race on the lake (lane A start/finish, lane B start/finish), the race
+## drum on the shore, where the crowd watches, the water where lanterns float at night and where
+## Dara sets his own; the New Year sand stupas at the pagoda and where the village gathers.
+const FESTIVAL := {
+	"flags": [[2, 16.5, 39, 16.5], [20.5, 4, 20.5, 16], [27, 21.3, 38, 21.3], [80.5, 4, 80.5, 30]],
+	"race": [Vector2(92, 12), Vector2(108, 12), Vector2(92, 16), Vector2(108, 16)],
+	"race_spot": Vector2(81, 13.3),
+	"crowd": Vector2(80, 11.5),
+	"lanterns": Rect2(86, 4, 23, 24),
+	"float_spot": Vector2(90.5, 14.6),
+	"stupas": [Vector2(23, 2), Vector2(25, 1.5), Vector2(27, 2), Vector2(24, 3.3), Vector2(26, 3.3)],
+	"gather": Vector2(24, 11),
+	"sel": Vector2(22.0, 1.6),   # where neighbours bring offerings on the holy days,
+	"sel_dir": Vector2.LEFT,   #   facing the pagoda
+}
+## Lost palm-leaf pages hidden around the district, each with a village tale: [number, x, y].
+const PAGES := [[1, 58, 4], [2, 57.5, 46], [3, 63, 31], [4, 23, 69], [5, 107, 30], [6, 64, 58]]
+## Spots in the family yard where Dara can set out a decoration (tile positions).
+const YARD := [Vector2(4.3, 10.8), Vector2(7.1, 14.3), Vector2(7.9, 12.4), Vector2(13.2, 14.4), Vector2(13.9, 12.6),
+	Vector2(2.9, 10.2)]
+## Ox carts that take Dara between places he has found, for a small fare: [area, x, y].
+const CART_STOPS := [[&"village", 32, 28], [&"tbong", 36, 55], [&"lake", 78.5, 27], [&"road", 103, 54]]
 const PROVINCE_SIGN := Vector2(108, 55)   # the milestone at the end of the provincial road
 
 # --- anchors every layout defines (see ProvinceData for the other region) ---------------
@@ -253,11 +288,15 @@ const SPOTS := [
 ]
 ## Story props: [kind, tile x, tile y]
 const PROPS := [["coop", 4, 13], ["water_jar", 6.5, 10], ["tax_table", 24, 15], ["stele", 53, 13],
-	["province_sign", 108, 55]]
+	["province_sign", 108, 55], ["notice_board", 32, 16], ["family_buffalo", 14.6, 20.6],
+	# the family's sugar palms round the paddy, and the stove where the sap is boiled down
+	["sugar_palm", 3, 22], ["sugar_palm", 3, 26], ["sugar_palm", 17, 22], ["sugar_palm", 17, 28],
+	["sugar_palm", 7, 30], ["sugar_palm", 15, 30], ["sugar_palm", 1, 12], ["sugar_stove", 16, 31]]
 ## Where the family and story NPCs stand: id -> tile (x, y) of their feet.
 const NPC_SPOTS := {
 	&"grandma": Vector2(7, 11), &"mother": Vector2(17, 10), &"father": Vector2(9, 11),
 	&"trader": Vector2(28, 24), &"mekhum": Vector2(26, 16), &"vannak": Vector2(33, 21),
+	&"heng": Vector2(33.5, 25.5),   # the peddler, every seventh day
 }
 ## The monks' alms round: waypoints in tiles; a third value pauses there (seconds) at a household.
 const ALMS_ROUTE := [
@@ -288,15 +327,49 @@ static func field_at(cell: Vector2i) -> Array:
 	return []
 
 
-static func paint() -> PackedByteArray:
+## The map's tiles. The lake (if the layout has one) follows the season: `wet` -1 = now.
+static func paint(wet := -1) -> PackedByteArray:
 	var tiles := PackedByteArray()
 	tiles.resize(W * H)
 	tiles.fill(T.GRASS)
-	for p in layout().PAINT:
+	var L := layout()
+	for p in L.PAINT:
 		for y in range(p[2], p[2] + p[4]):
 			for x in range(p[1], p[1] + p[3]):
 				tiles[y * W + x] = p[0]
+	if L.get_script_constant_map().has("LAKE"):
+		_paint_lake(tiles, L.LAKE, Weather.is_wet() if wet < 0 else wet == 1)
 	return tiles
+
+
+## How far `cell` is from the lake's middle, in its wobbly ellipse (1 = the wet-season shore).
+static func lake_d(lake: Dictionary, x: int, y: int) -> float:
+	var c: Vector2 = lake.center
+	var r: Vector2 = lake.radii
+	var dx := (x + 0.5 - c.x) / r.x
+	var dy := (y + 0.5 - c.y) / r.y
+	var th := atan2(dy, dx)
+	var wob := 1.0 + 0.07 * sin(3.0 * th + 1.0) + 0.045 * sin(5.0 * th + 2.3) + 0.03 * sin(8.0 * th + 0.4)
+	return Vector2(dx, dy).length() * wob
+
+
+static func _paint_lake(tiles: PackedByteArray, lake: Dictionary, wet: bool) -> void:
+	var b: Rect2i = lake.bounds
+	var line: float = lake.wet if wet else lake.dry
+	for y in range(b.position.y, b.end.y):
+		for x in range(b.position.x, b.end.x):
+			var i := y * W + x
+			if tiles[i] == T.FOREST:   # the map's edge
+				continue
+			var d := lake_d(lake, x, y)
+			if d < line:
+				tiles[i] = T.WATER
+			elif d < lake.shore and tiles[i] == T.GRASS:
+				tiles[i] = T.SAND
+	var pier: Rect2i = lake.pier
+	for y in range(pier.position.y, pier.end.y):
+		for x in range(pier.position.x, pier.end.x):
+			tiles[y * W + x] = T.BRIDGE
 
 
 static func cell_center(cell: Vector2i) -> Vector2:

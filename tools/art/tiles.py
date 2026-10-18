@@ -34,6 +34,20 @@ def grass(v, base="g1", dk="g2", lt="g3", deep="g4", flowers=True):
     return c
 
 
+def jungle(v):
+    """Jungle floor: darker grass with fallen leaves and the odd seedling."""
+    c = grass(v, "j1", "j2", "j3", "j4", False)
+    r = _rng("jungle_litter", v)
+    for _ in range(2 + v % 2):
+        x, y = r.randrange(T), r.randrange(T)
+        col = r.choice([P["litter"], P["litter_dk"], P["j4"]])
+        c.px(x, y, col); c.px(x + 1, y, col)
+    if v == 3:
+        x, y = r.randrange(2, 13), r.randrange(4, 14)
+        c.px(x, y, P["j4"]); c.px(x - 1, y - 1, P["j3"]); c.px(x + 1, y - 1, P["j3"])
+    return c
+
+
 def speckled(name, base, dk, lt, v, pebbles=True):
     r = _rng(name, v)
     c = Canvas(T, T, wrap=True)
@@ -210,6 +224,26 @@ def edge_grass():
     return _rotations(make)
 
 
+def edge_jungle():
+    """Where the jungle floor meets open grass: darker jungle grass reaching out in a ragged,
+    dithered fringe (drawn on the grass tile, towards the jungle)."""
+    def make():
+        r = random.Random(9)
+        c = Canvas(T, T)
+        for x in range(T):
+            d = 2 + (r.random() < 0.6) + (x % 6 == 0) * 2
+            for y in range(d):
+                c.px(x, y, P["j1"] if y < d - 1 else P["j2"])
+            if (x + d) % 2 == 0:
+                c.px(x, d, P["j1"])
+                if x % 3 == 0:
+                    c.px(x, d + 2, P["j2"])
+        for x in (3, 9, 14):
+            c.px(x, 1, P["litter"])
+        return c
+    return _rotations(make)
+
+
 def edge_foam():
     def make():
         c = Canvas(T, T)
@@ -271,7 +305,7 @@ def soil(kind):
 
 
 def build_all(save, out):
-    for name, fn in [("grass", lambda v: grass(v)), ("jungle", lambda v: grass(v, "j1", "j2", "j3", "j4", False)),
+    for name, fn in [("grass", lambda v: grass(v)), ("jungle", jungle),
                      ("path", lambda v: speckled("path", "path", "path_dk", "path_lt", v)),
                      ("sand", lambda v: speckled("sand", "sand", "sand_dk", "sand_lt", v)),
                      ("garden", garden), ("tall_grass", tall_grass), ("forest", forest),
@@ -282,6 +316,7 @@ def build_all(save, out):
     save(f"{out}/paddy.png", [paddy(v, f) for f in range(2) for v in range(4)], 4)
     save(f"{out}/paddy_dry.png", [paddy_dry(v) for v in range(4)])
     save(f"{out}/edge_grass.png", edge_grass())
+    save(f"{out}/edge_jungle.png", edge_jungle())
     save(f"{out}/edge_foam.png", edge_foam())
     save(f"{out}/edge_canopy.png", edge_canopy())
     save(f"{out}/edge_bund.png", edge_bund())

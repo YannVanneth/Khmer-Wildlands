@@ -24,7 +24,34 @@ func setup(id: StringName, buildings: Array[StringName], at: Vector2, footprint:
 func _ready() -> void:
 	Progress.changed.connect(refresh)
 	animated = spot_id == &"campfire"
+	if spot_id in [&"house", &"campfire"]:   # the family's lamps and cooking fire at night
+		add_to_group(&"night_lights")
+		var l := PointLight2D.new()
+		l.texture = Atmosphere.light_texture()
+		l.color = Color(1.0, 0.7, 0.4) if spot_id == &"house" else Color(1.0, 0.6, 0.3)
+		l.texture_scale = 1.4 if spot_id == &"house" else 0.9
+		l.position = Vector2(0, -10 if spot_id == &"house" else -4)
+		l.enabled = false
+		l.set_meta(&"base", 0.6 if spot_id == &"house" else 0.85)
+		l.add_to_group(&"lamp_lights" if spot_id == &"house" else &"fire_lights")
+		add_child(l)
 	refresh()
+
+
+func draw_windows(ci: CanvasItem, lamps: float) -> void:
+	if spot_id == &"house":
+		ci.draw_set_transform(global_position)
+		Px.sprite(ci, "objects/house_lit", clampi(level(), 0, 3), 4, false, Vector2.ZERO, size.x / 64.0, Color(1, 1, 1, lamps))
+
+
+func draw_halos(ci: CanvasItem, lamps: float, dark: float, halo: Texture2D) -> void:
+	ci.draw_set_transform(global_position)
+	if spot_id == &"house":
+		for p in Px.lit_spots("objects/house_lit", 4, size.x / 64.0):
+			ci.draw_texture_rect(halo, Rect2(p - Vector2(11, 9), Vector2(22, 18)), false, Color(1.0, 0.62, 0.3, 0.45 * lamps))
+	elif is_built() and dark > 0.05:   # the campfire's warm halo, flickering
+		var f := 0.85 + 0.15 * sin(_time * 13.0) + 0.05 * sin(_time * 31.0)
+		ci.draw_texture_rect(halo, Rect2(-18, -24, 36, 30), false, Color(1.0, 0.5, 0.18, 0.7 * dark * f))
 
 
 func level() -> int:

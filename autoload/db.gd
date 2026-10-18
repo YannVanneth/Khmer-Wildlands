@@ -5,6 +5,8 @@ var items: Dictionary[StringName, ItemData] = {}
 var crops: Dictionary[StringName, CropData] = {}
 var recipes: Array[RecipeData] = []
 var buildings: Dictionary[StringName, BuildingData] = {}
+var fish: Dictionary[StringName, FishData] = {}
+var villagers: Dictionary[StringName, VillagerData] = {}
 
 
 func _ready() -> void:
@@ -16,6 +18,10 @@ func _ready() -> void:
 		recipes.append(r)
 	for r in _load_dir("res://data/buildings"):
 		buildings[r.id] = r
+	for r in _load_dir("res://data/fish"):
+		fish[r.id] = r
+	for r in _load_dir("res://data/villagers"):
+		villagers[r.id] = r
 
 
 func item(id: StringName) -> ItemData:

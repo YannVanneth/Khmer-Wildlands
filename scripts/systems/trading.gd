@@ -11,6 +11,9 @@ const LAKE_PAYS := {&"rice": 1.25, &"corn": 1.15, &"water_spinach": 1.15, &"egg"
 const MILL_PAYS := {&"rice": 1.5, &"corn": 1.1}
 const MILL_GOODS: Array[StringName] = [&"rice_seed"]
 
+## What Uncle Heng the peddler brings from the city every seventh day (nobody else sells it).
+const PEDDLER_GOODS: Array[StringName] = [&"iron_hoe", &"fine_rod", &"kerosene_lantern", &"silk_krama", &"pumpkin_seed", &"chili_seed"]
+
 static var market := &"village"   # which stall the shop panel is showing
 
 
@@ -30,10 +33,10 @@ static func price(id: StringName, buying := false) -> int:
 			m = 1.2 if Weather.is_wet() else 0.8
 			if Progress.has_flag(&"rice_crash") and id == &"rice":
 				m *= 0.5
-		&"water_spinach", &"corn":
+		&"water_spinach", &"corn", &"cucumber", &"chili", &"pumpkin":
 			m = 0.9 if Weather.is_wet() else 1.3
 	if market == &"lake" and not buying:
-		m *= LAKE_PAYS.get(id, 1.0)
+		m *= LAKE_PAYS.get(id, 0.85 if it.kind == ItemData.Kind.FISH else 1.0)   # the fishing village has fish enough
 	elif market == &"mill" and not buying:
 		m *= MILL_PAYS.get(id, 1.0)
 	var rng := RandomNumberGenerator.new()
@@ -53,9 +56,10 @@ static func trend(id: StringName, buying := false) -> int:
 ## Whether the current stall sells `id`.
 static func sells_here(id: StringName) -> bool:
 	match market:
-		&"lake": return id in LAKE_GOODS
+		&"lake": return id in LAKE_GOODS or id in [&"fishing_rod", &"pratip", &"fish_trap"]
 		&"mill": return id in MILL_GOODS
-	return not id in LAKE_GOODS
+		&"peddler": return id in PEDDLER_GOODS
+	return not id in LAKE_GOODS and not (id in PEDDLER_GOODS and not id.ends_with("_seed"))
 
 
 static func buyable() -> Array[ItemData]:

@@ -211,6 +211,149 @@ def rain(b, total):
         add(b, rnd.uniform(0, total), [noise() * math.exp(-j / 40) for j in range(200)], 0.25)
 
 
+def thunder(length=2.8):
+    """A crack, then a long low rumble rolling away."""
+    b = buf(length)
+    lp1, lp2 = Filter(160), Filter(160)
+    for i in range(len(b)):
+        t = i / RATE
+        env = min(1.0, t / 0.05) * math.exp(-t * 1.3) * (0.7 + 0.3 * math.sin(t * 9.0) * math.sin(t * 3.3))
+        b[i] = lp2.lp(lp1.lp(noise())) * env * 7.0
+    hp = Filter(1800)
+    for i in range(int(0.12 * RATE)):
+        b[i] += hp.hp(noise()) * math.exp(-i / 900) * 0.6
+    return b
+
+
+def whoosh(length=0.42, f0=900, f1=2600):
+    """A rod swishing through the air (band-passed noise sweeping up)."""
+    out, lo, hi = [], Filter(f0), Filter(f0)
+    n = int(length * RATE)
+    for i in range(n):
+        k = i / n
+        lo.a = math.exp(-math.tau * (f0 + (f1 - f0) * k) / RATE)
+        x = lo.lp(noise()) - hi.lp(noise()) * 0.3
+        out.append(x * math.sin(math.pi * k) * 1.4)
+    return out
+
+
+def plop():
+    out = sweep(520, 240, 0.16, "sin", 16)
+    add(out, 0.0, [Filter(1500).lp(noise()) * math.exp(-j / 250) for j in range(int(0.08 * RATE))], 0.5)
+    return out
+
+
+def ratchet(clicks=7, gap=0.055):
+    b = buf(clicks * gap + 0.05)
+    for k in range(clicks):
+        add(b, k * gap, [Filter(4000).hp(noise()) * math.exp(-j / 40) for j in range(int(0.012 * RATE))], 0.9)
+    return b
+
+
+def melody(notes, step=0.11, decay=8):
+    b = buf(step * len(notes) + 0.45)
+    for k, f in enumerate(notes):
+        add(b, k * step, ping(f, 0.45, ((1, 1), (2.0, 0.25), (3.0, 0.1)), decay), 0.8)
+    return b
+
+
+def skor():
+    """The skor drum that keeps the rowers' rhythm: a deep skin thump."""
+    out = sweep(150, 70, 0.32, "sin", 9)
+    add(out, 0.0, [Filter(700).lp(noise()) * math.exp(-j / 180) for j in range(int(0.05 * RATE))], 0.6)
+    return out
+
+
+def cicadas(b, total, freq=5200.0, level=0.05):
+    """Cicadas in the canopy: a buzzing high drone that swells up and dies away."""
+    swells = []
+    t = rnd.uniform(0.0, 2.0)
+    while t < total:
+        swells.append((t, rnd.uniform(4.0, 7.0)))
+        t += rnd.uniform(6.0, 10.0)
+    for start, length in swells:
+        i0, n = int(start * RATE), int(length * RATE)
+        f = freq * rnd.uniform(0.9, 1.1)
+        for i in range(n):
+            if i0 + i >= len(b):
+                break
+            k = i / n
+            env = min(1.0, k * 4.0) * min(1.0, (1.0 - k) * 2.5)
+            pulse = (0.5 + 0.5 * math.sin(math.tau * 92.0 * i / RATE)) ** 4
+            b[i0 + i] += math.sin(math.tau * f * i / RATE) * pulse * env * level
+
+
+def whoop(f0, f1, length):
+    """One gibbon note: a glide with a wobble, swelling and fading."""
+    out, ph = [], 0.0
+    n = int(length * RATE)
+    for i in range(n):
+        k = i / n
+        f = f0 + (f1 - f0) * k + 25.0 * math.sin(math.tau * 9.0 * i / RATE)
+        ph += math.tau * f / RATE
+        out.append((math.sin(ph) + 0.25 * math.sin(2 * ph)) * math.sin(math.pi * k))
+    return out
+
+
+def gibbon():
+    """A gibbon's great call in the distance: whoops rising higher and faster, then a fall."""
+    out = buf(3.4)
+    t, f, gap = 0.0, 520.0, 0.42
+    for k in range(7):
+        add(out, t, whoop(f, f * 1.45, 0.22 + 0.02 * (6 - k)), 1.0)
+        t += gap
+        f *= 1.08
+        gap *= 0.86
+    add(out, t + 0.05, whoop(f * 1.4, f * 0.7, 0.5), 0.9)
+    lp = Filter(1800)   # far off through the trees
+    return [lp.lp(x) for x in out]
+
+
+def koel():
+    """A koel calling: 'ko-el', rising, a few times."""
+    out = buf(2.2)
+    for k in range(3):
+        add(out, k * 0.6, sweep(620 + k * 40, 900 + k * 60, 0.2, decay=4), 1.0)
+        add(out, k * 0.6 + 0.24, sweep(900 + k * 60, 1150 + k * 70, 0.24, decay=4), 1.0)
+    return out
+
+
+def jungle_ambience(b, total):
+    wind(b, total, 0.05)
+    cicadas(b, total)
+    cicadas(b, total, 6100.0, 0.03)
+    t = 0.8
+    while t < total - 1:
+        add(b, t, chirp(rnd.choice((2200, 2900, 3500))), 0.12)
+        t += rnd.uniform(1.5, 4.5)
+    add(b, 4.0, gibbon(), 0.22)
+    add(b, 15.5, koel(), 0.1)
+    add(b, 21.0, gibbon(), 0.14)
+
+
+def wingbeats(beats=5):
+    """A hornbill flying over: big wings whooshing like a steam train, heard from below."""
+    b = buf(beats * 0.32 + 0.4)
+    for k in range(beats):
+        add(b, k * 0.32, whoosh(0.26, 300, 900), 1.0 - k * 0.12)
+    return b
+
+
+def quack(n=2):
+    """A duck's nasal quacks: a buzzy falling tone through a nasal band."""
+    b = buf(n * 0.22 + 0.1)
+    for k in range(n):
+        out, ph, lp = [], 0.0, Filter(1600)
+        for i in range(int(0.15 * RATE)):
+            t = i / RATE
+            f = 520 - t * 900
+            ph += f / RATE
+            saw = 2 * (ph % 1.0) - 1
+            out.append(lp.lp(saw) * math.sin(math.pi * t / 0.15) * (1 + 0.3 * math.sin(math.tau * 35 * t)))
+        add(b, k * 0.2 + rnd.uniform(0, 0.03), out, 1.0 - k * 0.15)
+    return b
+
+
 def write(name, b, peak=0.7):
     m = max(1e-6, max(abs(x) for x in b))
     path = os.path.join(OUT, name + ".wav")
@@ -256,6 +399,31 @@ def main():
     write("ambience_day", loop_bed(24.0, day_ambience), 0.35)
     write("ambience_night", loop_bed(24.0, night_ambience), 0.35)
     write("ambience_rain", loop_bed(12.0, rain), 0.4)
+    # --- added with the weather, fishing and festival update (kept last, so the
+    # sounds above come out identical when the script is run again)
+    write("thunder", thunder(), 0.7)
+    cast = whoosh()
+    add(cast, 0.36, plop(), 0.5)
+    write("cast", cast, 0.5)
+    write("bite", plop(), 0.6)
+    write("reel", ratchet(), 0.4)
+    write("catch", melody([784, 988, 1175, 1568]), 0.5)        # pentatonic run up
+    write("escape", melody([659, 523, 392], 0.13, 10), 0.4)
+    gift = ping(1760, 0.5, ((1, 1), (2.76, 0.3)), 7)
+    add(gift, 0.12, ping(2349, 0.5, ((1, 1), (2.76, 0.3)), 7), 0.7)
+    write("gift", gift, 0.4)
+    write("quest", melody([587, 659, 784, 988, 1175], 0.09), 0.5)
+    write("drum", skor(), 0.75)
+    write("flap", rustle(0.3, 1400, 5), 0.45)
+    write("ambience_jungle", loop_bed(30.0, jungle_ambience), 0.35)
+    write("wings", wingbeats(), 0.45)
+    write("quack", quack(), 0.4)
+    write("step_wood", thunk(240, 0.09, 0.4), 0.3)                       # hollow planks of a pier or bridge
+    frog = buf(0.3)
+    for k in range(2):
+        add(frog, k * 0.12, sweep(300, 190, 0.08, "saw", 20), 1.0)
+    write("frog", frog, 0.4)
+    write("step_sand", [Filter(2400).lp(noise()) * math.exp(-i / 260) for i in range(int(0.07 * RATE))], 0.22)
 
 
 if __name__ == "__main__":

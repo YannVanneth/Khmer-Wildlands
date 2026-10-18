@@ -15,6 +15,8 @@ const DialogueBox := preload("res://scripts/ui/dialogue_box.gd")
 const Card := preload("res://scripts/ui/card.gd")
 const MorningPanel := preload("res://scripts/ui/morning_panel.gd")
 const BugReportPanel := preload("res://scripts/ui/bug_report_panel.gd")
+const GiftPanel := preload("res://scripts/ui/gift_panel.gd")
+const RequestsPanel := preload("res://scripts/ui/requests_panel.gd")
 
 static var current: Game
 
@@ -35,6 +37,8 @@ var _events: Array[StringName] = []
 var _playing := false
 var morning_panel: Modal
 var bug_report_panel: Modal
+var gift_panel: Modal
+var requests_panel: Modal
 var _audio: Array[AudioStreamPlayer] = []
 var _audio_next := 0
 var _sfx: Dictionary[StringName, AudioStream] = {}
@@ -87,8 +91,10 @@ func _ready() -> void:
 	card = Card.new()
 	morning_panel = MorningPanel.new()
 	bug_report_panel = BugReportPanel.new()
+	gift_panel = GiftPanel.new()
+	requests_panel = RequestsPanel.new()
 	for c in [hud, touch, inventory_panel, craft_panel, shop_panel, storage_panel, build_panel, pause_menu,
-			morning_panel, bug_report_panel, dialogue, _fade, card]:
+			morning_panel, bug_report_panel, gift_panel, requests_panel, dialogue, _fade, card]:
 		root.add_child(c)
 	for i in 4:   # a few voices so quick sounds don't cut each other off
 		var p := AudioStreamPlayer.new()
@@ -97,10 +103,12 @@ func _ready() -> void:
 		add_child(p)
 		_audio.append(p)
 	Story.event_requested.connect(queue_event)
+	Inventory.changed.connect(_tips)
 	Story.message.connect(_on_story_message)
 	_yesterday = _day_counters()
 	Survival.fainted.connect(_on_fainted)
 	GameClock.day_started.connect(_on_day_started)
+	Weather.rain_changed.connect(_on_rain_changed)
 	SaveManager.in_game = true
 	Music.refresh()
 	get_tree().paused = false
@@ -142,6 +150,44 @@ func _unhandled_input(event: InputEvent) -> void:
 
 # --- feedback -------------------------------------------------------------------
 
+## Photo mode: hides the interface for a moment and saves the view as a picture (in the
+## Pictures folder when the system has one, otherwise in the game's own folder).
+func take_photo() -> void:
+	var ui: Array[CanvasItem] = [hud, touch]
+	var shown: Array[bool] = []
+	for c in ui:
+		shown.append(c.visible)
+		c.visible = false
+	await get_tree().process_frame
+	await RenderingServer.frame_post_draw
+	var img := get_viewport().get_texture().get_image()
+	for i in ui.size():
+		ui[i].visible = shown[i]
+	if img == null or img.is_empty():
+		return
+	var dir := OS.get_system_dir(OS.SYSTEM_DIR_PICTURES)
+	dir = dir.path_join("Khmer Wildlands") if dir != "" else OS.get_user_data_dir().path_join("photos")
+	var path := dir.path_join("photo_%s.png" % Time.get_datetime_string_from_system().replace(":", "-"))
+	if DirAccess.make_dir_recursive_absolute(dir) != OK or img.save_png(path) != OK:
+		path = OS.get_user_data_dir().path_join("photo_%d.png" % Time.get_unix_time_from_system())
+		img.save_png(path)
+	sfx(&"ui")
+	toast(tr("MSG_PHOTO") % path.get_base_dir())
+
+
+## A shower begins (rain that falls all day needs no news).
+func _on_rain_changed() -> void:
+	if Weather.raining() and Weather.rain_kind() != "all" and not GameClock.in_transition:
+		toast(tr("MSG_STORM_STARTS") if Weather.stormy() else tr("MSG_RAIN_STARTS"))
+
+
+## One-time tips the first time Dara holds something new.
+func _tips() -> void:
+	if Inventory.equipped in Fishing.RODS and not Progress.has_flag(&"tip_fishing"):
+		Progress.set_flag(&"tip_fishing")
+		toast(tr("MSG_TIP_FISHING"), &"fishing_rod")
+
+
 func toast(text: String, icon_id: StringName = &"") -> void:
 	hud.toast(text, icon_id)
 
@@ -175,6 +221,8 @@ func _on_story_message(text: String) -> void:
 
 
 func say(speaker: String, key: String, args: Array = []) -> void:
+	dialogue.happy = (key.begins_with("GIFT") and key.get_slice("_", 1) in ["LOVE", "LIKE"]) or key.ends_with("_FRIEND") \
+		or (key.begins_with("HEART_") and key.ends_with("_3")) or key in ["DLG_AMBOK"]
 	await dialogue.say(speaker, tr(key) % args if not args.is_empty() else tr(key))
 
 
@@ -191,6 +239,15 @@ func player_interact() -> void:
 	if is_busy():
 		return
 	var p := world.player
+	if world.fishing.active():
+		world.fishing.press()
+		return
+	if world.festival.race.active():
+		world.festival.race.press()
+		return
+	if world.chol_chhoung.active():
+		world.chol_chhoung.press()
+		return
 	var obj := p.closest_interactable()
 	if obj:
 		obj.interact(p)
@@ -215,12 +272,16 @@ func tile_action(cell: Vector2i) -> StringName:
 	var eq := Inventory.equipped
 	var item := Db.item(eq) if eq != &"" else null
 	if eq == &"bucket":
-		if world.tile_at(cell) == MapData.T.WATER and Inventory.water < Inventory.BUCKET_CAPACITY:
+		if world.tile_at(cell) == MapData.T.WATER and Inventory.water < Inventory.bucket_capacity():
 			return &"refill"
 		if Inventory.water > 0 and FarmState.needs_water(cell):
 			return &"water"
-	elif eq == &"hoe" and FarmState.can_till(cell):
+	elif eq in [&"hoe", &"iron_hoe"] and FarmState.can_till(cell):
 		return &"till"
+	elif eq in Fishing.RODS and world.water_kind(cell) != &"":
+		return &"fish"
+	elif eq == &"fish_trap" and world.water_kind(cell) in [&"pond", &"river", &"lake"] and _can_set_trap(cell):
+		return &"set_trap"
 	elif item and item.kind == ItemData.Kind.SEED and FarmState.plant_error(cell, eq) == "":
 		return &"plant"
 	return &""
@@ -233,6 +294,8 @@ func tile_action_key(cell: Vector2i) -> String:
 		&"water": return tr("PROMPT_WATER")
 		&"till": return tr("PROMPT_TILL")
 		&"plant": return tr("PROMPT_PLANT") % Db.item_name(Inventory.equipped)
+		&"fish": return tr("PROMPT_FISH")
+		&"set_trap": return tr("PROMPT_SET_TRAP")
 	return ""
 
 
@@ -241,7 +304,7 @@ func tile_error(cell: Vector2i) -> String:
 	var item := Db.item(eq) if eq != &"" else null
 	var farm := FarmState.soil_at(cell) != FarmState.Soil.NONE
 	if world.tile_at(cell) == MapData.T.WATER:
-		return "MSG_BUCKET_FULL" if eq == &"bucket" else "MSG_HOLD_BUCKET"
+		return "MSG_BUCKET_FULL" if eq == &"bucket" else ("" if eq in Fishing.RODS else "MSG_HOLD_BUCKET")
 	if item and item.kind == ItemData.Kind.SEED and farm:
 		return FarmState.plant_error(cell, eq)
 	if eq == &"bucket" and Inventory.water == 0 and FarmState.needs_water(cell):
@@ -252,8 +315,19 @@ func tile_error(cell: Vector2i) -> String:
 
 
 func _do_tile_action(act: StringName, cell: Vector2i) -> void:
+	if act == &"fish":
+		world.fishing.start()
+		return
+	if act == &"set_trap":
+		_set_trap(cell)
+		return
+	world.player.act({&"till": &"swing", &"water": &"pour", &"refill": &"pour"}.get(act, &"pick"))
 	match act:
 		&"harvest":
+			if Inventory.equipped == &"sickle":   # the sickle cuts the plants on either side too
+				for side in _row_sides(cell):
+					if FarmState.is_ripe(side):
+						_harvest_one(side)
 			var c := FarmState.harvest(cell)
 			Survival.spend_energy(1.0)
 			Progress.add_count(StringName("harvested_" + String(c.id)))
@@ -262,7 +336,7 @@ func _do_tile_action(act: StringName, cell: Vector2i) -> void:
 			sfx(&"harvest")
 			Fx.harvest(world.entities, _cell_ground(cell), c.ripe_color)
 		&"refill":
-			Inventory.water = Inventory.BUCKET_CAPACITY
+			Inventory.water = Inventory.bucket_capacity()
 			Inventory.changed.emit()
 			toast(tr("MSG_BUCKET_FILLED"))
 			sfx(&"water")
@@ -277,16 +351,178 @@ func _do_tile_action(act: StringName, cell: Vector2i) -> void:
 			Fx.splash(world.entities, _cell_ground(cell))
 		&"till":
 			FarmState.till(cell)
+			if Inventory.equipped == &"iron_hoe":   # the iron blade turns the beds on either side too
+				var side := Vector2i(1, 0) if absf(world.player.facing.y) >= absf(world.player.facing.x) else Vector2i(0, 1)
+				for c in [cell + side, cell - side]:
+					if FarmState.can_till(c):
+						FarmState.till(c)
+						Fx.soil(world.entities, _cell_ground(c))
 			Survival.spend_energy(2.0)
 			sfx(&"chop", -3.0)
 			Fx.soil(world.entities, _cell_ground(cell))
 		&"plant":
 			var crop := Db.item(Inventory.equipped).plants_crop
 			FarmState.plant(cell, Inventory.equipped)
+			if Db.crop(crop).needs_paddy:   # rice seedlings go in a row, as they are transplanted
+				for side in _row_sides(cell):
+					if FarmState.plant_error(side, Inventory.equipped) == "":
+						FarmState.plant(side, Inventory.equipped)
+						Progress.add_count(StringName("planted_" + String(crop)))
 			Survival.spend_energy(0.5)
 			Progress.add_count(StringName("planted_" + String(crop)))
 			sfx(&"pick")
 			Fx.soil(world.entities, _cell_ground(cell))
+
+
+## The cells left and right of `cell` across Dara's facing (a row worked in one go).
+func _row_sides(cell: Vector2i) -> Array[Vector2i]:
+	var f := world.player.facing
+	var side := Vector2i(1, 0) if absf(f.y) >= absf(f.x) else Vector2i(0, 1)
+	return [cell - side, cell + side]
+
+
+func _harvest_one(cell: Vector2i) -> void:
+	var c := FarmState.harvest(cell)
+	if c:
+		Progress.add_count(StringName("harvested_" + String(c.id)))
+		Progress.add_count(&"harvested_total")
+		Inventory.changed.emit()
+		Fx.harvest(world.entities, _cell_ground(cell), c.ripe_color)
+
+
+# --- the yard -----------------------------------------------------------------------
+
+## Setting out a decoration on a yard spot, or taking one back in.
+func _decorate(prop: Prop) -> void:
+	var d := prop.decoration()
+	if d != &"":
+		var pick := await ask("", tr("DLG_YARD_SET") % Db.item_name(d), [tr("CHOICE_KEEP_IT"), tr("CHOICE_TAKE_IN")])
+		if pick == 1:
+			Progress.yard.erase(prop.index)
+			Inventory.add(d)
+			prop.queue_redraw()
+		return
+	var owned := Prop.owned_decorations()
+	if owned.is_empty():
+		return
+	var labels := []
+	for id in owned:
+		labels.append(Db.item_name(id))
+	labels.append(tr("CHOICE_NOT_NOW"))
+	var pick := await ask("", tr("DLG_YARD_CHOOSE"), labels)
+	if pick >= owned.size() or not Inventory.remove(owned[pick]):
+		return
+	Progress.yard[prop.index] = owned[pick]
+	Progress.changed.emit()
+	sfx(&"build")
+	Fx.build(world.entities, prop.global_position)
+	prop.queue_redraw()
+	if Progress.yard.size() == world.L.YARD.size():
+		toast(tr("MSG_YARD_DONE"))
+
+
+# --- fish traps ---------------------------------------------------------------------
+
+const MAX_TRAPS := 3
+
+
+func _can_set_trap(cell: Vector2i) -> bool:
+	if Progress.traps.size() >= MAX_TRAPS:
+		return false
+	return not Progress.traps.any(func(t: Dictionary) -> bool: return t.x == cell.x and t.y == cell.y)
+
+
+func _set_trap(cell: Vector2i) -> void:
+	if not Inventory.remove(&"fish_trap"):
+		return
+	Progress.traps.append({"x": cell.x, "y": cell.y, "day": GameClock.day})
+	world.add_trap(cell)
+	world.player.act(&"pick")
+	sfx(&"water", -6.0)
+	Fx.splash(world.entities, _cell_ground(cell))
+	toast(tr("MSG_TRAP_IN_WATER") % [Progress.traps.size(), MAX_TRAPS])
+
+
+## Palm-sugar tapping: bamboo tubes hung under a sugar palm's crown fill with sap overnight;
+## climb up the ladder in the morning to empty them. The sap runs best in the dry season.
+const SAP_DRY := 2
+const SAP_WET := 1
+
+
+func _tap_palm(prop: Prop) -> void:
+	if Story.is_child():
+		toast(tr("MSG_TOO_YOUNG_CLIMB"))
+		return
+	if prop.sap_day() == 0:
+		if not Inventory.remove(&"bamboo"):
+			toast(tr("MSG_TAP_NEEDS_BAMBOO"))
+			return
+		Progress.counters[prop.sap_key()] = GameClock.day
+		world.player.act(&"pick")
+		sfx(&"build", -8.0)
+		toast(tr("MSG_TUBES_HUNG"))
+		prop.queue_redraw()
+		return
+	if not prop.sap_ready():
+		toast(tr("MSG_SAP_TOMORROW"))
+		return
+	var n := SAP_WET if Weather.is_wet() else SAP_DRY
+	Survival.spend_energy(2.0)
+	Progress.counters[prop.sap_key()] = GameClock.day
+	Inventory.add(&"palm_sap", n)
+	Progress.add_count(&"gathered_palm_sap", n)
+	gained(&"palm_sap", n)
+	world.player.act(&"pick")
+	sfx(&"water", -8.0)
+	prop.queue_redraw()
+	if not Progress.has_flag(&"tip_palm_sugar"):
+		Progress.set_flag(&"tip_palm_sugar")
+		toast(tr("MSG_SAP_TIP"))
+
+
+## Boiling all the palm sap Dara carries down into palm sugar at the sugar stove.
+func _boil_sap() -> void:
+	var n := Inventory.count(&"palm_sap") / 3
+	if n == 0:
+		toast(tr("MSG_STOVE_NEEDS_SAP"))
+		return
+	Inventory.remove(&"palm_sap", n * 3)
+	Inventory.add(&"palm_sugar", n)
+	Progress.add_count(&"made_palm_sugar", n)
+	Progress.counters[&"sugar_boiled_day"] = GameClock.day
+	Survival.spend_energy(1.0)
+	sfx(&"build", -10.0)
+	gained(&"palm_sugar", n)
+
+
+## Emptying a fish trap left overnight; an empty one can be taken back up.
+func _use_trap(prop: Prop) -> void:
+	var t := prop.trap()
+	if t.is_empty():
+		return
+	if prop.trap_ready():
+		var water := world.water_kind(Vector2i(t.x, t.y))
+		var caught: Dictionary = {}
+		for i in randi_range(1, 3):
+			var f := Fishing.pick(water)
+			if f and not f.legendary:
+				caught[f.id] = caught.get(f.id, 0) + 1
+		var parts: PackedStringArray = []
+		for id in caught:
+			Inventory.add(id, caught[id])
+			Progress.add_count(StringName("fish_" + String(id)), caught[id])
+			parts.append("%d %s" % [caught[id], Db.item_name(id)])
+		t.day = GameClock.day
+		prop.queue_redraw()
+		sfx(&"water", -4.0)
+		Fx.splash(world.entities, prop.global_position)
+		toast(tr("MSG_TRAP_CATCH") % ", ".join(parts) if not parts.is_empty() else tr("MSG_TRAP_EMPTY"))
+		return
+	var pick := await ask("", tr("DLG_TRAP_SET"), [tr("CHOICE_LEAVE_TRAP"), tr("CHOICE_TAKE_TRAP")])
+	if pick == 1:
+		Progress.traps.erase(t)
+		Inventory.add(&"fish_trap")
+		prop.queue_free()
 
 
 ## The bamboo clapper: a loud clack that scares every bird and boar nearby.
@@ -323,6 +559,12 @@ func crop_info(cell: Vector2i) -> String:
 func current_prompt() -> String:
 	if is_busy() or world == null or world.player == null:
 		return ""
+	if world.fishing.active():
+		return world.fishing.prompt()
+	if world.festival.race.active():
+		return tr("PROMPT_RACE")
+	if world.chol_chhoung.active():
+		return tr("PROMPT_CHHOUNG") % [world.chol_chhoung.caught, world.chol_chhoung.throws]
 	var obj := world.player.closest_interactable()
 	if obj:
 		return obj.prompt()
@@ -336,12 +578,14 @@ func current_prompt() -> String:
 
 func eat(id: StringName) -> void:
 	var it := Db.item(id)
-	if it and Survival.hunger >= 97.0 and it.food_health <= 0.0 and Survival.energy >= Survival.max_energy - 1.0:
+	if it and Survival.hunger >= 97.0 and it.food_health <= 0.0 and it.buff == &"" and Survival.energy >= Survival.max_energy - 1.0:
 		toast(tr("MSG_NOT_HUNGRY"))
 		return
 	if Survival.eat(id):
 		toast(tr("MSG_ATE") % Db.item_name(id))
 		sfx(&"eat")
+		if it and it.buff != &"":
+			toast(tr("MSG_BUFF_%s" % String(it.buff).to_upper()) % (it.buff_minutes / 60), id)
 
 
 ## The Eat button: picks the most filling food (herbs only when hurt).
@@ -369,11 +613,22 @@ func craft(r: RecipeData) -> void:
 	if Crafting.craft(r):
 		toast(tr("MSG_MADE") % Db.item_name(r.result))
 		sfx(&"build")
+		if r.result == &"carrying_pole":
+			toast(tr("MSG_CARRYING_POLE") % Inventory.POLE_CAPACITY)
+
+
+## Better tools from the peddler replace the old ones (the hoe, the bamboo rod).
+const UPGRADES := {&"iron_hoe": &"hoe", &"fine_rod": &"fishing_rod"}
 
 
 func buy(id: StringName) -> void:
 	if Trading.buy(id):
 		sfx(&"coin")
+		if UPGRADES.has(id):
+			Inventory.remove(UPGRADES[id])
+			Inventory.equip(id)
+		if id in [&"iron_hoe", &"fine_rod", &"kerosene_lantern"]:
+			toast(tr("MSG_BOUGHT_%s" % String(id).to_upper()), id)
 
 
 func sell(id: StringName, n: int) -> void:
@@ -445,6 +700,10 @@ func _house_menu(spot: BuildSpot) -> void:
 
 func use_prop(prop: Prop) -> void:
 	match prop.kind:
+		&"sugar_palm":
+			_tap_palm(prop)
+		&"sugar_stove":
+			_boil_sap()
 		&"coop":
 			var eggs := Progress.count(&"coop_eggs")
 			if eggs > 0:
@@ -486,6 +745,53 @@ func use_prop(prop: Prop) -> void:
 				toast(tr("MSG_NOTE_UNLOCKED"))
 		&"land_sign":
 			await _buy_field(prop.field)
+		&"notice_board":
+			if Village.board_open():
+				requests_panel.open()
+			else:
+				await say("", "DLG_BOARD_CHILD")
+		&"race_drum":
+			await _race_drum()
+		&"cart_stop":
+			await _cart_ride(prop)
+		&"family_buffalo":
+			await _plough()
+		&"fish_trap":
+			await _use_trap(prop)
+		&"yard_spot":
+			await _decorate(prop)
+		&"lost_page":
+			Progress.set_flag(StringName("page_%d" % prop.index))
+			Progress.unlock_note(StringName("TALE_%d" % prop.index))
+			sfx(&"gift")
+			Fx.build(world.entities, prop.global_position)
+			prop.queue_free()
+			var found := 0
+			for i in range(1, Story.TALES + 1):
+				if Progress.has_flag(StringName("page_%d" % i)):
+					found += 1
+			await say("", "DLG_PAGE_FOUND", [tr("TALE_%d_TITLE" % prop.index)])
+			toast(tr("MSG_PAGES") % [found, Story.TALES])
+		&"float_spot":
+			await _float_lantern()
+		&"sand_stupa":
+			if not prop.stupa_built():
+				Progress.counters[StringName("stupa_%d" % prop.index)] = GameClock.day
+				Survival.spend_energy(1.0)
+				world.player.act(&"pick")
+				sfx(&"build")
+				Fx.burst(world.entities, prop.global_position, [Color("ead5a6"), Color("f5e6c4")], 10, 30.0, 25.0, 0.5)
+				prop.queue_redraw()
+				var built := 0
+				for i in world.L.FESTIVAL.stupas.size():
+					if Progress.count(StringName("stupa_%d" % i)) == GameClock.day:
+						built += 1
+				if built == world.L.FESTIVAL.stupas.size():
+					Progress.add_reputation(2)
+					Progress.set_flag(&"stupas_done")
+					toast(tr("MSG_STUPAS_DONE"))
+				else:
+					toast(tr("MSG_STUPA_BUILT") % [built, world.L.FESTIVAL.stupas.size()])
 		&"province_sign":
 			if Story.province_ready():
 				var pick := await ask("", tr("DLG_PROVINCE_READY") % Story.MOVE_COST, [tr("CHOICE_MOVE_PROVINCE"), tr("CHOICE_NOT_NOW")])
@@ -514,6 +820,11 @@ func apply_move() -> void:
 	Progress.counters[&"rice_before_move"] = Progress.count(&"harvested_rice")
 	Progress.counters[&"hens_loose"] = 0
 	Progress.depleted.clear()
+	Village.requests.clear()           # the old neighbours' requests stay behind
+	Progress.traps.clear()             # so do the fish traps in the old ponds
+	for i in Progress.yard:            # the yard decorations are packed onto the carts
+		Inventory.add(Progress.yard[i])
+	Progress.yard.clear()
 	Progress.player_pos = Vector2.ZERO
 	Progress.set_flag(&"moved_province")
 	Progress.set_flag(&"arrive_pending")
@@ -521,6 +832,182 @@ func apply_move() -> void:
 	GameClock.day += 3                 # three days on the road
 	GameClock.minutes = 8 * 60
 	Weather.refresh_today()
+
+
+# --- the buffalo plough ---------------------------------------------------------------
+
+const PLOUGH_ENERGY := 10.0
+const PLOUGH_MINUTES := 60
+
+
+## The buffalo pulls the plough through every bed of the family's paddies that isn't tilled.
+func _plough() -> void:
+	var beds: Array[Vector2i] = []
+	for cell in FarmState.soil:
+		if FarmState.soil[cell] == FarmState.Soil.PADDY and FarmState.can_till(cell):
+			beds.append(cell)
+	if Progress.count(&"plough_day") == GameClock.day:
+		await say("", "DLG_BUFFALO_TIRED")
+		return
+	if beds.is_empty():
+		await say("", "DLG_BUFFALO_NOTHING")
+		return
+	var pick := await ask("", tr("DLG_BUFFALO_ASK") % beds.size(), [tr("CHOICE_PLOUGH"), tr("CHOICE_NOT_NOW")])
+	if pick != 0:
+		return
+	if Survival.energy < PLOUGH_ENERGY:
+		toast(tr("MSG_TOO_TIRED"))
+		return
+	push_modal()
+	var t := _fade.create_tween()
+	t.tween_property(_fade, "color:a", 1.0, 0.4)
+	await t.finished
+	sfx(&"chop", -6.0)
+	for cell in beds:
+		FarmState.till(cell)
+	Progress.counters[&"plough_day"] = GameClock.day
+	Progress.add_count(&"ploughed", beds.size())
+	Survival.spend_energy(PLOUGH_ENERGY)
+	GameClock.minutes = mini(GameClock.minutes + PLOUGH_MINUTES, GameClock.MIDNIGHT - 1)
+	await get_tree().create_timer(0.4, true).timeout
+	t = _fade.create_tween()
+	t.tween_property(_fade, "color:a", 0.0, 0.4)
+	pop_modal()
+	toast(tr("MSG_PLOUGHED") % beds.size())
+
+
+# --- travel --------------------------------------------------------------------------
+
+const CART_FARE := 2
+const CART_MINUTES := 40
+
+
+## An ox cart ride to another stop Dara has already found.
+func _cart_ride(prop: Prop) -> void:
+	if Story.is_child():
+		await say("", "DLG_CART_CHILD")
+		return
+	var stops: Array = []
+	for st in world.L.CART_STOPS:
+		if st[0] != prop.field[0] and Progress.has_flag(StringName("seen_" + String(st[0]))):
+			stops.append(st)
+	if stops.is_empty():
+		await say("", "DLG_CART_NOWHERE")
+		return
+	var labels := []
+	for st in stops:
+		labels.append(tr("AREA_" + String(st[0]).to_upper()))
+	labels.append(tr("CHOICE_NOT_NOW"))
+	var pick := await ask("", tr("DLG_CART_ASK") % CART_FARE, labels)
+	if pick >= stops.size():
+		return
+	if not Inventory.spend(CART_FARE):
+		toast(tr("MSG_CART_NO_MONEY") % CART_FARE)
+		return
+	var to: Array = stops[pick]
+	push_modal()
+	var t := _fade.create_tween()
+	t.tween_property(_fade, "color:a", 1.0, 0.4)
+	await t.finished
+	GameClock.minutes = mini(GameClock.minutes + CART_MINUTES, GameClock.MIDNIGHT - 1)
+	world.player.position = MapData.cell_bottom(to[1] - 1.5, to[2] + 1.2)
+	world.player.reset_physics_interpolation()
+	world.player.camera.reset_smoothing()
+	await get_tree().create_timer(0.3, true).timeout
+	t = _fade.create_tween()
+	t.tween_property(_fade, "color:a", 0.0, 0.4)
+	pop_modal()
+	toast(tr("MSG_CART_ARRIVED") % tr("AREA_" + String(to[0]).to_upper()))
+
+
+# --- festivals ------------------------------------------------------------------------
+
+## The race drum on the shore: join the village boat as its drummer (once a festival).
+func _race_drum() -> void:
+	var h := GameClock.hour()
+	if Progress.count(&"raced_day") == GameClock.day:
+		await say("", "DLG_RACE_OVER")
+	elif h < 14:
+		await say("", "DLG_RACE_LATER")
+	elif h >= 18:
+		await say("", "DLG_RACE_OVER")
+	elif Story.is_child():
+		await say("", "DLG_RACE_CHILD")
+	else:
+		var pick := await ask("", tr("DLG_RACE_ASK"), [tr("CHOICE_RACE_YES"), tr("CHOICE_NOT_NOW")])
+		if pick == 0:
+			Progress.counters[&"raced_day"] = GameClock.day
+			world.festival.race.start()
+
+
+func finish_race(won: bool) -> void:
+	if won:
+		Inventory.add_money(30)
+		Progress.add_count(&"coins_earned", 30)
+		Progress.add_reputation(2)
+		Progress.add_count(&"races_won")
+		toast(tr("MSG_RACE_WON"), &"")
+	else:
+		Inventory.add_money(5)
+		toast(tr("MSG_RACE_LOST"), &"")
+
+
+## Setting a lotus lantern on the water at night, with a wish.
+func _float_lantern() -> void:
+	if not world.festival.lantern_night():
+		await say("", "DLG_FLOAT_LATER")
+	elif Progress.count(&"lantern_day") == GameClock.day:
+		await say("", "DLG_FLOAT_DONE")
+	elif not Inventory.has(&"pratip"):
+		await say("", "DLG_FLOAT_NEED")
+	else:
+		Inventory.remove(&"pratip")
+		Progress.counters[&"lantern_day"] = GameClock.day
+		Progress.add_reputation(1)
+		world.festival.float_lantern(world.player.global_position + world.player.facing.normalized() * 14.0)
+		sfx(&"water", -6.0)
+		await say("", "DLG_FLOAT_WISH")
+
+
+func finish_chol_chhoung(id: StringName, caught: int) -> void:
+	var first := Progress.count(&"chhoung_day") != GameClock.day
+	Progress.counters[&"chhoung_day"] = GameClock.day
+	var sp := "NPC_" + String(id).to_upper()
+	if caught >= 4:
+		if first:
+			Inventory.add(&"num_ansom", 2)
+			Village.add_friendship(id, 40)
+		say(sp, "DLG_CHHOUNG_WON", [caught])
+	else:
+		if first:
+			Inventory.add(&"num_ansom", 1)
+			Village.add_friendship(id, 15)
+		say(sp, "DLG_CHHOUNG_LOST", [caught])
+
+
+## At New Year Dara pours scented water over an elder's hands, and is blessed.
+const ELDERS: Array[StringName] = [&"grandma", &"ta_mao", &"chea", &"lim"]
+
+
+func _new_year_blessing(id: StringName, sp: String) -> bool:
+	if Village.festival() != &"new_year" or not id in ELDERS or Progress.count(StringName("blessed_" + String(id))) == GameClock.day:
+		return false
+	if Inventory.water <= 0:
+		if Progress.count(&"bless_hint_day") != GameClock.day:
+			Progress.counters[&"bless_hint_day"] = GameClock.day
+			toast(tr("MSG_BLESS_HINT"))
+		return false
+	Inventory.water -= 1
+	Inventory.changed.emit()
+	Progress.counters[StringName("blessed_" + String(id))] = GameClock.day
+	sfx(&"water", -4.0)
+	var who := _npc_node(id)
+	if who:
+		Fx.splash(world.entities, who.global_position + Vector2(0, -8))
+		Fx.hearts(world.entities, who.global_position + Vector2(0, -who.height - 4), 3)
+	await say(sp, "DLG_BLESSING")
+	Village.add_friendship(id, 60)
+	return true
 
 
 ## A rice field for sale on the plain: the commune chief's notice names the price.
@@ -575,6 +1062,7 @@ func ask_night_choice() -> void:
 
 
 func _on_day_started(day: int) -> void:
+	world.fishing.cancel()
 	world.player.position = world.home_position()
 	world.player.reset_physics_interpolation()
 	if Progress.count(&"coop_fed_day") == day - 1 and Progress.count(&"hens_loose") == 0:   # eggs pile up (up to 6) until collected
@@ -606,6 +1094,8 @@ func _show_morning(overnight: PackedStringArray) -> void:
 	if _playing or card.visible or suppress_morning or not is_inside_tree():
 		for line in overnight:   # don't lose the news: show it as messages instead
 			toast(line)
+		if is_inside_tree() and Village.festival() != &"":
+			queue_event(&"festival")
 		return
 	var lines: PackedStringArray = []
 	var coins: int = _yesterday.coins - before.get("coins", 0)
@@ -620,8 +1110,12 @@ func _show_morning(overnight: PackedStringArray) -> void:
 	lines.append_array(overnight)
 	var today: PackedStringArray = [tr("MORNING_SEASON") % [Weather.season_name(), Weather.days_left_in_season()]]
 	today.append(tr("MORNING_ALMS"))
-	if Weather.raining():
-		today.append(tr("MORNING_RAIN"))
+	if Moon.is_sel():
+		today.append(tr("MORNING_SEL"))
+	match Weather.rain_kind():
+		"all": today.append(tr("MORNING_RAIN"))
+		"morning": today.append(tr("MORNING_RAIN_MORNING") % ("%02d:00" % int(Weather.rain_to)))
+		"later": today.append(tr("MORNING_STORM_LATER" if Weather.storm_today else "MORNING_RAIN_LATER") % ("%02d:00" % int(Weather.rain_from)))
 	var ripe := 0
 	for cell in FarmState.plots:
 		if FarmState.is_ripe(cell):
@@ -630,10 +1124,30 @@ func _show_morning(overnight: PackedStringArray) -> void:
 		today.append(tr("MORNING_RIPE") % ripe)
 	if Progress.count(&"coop_eggs") > 0:
 		today.append(tr("MORNING_EGGS"))
+	if Progress.traps.any(func(t: Dictionary) -> bool: return t.day < GameClock.day):
+		today.append(tr("MORNING_TRAPS"))
 	if Story.chapter == Story.Chapter.BUFFALO_NIGHT and not Progress.has_flag(&"tax_resolved"):
 		var left := Story.tax_day - GameClock.day
 		today.append(tr("MORNING_TAX_TODAY") if left == 0 else tr("MORNING_TAX") % [left, Story.tax_total()])
+	if Village.festival(GameClock.day + 1) != &"":
+		today.append(tr("MORNING_FESTIVAL_TOMORROW") % tr("FESTIVAL_" + String(Village.festival(GameClock.day + 1)).to_upper()))
+	if not Village.requests.is_empty() and Village.board_open():
+		today.append(tr("MORNING_REQUESTS") % Village.requests.size())
+	if Village.peddler_day():
+		today.append(tr("MORNING_PEDDLER"))
+	if world.entities.get_children().any(func(n: Node) -> bool: return n is Prop and n.kind == &"sugar_palm" and n.sap_ready()):
+		today.append(tr("MORNING_SAP"))
+	if ResourceNode.mushrooms_up() and Progress.has_flag(&"entered_jungle"):
+		today.append(tr("MORNING_MUSHROOMS"))
+	var tomorrow := Weather.roll(GameClock.day + 1)   # Grandmother reads the sky
+	if tomorrow[1]:
+		today.append(tr("MORNING_STORM_TOMORROW"))
+	elif tomorrow[0]:
+		today.append(tr("MORNING_RAIN_TOMORROW"))
 	morning_panel.show_summary(lines, today)
+	if Village.festival() != &"":   # after the summary: today's festival
+		await morning_panel.closed
+		queue_event(&"festival")
 
 
 func _on_fainted(lost: Dictionary) -> void:
@@ -650,7 +1164,24 @@ func _on_fainted(lost: Dictionary) -> void:
 func talk(id: StringName) -> void:
 	if _playing:
 		return
+	if Db.villagers.has(id):
+		Village.chat(id)
 	var sp := "NPC_" + String(id).to_upper()
+	if await _new_year_blessing(id, sp):
+		return
+	if id == &"grandma" and Village.festival() == &"water_festival" and GameClock.hour() >= 19 \
+			and Progress.count(&"ambok_day") != GameClock.day:   # ak ambok under the full moon
+		Progress.counters[&"ambok_day"] = GameClock.day
+		await say(sp, "DLG_AMBOK")
+		Inventory.add(&"ambok", 3)
+		gained(&"ambok", 3)
+		return
+	if id in [&"pich", &"bora", &"samnang"] and Village.festival() == &"new_year" and not Story.is_child() \
+			and GameClock.hour() >= 9 and GameClock.hour() < 18:
+		var pick := await ask(sp, tr("DLG_CHHOUNG_ASK"), [tr("CHOICE_CHHOUNG_YES"), tr("CHOICE_NOT_NOW")])
+		if pick == 0:
+			world.chol_chhoung.start(_npc_node(id))
+		return
 	var ch := Story.chapter
 	match id:
 		&"grandma":
@@ -695,22 +1226,22 @@ func talk(id: StringName) -> void:
 				Trading.market = &"village"
 				shop_panel.open()
 		&"mealea":
-			if _talked_today.get(id, -1) != GameClock.day:
-				_talked_today[id] = GameClock.day
-				await say(sp, "DLG_MEALEA_HELLO")
+			await _trader_hello(id, sp, "DLG_MEALEA_HELLO")
 			Trading.market = &"lake"
 			shop_panel.open()
 		&"sophea":
-			if _talked_today.get(id, -1) != GameClock.day:
-				_talked_today[id] = GameClock.day
-				await say(sp, "DLG_SOPHEA_HELLO")
+			await _trader_hello(id, sp, "DLG_SOPHEA_HELLO")
 			Trading.market = &"village"
 			shop_panel.open()
 		&"lim":
+			await _trader_hello(id, sp, "DLG_LIM_HELLO")
+			Trading.market = &"mill"
+			shop_panel.open()
+		&"heng":
 			if _talked_today.get(id, -1) != GameClock.day:
 				_talked_today[id] = GameClock.day
-				await say(sp, "DLG_LIM_HELLO")
-			Trading.market = &"mill"
+				await say(sp, "DLG_HENG_HELLO")
+			Trading.market = &"peddler"
 			shop_panel.open()
 		&"mekhum":
 			if Story.is_tax_day():
@@ -723,14 +1254,93 @@ func talk(id: StringName) -> void:
 			await _talk_villager(id, sp)
 
 
+## A stall-keeper's greeting, once a day (or a friend's story instead, see _heart_event).
+func _trader_hello(id: StringName, sp: String, hello: String) -> void:
+	if _talked_today.get(id, -1) == GameClock.day or await _heart_event(id, sp):
+		return
+	_talked_today[id] = GameClock.day
+	await say(sp, _friend_line(id, hello))
+
+
 ## Villagers: their own line once a day (different for little Dara and for the
 ## youth), then a bit of small talk.
 func _talk_villager(id: StringName, sp: String) -> void:
+	if _talked_today.get(id, -1) != GameClock.day and await _heart_event(id, sp):
+		return
+	var key := "DLG_V_SMALLTALK_%d" % (posmod(hash(String(id)) + GameClock.day, 5) + 1)
 	if _talked_today.get(id, -1) != GameClock.day:
 		_talked_today[id] = GameClock.day
-		await say(sp, "DLG_V_%s_%s" % [String(id).to_upper(), "CHILD" if Story.is_child() else "YOUTH"])
+		key = _friend_line(id, "DLG_V_%s_%s" % [String(id).to_upper(), "CHILD" if Story.is_child() else "YOUTH"])
+	if Village.can_gift(id) and not Village.giftable_items().is_empty():
+		var pick := await ask(sp, tr(key), [tr("CHOICE_GIVE_GIFT"), tr("CHOICE_GOODBYE")])
+		if pick == 0:
+			var item: StringName = await gift_panel.choose(id)
+			if item != &"":
+				await give_gift(id, item)
 	else:
-		await say(sp, "DLG_V_SMALLTALK_%d" % (posmod(hash(String(id)) + GameClock.day, 5) + 1))
+		await say(sp, key)
+
+
+## A friend's story (see Village.HEART_EVENTS): plays it and hands over the keepsake.
+func _heart_event(id: StringName, sp: String) -> bool:
+	var e := Village.heart_event(id)
+	if e.is_empty() or Story.is_child():
+		return false
+	_talked_today[id] = GameClock.day
+	Progress.set_flag(StringName("heart_%s_%d" % [id, e[0]]))
+	var who := _npc_node(id)
+	if who:
+		who.facing = (world.player.global_position - who.global_position).normalized()
+		Fx.hearts(world.entities, who.global_position + Vector2(0, -who.height - 4), 3)
+	for i in Village.HEART_LINES:
+		await say(sp, "HEART_%s_%d_%d" % [String(id).to_upper(), e[0], i + 1])
+	if e[1] == &"reputation":
+		Progress.add_reputation(e[2])
+		toast(tr("MSG_HEART_MERIT"))
+	else:
+		Inventory.add(e[1], e[2])
+		gained(e[1], e[2])
+	sfx(&"gift")
+	toast(tr("MSG_HEART_STORY") % tr(sp))
+	return true
+
+
+## A good friend (three hearts) sometimes shares something personal instead of the usual line.
+func _friend_line(id: StringName, usual: String) -> String:
+	if Village.hearts(id) >= Village.PRESENT_HEARTS and GameClock.day % 2 == 0:
+		return "DLG_V_%s_FRIEND" % String(id).to_upper()
+	return usual
+
+
+## Hands a gift to a neighbour and plays their reaction (hearts rise if they like it).
+func give_gift(id: StringName, item: StringName) -> void:
+	var r := Village.give(id, item)
+	if r == &"":
+		return
+	var who := _npc_node(id)
+	if who:
+		who.facing = (world.player.global_position - who.global_position).normalized()
+		if r in [&"love", &"like"]:
+			Fx.hearts(world.entities, who.global_position + Vector2(0, -who.height - 4), 4 if r == &"love" else 2)
+	sfx(&"gift" if r != &"dislike" else &"ui")
+	await say("NPC_" + String(id).to_upper(), "GIFT_%s_%d" % [String(r).to_upper(), randi_range(1, 2)])
+
+
+func deliver_request(i: int) -> void:
+	var r: Dictionary = Village.requests[i] if i < Village.requests.size() else {}
+	if r.is_empty() or not Village.deliver(i):
+		return
+	sfx(&"quest")
+	toast(tr("MSG_REQUEST_DONE") % [tr("NPC_" + String(r.who).to_upper()), r.reward], &"")
+
+
+func _npc_node(id: StringName) -> Npc:
+	if world.npcs.has(id):
+		return world.npcs[id]
+	for v in world.villagers:
+		if v.npc_id == id:
+			return v
+	return null
 
 
 func _story_ready() -> bool:
@@ -747,7 +1357,7 @@ func _talk_vannak(sp: String) -> void:
 		var pick := await ask(sp, tr("DLG_VANNAK_ASK"), [tr("CHOICE_GIVE_SPINACH"), tr("CHOICE_NOT_NOW")])
 		if pick == 0:
 			Inventory.remove(&"water_spinach", 3)
-			Progress.reputation += 1
+			Progress.add_reputation(1)
 			Progress.set_flag(&"helped_vannak")
 			await say(sp, "DLG_VANNAK_THANKS")
 	else:
@@ -826,6 +1436,14 @@ func _pump() -> void:
 
 func _play_event(id: StringName) -> void:
 	match id:
+		&"festival":
+			var f := Village.festival()
+			if f == &"":
+				return
+			var key := String(f).to_upper()
+			await card.show_card(tr("CARD_%s_TITLE" % key), tr("CARD_%s_TEXT" % key), "", &"festival")
+			if Progress.unlock_note(StringName("NOTE_" + key)):
+				toast(tr("MSG_NOTE_UNLOCKED"))
 		&"intro":
 			await card.show_card(tr("CARD_PROLOGUE_TITLE"), tr("CARD_PROLOGUE_TEXT"), "1922", &"dawn")
 			await say("NPC_GRANDMA", "DLG_INTRO_1")
@@ -857,6 +1475,14 @@ func _play_event(id: StringName) -> void:
 			await say("NPC_MEKHUM", "DLG_MEKHUM_CH2", [Story.HEAD_TAX, Story.CORVEE_DAYS, Story.CORVEE_FEE, Story.tax_day])
 			await say("NPC_FATHER", "DLG_FATHER_CH2_3")
 			_mekhum_here(false)
+		&"epilogue":
+			await say("NPC_FATHER", "DLG_EPILOGUE_1")
+			await say("NPC_GRANDMA", "DLG_EPILOGUE_2")
+			await say("NPC_MOTHER", "DLG_EPILOGUE_3")
+			await card.show_card(tr("CARD_EPILOGUE_TITLE"), tr("CARD_EPILOGUE_TEXT"), "1930", &"end")
+			Progress.set_flag(&"epilogue_seen")
+			Story.objectives_changed.emit()
+			SaveManager.save()
 		&"arrive_province":
 			await say("NPC_FATHER", "DLG_ARRIVE_1")
 			await say("NPC_MOTHER", "DLG_ARRIVE_2")
@@ -904,7 +1530,7 @@ func _prepare_chapter1_fields() -> void:
 
 ## Where the guiding arrow points: the target of the first unfinished objective.
 func hint_target() -> Vector2:
-	if is_busy() or world == null:
+	if is_busy() or world == null or world.player.locked or world.fishing.active():
 		return Vector2.INF
 	for o in Story.objectives():
 		if o.done:

@@ -1,4 +1,5 @@
-"""Chibi villagers: 16x28 frames, feet on row 26, 4 walk frames x 3 directions
+"""Chibi villagers: 16x28 frames, feet on row 26, 4 walk frames x 3 directions, and a
+fifth frame per row standing with the eyes shut (a blink)
 (rows: down, up, side-facing-right; the game flips side frames for left)."""
 from pixel import Canvas, hexc
 from palette import P, CLOTHES
@@ -53,23 +54,26 @@ STYLE = {
     "chea": ("short", "wrap"), "nary": ("long", "bun"), "rith": ("short", "wrap"), "mealea": ("long", "bun"),
     "samnang": ("short", None),
     "kosal": ("short", "wrap"), "sophea": ("long", "bun"), "lim": ("short", "cap"),
+    "heng": ("short", "wrap"),
 }
 GREY_HAIR = {"grandma", "ta_mao", "chea"}
 # Krama colours per person: blue-and-white for most villagers, madder brown for Father.
 KRAMA = {"dara": "krama_blue", "father": "krama_brown", "ta_mao": "krama_blue", "kid_boy": "krama_blue",
          "sok": "krama_blue", "bora": "krama_blue", "chea": "krama_brown", "rith": "krama_blue",
-         "samnang": "krama_blue"}
+         "samnang": "krama_blue", "heng": "krama_brown"}
 SASH = {"mother": "krama_blue", "chanthy": "krama_brown", "phalla": "krama_blue", "sreymom": "krama_brown", "nary": "krama_blue", "mealea": "krama_brown"}
 SAMPOT = {"grandma", "mother", "trader", "chanthy", "kid_girl", "phalla", "sreymom", "pich", "nary", "mealea", "sophea"}   # patterned cloth
 JACKET = {"mekhum"}                                              # official's buttoned jacket
 
 
-def frame(who, direction, f, child=False):
+def frame(who, direction, f, child=False, blink=False):
     c = Canvas(FRAME_W, FRAME_H)
     shirt, shirt_sh, low, low_sh = (hexc(x) for x in CLOTHES[who])
     hair, hair_hl = (P["grey"], P["grey_hl"]) if who in GREY_HAIR else (P["hair"], P["hair_hl"])
     wrap = P[KRAMA.get(who, "krama_brown")]
     key = dict(FACE_KEY, h=hair, H=hair_hl, r=wrap, R=P["krama_lt"], c=hexc("2c3550"), C=P["saffron"])
+    if blink:
+        key["e"] = P["skin_sh"]   # eyelids
     leg_h, low_h, shirt_h = (3, 3, 4) if child else (4, 5, 5)
     legs_top = FEET - leg_h + 1
     low_top = legs_top - low_h
@@ -118,6 +122,8 @@ def frame(who, direction, f, child=False):
         arm = {1: 1, 3: -1}.get(f, 0)
         c.rect(7 + arm, shirt_top - bob + 1, 2, 1, shirt_sh)
         c.rect(7 + arm, shirt_top - bob + 2, 2, shirt_h - 1, P["skin"])
+        c.rect(6 + arm, shirt_top - bob + 1, 1, shirt_h, shirt_sh)          # the arm's shaded edge
+        c.px(8 + arm, shirt_top - bob + shirt_h, P["skin_sh"])              # the hand
     if who in KRAMA:   # checked krama scarf around the neck
         kc = P[KRAMA[who]]
         w0, w1 = (4, 12) if direction != "side" else (5, 11)
@@ -153,4 +159,5 @@ def sheet(who, child=False):
     for d in ("down", "up", "side"):
         for f in range(4):
             frames.append(frame(who, d, f, child))
+        frames.append(frame(who, d, 0, child, blink=True))
     return frames

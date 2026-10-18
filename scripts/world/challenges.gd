@@ -25,6 +25,14 @@ func _ready() -> void:
 
 
 func _on_day_started(day: int) -> void:
+	if day > 1 and Weather.roll(day - 1)[1]:   # last night's storm brought branches down everywhere
+		for id in Progress.depleted.keys():
+			if String(id).begins_with("branch"):
+				Progress.depleted.erase(id)
+		for n in world.entities.get_children():
+			if n is ResourceNode:
+				n.refresh.call_deferred()
+		Story.message.emit(tr("MSG_STORM_BRANCHES"))
 	if not enabled:
 		return
 	var rng := RandomNumberGenerator.new()
@@ -80,7 +88,7 @@ func hen_caught(hen: Node) -> void:
 func buffalo_cleared() -> void:
 	if Progress.count(&"buffalo_help_day") != GameClock.day:
 		Progress.counters[&"buffalo_help_day"] = GameClock.day
-		Progress.reputation += 1
+		Progress.add_reputation(1)
 	for v in world.villagers:
 		if v.npc_id == &"sok" and v.visible:
 			v.bubble(tr("BUBBLE_THANKS"))
