@@ -1,8 +1,8 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://dtihluxsr3b54"]
 
-[ext_resource type="Script" path="res://scripts/ui/splash.gd" id="1_splash"]
+[ext_resource type="Script" uid="uid://b6b54awlswcjk" path="res://scripts/ui/splash.gd" id="1_splash"]
 
-[node name="Splash" type="Control"]
+[node name="Splash" type="Control" unique_id=2079358034]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
