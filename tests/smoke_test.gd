@@ -21,6 +21,7 @@ func _ready() -> void:
 	Challenges.enabled = false   # random troubles get their own section below
 	Store.simulated = true       # a pretend store, kept in memory only
 	Store.persist = false
+	Store.fast_test_ads = true
 	Store.owned.clear()
 	game = load("res://scenes/main.tscn").instantiate()
 	add_child(game)

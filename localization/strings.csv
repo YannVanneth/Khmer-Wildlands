@@ -923,3 +923,5 @@ MSG_AD_NOT_READY,No video is ready yet. Try again soon.,មិនទាន់ម
 MSG_AD_STORM_HELP,The neighbours brought %d wood. Thank you!,អ្នកជិតខាងបានយកអុស %d មកជូន។ អរគុណ!
 MSG_AD_FORECAST,The calendar shows the week's weather.,ប្រតិទិនបង្ហាញអាកាសធាតុប្រចាំសប្ដាហ៍។
 MSG_AD_FISHING_LUCK,A lucky day for fishing!,ថ្ងៃសំណាងសម្រាប់ស្ទូចត្រី!
+AD_TEST_TITLE,Test ad,ពាណិជ្ជកម្មសាកល្បង
+AD_TEST_TEXT,On phones a short video plays here.,នៅលើទូរស័ព្ទ វីដេអូខ្លីមួយនឹងចាក់នៅទីនេះ។

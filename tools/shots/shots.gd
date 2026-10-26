@@ -85,6 +85,10 @@ const SHOTS := {
 	"store_storm": [false, 11, 12, 7 * 60, 1.5, false, true],
 	"store_krama": [false, 11, 12, 10 * 60, 2.5, false, false],
 	"store_frame": [false, 26, 20, 12 * 60, 1.0, false, false],
+	"store_test_ad": [false, 26, 17, 9 * 60, 1.5, false, true],
+	"store_test_ad_km": [false, 26, 17, 9 * 60, 1.5, false, true],
+	"store_toasts": [false, 26, 17, 9 * 60, 1.5, false, true],
+	"store_toasts_km": [false, 26, 17, 9 * 60, 1.5, false, true],
 }
 
 var out_dir := ""
@@ -343,6 +347,7 @@ func _stage(name: String, s: Array) -> void:
 	if name.begins_with("store_"):   # a pretend store; the supporter shots own everything
 		Store.simulated = true
 		Store.persist = false
+		Store.fast_test_ads = true
 		Store.owned.clear()
 		Store.used.clear()
 		if name in ["store_supporter", "store_supporter_km", "store_krama", "store_frame"]:
@@ -362,6 +367,14 @@ func _stage(name: String, s: Array) -> void:
 					Store.used[&"forecast"] = GameClock.day
 				game.pause_menu.open()
 				game.pause_menu._go(game.pause_menu.Page.CALENDAR)
+			"store_test_ad", "store_test_ad_km":   # the desktop stand-in for a video ad
+				Store.fast_test_ads = false
+				Store._play_test_ad(game)
+			"store_toasts", "store_toasts_km":   # every notice the store can show
+				for r in Store.REWARDS:
+					game._on_reward_earned(r)
+				for k in ["MSG_STORE_THANKS", "MSG_AD_NOT_READY", "MSG_STORE_OFFLINE"]:
+					game._on_store_message(k)
 			"store_journal", "store_journal_km":
 				game.pause_menu.open()
 				game.pause_menu._go(game.pause_menu.Page.FISH)
@@ -415,6 +428,9 @@ func _unstage() -> void:
 	game.world.player.locked = false
 	Inventory.equip(&"")
 	UI.clear(game.hud._toasts)
+	for n in game.get_children():   # a test ad still playing
+		if n is CanvasLayer and n.layer == 100:
+			n.queue_free()
 	for m in [game.requests_panel, game.pause_menu, game.inventory_panel, game.shop_panel, game.unlock_panel,
 			game.morning_panel]:
 		if m.visible:

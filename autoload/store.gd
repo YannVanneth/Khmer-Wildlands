@@ -28,6 +28,7 @@ const REWARDS: Array[StringName] = [&"storm_help", &"forecast", &"fishing_luck"]
 const TEST_UNIT_ANDROID := "ca-app-pub-3940256099942544/5224354917"
 const TEST_UNIT_IOS := "ca-app-pub-3940256099942544/1712485313"
 const AD_RETRY := 30.0                            # seconds before retrying a failed ad load
+const TEST_AD_SECONDS := 3.0                      # how long the pretend ad plays on desktop
 
 var purchases_live := false   # a real store plugin is connected
 var ads_live := false         # the AdMob plugin is present
@@ -49,6 +50,7 @@ var _inapp := 0               # BillingClient.ProductType.INAPP
 var _ad: Object               # a loaded RewardedAd, ready to show
 var _ad_loading := false
 var _busy := false            # a simulated purchase or ad is playing
+var fast_test_ads := false    # tests skip the pretend ad screen
 
 
 func _ready() -> void:
@@ -187,7 +189,7 @@ func watch(reward: StringName) -> void:
 		return
 	if simulated:
 		_busy = true
-		await get_tree().create_timer(0.3, true, false, true).timeout
+		await _play_test_ad()
 		_busy = false
 		_earn(reward)
 		return
@@ -204,6 +206,53 @@ func watch(reward: StringName) -> void:
 	ad.call("show", listener)
 	changed.emit()
 	_load_ad()   # the next one loads while this one plays
+
+
+## Desktop debug builds: a stand-in for the video, so the flow can be seen without a phone.
+func _play_test_ad(parent: Node = null) -> void:
+	if fast_test_ads:
+		await get_tree().create_timer(0.3, true, false, true).timeout
+		return
+	var layer := CanvasLayer.new()
+	layer.layer = 100
+	layer.process_mode = Node.PROCESS_MODE_ALWAYS
+	(parent if parent else self).add_child(layer)   # the shots tool draws it inside its viewport
+	var root := ColorRect.new()
+	root.color = Color("140f0b")                    # an ad covers the whole game
+	root.set_anchors_preset(Control.PRESET_FULL_RECT)
+	root.mouse_filter = Control.MOUSE_FILTER_STOP
+	root.theme = UI.theme()
+	layer.add_child(root)
+	var center := CenterContainer.new()
+	center.set_anchors_preset(Control.PRESET_FULL_RECT)
+	root.add_child(center)
+	var panel := PanelContainer.new()
+	center.add_child(panel)
+	var pad := MarginContainer.new()   # keep the text and bar clear of the gold border
+	for side in ["left", "right", "top", "bottom"]:
+		pad.add_theme_constant_override("margin_" + side, UI.GAP_L)
+	panel.add_child(pad)
+	var v := UI.vbox(UI.GAP)
+	v.custom_minimum_size = Vector2(200, 0)
+	pad.add_child(v)
+	var title := UI.label(tr("AD_TEST_TITLE"), UI.GOLD, UI.TITLE_SIZE)
+	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	v.add_child(title)
+	v.add_child(UI.divider(140))
+	var text := UI.label(tr("AD_TEST_TEXT"), UI.CREAM, UI.SMALL_SIZE)
+	text.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	v.add_child(text)
+	var bar := ProgressBar.new()
+	bar.custom_minimum_size = Vector2(0, 5)
+	bar.show_percentage = false
+	bar.max_value = TEST_AD_SECONDS
+	bar.add_theme_stylebox_override("fill", UI.box(UI.GOLD, UI.GOLD, 0))
+	v.add_child(bar)
+	var t := layer.create_tween()
+	t.tween_property(bar, "value", TEST_AD_SECONDS, TEST_AD_SECONDS)
+	await t.finished
+	layer.queue_free()
 
 
 func _earn(reward: StringName) -> void:
