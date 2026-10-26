@@ -17,6 +17,7 @@ const MorningPanel := preload("res://scripts/ui/morning_panel.gd")
 const BugReportPanel := preload("res://scripts/ui/bug_report_panel.gd")
 const GiftPanel := preload("res://scripts/ui/gift_panel.gd")
 const RequestsPanel := preload("res://scripts/ui/requests_panel.gd")
+const UnlockPanel := preload("res://scripts/ui/unlock_panel.gd")
 
 static var current: Game
 
@@ -39,6 +40,7 @@ var morning_panel: Modal
 var bug_report_panel: Modal
 var gift_panel: Modal
 var requests_panel: Modal
+var unlock_panel: Modal
 var _audio: Array[AudioStreamPlayer] = []
 var _audio_next := 0
 var _sfx: Dictionary[StringName, AudioStream] = {}
@@ -93,8 +95,9 @@ func _ready() -> void:
 	bug_report_panel = BugReportPanel.new()
 	gift_panel = GiftPanel.new()
 	requests_panel = RequestsPanel.new()
+	unlock_panel = UnlockPanel.new()
 	for c in [hud, touch, inventory_panel, craft_panel, shop_panel, storage_panel, build_panel, pause_menu,
-			morning_panel, bug_report_panel, gift_panel, requests_panel, dialogue, _fade, card]:
+			morning_panel, bug_report_panel, gift_panel, requests_panel, unlock_panel, dialogue, _fade, card]:
 		root.add_child(c)
 	for i in 4:   # a few voices so quick sounds don't cut each other off
 		var p := AudioStreamPlayer.new()
@@ -109,6 +112,9 @@ func _ready() -> void:
 	Survival.fainted.connect(_on_fainted)
 	GameClock.day_started.connect(_on_day_started)
 	Weather.rain_changed.connect(_on_rain_changed)
+	Store.message.connect(_on_store_message)
+	Store.reward_earned.connect(_on_reward_earned)
+	Store.changed.connect(_on_store_changed)
 	SaveManager.in_game = true
 	Music.refresh()
 	get_tree().paused = false
@@ -165,6 +171,8 @@ func take_photo() -> void:
 		ui[i].visible = shown[i]
 	if img == null or img.is_empty():
 		return
+	if Store.supporter() and Store.photo_frame:
+		_frame_photo(img)
 	var dir := OS.get_system_dir(OS.SYSTEM_DIR_PICTURES)
 	dir = dir.path_join("Khmer Wildlands") if dir != "" else OS.get_user_data_dir().path_join("photos")
 	var path := dir.path_join("photo_%s.png" % Time.get_datetime_string_from_system().replace(":", "-"))
@@ -173,6 +181,45 @@ func take_photo() -> void:
 		img.save_png(path)
 	sfx(&"ui")
 	toast(tr("MSG_PHOTO") % path.get_base_dir())
+
+
+## Supporter perk: a lacquer-and-gold border around photos, like a picture in a frame.
+func _frame_photo(img: Image) -> void:
+	var w := img.get_width()
+	var h := img.get_height()
+	var t := maxi(4, mini(w, h) / 40)
+	for band: Array in [[0, t, UI.BG], [t / 3, maxi(1, t / 6), UI.GOLD], [t - maxi(1, t / 6), maxi(1, t / 6), UI.GOLD]]:
+		var o: int = band[0]
+		var bw: int = band[1]
+		var c: Color = band[2]
+		img.fill_rect(Rect2i(o, o, w - 2 * o, bw), c)
+		img.fill_rect(Rect2i(o, h - o - bw, w - 2 * o, bw), c)
+		img.fill_rect(Rect2i(o, o, bw, h - 2 * o), c)
+		img.fill_rect(Rect2i(w - o - bw, o, bw, h - 2 * o), c)
+
+
+# --- store ------------------------------------------------------------------------
+
+func _on_store_message(key: String) -> void:
+	if key != "":
+		toast(tr(key))
+
+
+func _on_reward_earned(reward: StringName) -> void:
+	match reward:
+		&"storm_help":
+			sfx(&"ui")
+			toast(tr("MSG_AD_STORM_HELP") % Store.DATA.storm_help_wood, &"wood")
+		&"forecast":
+			toast(tr("MSG_AD_FORECAST"))
+		&"fishing_luck":
+			toast(tr("MSG_AD_FISHING_LUCK"), &"fishing_rod")
+
+
+## Bought from the menu while Chapter 2 was waiting: the story goes on.
+func _on_store_changed() -> void:
+	if Store.owns(Store.FULL_STORY):
+		Story.retry_postponed()
 
 
 ## A shower begins (rain that falls all day needs no news).
@@ -1461,6 +1508,9 @@ func _play_event(id: StringName) -> void:
 			GameClock.sleep(1.0)
 			toast(tr("MSG_TALK_TO_MOTHER"))
 		&"years_pass":
+			if not await unlock_panel.offer():
+				Story.postpone(id)   # Chapter 1's village stays open; asked again tomorrow
+				return
 			await card.show_card(tr("CARD_CH2_TITLE"), tr("CARD_CH2_TEXT"), "1927", &"night")
 			GameClock.sleep(1.0)
 			# Years pass: start the new chapter at the beginning of a wet season (planting time).

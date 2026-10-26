@@ -48,5 +48,9 @@
   festival calendar; tastes and requests come from `data/villagers/*.tres`. Fish are `data/fish/*.tres`
   (`FishData`, with a matching item). Mini-games (Fishing, BoatRace, CholChhoung) lock the player with
   `player.fishing` / `player.locked` and take the interact button through `Game.player_interact()`.
+- **Purchases and ads:** the `Store` autoload (full story = Chapter 2 onwards, supporter pack = cosmetics,
+  optional once-a-day rewarded ads). Plugins are found by class name, so the game runs without them;
+  desktop debug builds simulate the store. Never sell anything that eases the tax or buys money.
+  Setup and rules: `docs/monetization.md`.
 - Screenshots of the real game for reviews and store pages: `tools/shots/shots.tscn`; frame times:
   `tools/shots/bench.tscn`.

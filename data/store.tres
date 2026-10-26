@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="StoreData" format=3]
+
+[ext_resource type="Script" path="res://scripts/types/store_data.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+full_story_id = "full_story"
+supporter_id = "supporter_pack"
+rewarded_unit_android = ""
+rewarded_unit_ios = ""
+test_ads = true
+storm_help_wood = 6
+forecast_days = 7
+fishing_luck_extra = 1

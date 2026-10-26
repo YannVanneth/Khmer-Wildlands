@@ -66,12 +66,13 @@ SAMPOT = {"grandma", "mother", "trader", "chanthy", "kid_girl", "phalla", "sreym
 JACKET = {"mekhum"}                                              # official's buttoned jacket
 
 
-def frame(who, direction, f, child=False, blink=False):
+def frame(who, direction, f, child=False, blink=False, krama=None):
     c = Canvas(FRAME_W, FRAME_H)
     shirt, shirt_sh, low, low_sh = (hexc(x) for x in CLOTHES[who])
     hair, hair_hl = (P["grey"], P["grey_hl"]) if who in GREY_HAIR else (P["hair"], P["hair_hl"])
-    wrap = P[KRAMA.get(who, "krama_brown")]
-    key = dict(FACE_KEY, h=hair, H=hair_hl, r=wrap, R=P["krama_lt"], c=hexc("2c3550"), C=P["saffron"])
+    wrap = P[krama[0] if krama else KRAMA.get(who, "krama_brown")]
+    wrap_lt = P[krama[1] if krama else "krama_lt"]
+    key = dict(FACE_KEY, h=hair, H=hair_hl, r=wrap, R=wrap_lt, c=hexc("2c3550"), C=P["saffron"])
     if blink:
         key["e"] = P["skin_sh"]   # eyelids
     leg_h, low_h, shirt_h = (3, 3, 4) if child else (4, 5, 5)
@@ -125,13 +126,13 @@ def frame(who, direction, f, child=False, blink=False):
         c.rect(6 + arm, shirt_top - bob + 1, 1, shirt_h, shirt_sh)          # the arm's shaded edge
         c.px(8 + arm, shirt_top - bob + shirt_h, P["skin_sh"])              # the hand
     if who in KRAMA:   # checked krama scarf around the neck
-        kc = P[KRAMA[who]]
+        kc, kl = wrap, wrap_lt
         w0, w1 = (4, 12) if direction != "side" else (5, 11)
         for x in range(w0, w1):
-            c.px(x, shirt_top - bob, kc if x % 2 == 0 else P["krama_lt"])
+            c.px(x, shirt_top - bob, kc if x % 2 == 0 else kl)
         if direction == "down":
             c.px(10, shirt_top - bob + 1, kc)
-            c.px(10, shirt_top - bob + 2, P["krama_lt"])
+            c.px(10, shirt_top - bob + 2, kl)
             c.px(10, shirt_top - bob + 3, kc)
     hair_style, extra = STYLE[who]
     head = list(HEADS[(hair_style, direction)])
@@ -154,10 +155,14 @@ def frame(who, direction, f, child=False, blink=False):
     return c
 
 
-def sheet(who, child=False):
+# The supporter pack's silk krama for Dara: purple silk with gold checks, like the peddler's.
+SILK_KRAMA = ("purple", "gold_lt")
+
+
+def sheet(who, child=False, krama=None):
     frames = []
     for d in ("down", "up", "side"):
         for f in range(4):
-            frames.append(frame(who, d, f, child))
-        frames.append(frame(who, d, 0, child, blink=True))
+            frames.append(frame(who, d, f, child, krama=krama))
+        frames.append(frame(who, d, 0, child, blink=True, krama=krama))
     return frames

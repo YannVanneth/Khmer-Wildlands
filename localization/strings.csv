@@ -888,3 +888,38 @@ DLG_V_KID_BOY_FRIEND,The monks say if I learn my letters I can read the stone at
 DLG_V_KID_GIRL_CHILD,Do you like my flower? I picked it by the river!,ចូលចិត្តផ្កាខ្ញុំទេ? ខ្ញុំបេះវានៅមាត់ទន្លេ!
 DLG_V_KID_GIRL_YOUTH,Mama says the new family has a dog that follows them everywhere. Can I pat it?,ម៉ាក់ថា គ្រួសារថ្មីមានឆ្កែមួយដើរតាមគ្រប់ទីកន្លែង។ ខ្ញុំអង្អែលវាបានទេ?
 DLG_V_KID_GIRL_FRIEND,When I grow up I'll sell the best fruit in the whole market. You'll be my first customer!,ពេលខ្ញុំធំឡើង ខ្ញុំនឹងលក់ផ្លែឈើល្អបំផុតក្នុងផ្សារទាំងមូល។ បងនឹងក្លាយជាអតិថិជនដំបូងរបស់ខ្ញុំ!
+UI_UNLOCK_TITLE,The story goes on,រឿងនៅបន្តទៀត
+UI_UNLOCK_TEXT,"Five years pass in the village. Unlock the full story to follow Dara and the family through the tax year, the move to Battambang and a new life.",ប្រាំឆ្នាំកន្លងផុតទៅក្នុងភូមិ។ ដោះសោរឿងពេញលេញ ដើម្បីតាមដានដារ៉ា និងគ្រួសារ ឆ្លងកាត់ឆ្នាំបង់ពន្ធ ការផ្លាស់ទៅបាត់ដំបង និងជីវិតថ្មី។
+UI_UNLOCK_CH2,Chapter 2 — The Buffalo and the Night,ជំពូកទី ២ — ក្របី និងរាត្រី
+UI_UNLOCK_PROVINCE,"Battambang: new fields, the rice mill, Ek Phnom",បាត់ដំបង៖ ស្រែថ្មី រោងម៉ាស៊ីនកិនស្រូវ ប្រាសាទឯកភ្នំ
+UI_UNLOCK_FESTIVALS,The Water Festival boat race and Khmer New Year,ការប្រណាំងទូកបុណ្យអុំទូក និងបុណ្យចូលឆ្នាំខ្មែរ
+UI_UNLOCK_EPILOGUE,The epilogue and the life goals after it,វគ្គបញ្ចប់ និងគោលដៅជីវិតបន្ទាប់ពីនោះ
+UI_UNLOCK_BUY,Unlock the full story,ដោះសោរឿងពេញលេញ
+UI_UNLOCK_LATER,Not now,មិនទាន់ទេ
+UI_UNLOCK_NOTE,"One purchase, no ads needed. Chapter 1 stays yours to play.",ទិញតែម្ដង មិនចាំបាច់មើលពាណិជ្ជកម្ម។ អ្នកនៅតែលេងជំពូកទី ១ បានដដែល។
+UI_STORE_RESTORE,Restore purchases,ស្ដារការទិញឡើងវិញ
+UI_SUPPORT,Support the game,គាំទ្រហ្គេម
+UI_STORE_FULL,The full story,រឿងពេញលេញ
+UI_STORE_FULL_DESC,"Chapter 2, Battambang, the festivals and the epilogue.",ជំពូកទី ២ បាត់ដំបង ពិធីបុណ្យ និងវគ្គបញ្ចប់។
+UI_STORE_SUPPORTER,Supporter pack,កញ្ចប់អ្នកគាំទ្រ
+UI_STORE_SUPPORTER_DESC,A thank-you to the team: a silk krama for Dara and a lacquer frame for photos. Nothing that changes the game.,ជាការអរគុណដល់ក្រុមការងារ៖ ក្រមាសូត្រសម្រាប់ដារ៉ា និងស៊ុមម្រ័ក្សសម្រាប់រូបថត។ គ្មានអ្វីប្ដូរការលេងហ្គេមទេ។
+UI_STORE_OWNED,Owned — thank you!,បានទិញហើយ — អរគុណ!
+UI_STORE_BUY,Buy,ទិញ
+UI_PERK_KRAMA,Silk krama: %s,ក្រមាសូត្រ៖ %s
+UI_PERK_FRAME,Photo frame: %s,ស៊ុមរូបថត៖ %s
+UI_STORE_RESET_TEST,Reset test purchases,កំណត់ការទិញសាកល្បងឡើងវិញ
+UI_CAL_RAIN,Rain,ភ្លៀង
+UI_CAL_STORM,Storm,ព្យុះ
+UI_FISHING_LUCK_ON,A lucky day for fishing: every catch brings an extra fish.,ថ្ងៃសំណាងសម្រាប់ស្ទូចត្រី៖ ស្ទូចបានម្ដងៗ បានត្រីថែមមួយ។
+AD_FORECAST,Read the week's weather (short video),មើលអាកាសធាតុប្រចាំសប្ដាហ៍ (វីដេអូខ្លី)
+AD_FISHING_LUCK,A lucky fishing day (short video),ថ្ងៃសំណាងស្ទូចត្រី (វីដេអូខ្លី)
+AD_STORM_HELP,Neighbours bring %d wood from the storm (short video),អ្នកជិតខាងយកអុស %d ពីព្យុះមកជូន (វីដេអូខ្លី)
+MSG_STORE_THANKS,Thank you for supporting Khmer Wildlands!,អរគុណដែលបានគាំទ្រហ្គេមព្រៃខ្មែរ!
+MSG_STORE_OFFLINE,Can't reach the store. Try again in a moment.,មិនអាចភ្ជាប់ទៅហាងបានទេ។ សូមព្យាយាមម្ដងទៀតបន្តិចទៀត។
+MSG_STORE_FAILED,The purchase didn't go through.,ការទិញមិនបានសម្រេចទេ។
+MSG_STORE_PENDING,The purchase is waiting for payment.,ការទិញកំពុងរង់ចាំការបង់ប្រាក់។
+MSG_STORE_RESTORED,Purchases restored.,បានស្ដារការទិញឡើងវិញហើយ។
+MSG_AD_NOT_READY,No video is ready yet. Try again soon.,មិនទាន់មានវីដេអូនៅឡើយទេ។ សូមព្យាយាមម្ដងទៀតឆាប់ៗនេះ។
+MSG_AD_STORM_HELP,The neighbours brought %d wood. Thank you!,អ្នកជិតខាងបានយកអុស %d មកជូន។ អរគុណ!
+MSG_AD_FORECAST,The calendar shows the week's weather.,ប្រតិទិនបង្ហាញអាកាសធាតុប្រចាំសប្ដាហ៍។
+MSG_AD_FISHING_LUCK,A lucky day for fishing!,ថ្ងៃសំណាងសម្រាប់ស្ទូចត្រី!

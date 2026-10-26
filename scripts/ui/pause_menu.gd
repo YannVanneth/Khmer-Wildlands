@@ -1,7 +1,7 @@
 extends Modal
 ## Pause menu pages: main, settings, history notes, and the district map with goals.
 
-enum Page { MAIN, SETTINGS, NOTES, MAP, FISH, FRIENDS, CALENDAR, GUIDE }
+enum Page { MAIN, SETTINGS, NOTES, MAP, FISH, FRIENDS, CALENDAR, GUIDE, SUPPORT }
 ## The field guide: what there is to do, and how (icon, GUIDE_<KEY> title, GUIDE_<KEY>_DESC).
 const GUIDE := [["icons/rice", "RICE"], ["icons/fishing_rod", "FISHING"], ["icons/fish_trap", "TRAPS"],
 	["icons/palm_sugar", "SUGAR"], ["icons/wild_honey", "HONEY"], ["icons/mushroom", "MUSHROOMS"],
@@ -14,6 +14,10 @@ const MAP_COLORS := ["8cbf63", "dcbc8c", "6fb3d9", "8cc2a6", "a8794e", "5f9a4e",
 const MAP_SCALE := 2
 
 var _page := Page.MAIN
+
+
+func _ready() -> void:
+	Store.changed.connect(refresh)   # a purchase went through, an ad was watched
 
 
 func open() -> void:
@@ -32,6 +36,7 @@ func rebuild() -> void:
 		Page.FRIENDS: _build_friends()
 		Page.GUIDE: _build_guide()
 		Page.CALENDAR: _build_calendar()
+		Page.SUPPORT: _build_support()
 
 
 func _go(p: Page) -> void:
@@ -56,6 +61,8 @@ func _build_main() -> void:
 		close()
 		Game.current.take_photo()))
 	v.add_child(UI.icon_button("ui/icon_gear", tr("UI_SETTINGS"), _go.bind(Page.SETTINGS)))
+	if Store.can_buy():
+		v.add_child(UI.icon_button("ui/icon_gift", tr("UI_SUPPORT"), _go.bind(Page.SUPPORT)))
 	if Game.current.has_method("open_bug_report"):
 		v.add_child(UI.button(tr("UI_REPORT"), func() -> void:
 			close()
@@ -219,6 +226,13 @@ func _build_calendar() -> void:
 			row.add_child(UI.picture(icon, Vector2(12, 12)))
 		if Moon.is_sel(d):   # a holy day: the moon's phase
 			row.add_child(UI.picture("ui/moon_%d" % Moon.phase(d), Vector2(9, 9)))
+		if Store.active(&"forecast") and d >= GameClock.day and d < GameClock.day + Store.DATA.forecast_days:
+			var w := Weather.roll(d)
+			if w[0]:
+				var drop := UI.picture("ui/icon_rain", Vector2(9, 9))
+				if w[1]:
+					drop.modulate = Color("c9a0ff")   # a thunderstorm
+				row.add_child(drop)
 		g.add_child(cell)
 	var legend := UI.hbox(UI.GAP)
 	for e in [["icons/pratip", "FESTIVAL_WATER_FESTIVAL"], ["icons/num_ansom", "FESTIVAL_NEW_YEAR"],
@@ -227,7 +241,57 @@ func _build_calendar() -> void:
 		legend.add_child(UI.label(tr(e[1]), UI.MUTED, 7))
 	body.add_child(legend)
 	body.add_child(UI.label(tr("UI_CAL_SEASONS"), UI.MUTED, 7))
+	if Store.active(&"forecast"):
+		var key := UI.hbox(UI.GAP)
+		key.add_child(UI.picture("ui/icon_rain", Vector2(9, 9)))
+		key.add_child(UI.label(tr("UI_CAL_RAIN"), UI.MUTED, 7))
+		var storm := UI.picture("ui/icon_rain", Vector2(9, 9))
+		storm.modulate = Color("c9a0ff")
+		key.add_child(storm)
+		key.add_child(UI.label(tr("UI_CAL_STORM"), UI.MUTED, 7))
+		body.add_child(key)
+	elif Store.can_watch(&"forecast"):
+		body.add_child(_ad_button("AD_FORECAST", &"forecast"))
 	body.add_child(UI.button(tr("UI_BACK"), _go.bind(Page.MAIN)))
+
+
+## A button that plays a rewarded ad (always optional; the label says it is a video).
+func _ad_button(key: String, reward: StringName) -> Button:
+	return UI.button(tr(key), func() -> void: Store.watch(reward))
+
+
+## Supporting the game: the full story, the supporter pack and its perks, restoring
+## purchases on a new phone.
+func _build_support() -> void:
+	title_label.text = tr("UI_SUPPORT")
+	var v := UI.vbox(UI.GAP)
+	v.custom_minimum_size = Vector2(260, 0)
+	body.add_child(v)
+	for e in [[Store.FULL_STORY, "UI_STORE_FULL"], [Store.SUPPORTER, "UI_STORE_SUPPORTER"]]:
+		var product: StringName = e[0]
+		var name_label := UI.label(tr(e[1]), UI.GOLD, UI.TITLE_SIZE)
+		v.add_child(name_label)
+		var desc := UI.label(tr(e[1] + "_DESC"), UI.CREAM, UI.SMALL_SIZE)
+		desc.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		desc.custom_minimum_size = Vector2(260, 0)
+		v.add_child(desc)
+		if Store.owns(product):
+			v.add_child(UI.label(tr("UI_STORE_OWNED"), UI.GOOD, UI.SMALL_SIZE))
+		else:
+			var p := Store.price(product)
+			v.add_child(UI.button(tr("UI_STORE_BUY") + (" — " + p if p != "" else ""), func() -> void: Store.buy(product)))
+	if Store.supporter():
+		v.add_child(UI.divider(140))
+		v.add_child(UI.button(tr("UI_PERK_KRAMA") % (tr("UI_ON") if Store.silk_krama else tr("UI_OFF")), Store.toggle_silk_krama))
+		v.add_child(UI.button(tr("UI_PERK_FRAME") % (tr("UI_ON") if Store.photo_frame else tr("UI_OFF")), Store.toggle_photo_frame))
+	var row := UI.hbox(UI.GAP)
+	row.add_child(UI.button(tr("UI_STORE_RESTORE"), Store.restore))
+	if Store.simulated:
+		row.add_child(UI.button(tr("UI_STORE_RESET_TEST"), Store.reset_simulated))
+	var back := UI.button(tr("UI_BACK"), _go.bind(Page.MAIN))
+	back.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	row.add_child(back)
+	v.add_child(row)
 
 
 ## What there is to do through the year, and how.
@@ -321,6 +385,10 @@ func _build_fish() -> void:
 		return fa.weight > fb.weight)
 	for id: StringName in ids:
 		g.add_child(_fish_card(Db.fish[id]))
+	if Store.active(&"fishing_luck"):
+		body.add_child(UI.label(tr("UI_FISHING_LUCK_ON"), UI.GOOD, UI.SMALL_SIZE))
+	elif Store.can_watch(&"fishing_luck"):
+		body.add_child(_ad_button("AD_FISHING_LUCK", &"fishing_luck"))
 	body.add_child(UI.button(tr("UI_BACK"), _go.bind(Page.MAIN)))
 
 

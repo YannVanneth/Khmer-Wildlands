@@ -6,6 +6,7 @@ extends Node
 var game: Game
 var failures := 0
 var choice := 0   # which dialogue choice the auto-skipper picks
+var unlock_offers := 0   # times the full-story offer was shown (the skipper says "Not now")
 
 
 func _ready() -> void:
@@ -18,6 +19,9 @@ func _ready() -> void:
 	SaveManager.new_game()
 	SaveManager.fresh = true
 	Challenges.enabled = false   # random troubles get their own section below
+	Store.simulated = true       # a pretend store, kept in memory only
+	Store.persist = false
+	Store.owned.clear()
 	game = load("res://scenes/main.tscn").instantiate()
 	add_child(game)
 	await _frames(5)
@@ -42,6 +46,9 @@ func _frames(n: int) -> void:
 
 ## Clicks through cards and dialogue like an impatient player.
 func _skip_ui() -> void:
+	if game.unlock_panel.visible:
+		unlock_offers += 1
+		game.unlock_panel.close()
 	if game.card.visible:
 		game.card._done.emit()
 	if game.morning_panel.visible:
@@ -242,6 +249,13 @@ func _run() -> void:
 	game.sell(&"water_spinach", 1)
 	check(Inventory.money == coins + today_price and today_price > 0 and Progress.has_flag(&"sold_at_market"), "sold at the market (price %d)" % today_price)
 	await _settle()
+	check(unlock_offers == 1 and Story.chapter == Story.Chapter.LONG_ROAD, "chapter 2 waits for the full story")
+	Store.buy(Store.FULL_STORY)
+	for i in 120:
+		if Store.owns(Store.FULL_STORY):
+			break
+		await _frames(1)
+	await _settle()
 	check(Story.chapter == Story.Chapter.BUFFALO_NIGHT, "years pass: chapter 2")
 	check(Survival.max_energy == 80.0 and Inventory.has(&"hoe"), "youth: 80 energy and a hoe")
 	check(Story.tax_day == GameClock.day + Story.TAX_NOTICE_DAYS, "tax day set %d days ahead" % Story.TAX_NOTICE_DAYS)
@@ -317,6 +331,15 @@ func _run() -> void:
 		_act_on(paddy)
 		check(Progress.count(&"harvested_rice") == 1 and Inventory.has(&"rice_seed"), "harvested rice with seed back")
 
+	print("== Rewarded ads (simulated)")
+	check(not Store.can_watch(&"storm_help") or Weather.roll(GameClock.day - 1)[1], "storm help only after a storm")
+	Store.watch(&"forecast")
+	for i in 120:
+		if Store.active(&"forecast"):
+			break
+		await _frames(1)
+	check(Store.active(&"forecast") and not Store.can_watch(&"forecast"), "rewarded ad: the week's forecast, once a day")
+
 	print("== Save / load")
 	var money_before := Inventory.money
 	var day_before := GameClock.day
@@ -328,6 +351,7 @@ func _run() -> void:
 	check(Inventory.money == money_before and GameClock.day == day_before, "money and day restored")
 	check(JSON.stringify(FarmState.to_save()) == JSON.stringify(plots_before), "farm plots restored")
 	check(Story.chapter == Story.Chapter.BUFFALO_NIGHT and Survival.max_energy == 80.0, "chapter and age restored")
+	check(Store.active(&"forecast"), "today's ad reward survives save and load")
 
 	print("== Seasons, slots, bug report")
 	check(Weather.season(1) == Weather.Season.WET and Weather.season(15) == Weather.Season.DRY, "wet then dry season")

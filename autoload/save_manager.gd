@@ -81,6 +81,7 @@ func new_game() -> void:
 	FarmState.reset()
 	Weather.reset()
 	Village.reset()
+	Store.reset()
 	Progress.set_level(&"granary", 1)   # the family granary already stands
 
 
@@ -102,6 +103,7 @@ func save() -> bool:
 		"story": Story.to_save(),
 		"weather": Weather.to_save(),
 		"village": Village.to_save(),
+		"store": Store.to_save(),
 	}
 	# Write-then-rename: a crash mid-write never leaves a half-written save.
 	var tmp := path + ".tmp"
@@ -137,6 +139,7 @@ func load_game() -> bool:
 	FarmState.from_save(data.get("farm", {}))
 	Weather.from_save(data.get("weather", {}))
 	Village.from_save(data.get("village", {}))
+	Store.from_save(data.get("store", {}))
 	return true
 
 

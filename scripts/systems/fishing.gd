@@ -200,6 +200,8 @@ func _land() -> void:
 	var cm := roundi(lerpf(f.min_cm, f.max_cm, pow(randf(), 1.7)))
 	var first := Progress.count(StringName("fish_" + String(f.id))) == 0
 	Inventory.add(f.id)
+	if Store.active(&"fishing_luck"):   # a lucky fishing day (rewarded ad): an extra fish
+		Inventory.add(f.id, Store.DATA.fishing_luck_extra)
 	Progress.add_count(StringName("fish_" + String(f.id)))
 	Progress.add_count(&"fish_caught")
 	if cm > Progress.count(StringName("fish_cm_" + String(f.id))):

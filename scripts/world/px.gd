@@ -112,6 +112,8 @@ static func person(ci: CanvasItem, who: StringName, facing: Vector2, frame: int,
 	var sheet := "characters/" + String(who)
 	if who == &"dara" and height < 22.0:
 		sheet = "characters/dara_child"
+	if who == &"dara" and Store.supporter() and Store.silk_krama:   # supporter pack
+		sheet += "_silk"
 	var row := 0
 	var flip := false
 	if absf(facing.x) > absf(facing.y):

@@ -47,6 +47,7 @@ DYNAMIC = (
 )
 IGNORE_PREFIXES = ("NOTE_VILLAGE", "NOTE_TAX", "NOTE_1916", "NOTE_RICE", "NOTE_ANGKOR", "NOTE_EKPHNOM", "NOTE_BATTAMBANG",
                    "NOTE_WATER_FESTIVAL", "NOTE_NEW_YEAR")
+NOT_KEYS = ("USER_CANCELED",)   # store plugin enum names read in autoload/store.gd
 
 
 def main():
@@ -68,7 +69,7 @@ def main():
         for f in files:
             if f.endswith((".gd", ".tres")):
                 used |= set(re.findall(r'"([A-Z][A-Z0-9]*_[A-Z0-9_]+)"', open(os.path.join(base, f), encoding="utf-8").read()))
-    missing = sorted(k for k in (used | set(DYNAMIC)) - set(keys) if k not in IGNORE_PREFIXES)
+    missing = sorted(k for k in (used | set(DYNAMIC)) - set(keys) if k not in IGNORE_PREFIXES and k not in NOT_KEYS)
     if missing:
         problems.append(f"keys used in code but missing from the CSV: {missing}")
     print(f"{len(rows)} strings checked")

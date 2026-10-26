@@ -5,6 +5,10 @@ var _yesterday: PackedStringArray = []
 var _today: PackedStringArray = []
 
 
+func _ready() -> void:
+	Store.changed.connect(refresh)
+
+
 func show_summary(yesterday: PackedStringArray, today: PackedStringArray) -> void:
 	_yesterday = yesterday
 	_today = today
@@ -24,6 +28,10 @@ func rebuild() -> void:
 	v.add_child(UI.label(tr("MORNING_TODAY"), UI.GOLD, UI.SMALL_SIZE))
 	for line in _today:
 		v.add_child(_line(line))
+	if Store.can_watch(&"storm_help"):   # optional: neighbours bring bundles of fallen wood
+		var help := UI.button(tr("AD_STORM_HELP") % Store.DATA.storm_help_wood, func() -> void: Store.watch(&"storm_help"))
+		help.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+		v.add_child(help)
 	var ok := UI.button(tr("MORNING_OK"), close, 70)
 	ok.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	v.add_child(ok)

@@ -43,6 +43,7 @@ var chapter: int = Chapter.PROLOGUE
 var tax_day := 0
 var _checking := false
 var _requested: Dictionary[StringName, bool] = {}   # this session only, never saved
+var _postponed: Array[StringName] = []               # asked again next morning (or on retry_postponed)
 
 
 func _ready() -> void:
@@ -56,6 +57,7 @@ func reset() -> void:
 	chapter = Chapter.PROLOGUE
 	tax_day = 0
 	_requested.clear()
+	_postponed.clear()
 	_apply_age()
 
 
@@ -269,6 +271,22 @@ func _request_session(id: StringName) -> void:
 	event_requested.emit(id)
 
 
+## The Game scene could not play `id` yet (the full story isn't unlocked): ask again
+## tomorrow morning, or as soon as retry_postponed() is called.
+func postpone(id: StringName) -> void:
+	if id not in _postponed:
+		_postponed.append(id)
+
+
+func retry_postponed() -> void:
+	if _postponed.is_empty():
+		return
+	for id in _postponed:
+		_requested.erase(id)
+	_postponed.clear()
+	check()
+
+
 func _request_once(id: StringName) -> void:
 	var f := StringName("ev_" + id)
 	if Progress.has_flag(f):
@@ -278,6 +296,9 @@ func _request_once(id: StringName) -> void:
 
 
 func _on_day_started(day: int) -> void:
+	for id in _postponed:
+		_requested.erase(id)
+	_postponed.clear()
 	if Inventory.debt > 0 and day % 14 == 0:
 		Inventory.debt = ceili(Inventory.debt * (1.0 + DEBT_INTEREST))
 		Inventory.changed.emit()

@@ -39,6 +39,9 @@ def main():
     for who in characters.CLOTHES:
         save_png(os.path.join(out("characters"), f"{who}.png"), characters.sheet(who, child=who in CHILDREN), 5)
     save_png(os.path.join(out("characters"), "dara_child.png"), characters.sheet("dara", child=True), 5)
+    save_png(os.path.join(out("characters"), "dara_silk.png"), characters.sheet("dara", krama=characters.SILK_KRAMA), 5)
+    save_png(os.path.join(out("characters"), "dara_child_silk.png"),
+             characters.sheet("dara", child=True, krama=characters.SILK_KRAMA), 5)
     # palette swatch for the style bible
     names = list(P)
     sw = Canvas(8 * 16, 8 * ((len(names) + 15) // 16))
