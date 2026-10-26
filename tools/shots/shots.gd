@@ -73,6 +73,18 @@ const SHOTS := {
 	"frogs": [false, 9, 21.4, 21 * 60, 2.0, false, true],
 	"story": [false, 80, 18.6, 9 * 60, 2.0, false, true],
 	"story_km": [false, 80, 18.6, 9 * 60, 2.0, false, true],
+	"store_unlock": [false, 11, 12, 10 * 60, 1.5, false, true],
+	"store_unlock_km": [false, 11, 12, 10 * 60, 1.5, false, true],
+	"store_support": [false, 26, 17, 9 * 60, 1.5, false, true],
+	"store_supporter": [false, 26, 17, 9 * 60, 1.5, false, true],
+	"store_supporter_km": [false, 26, 17, 9 * 60, 1.5, false, true],
+	"store_journal_km": [false, 26, 17, 9 * 60, 1.5, false, true],
+	"store_calendar": [false, 26, 17, 9 * 60, 1.5, false, true],
+	"store_forecast": [false, 26, 17, 9 * 60, 1.5, false, true],
+	"store_journal": [false, 26, 17, 9 * 60, 1.5, false, true],
+	"store_storm": [false, 11, 12, 7 * 60, 1.5, false, true],
+	"store_krama": [false, 11, 12, 10 * 60, 2.5, false, false],
+	"store_frame": [false, 26, 20, 12 * 60, 1.0, false, false],
 }
 
 var out_dir := ""
@@ -162,7 +174,10 @@ func _new_game(province: bool) -> void:
 
 func _shot(name: String, s: Array) -> void:
 	await _stage(name, s)
-	sv.get_texture().get_image().save_png(out_dir.path_join(name + ".png"))
+	var img := sv.get_texture().get_image()
+	if name == "store_frame":   # what a supporter's photo looks like
+		game._frame_photo(img)
+	img.save_png(out_dir.path_join(name + ".png"))
 	await _unstage()
 
 
@@ -325,6 +340,40 @@ func _stage(name: String, s: Array) -> void:
 				"guide": game.pause_menu.Page.GUIDE, "map": game.pause_menu.Page.MAP}.get(name, game.pause_menu.Page.FISH))
 	if name == "pause":
 		game.pause_menu.open()
+	if name.begins_with("store_"):   # a pretend store; the supporter shots own everything
+		Store.simulated = true
+		Store.persist = false
+		Store.owned.clear()
+		Store.used.clear()
+		if name in ["store_supporter", "store_supporter_km", "store_krama", "store_frame"]:
+			Store.owned[Store.FULL_STORY] = true
+			Store.owned[Store.SUPPORTER] = true
+			Store.silk_krama = true
+			Store.photo_frame = true
+		TranslationServer.set_locale("km" if name.ends_with("_km") else "en")
+		match name:
+			"store_unlock", "store_unlock_km":
+				game.unlock_panel.open()
+			"store_support", "store_supporter", "store_supporter_km":
+				game.pause_menu.open()
+				game.pause_menu._go(game.pause_menu.Page.SUPPORT)
+			"store_calendar", "store_forecast":
+				if name == "store_forecast":
+					Store.used[&"forecast"] = GameClock.day
+				game.pause_menu.open()
+				game.pause_menu._go(game.pause_menu.Page.CALENDAR)
+			"store_journal", "store_journal_km":
+				game.pause_menu.open()
+				game.pause_menu._go(game.pause_menu.Page.FISH)
+			"store_storm":   # the morning after a thunderstorm
+				var d := 2
+				while not Weather.roll(d - 1)[1]:
+					d += 1
+				GameClock.day = d
+				game.morning_panel.show_summary(PackedStringArray([tr("MSG_STORM_BRANCHES")]),
+					PackedStringArray([tr("MORNING_ALMS")]))
+		for n in game.world.entities.get_children():
+			n.queue_redraw()
 	if name in ["bag_full", "shop_full"]:   # a bag full of everything the game has
 		for id in Db.items:
 			Inventory.add(id, randi_range(1, 9))
@@ -366,7 +415,8 @@ func _unstage() -> void:
 	game.world.player.locked = false
 	Inventory.equip(&"")
 	UI.clear(game.hud._toasts)
-	for m in [game.requests_panel, game.pause_menu, game.inventory_panel, game.shop_panel]:
+	for m in [game.requests_panel, game.pause_menu, game.inventory_panel, game.shop_panel, game.unlock_panel,
+			game.morning_panel]:
 		if m.visible:
 			m.close()
 	if game.card.visible:

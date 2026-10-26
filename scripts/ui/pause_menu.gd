@@ -250,14 +250,21 @@ func _build_calendar() -> void:
 		key.add_child(storm)
 		key.add_child(UI.label(tr("UI_CAL_STORM"), UI.MUTED, 7))
 		body.add_child(key)
-	elif Store.can_watch(&"forecast"):
-		body.add_child(_ad_button("AD_FORECAST", &"forecast"))
-	body.add_child(UI.button(tr("UI_BACK"), _go.bind(Page.MAIN)))
+	body.add_child(_back_row("AD_FORECAST", &"forecast"))
 
 
-## A button that plays a rewarded ad (always optional; the label says it is a video).
-func _ad_button(key: String, reward: StringName) -> Button:
-	return UI.button(tr(key), func() -> void: Store.watch(reward))
+## The Back button, with the page's rewarded ad beside it when one is on offer (always
+## optional; the label says it is a video). One row, so tall pages still fit a phone.
+func _back_row(ad_key: String, reward: StringName) -> HBoxContainer:
+	var row := UI.hbox(UI.GAP)
+	if Store.can_watch(reward):
+		var ad := UI.button(tr(ad_key), func() -> void: Store.watch(reward))
+		ad.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		row.add_child(ad)
+	var back := UI.button(tr("UI_BACK"), _go.bind(Page.MAIN), 70)
+	back.size_flags_horizontal = Control.SIZE_EXPAND_FILL if row.get_child_count() == 0 else Control.SIZE_FILL
+	row.add_child(back)
+	return row
 
 
 ## Supporting the game: the full story, the supporter pack and its perks, restoring
@@ -281,9 +288,12 @@ func _build_support() -> void:
 			var p := Store.price(product)
 			v.add_child(UI.button(tr("UI_STORE_BUY") + (" — " + p if p != "" else ""), func() -> void: Store.buy(product)))
 	if Store.supporter():
-		v.add_child(UI.divider(140))
-		v.add_child(UI.button(tr("UI_PERK_KRAMA") % (tr("UI_ON") if Store.silk_krama else tr("UI_OFF")), Store.toggle_silk_krama))
-		v.add_child(UI.button(tr("UI_PERK_FRAME") % (tr("UI_ON") if Store.photo_frame else tr("UI_OFF")), Store.toggle_photo_frame))
+		var perks := UI.hbox(UI.GAP)
+		for b in [UI.button(tr("UI_PERK_KRAMA") % (tr("UI_ON") if Store.silk_krama else tr("UI_OFF")), Store.toggle_silk_krama),
+				UI.button(tr("UI_PERK_FRAME") % (tr("UI_ON") if Store.photo_frame else tr("UI_OFF")), Store.toggle_photo_frame)]:
+			b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			perks.add_child(b)
+		v.add_child(perks)
 	var row := UI.hbox(UI.GAP)
 	row.add_child(UI.button(tr("UI_STORE_RESTORE"), Store.restore))
 	if Store.simulated:
@@ -387,9 +397,7 @@ func _build_fish() -> void:
 		g.add_child(_fish_card(Db.fish[id]))
 	if Store.active(&"fishing_luck"):
 		body.add_child(UI.label(tr("UI_FISHING_LUCK_ON"), UI.GOOD, UI.SMALL_SIZE))
-	elif Store.can_watch(&"fishing_luck"):
-		body.add_child(_ad_button("AD_FISHING_LUCK", &"fishing_luck"))
-	body.add_child(UI.button(tr("UI_BACK"), _go.bind(Page.MAIN)))
+	body.add_child(_back_row("AD_FISHING_LUCK", &"fishing_luck"))
 
 
 func _fish_card(f: FishData) -> Control:
