@@ -173,6 +173,7 @@ func _new_game(province: bool) -> void:
 	Inventory.add(&"chili_seed", 3)
 	Inventory.add(&"fishing_rod")
 	Inventory.add(&"sickle")
+	Inventory.add(&"torch")   # Dara's light at night
 	Inventory.add_money(240)
 	GameClock.day = 2
 	GameClock.minutes = 6 * 60

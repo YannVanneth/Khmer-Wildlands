@@ -463,8 +463,7 @@ func _set_present(id: StringName, on: bool) -> void:
 	if not npcs.has(id):   # this NPC lives in the other region
 		return
 	var n: Npc = npcs[id]
-	n.visible = on
-	n.set_deferred("monitorable", on)
+	n.set_present(on)
 	n.process_mode = Node.PROCESS_MODE_INHERIT if on else Node.PROCESS_MODE_DISABLED
 
 

@@ -371,6 +371,35 @@ func _run() -> void:
 	check(Progress.player_name == "Dara" and tr("CARD_PROLOGUE_TEXT").contains("Dara"), "an empty name falls back to Dara")
 	TranslationServer.set_locale(Settings.locale)
 
+	print("== Night: lights, villagers, monks")
+	var minutes_before := GameClock.minutes
+	var had_torch := Inventory.count(&"torch")
+	var had_lamp := Inventory.count(&"kerosene_lantern")
+	Inventory.remove(&"torch", had_torch)
+	Inventory.remove(&"kerosene_lantern", had_lamp)
+	GameClock.minutes = 21 * 60
+	game.world.atmosphere.update_now()
+	check(game.world.player.lantern.energy == 0.0, "no light at night without a torch")
+	Inventory.add(&"torch")
+	game.world.atmosphere.update_now()
+	check(game.world.player.lantern.energy > 0.0, "a torch lights the way at night")
+	await _frames(3)
+	var out_at_night := game.world.entities.get_children().filter(func(n: Node) -> bool: return (n is Npc or n is Monk) and n.visible)
+	check(out_at_night.is_empty() or Village.festival() == &"water_festival",
+		"everyone is inside at 21:00 (%s)" % ", ".join(out_at_night.map(func(n: Node) -> String: return String(n.get("npc_id")) if n is Npc else "monk")))
+	GameClock.minutes = 6 * 60 + 10
+	game.world.alms._done_day = -1
+	await _frames(3)
+	var monks_out: bool = game.world.alms.is_active()
+	GameClock.minutes = 20 * 60   # a cart ride or ploughing past the morning
+	await _frames(3)
+	check(monks_out and not game.world.alms.is_active() and game.world.alms.monks.all(func(m: Node) -> bool: return not m.visible),
+		"the monks go back to the pagoda even if the clock jumps")
+	Inventory.remove(&"torch")
+	Inventory.add(&"torch", had_torch)
+	Inventory.add(&"kerosene_lantern", had_lamp)
+	GameClock.minutes = minutes_before
+
 	print("== Seasons, slots, bug report")
 	check(Weather.season(1) == Weather.Season.WET and Weather.season(15) == Weather.Season.DRY, "wet then dry season")
 	var day_now := GameClock.day

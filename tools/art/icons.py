@@ -327,6 +327,14 @@ def kerosene_lantern():
     return done(c)
 
 
+def torch():
+    c = _c()   # a chanlos: a stick wrapped in resin-soaked bark, burning at the top
+    c.line(5, 14, 9, 7, P["wood_dk"]); c.line(6, 14, 10, 7, P["wood"])
+    c.rect(8, 5, 4, 3, P["thatch_dk"]); c.line(8, 6, 11, 6, P["thatch_xd"])
+    c.ellipse(10, 3, 2.5, 2.5, P["fire"]); c.ellipse(10, 3, 1.5, 1.5, P["fire_lt"]); c.px(10, 3, P["yellow"])
+    return done(c)
+
+
 def silk_krama():
     c = _c()
     c.poly([(2, 4), (14, 3), (13, 12), (3, 13)], P["purple"])
@@ -527,7 +535,7 @@ ICONS = {
     "bench": from_object(objects.bench), "lotus_jar": from_object(objects.lotus_jar),
     "bougainvillea": from_object(objects.bougainvillea),
     "carrying_pole": carrying_pole, "sickle": sickle, "iron_hoe": iron_hoe, "fine_rod": fine_rod,
-    "kerosene_lantern": kerosene_lantern, "silk_krama": silk_krama, "cucumber": cucumber, "chili": chili, "pumpkin": pumpkin, "sankya_lapov": sankya,
+    "kerosene_lantern": kerosene_lantern, "silk_krama": silk_krama, "torch": torch, "cucumber": cucumber, "chili": chili, "pumpkin": pumpkin, "sankya_lapov": sankya,
     "cucumber_seed": lambda: seed_bag("leaf"), "chili_seed": lambda: seed_bag("red"),
     "pumpkin_seed": lambda: seed_bag("orange"),
     "wild_honey": honey, "mushroom": mushroom, "samlor_phsit": phsit,

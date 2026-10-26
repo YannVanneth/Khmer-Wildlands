@@ -928,3 +928,5 @@ AD_TEST_TEXT,On phones a short video plays here.,នៅលើទូរស័ព�
 UI_NAME_TITLE,What is your name?,តើអ្នកឈ្មោះអ្វី?
 UI_NAME_TEXT,The village will call you by this name.,អ្នកភូមិនឹងហៅអ្នកតាមឈ្មោះនេះ។
 UI_NAME_START,Begin,ចាប់ផ្ដើម
+ITEM_TORCH,Torch (chanlos),ចន្លុះ
+MSG_NEED_TORCH,"Night is falling. Craft a torch (1 wood, 1 fibre) to light your way.",យប់ជិតមកដល់ហើយ។ ធ្វើចន្លុះ (អុស ១ សរសៃ ១) ដើម្បីបំភ្លឺផ្លូវ។

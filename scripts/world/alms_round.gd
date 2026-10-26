@@ -8,6 +8,7 @@ const SPEED := 16.0
 const GAP := 21.0          # distance between monks in the line
 const START := 6 * 60
 const LATEST_START := 7 * 60
+const END := 11 * 60       # back in the pagoda by late morning, even if the clock jumped
 
 ## Waypoints come from the region's layout (MapData.ALMS_ROUTE / ProvinceData.ALMS_ROUTE).
 var ROUTE: Array = MapData.layout().ALMS_ROUTE
@@ -63,6 +64,9 @@ func _point(i: int) -> Vector2:
 
 
 func _process(delta: float) -> void:
+	if _active and (_done_day != GameClock.day or GameClock.minutes >= END or GameClock.minutes < START):
+		_finish()   # slept, rode a cart or ploughed past the morning: the monks are home
+		return
 	if not _active:
 		if _done_day != GameClock.day and GameClock.minutes >= START and GameClock.minutes < LATEST_START:
 			_start()

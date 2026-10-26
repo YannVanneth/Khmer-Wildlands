@@ -19,9 +19,15 @@ const GREET_RADIUS := 56.0    # notices him and calls out a greeting
 const GREET_EVERY := 180      # game minutes between greetings from the same person
 
 const CHILDREN: Array[StringName] = [&"pich", &"bora", &"samnang", &"kid_boy", &"kid_girl"]
+## Story characters (family, traders) keep house hours too: out from WAKE, inside at their
+## bedtime (hours); the family sits out in the evening, the stalls close at six.
+const WAKE := 5.5
+const BEDTIME := {&"grandma": 21.0, &"mother": 20.5, &"father": 20.5, &"trader": 18.0, &"heng": 18.0}
+const BEDTIME_DEFAULT := 19.5
 
 var npc_id: StringName
 var ambient := false          # a villager going about the day (not part of the story)
+var present := true           # story characters: in this chapter / on this day at all
 var is_child := false
 var facing := Vector2.DOWN
 var height := 26.0
@@ -85,6 +91,24 @@ func _set_out(out: bool) -> void:
 	for c in get_children():   # nobody to bump into at night
 		if c is StaticBody2D:
 			c.process_mode = Node.PROCESS_MODE_INHERIT if out else Node.PROCESS_MODE_DISABLED
+
+
+## A story character is here today (World.refresh_cast); still only out in waking hours.
+func set_present(on: bool) -> void:
+	present = on
+	_set_out(on and awake())
+
+
+## Story characters' waking hours (later on the Water Festival night, for the lanterns).
+## The mekhum stays out while a story scene needs him.
+func awake() -> bool:
+	if npc_id == &"mekhum" and Progress.has_flag(&"mekhum_here"):
+		return true
+	var h := GameClock.minutes / 60.0   # past 24 during a night watch: still night
+	var bed: float = BEDTIME.get(npc_id, BEDTIME_DEFAULT)
+	if Village.festival() == &"water_festival":
+		bed = maxf(bed, 21.5)
+	return h >= WAKE and h < bed
 
 
 ## Index of the routine entry for game minute `m` (-1 = before the first: still at home).
@@ -176,6 +200,8 @@ func _process(delta: float) -> void:
 		_update_routine()
 	elif ambient:   # no routine: out in daylight, home after dark
 		_set_out(GameClock.minutes >= 6 * 60 and GameClock.minutes < 19 * 60)
+	else:   # the family, traders and story characters go inside at night too
+		_set_out(present and awake())
 	_work_t += delta
 	if activity == &"cheer" and _path.is_empty() and visible:   # watching the race: little jumps of joy
 		_cheer_t -= delta

@@ -112,6 +112,7 @@ func _ready() -> void:
 	Survival.fainted.connect(_on_fainted)
 	GameClock.day_started.connect(_on_day_started)
 	Weather.rain_changed.connect(_on_rain_changed)
+	GameClock.hour_changed.connect(_on_hour)
 	Store.message.connect(_on_store_message)
 	Store.reward_earned.connect(_on_reward_earned)
 	Store.changed.connect(_on_store_changed)
@@ -220,6 +221,12 @@ func _on_reward_earned(reward: StringName) -> void:
 func _on_store_changed() -> void:
 	if Store.owns(Store.FULL_STORY):
 		Story.retry_postponed()
+
+
+## At dusk, a reminder for a player with nothing to light the way.
+func _on_hour(h: int) -> void:
+	if h == 18 and not Inventory.has(&"torch") and not Inventory.has(&"kerosene_lantern"):
+		toast(tr("MSG_NEED_TORCH"), &"torch")
 
 
 ## A shower begins (rain that falls all day needs no news).
