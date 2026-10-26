@@ -354,6 +354,23 @@ func _run() -> void:
 	check(Story.chapter == Story.Chapter.BUFFALO_NIGHT and Survival.max_energy == 80.0, "chapter and age restored")
 	check(Store.active(&"forecast"), "today's ad reward survives save and load")
 
+	print("== The player's name")
+	TranslationServer.set_locale("en")
+	Progress.set_player_name("  Sokha ")
+	check(tr("CARD_PROLOGUE_TEXT").contains("Sokha") and not tr("CARD_PROLOGUE_TEXT").contains("Dara"), "the story uses the player's name")
+	TranslationServer.set_locale("km")
+	check(tr("CARD_PROLOGUE_TEXT").contains("Sokha") and not tr("CARD_PROLOGUE_TEXT").contains("ដារ៉ា"), "the Khmer story uses it too")
+	TranslationServer.set_locale("en")
+	SaveManager.save()
+	Progress.set_player_name("Dara")
+	SaveManager.load_game()
+	check(Progress.player_name == "Sokha" and tr("CARD_PROLOGUE_TEXT").contains("Sokha"), "the name survives save and load")
+	var saved_meta: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(SaveManager.path)).get("meta", {})
+	check(saved_meta.get("name", "") == "Sokha", "the save slot shows the name")
+	Progress.set_player_name("")
+	check(Progress.player_name == "Dara" and tr("CARD_PROLOGUE_TEXT").contains("Dara"), "an empty name falls back to Dara")
+	TranslationServer.set_locale(Settings.locale)
+
 	print("== Seasons, slots, bug report")
 	check(Weather.season(1) == Weather.Season.WET and Weather.season(15) == Weather.Season.DRY, "wet then dry season")
 	var day_now := GameClock.day

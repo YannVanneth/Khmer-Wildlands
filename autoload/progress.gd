@@ -12,6 +12,7 @@ var traps: Array[Dictionary] = []                    # fish traps set in the wat
 var yard: Dictionary[int, StringName] = {}           # yard spot -> the decoration set out there
 var reputation := 0
 var player_pos := Vector2.ZERO
+var player_name := PlayerName.DEFAULT                # what the player named the main character
 
 
 func reset() -> void:
@@ -24,6 +25,7 @@ func reset() -> void:
 	yard.clear()
 	reputation = 0
 	player_pos = Vector2.ZERO
+	set_player_name(PlayerName.DEFAULT)
 
 
 func has_flag(f: StringName) -> bool:
@@ -73,10 +75,16 @@ func unlock_note(id: StringName) -> bool:
 	return true
 
 
+## Names the main character; every line of story text uses the new name.
+func set_player_name(n: String) -> void:
+	player_name = PlayerName.clean(n)
+	PlayerName.apply(player_name)
+
+
 func to_save() -> Dictionary:
 	return {"flags": flags, "counters": counters, "built": built, "depleted": depleted,
 		"notes": notes, "reputation": reputation, "player": [player_pos.x, player_pos.y], "traps": traps,
-		"yard": yard}
+		"yard": yard, "name": player_name}
 
 
 func from_save(d: Dictionary) -> void:
@@ -99,3 +107,4 @@ func from_save(d: Dictionary) -> void:
 	reputation = int(d.get("reputation", 0))
 	var p: Array = d.get("player", [0, 0])
 	player_pos = Vector2(float(p[0]), float(p[1]))
+	set_player_name(String(d.get("name", PlayerName.DEFAULT)))

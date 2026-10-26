@@ -119,6 +119,20 @@ func _ready() -> void:
 		sv.get_texture().get_image().save_png(out_dir.path_join("title.png"))
 		t.queue_free()
 		await get_tree().process_frame
+	for nm in ["title_name", "title_name_km"]:   # a new game asks for the main character's name
+		if not nm in only:
+			continue
+		TranslationServer.set_locale("km" if nm.ends_with("_km") else "en")
+		var tn: Control = load("res://scenes/title.tscn").instantiate()
+		sv.add_child(tn)
+		tn._ask_name(1)
+		for i in 90:
+			await get_tree().process_frame
+		await RenderingServer.frame_post_draw
+		sv.get_texture().get_image().save_png(out_dir.path_join(nm + ".png"))
+		tn.queue_free()
+		TranslationServer.set_locale(_locale)
+		await get_tree().process_frame
 	var province := -1
 	for name: String in SHOTS:
 		if not only.is_empty() and not name in only:

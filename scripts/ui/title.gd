@@ -6,7 +6,8 @@ var _menu_box: CenterContainer
 var _backing: PanelContainer
 var _logo: VBoxContainer
 var _footer: Label
-var _page := &"main"          # main | slots
+var _page := &"main"          # main | slots | name
+var _name_slot := 0           # the slot a new game is being named for
 var _confirm_delete := 0      # slot waiting for a second tap to delete
 var _t := 0.0
 var _flies: Array[Vector3] = []   # fireflies over the paddy: x, y, phase
@@ -68,7 +69,7 @@ func _build() -> void:
 	_build_logo()
 	_footer.text = UI.num(tr("UI_VERSION") % ProjectSettings.get_setting("application/config/version", "0.1.0")) \
 		+ "  ·  " + tr("UI_FICTION_NOTE")
-	_logo.visible = _page != &"slots"
+	_logo.visible = _page == &"main"
 	# the main menu: a slim column over the paddy, leaving the sunset in view; the save
 	# slots get a panel of their own
 	_menu_box.offset_top = 150 if _page == &"main" else 0
@@ -77,6 +78,9 @@ func _build() -> void:
 	_menu.custom_minimum_size = Vector2(128 if _page == &"main" else 150, 0)
 	if _page == &"slots":
 		_build_slots()
+		return
+	if _page == &"name":
+		_build_name()
 		return
 	var latest := SaveManager.latest_slot()
 	if latest > 0:
@@ -105,12 +109,13 @@ func _build_slots() -> void:
 		row.add_child(text)
 		if not info.exists:
 			text.text = UI.num(tr("UI_SLOT_EMPTY") % n)
-			row.add_child(UI.button(tr("UI_NEW_GAME"), _new_game.bind(n), 70))
+			row.add_child(UI.button(tr("UI_NEW_GAME"), _ask_name.bind(n), 70))
 		elif info.get("damaged", false):
 			text.text = UI.num(tr("UI_SLOT_DAMAGED") % n)
 			row.add_child(_delete_button(n))
 		else:
-			text.text = UI.num(tr("UI_SLOT_INFO") % [n, info.day, info.year, String(info.saved_at).replace("T", " ").left(16)])
+			text.text = String(info.name) + " · " + UI.num(tr("UI_SLOT_INFO") % [n, info.day, info.year,
+				String(info.saved_at).replace("T", " ").left(16)])
 			row.add_child(UI.button(tr("UI_PLAY"), _play.bind(n), 46))
 			row.add_child(_delete_button(n))
 		_menu.add_child(row)
@@ -140,9 +145,47 @@ func _play(n: int) -> void:
 		_build()
 
 
-func _new_game(n: int) -> void:
+## A new game first asks what the main character is called (Dara unless changed).
+func _ask_name(n: int) -> void:
+	_name_slot = n
+	_page = &"name"
+	_build()
+
+
+func _build_name() -> void:
+	var head := UI.label(tr("UI_NAME_TITLE"), UI.GOLD, 14)
+	head.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_menu.add_child(head)
+	var hint := UI.label(tr("UI_NAME_TEXT"), UI.MUTED, 8)
+	hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_menu.add_child(hint)
+	var edit := LineEdit.new()
+	edit.text = PlayerName.DEFAULT_KM if TranslationServer.get_locale().begins_with("km") else PlayerName.DEFAULT
+	edit.max_length = PlayerName.MAX_LENGTH
+	edit.alignment = HORIZONTAL_ALIGNMENT_CENTER
+	edit.custom_minimum_size = Vector2(0, 22)
+	edit.select_all_on_focus = true
+	_menu.add_child(edit)
+	var start := func(_t := "") -> void: _new_game(_name_slot, edit.text)
+	edit.text_submitted.connect(start)
+	var row := UI.hbox(UI.GAP)
+	var back := UI.button(tr("UI_BACK"), func() -> void:
+		_page = &"slots"
+		_build(), 50)
+	row.add_child(back)
+	var go := UI.button(tr("UI_NAME_START"), start)
+	go.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	row.add_child(go)
+	_menu.add_child(row)
+	if not DisplayServer.is_touchscreen_available():   # on phones the keyboard opens on a tap
+		edit.grab_focus.call_deferred()
+
+
+func _new_game(n: int, player_name := PlayerName.DEFAULT) -> void:
 	SaveManager.set_slot(n)
 	SaveManager.new_game()
+	Progress.set_player_name(player_name)
 	SaveManager.fresh = true
 	get_tree().change_scene_to_file("res://scenes/main.tscn")
 

@@ -925,3 +925,6 @@ MSG_AD_FORECAST,The calendar shows the week's weather.,ប្រតិទិន�
 MSG_AD_FISHING_LUCK,A lucky day for fishing!,ថ្ងៃសំណាងសម្រាប់ស្ទូចត្រី!
 AD_TEST_TITLE,Test ad,ពាណិជ្ជកម្មសាកល្បង
 AD_TEST_TEXT,On phones a short video plays here.,នៅលើទូរស័ព្ទ វីដេអូខ្លីមួយនឹងចាក់នៅទីនេះ។
+UI_NAME_TITLE,What is your name?,តើអ្នកឈ្មោះអ្វី?
+UI_NAME_TEXT,The village will call you by this name.,អ្នកភូមិនឹងហៅអ្នកតាមឈ្មោះនេះ។
+UI_NAME_START,Begin,ចាប់ផ្ដើម

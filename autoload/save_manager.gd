@@ -32,7 +32,7 @@ func set_slot(n: int) -> void:
 	path = slot_path(n)
 
 
-## Summary for the slot picker: {exists, day, chapter, year, saved_at}.
+## Summary for the slot picker: {exists, day, chapter, year, saved_at, name}.
 func slot_info(n: int) -> Dictionary:
 	var p := slot_path(n)
 	if not FileAccess.file_exists(p):
@@ -43,7 +43,8 @@ func slot_info(n: int) -> Dictionary:
 	var meta: Dictionary = data.get("meta", {})
 	return {"exists": true, "day": int(meta.get("day", data.get("clock", {}).get("day", 1))),
 		"chapter": int(meta.get("chapter", data.get("story", {}).get("chapter", 0))),
-		"year": int(meta.get("year", 1922)), "saved_at": String(meta.get("saved_at", ""))}
+		"year": int(meta.get("year", 1922)), "saved_at": String(meta.get("saved_at", "")),
+		"name": String(meta.get("name", data.get("progress", {}).get("name", PlayerName.DEFAULT)))}
 
 
 ## The slot saved most recently, or 0 if there are no saves.
@@ -93,7 +94,7 @@ func save() -> bool:
 		Progress.player_pos = player.global_position
 	var data := {
 		"version": VERSION,
-		"meta": {"day": GameClock.day, "chapter": Story.chapter, "year": Story.year(),
+		"meta": {"day": GameClock.day, "chapter": Story.chapter, "year": Story.year(), "name": Progress.player_name,
 			"saved_at": Time.get_datetime_string_from_system(false, true)},
 		"clock": GameClock.to_save(),
 		"inventory": Inventory.to_save(),
